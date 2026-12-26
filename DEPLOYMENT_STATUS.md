@@ -333,3 +333,8 @@ Added a provider-specific URL guard for GitHub trend records: only the exact `gi
 ## Run 95 — strict GitHub repository identity validation
 
 The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 111 Node cases across ten suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
+
+
+## Run 96 — GitHub URL canonical-path regression
+
+Added a Worker regression covering GitHub provider URLs with a mismatched repository path and a non-default port. Both must fall back to the canonical URL derived from the validated `owner/repository` identity. The Worker now has 19 test declarations. Recounted total: 112 Node cases across ten suites plus 3 Python cases (115 total). These new cases have not been executed locally; this is source-level regression coverage only.
