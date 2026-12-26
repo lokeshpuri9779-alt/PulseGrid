@@ -23,6 +23,7 @@ Run without CI or third-party dependencies:
 ```sh
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
+node --test tests/discovery-core.test.cjs
 node --test tests/listings-core.test.cjs
 node --test tests/telemetry.test.cjs
 node --test tests/pdf-tools.test.cjs
@@ -148,7 +149,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 83 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
+The current `main` branch has 92 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
