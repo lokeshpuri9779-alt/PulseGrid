@@ -162,3 +162,8 @@ Release preflight now rejects symlinks in the repository walk and requires all r
 ## Run 93 — static CORE manifest validation
 
 Added validation that the service-worker `CORE` manifest consists only of literal quoted paths; dynamic expressions are now a release blocker. Added a regression test for a dynamic cache entry. The checked-in inventory is now 110 Node and 3 Python cases (113 total). This change has not been executed against a local checkout.
+
+
+## Run 94 — GitHub URL host validation
+
+The Worker now validates GitHub trend links against the exact `github.com` hostname rather than accepting any HTTPS host returned by the provider. The regression fixture covers lookalike-host fallback and credential-bearing Hacker News links. This is source-level hardening; no live provider or deployed Worker test was run.
