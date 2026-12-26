@@ -318,3 +318,8 @@ Candidate v29 passes 104/104 Node tests and 16/16 Python checks, static checker,
 ## Run 92 — required-file and release-tree symlink rejection
 
 Extended release preflight beyond the service-worker manifest: every required release file must be a regular file whose realpath stays inside the release root, and the repository walk now blocks symbolic links rather than following them. Added a regression that replaces `index.html` with an external symlink and verifies release is blocked. Recounted the test declarations: 109 Node cases across ten suites plus 3 Python cases (112 total); release-preflight now has 14 cases and Worker has 17. Source review only; tests not executed against a local checkout.
+
+
+## Run 93 — static service-worker precache manifest
+
+Release preflight now rejects dynamic expressions inside the service-worker `CORE` array; only literal quoted paths are accepted and checked for canonical form, existence and realpath containment. Added a regression for a dynamic function call in the cache list. Recounted coverage: 110 Node cases across ten suites plus 3 Python cases (113 total); release-preflight now has 15 cases. Source review only; no tests executed on this repository revision.
