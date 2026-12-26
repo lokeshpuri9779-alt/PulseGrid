@@ -349,3 +349,8 @@ Fixed a false-healthy condition: `/api/health` previously trusted the snapshot's
 The Worker now validates GitHub `full_name` as exactly one owner/repository pair with conservative character rules and no traversal-like `..` segments. GitHub URLs must match the exact `github.com` host and canonical repository path, use HTTPS, have no credentials, non-default port, query or fragment. Invalid links fall back to the canonical URL derived from the validated identity; malformed identities are discarded. Added two regressions for path/port mismatch and malformed names.
 
 Main now has 112 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
+
+
+## Run 98 — fail-closed health metadata
+
+Hardened `/api/health` so malformed provider failure counters are treated as stale instead of being coerced into a healthy zero. The health response now fails closed for non-integer or negative failure counts. Added a regression with fresh timestamps but an invalid failure counter. Test inventory: 114 Node declarations across ten suites plus 3 Python cases (117 total); Worker now has 21 cases. Source review only; tests not executed on this revision.
