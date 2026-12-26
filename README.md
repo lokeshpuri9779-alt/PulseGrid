@@ -47,3 +47,5 @@ Candidate v9 supersedes v7/v8. It passes all 48 local mocked/unit cases and the 
 ### Trend trust gate
 
 Added seven tests for the frontend trend-visibility gate: stale seed data, trusted-source allowlisting, source freshness, stale-source suppression, HTTPS-only URLs, duplicate IDs and future timestamps. This protects users from seeing placeholder or unverified trends as live content.
+
+The current trend feed is guarded by a trusted-source/freshness gate. The bundled October seed placeholder is intentionally hidden; only recent, HTTPS-linked records with source timestamps from the allowlisted providers can render.
