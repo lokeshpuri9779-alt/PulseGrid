@@ -244,3 +244,8 @@ Corrected a release-preflight test title so it describes the non-minute schedule
 ## Run 84 — release preflight validates precache resources
 
 The release preflight now requires `sw.js`, the web manifest and app icon, and parses the service-worker `CORE` manifest to reject any missing precache path. Its fixture now supplies a minimal valid cache manifest, and a regression case removes one declared dependency to verify the gate blocks it. This closes a gap where a production preflight could otherwise pass despite a service worker guaranteed to fail installation. The repository's current eight missing precache paths are now explicit blockers. Tests have not been executed; source-level changes only.
+
+
+## Run 85 — precache path traversal protection
+
+Hardened release preflight so every service-worker precache path is resolved and checked to remain inside the release root before existence is tested. A traversal-style cache path now blocks release. Added a dedicated regression test. The checked-in inventory is now 105 Node.js cases across ten suites plus 3 Python unittest methods (108 total). These changes are source-reviewed only; no test execution is claimed. The eight missing static frontend resources remain unresolved in `main`.
