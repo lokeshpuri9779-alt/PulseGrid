@@ -72,3 +72,7 @@ The frontend trust gate is now covered by seven tests. The bundled stale seed re
 ### Run 71 social metadata and browser attempt
 
 The configuration helper now completes Open Graph and Twitter card metadata for public pages and leaves noindex pages unchanged. A whole-site temporary-origin dry run covered all 96 canonical public pages and preserved the robots lock. A headless Chromium smoke attempt timed out in the execution environment due to single-process proxy resolver and missing DBus errors; this is an environment limitation, not a successful browser test. Browser-level verification remains outstanding.
+
+### Run 71 endpoint hardening
+
+The site configuration helper and release preflight now reject private, loopback, link-local and reserved IP literals for site and Worker endpoints. The D1 preflight only verifies a nonzero UUID-shaped ID; it cannot validate Cloudflare account ownership or database existence. The owner must verify the D1 ID in Cloudflare before deployment.
