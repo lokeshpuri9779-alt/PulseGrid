@@ -100,3 +100,9 @@ The latest handoff package is `PulseGrid-recovered-candidate-v3.zip` (217 files;
 ### Run 68 v4 package update
 
 The latest candidate is `PulseGrid-recovered-candidate-v4.zip` (219 files; SHA-256 `7e98157a5710efd740daf2f2dc1bcb012aa3157d4c8387c60a890fd43a162ed2`). It now includes service-worker regression coverage. All 35 local mocked tests pass: 20 calculator, 10 Worker and 5 service-worker cases. The static checker and archive integrity pass. Release preflight still reports four blockers; no production deployment is authorized by these local results.
+
+### Run 69 service-worker and release-gate update
+
+The checked-in service worker now catches background cache-refresh failures, tolerates cache-write failures, serves a valid stale cache when available, and returns a controlled 503 for cold offline asset requests. Six mocked service-worker regression tests were added, covering installation, activation cache cleanup boundaries, exclusions for API/admin/trend routes, cache refresh, offline fallback, and navigation fallback.
+
+A deterministic `scripts/release-preflight.cjs` and `docs/RELEASE-GATE.md` now make deployment blockers explicit. The preflight is expected to fail until the complete static source, Cloudflare config, real HTTPS origin/Worker URL, and production URL cleanup are present. It also guards the no-GitHub-Actions requirement. A local Chromium/Playwright attempt was blocked by the runtime with `ERR_BLOCKED_BY_ADMINISTRATOR`; no browser-level pass is claimed.
