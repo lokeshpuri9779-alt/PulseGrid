@@ -77,7 +77,49 @@ if (ROOT / "data/trends.json").exists():
 
 tool_count = len(list((ROOT / "tools").glob("*.html"))) if (ROOT / "tools").exists() else 0
 if tool_count < 70: errors.append(f"expected at least 70 tools, found {tool_count}")
+
+# Verify the searchable tool index maps one-to-one to actual tool pages.
+if (ROOT / "data/tools.json").exists():
+    try:
+        tool_data = json.loads((ROOT / "data/tools.json").read_text(encoding="utf-8"))
+        records = tool_data.get("items", [])
+        slugs = [item.get("slug") for item in records if isinstance(item, dict)]
+        if len(records) != tool_count: errors.append(f"tool index has {len(records)} records but {tool_count} tool pages exist")
+        if len(slugs) != len(set(slugs)): errors.append("tool index contains duplicate slugs")
+        for item in records:
+            if not isinstance(item, dict):
+                errors.append("tool index contains a non-object record")
+                continue
+            slug = item.get("slug", "")
+            if not re.fullmatch(r"[a-z0-9-]+", str(slug)):
+                errors.append(f"invalid tool slug: {slug!r}")
+                continue
+            if item.get("url") != f"/tools/{slug}.html": errors.append(f"tool index URL mismatch for {slug}")
+            if not (ROOT / "tools" / f"{slug}.html").exists(): errors.append(f"tool index page missing for {slug}")
+    except Exception as exc:
+        errors.append(f"tools.json invalid: {exc}")
+
+# Canonical URLs and sitemap locations must match exactly and be unique.
+canonical_urls = []
+for page in html_files:
+    source = page.read_text(encoding="utf-8")
+    match = re.search(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*\bhref=["\']([^"\']+)', source, re.I)
+    if match: canonical_urls.append(match.group(1))
+if (ROOT / "sitemap.xml").exists():
+    sitemap_urls = re.findall(r"<loc>\s*(.*?)\s*</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"), re.I)
+    if len(sitemap_urls) != len(set(sitemap_urls)): errors.append("sitemap contains duplicate locations")
+    if set(canonical_urls) != set(sitemap_urls): errors.append("canonical URL set does not match sitemap locations")
+
+# Every service-worker precache path must exist in the candidate.
+if (ROOT / "sw.js").exists():
+    sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+    core = re.search(r"const\s+CORE\s*=\s*\[(.*?)\]", sw, re.S)
+    if core:
+        for target in re.findall(r"""["']([^"']+)["']""", core.group(1)):
+            if target != "/" and not (ROOT / target.lstrip("/")).exists():
+                errors.append(f"service-worker precache file missing: {target}")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
