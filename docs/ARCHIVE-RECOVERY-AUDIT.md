@@ -137,3 +137,8 @@ The frontend handoff's 404 and offline pages now include meta descriptions while
 ## Run 88 — PDF dependency reconciliation
 
 The initial 76-tool static ZIP had six eager jsDelivr pdf-lib script tags and an older `pdf-tool-core.js`, despite a later helper already existing in `main`. The current frontend handoff replaces that helper with the checked-in lazy loader pinned to cdnjs pdf-lib 1.17.1 with SHA-256 SRI, removes all six eager tags, updates page privacy copy, and updates CSP. The five checked-in PDF loader regression tests pass 5/5 against the assembled handoff. Final static validation: zero local HTML/CSS reference errors; 99 pages, 76 tools, 76 unique index records; 15 valid service-worker CORE paths; 96 canonical URLs equal 96 sitemap entries; JS/MJS syntax, JSON/webmanifest, external script SRI/CORS and ZIP CRC all pass. Latest ZIP SHA-256 `ffb48a7817873178bfe65af39f62bdc335374a15fd8d2ecd6d61ef1ace3698a7`. No live CDN, browser or deployment validation is claimed.
+
+
+## Run 89 — finalized frontend handoff
+
+The final frontend-only handoff archive includes the original 76-tool static site, current hardened dashboard and service worker, repaired utility-page descriptions, and the current lazy PDF loader/CSP integration. The five PDF lazy-loader tests passed against the package. ZIP integrity passed. Final archive SHA-256: `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. This is not the backend-complete release and is not synchronized into GitHub `main`.
