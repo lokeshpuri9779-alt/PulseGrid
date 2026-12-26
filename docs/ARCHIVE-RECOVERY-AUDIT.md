@@ -79,3 +79,11 @@ The local candidate ZIP is `PulseGrid-recovered-candidate.zip` (SHA-256 `394ea79
 A first-pass assembled ZIP contained older age and BMI page scripts than the scripts checked into GitHub `main`. This was caught when the 20-case regression harness was run against the ZIP's versions. The candidate was corrected by overlaying the current checked-in `tools-age-1.js` and `tools-bmi-1.js` contents and adding local test harnesses. With those current scripts, all 20 calculator cases passed under `TZ=America/New_York`.
 
 The corrected package also passed the 99-page/76-tool static checker, all packaged JavaScript/MJS syntax checks, Worker module syntax, manifest JSON parsing, and ZIP CRC validation. An additional eight-case mocked Worker test passed, and a mocked scheduled refresh passed the recovered frontend's actual `selectVisibleTrends` gate with two trusted sources visible. The corrected handoff archive is `PulseGrid-recovered-candidate-v2.zip`; it remains a local candidate and has not been imported into GitHub `main` or deployed.
+
+
+### Corrected handoff artifact
+
+- File: `PulseGrid-recovered-candidate-v2.zip`
+- SHA-256: `4fea50cba66066f46b703846e49158c71cc4f77993fac74362604eaca0f4bda6`
+- 214 files; includes both `tests/calculators.test.cjs` and `tests/worker.test.cjs`.
+- Final rerun from the package source: static checker passed; calculator tests 20/20; Worker mock tests 8/8; ZIP CRC passed.
