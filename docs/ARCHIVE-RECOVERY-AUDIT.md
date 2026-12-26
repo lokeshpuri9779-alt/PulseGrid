@@ -147,3 +147,8 @@ The final frontend-only handoff archive includes the original 76-tool static sit
 ## Run 90 — precache path canonicalization
 
 Added canonical URL validation and realpath containment to the service-worker precache release gate, including encoded traversal and symlink escape defenses. Two regression cases were added. The repository test inventory was re-counted from declarations: 108 Node tests and 3 Python tests (111 total), across ten Node suites. This is a source-level count, not an execution result.
+
+
+## Run 91 — upstream URL credential handling
+
+Hardened the contract-aligned Worker so upstream trend links with URL userinfo are rejected and replaced by provider-generated HTTPS fallbacks. The regression fixture covers a deceptive `attacker.example@github.com` URL. This is source-level coverage only; no live provider or deployed Worker validation was performed.
