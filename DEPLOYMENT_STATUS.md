@@ -158,3 +158,11 @@ Ten Node regression tests cover valid records, freshness/expiry, unsafe URLs, du
 Candidate v17 hardens the local telemetry module against malformed or tampered localStorage, unexpected event field types, oversized counters and unsafe path-derived tool slugs. It retains explicit opt-in, 30-day retention, a 500-event cap, aggregate-only export and deletion when consent is disabled. Eleven new tests cover the telemetry boundary.
 
 Candidate v17 passes 74 Node plus 6 Python tests (80 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP checks and ZIP integrity. SHA-256: `e52b19433f6b1d95c02b015ddd11d2a3e3ca3e0da0f08af3fef6246180e38efa`. This is still a local handoff package; full frontend source synchronization, browser tests and live Cloudflare validation remain outstanding.
+
+### Run 71 candidate v18 — on-demand PDF engine
+
+The six PDF pages no longer fetch pdf-lib during initial page load. `assets/pdf-tool-core.js` loads the pinned UMD asset only after a user starts a PDF action, applies the audited SRI and anonymous CORS, shares one in-flight download between concurrent actions, and resets after failure for retry. Privacy copy now explains the third-party request happens on use, not on page load.
+
+Added five mocked PDF loader tests: lazy loading, exact URL/SRI/CORS, concurrent deduplication, safe failure state and retry. Candidate v18 passes 58/58 Node tests plus 3/3 Python tests (61 total), the 99-page/76-tool static checker and ZIP integrity.
+
+Candidate v18 SHA-256: `7fb03aef724a728fc6b07ca6a14827b9b81c0c64d06acd930c9611d4b7084542`.
