@@ -102,6 +102,6 @@ test('BMI calculator recalculates when its page action is clicked', () => {
   assert.equal(typeof click, 'function');
   elements['#w'].value = '90';
   click();
-  assert.match(elements['#result'].textContent, /BMI: 29\\.4/);
+  assert.match(elements['#result'].textContent, /BMI: 29\.4/);
   assert.match(elements['#result'].textContent, /Overweight/);
 });
