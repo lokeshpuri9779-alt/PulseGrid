@@ -47,3 +47,9 @@ Added `tests/service-worker.test.cjs` with five mocked checks: admin/feed/API/cr
 ### Run 68 v4 handoff update
 
 Candidate v4 contains 219 files and all three regression suites. Latest local validation: 20/20 calculator tests, 10/10 Worker tests, 5/5 service-worker tests, 99-page/76-tool static checker passed, syntax checks passed, and ZIP CRC passed. Release preflight continues to correctly block the placeholder domain, robots disallow-all, blank Worker endpoint and missing configured Wrangler file. GitHub `main` still lacks the complete static frontend.
+
+## Run 69 status
+
+The service worker was hardened for offline failures and now has six mocked regression cases. A local release preflight script and release-gate document were added. Checked-in test coverage is 20 calculator + 10 Worker + 6 service-worker cases; the separate recovery ZIP uses an 8-case Worker harness.
+
+The latest local recovery candidate is v3 (218 files, 99 HTML pages, 76 tools; SHA-256 `1ad4957c9966e660e04f71356407e8a50b5e9b1506100d39d262a82f16a14d2a`). It passed static link, syntax, JSON, ZIP, and local mocked test checks. Browser-level smoke testing was attempted but blocked by this runtime. Production remains blocked by missing synchronized source, unset domain/Worker configuration, and `example.com` placeholders.
