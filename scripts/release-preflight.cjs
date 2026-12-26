@@ -15,12 +15,15 @@ const blockers = required.filter(file => !fs.existsSync(path.join(root, file)));
 const swPath = path.join(root, 'sw.js');
 if (fs.existsSync(swPath)) {
   const sw = fs.readFileSync(swPath, 'utf8');
-  const core = sw.match(/const\\s+CORE\\s*=\\s*\\[(.*?)\\]/s);
-  if (!core) blockers.push('sw.js must declare a parseable CORE precache manifest');
+  const manifestStart = sw.indexOf('const CORE = [');
+  const manifestEnd = manifestStart < 0 ? -1 : sw.indexOf('];', manifestStart);
+  if (manifestStart < 0 || manifestEnd < 0) blockers.push('sw.js must declare a parseable CORE precache manifest');
   else {
-    const precachePaths = [...core[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
+    const manifest = sw.slice(manifestStart, manifestEnd + 1);
+    const precachePaths = [...manifest.matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
     for (const target of precachePaths) {
-      if (target !== '/' && !fs.existsSync(path.join(root, target.replace(/^\\//, '')))) {
+      const relative = target.startsWith('/') ? target.slice(1) : target;
+      if (target !== '/' && !fs.existsSync(path.join(root, relative))) {
         blockers.push('service-worker precache file missing: ' + target);
       }
     }
