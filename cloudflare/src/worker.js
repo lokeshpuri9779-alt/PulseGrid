@@ -137,6 +137,15 @@ async function fetchHackerNews() {
   return items;
 }
 
+function safeGitHubUrl(value, fallback) {
+  const safe = safeHttpsUrl(value, fallback);
+  try {
+    return new URL(safe).hostname === 'github.com' ? safe : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 async function fetchGitHub(env) {
   const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
   const query = encodeURIComponent(`created:>=${since}`);
@@ -160,7 +169,7 @@ async function fetchGitHub(env) {
       desc: String(repo.description || 'Recently created open-source repository.').slice(0, 240),
       velocity: `★ ${stars} stars`,
       trend_score: Math.round((stars / (hours ** 0.55)) * 100) / 100,
-      url: safeHttpsUrl(repo.html_url, `https://github.com/${fullName.split('/').map(encodeURIComponent).join('/')}`),
+      url: safeGitHubUrl(repo.html_url, `https://github.com/${fullName.split('/').map(encodeURIComponent).join('/')}`),
       source: 'GitHub',
     };
   }).filter(Boolean);
