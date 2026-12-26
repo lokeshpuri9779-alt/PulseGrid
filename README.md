@@ -30,3 +30,7 @@ node scripts/release-preflight.cjs
 ```
 
 After the real domain and deployed Worker URL are confirmed, configure local source with `python scripts/configure_site.py --origin https://your-domain.tld --worker-url https://your-worker.workers.dev/api/trends`. This leaves indexing blocked. Enabling indexing requires both `--enable-indexing` and `--confirm-public-indexing`, and should wait until the public audit is complete. The release preflight is expected to fail on the current incomplete repository. Test success does not authorize deployment.
+
+## Run 71 recovery validation
+
+The latest local candidate v7 includes the current Worker CPU guard, site configuration helper, release preflight and their test suites. The candidate passed 46 mocked/unit cases (20 calculator, 10 Worker, 6 service worker, 7 release preflight and 3 Python configuration tests), plus the 99-page/76-tool static checker. The release gate correctly remains blocked until actual production values and full Cloudflare configuration are supplied. See [issue #1](https://github.com/lokeshpuri9779-alt/PulseGrid/issues/1) for the complete frontend synchronization checklist.
