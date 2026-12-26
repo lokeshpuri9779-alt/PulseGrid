@@ -19,3 +19,8 @@ The Worker candidate has 10 locally passing mocked tests; these do not prove liv
 ## Next steps
 
 Synchronize and audit the complete static source with the candidate Worker, validate Pages/Worker/D1 configuration, then verify live trends, accessibility, security, Core Web Vitals and consent-based analytics. No live traffic or revenue claims have been established.
+
+
+## Release preflight
+
+Before any production release, run `node scripts/release-preflight.cjs`. The gate documents its current blockers in [`docs/RELEASE-GATE.md`](docs/RELEASE-GATE.md); it intentionally fails while the canonical domain, Worker endpoint, and Cloudflare configuration remain placeholders.
