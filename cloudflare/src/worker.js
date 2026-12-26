@@ -106,7 +106,8 @@ async function fetchJson(url, headers = {}) {
 function safeHttpsUrl(value, fallback) {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' ? url.href : fallback;
+    return url.protocol === 'https:' && url.hostname && !url.username && !url.password
+      ? url.href : fallback;
   } catch {
     return fallback;
   }
