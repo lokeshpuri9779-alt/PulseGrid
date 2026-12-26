@@ -313,3 +313,8 @@ The Worker now rejects HTTPS URLs containing username/password credentials befor
 The recovered candidate's light theme now uses darker accent/live-status text and hero emphasis colors, and the primary-button gradient was darkened for readable white text. Added three Python WCAG contrast tests for dark/light body, muted and accent text plus primary button gradient stops. All checked ratios meet 4.5:1.
 
 Candidate v29 passes 104/104 Node tests and 16/16 Python checks, static checker, syntax checks and ZIP integrity. SHA-256: `80bffdf8f0c4095c158ba804852743a1e181da1c0f9349539b2aac1849e853f6`. Note: the complete CSS/frontend remains in the recovery package, not fully synchronized into `main`.
+
+
+## Run 92 — required-file and release-tree symlink rejection
+
+Extended release preflight beyond the service-worker manifest: every required release file must be a regular file whose realpath stays inside the release root, and the repository walk now blocks symbolic links rather than following them. Added a regression that replaces `index.html` with an external symlink and verifies release is blocked. Recounted the test declarations: 109 Node cases across ten suites plus 3 Python cases (112 total); release-preflight now has 14 cases and Worker has 17. Source review only; tests not executed against a local checkout.
