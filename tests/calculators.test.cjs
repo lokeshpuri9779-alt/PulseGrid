@@ -82,7 +82,7 @@ test('age calculator clamps a leap-day birthday in a non-leap year', () => {
     '#dob': '2000-02-29',
     '#result': { textContent: '' },
   }, '2025-03-01T12:00:00');
-  assert.equal(elements['#result'].textContent, '25 years, 0 months, 1 days');
+  assert.equal(elements['#result'].textContent, '25 years, 0 months, 1 day');
 });
 
 test('age calculator rejects a future birth date', () => {
