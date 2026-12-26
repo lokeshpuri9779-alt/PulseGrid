@@ -20,9 +20,9 @@ const required = [
   'assets/telemetry.js', 'assets/admin.js', 'admin.html', 'sw.js',
   'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql',
 ];
-for (const rel of required) if (!exists(rel)) block(`Missing required release file: ${rel}`);
+for (const rel of required) if (!exists(rel)) block(\`Missing required release file: \${rel}\`);
 
-if (exists('robots.txt') && /^\\s*Disallow:\\s*\\/\\s*$/mi.test(read('robots.txt')))
+if (exists('robots.txt') && /^\s*Disallow:\s*\/\s*$/mi.test(read('robots.txt')))
   block('robots.txt still blocks all crawlers; only remove this after canonical URLs are configured.');
 
 const scanRoots = ['index.html', 'sitemap.xml', 'manifest.webmanifest', 'data'];
@@ -39,13 +39,13 @@ for (const rel of scanRoots) {
 }
 for (const file of scanFiles) {
   const body = fs.readFileSync(file, 'utf8');
-  if (/https?:\\/\\/(?:www\\.)?example\\.com\\b/i.test(body)) {
-    block(`Placeholder production domain remains in ${path.relative(root, file)}.`);
+  if (/https?:\/\/(?:www\.)?example\.com\b/i.test(body)) {
+    block(\`Placeholder production domain remains in \${path.relative(root, file)}.\`);
     break;
   }
 }
 
-if (exists('assets/runtime-config.js') && /PULSEGRID_TREND_API\\s*=\\s*window\\.PULSEGRID_TREND_API\\s*\\|\\|\\s*['"]['"]/.test(read('assets/runtime-config.js')))
+if (exists('assets/runtime-config.js') && /PULSEGRID_TREND_API\s*=\s*window\.PULSEGRID_TREND_API\s*\|\|\s*['"]['"]/.test(read('assets/runtime-config.js')))
   block('Trend Worker endpoint is not configured in assets/runtime-config.js.');
 
 if (exists('wrangler.toml')) {
@@ -58,8 +58,8 @@ if (exists('wrangler.toml')) {
 
 if (exists('admin.html')) {
   const admin = read('admin.html');
-  if (!/<meta\\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(admin) &&
-      !/<meta\\s+[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(admin))
+  if (!/<meta\s+[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(admin) &&
+      !/<meta\s+[^>]*content=["'][^"']*noindex[^"']*["'][^>]*name=["']robots["']/i.test(admin))
     block('admin.html must remain noindex.');
 }
 
@@ -70,9 +70,9 @@ if (exists('scripts/check_site.py') && exists('index.html')) {
 }
 
 console.log('PulseGrid release preflight');
-console.log(`Blockers: ${blockers.length}`);
-for (const item of blockers) console.log(`BLOCK: ${item}`);
-console.log(`Warnings: ${warnings.length}`);
-for (const item of warnings) console.log(`WARN: ${item}`);
+console.log(\`Blockers: \${blockers.length}\`);
+for (const item of blockers) console.log(\`BLOCK: \${item}\`);
+console.log(\`Warnings: \${warnings.length}\`);
+for (const item of warnings) console.log(\`WARN: \${item}\`);
 if (blockers.length) process.exitCode = 1;
 else console.log('PASS: release preconditions satisfied.');
