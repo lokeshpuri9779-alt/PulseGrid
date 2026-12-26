@@ -332,7 +332,7 @@ Added a provider-specific URL guard for GitHub trend records: only the exact `gi
 
 ## Run 95 — strict GitHub repository identity validation
 
-The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 111 Node cases across ten suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
+The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 112 Node cases across ten suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
 
 
 ## Run 96 — GitHub URL canonical-path regression
@@ -343,3 +343,9 @@ Added a Worker regression covering GitHub provider URLs with a mismatched reposi
 ## Run 97 — health freshness when Cron stops
 
 Fixed a false-healthy condition: `/api/health` previously trusted the snapshot's stored `stale_sources` list and could report healthy for up to six hours even after the two-hour source freshness limit had expired, if Cron stopped running. Health now independently recomputes each source's freshness from `source_updated_at` and failure state. Updated the healthy fixture to contain fresh per-source timestamps and added a Cron-stall regression with three-hour-old source data. Test inventory: 113 Node cases across ten suites plus 3 Python cases (116 total); Worker now has 20 declarations. Source review only; latest tests have not been executed locally.
+
+### Run 91 — strict GitHub repository identity validation
+
+The Worker now validates GitHub `full_name` as exactly one owner/repository pair with conservative character rules and no traversal-like `..` segments. GitHub URLs must match the exact `github.com` host and canonical repository path, use HTTPS, have no credentials, non-default port, query or fragment. Invalid links fall back to the canonical URL derived from the validated identity; malformed identities are discarded. Added two regressions for path/port mismatch and malformed names.
+
+Main now has 112 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
