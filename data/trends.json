@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-10-08T00:00:00Z",
+  "items": [
+    {
+      "type": "trend",
+      "id": "seed-open-source",
+      "title": "Open-source projects gaining attention",
+      "desc": "This placeholder is automatically replaced by the scheduled free trend refresh after deployment.",
+      "velocity": "AUTO",
+      "url": "https://github.com/trending",
+      "source": "Seed"
+    }
+  ],
+  "source_errors": []
+}
