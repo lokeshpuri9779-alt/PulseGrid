@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 121 Node regression cases and 3 Python configuration cases (124 total), across ten Node test files. Run the complete checked-in suites with:
+The current `main` branch has 121 Node regression cases and 3 Python configuration cases (124 total), across eleven Node test files. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
@@ -228,3 +228,9 @@ SHA-256: `c4af0eadd46b0e1f2e6d9fa9e6241b4d445e140ecf78ade1fa27e0b73c691c4e`.
 Candidate v35 supersedes v34. It passes 118/118 Node tests and 20/20 Python checks. Health now requires an explicit integer failure counter within the Worker’s bounded range for each source; missing, null, nonnumeric, negative or excessive counters mark the source stale. The Worker README documents the one-minute Cron, one-minute Hacker News cadence and five-minute GitHub cadence.
 
 SHA-256: `44dd1a8b13e3610028035e8d28b777d67c2d82bfbf45ca244768e56b2d88e4f4`.
+
+### Candidate v36 — source freshness transparency
+
+Candidate v36 supersedes v35. It passes 122/122 Node tests and 20/20 Python checks. The health endpoint exposes source-specific refresh intervals, and the homepage now displays each source's last-success age and expected cadence alongside healthy/degraded status. Four UI tests cover healthy, degraded, unconfigured and unreachable states.
+
+SHA-256: `160b9af8f8955302dff0299b91a249dd887d97ddf237b1ae112b00ded7d11389`.
