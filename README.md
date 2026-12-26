@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 93 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
+The current `main` branch has 100 Node regression cases and 3 Python configuration cases (103 total), across ten Node test files. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
