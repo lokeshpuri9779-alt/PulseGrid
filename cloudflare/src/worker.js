@@ -5,6 +5,7 @@ const FETCH_TIMEOUT_MS = 8_000;
 const SOURCE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 const SNAPSHOT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 const MAX_BACKOFF_MS = 60 * 60 * 1000;
+const SOURCE_REFRESH_INTERVAL_MS = { 'Hacker News': 60_000, GitHub: 5 * 60_000 };
 
 function nowIso(now = Date.now()) {
   return new Date(now).toISOString();
@@ -232,6 +233,13 @@ async function refreshAndStore(env) {
       health[source] = state;
       continue;
     }
+    const lastSuccess = Date.parse(state.last_success_at || '');
+    const interval = SOURCE_REFRESH_INTERVAL_MS[source] || 60_000;
+    if (state.failures === 0 && Number.isFinite(lastSuccess) &&
+        lastSuccess <= now + 60_000 && now - lastSuccess < interval) {
+      health[source] = state;
+      continue;
+    }
 
     try {
       const fresh = source === 'Hacker News' ? await fetchHackerNews() : await fetchGitHub(env);
@@ -261,6 +269,7 @@ async function refreshAndStore(env) {
   const payload = {
     generated_at: nowIso(now),
     cadence_seconds: 60,
+    source_refresh_interval_seconds: { 'Hacker News': 60, GitHub: 300 },
     items,
     source_updated_at: updatedAt,
     source_health: health,
