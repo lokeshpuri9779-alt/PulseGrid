@@ -63,3 +63,7 @@ Candidate v17 adds defensive handling for user-editable localStorage, typed even
 ## Run 75 performance budget
 
 Candidate v18's static checker enforces HTML <=40 KB/page, JS <=50 KB/file, CSS <=50 KB/file and <=200 KB summed gzip for HTML plus assets. Current baseline is 149,644 bytes. These guardrails protect against obvious bundle/page growth but do not replace Lighthouse, real-device or Core Web Vitals validation.
+
+## Run 76 Worker upstream checks
+
+The candidate Worker tests now cover redirect rejection, invalid item URL fallback and empty-provider stale handling. Live provider requests, Cloudflare D1 writes and actual Cron execution still require post-configuration verification.
