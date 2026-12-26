@@ -155,3 +155,8 @@ The release gate now verifies that `CORE` contains only static quoted path liter
 ### Run 94 — GitHub provider hostname validation
 
 GitHub repository trend URLs now require the exact `github.com` hostname after HTTPS and userinfo validation. Lookalike domains fall back to the canonical `https://github.com/{owner}/{repo}` URL. The existing mocked provider test covers userinfo deception and a `github.com.attacker.example` lookalike. No live provider validation or test execution is claimed.
+
+
+### Run 95 — GitHub repository identity and URL binding
+
+Upstream GitHub records must now provide a syntactically valid `owner/repository` identity. The output link is accepted only when it matches that exact repository path on canonical `github.com` over HTTPS, without credentials, non-default ports, query strings or fragments. Invalid links fall back to a URL constructed from the validated identity; malformed identities are discarded. Added a malformed-identity regression. Inventory is 111 Node plus 3 Python cases (114 total); execution remains outstanding.
