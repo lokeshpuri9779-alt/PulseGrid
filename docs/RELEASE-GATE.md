@@ -42,7 +42,7 @@ The example values above are placeholders, not approved production values. The p
 No DNS changes, deployment, paid upgrades, production credentials, CI activation, or irreversible external actions without explicit user approval.
 
 
-The preflight also rejects a missing/dummy D1 UUID, a non-`DB` binding, any Cron schedule other than exactly one `* * * * *` trigger, mismatched frontend Worker URL, and any GitHub Actions workflow file. Its seven regression tests run with `node --test tests/release-preflight.test.cjs`.
+The preflight also rejects a missing/dummy D1 UUID, a non-`DB` binding, any Cron schedule other than exactly one `* * * * *` trigger, mismatched frontend Worker URL, and any GitHub Actions workflow file. Its eight regression tests run with `node --test tests/release-preflight.test.cjs`.
 
 ## Run 71 preflight accuracy note
 
