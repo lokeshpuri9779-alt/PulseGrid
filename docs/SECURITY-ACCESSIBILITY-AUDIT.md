@@ -115,3 +115,7 @@ In the local candidate, deal and opportunity feed validators now accept only HTT
 ### Run 74 — telemetry storage safety
 
 The local candidate telemetry module now reads malformed localStorage defensively, validates event data types against an allowlist, caps search strings and numeric counters, rejects unsafe tool slugs, and preserves the default-off consent model, 30-day retention and 500-event cap. Eleven Node tests cover consent, deletion, data minimization, retention, aggregate export, malformed storage and prototype-pollution resistance. Analytics remain browser-local; no network telemetry is sent.
+
+### Run 71 on-demand PDF dependency
+
+The PDF engine is now lazy-loaded only after the user initiates a PDF action. The loader uses the exact pinned cdnjs UMD URL, SHA-256 SRI, anonymous CORS and no-referrer; concurrent actions share one request and failed requests can be retried. Five mocked tests cover these behaviors. The six PDF pages disclose that the library is fetched when the tool is used, while document bytes remain local. Real browser acceptance remains outstanding.
