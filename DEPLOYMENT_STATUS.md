@@ -146,3 +146,9 @@ Candidate v16 passes 56/56 local tests, the expanded 99-page/76-tool checker, sy
 The static HTML checker now also enforces one H1 per page, no skipped heading levels, and accessible names for all links, including text, image-alt, ARIA-label and title cases. It continues to check labeled controls, button names, image alt attributes, duplicate IDs/attributes, local dependencies, tool index, sitemap, service-worker precache and external-script SRI/CSP.
 
 Candidate v17 passes 56/56 local tests, the expanded static checker across 99 HTML pages/76 tools, syntax checks and ZIP integrity. SHA-256: `bd495118143a80041010b4d9afe6614b7d0b66cb0f26b2933a267228df66b2a5`.
+
+### Run 73 candidate v16 — deal/opportunity feed trust hardening
+
+Candidate v16 adds hardened pure validators for deal and opportunity feeds. They reject HTTP links, embedded URL credentials, IP literals, localhost/reserved domains, duplicate IDs and malformed or stale records. Input processing is capped at 100 records; deal prices and opportunity compensation are bounded and validated against supported currencies, periods and record types.
+
+Ten Node regression tests cover valid records, freshness/expiry, unsafe URLs, duplicate suppression, record bounds, currencies, prices, kinds and compensation. Candidate v16 passes 63 Node plus 6 Python tests (69 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP checks and ZIP integrity. Artifact SHA-256: `c8e70411bf87be2fa4ee3c086f1f2aa154d91840c60c707c3cbbaefcf5f611bc`. The listing feeds remain empty; no unverified claims are shown. The full frontend remains unsynchronized to `main`; browser/live Cloudflare validation and production configuration remain open.
