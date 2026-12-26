@@ -22,3 +22,15 @@ Do not deploy, enable indexing, configure production DNS, create production data
 The recovered frontend candidate now has a second ZIP revision with current checked-in age/BMI scripts and local test harnesses. The static checker reports 99 HTML pages and 76 tools with valid local links; JavaScript/MJS and Worker syntax checks pass; manifest JSON and ZIP CRC checks pass. The 20-case calculator suite passed 20/20 under the New York timezone. An additional eight-case mocked Worker check passed 8/8, and the Worker payload passed the frontend's trend-visibility gate for both trusted sources.
 
 This is validation of a local recovery candidate only. The complete frontend is not yet synchronized into `main`, and no production deployment has been performed.
+
+
+## Run 68 — release-gate and static audit
+
+- Added `scripts/release-preflight.cjs`, a dependency-free release gate. It checks required frontend/Worker files, scans all HTML/XML/JSON/webmanifest files for `example.com`, checks the indexing lock, verifies the Worker endpoint, requires a configured `wrangler.toml`, and keeps the admin page noindex.
+- Tested the gate against the recovered candidate: it correctly reports four blockers — placeholder canonical domain (first found in `about.html`), robots disallow-all, blank Worker URL, and missing configured Wrangler file.
+- Static accessibility/security scan found no missing image alt attributes, unlabelled form controls, unnamed buttons, unsafe `target=_blank` links, executable inline scripts, or `eval` / `new Function` / `document.write` use in local scripts.
+- Six PDF pages still load pinned `pdf-lib@1.17.1` without SRI. Do not reuse an SRI hash for a different build; resolve from exact UMD bytes or vendor/review the library.
+- Run 68 local rerun: recovered candidate static checker passed (99 pages, 76 tools), calculator suite passed 20/20, candidate Worker mock suite passed 8/8, and all local JS/MJS, service worker and Worker syntax checks passed.
+- No live browser, Cloudflare, D1, Cron, DNS, production or performance validation was performed.
+
+**Release remains blocked.** Complete frontend source is not synchronized into `main`; production domain and Cloudflare settings remain intentionally unset.
