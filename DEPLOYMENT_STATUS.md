@@ -98,3 +98,9 @@ Candidate v10 passes 55/55 local mocked/unit tests (20 calculator, 12 Worker, 7 
 ### Run 71 minimal trend-source synchronization
 
 Imported `assets/trend-visibility.mjs` and the intentionally stale `data/trends.json` seed record into `main` because the new provenance regression tests depend on those exact files. The stale `Seed` record is explicitly rejected by the UI gate and remains non-public. This is a narrow test dependency import, not the complete frontend synchronization. The rest of the site assets/pages remain absent.
+
+### Run 71 candidate v11 — SEO configuration safety
+
+The guarded site configuration helper now adds missing `og:type`, `og:title`, `og:description`, `og:url` and `twitter:card` metadata using existing page titles, descriptions and canonical URLs. It skips noindex pages and preserves the robots disallow-all policy unless both explicit indexing flags are supplied. A whole-candidate dry run against a temporary preview origin completed all five social tags on 96 public pages and left the three noindex pages untouched.
+
+Candidate v11 passes 52/52 Node tests plus 3/3 Python configuration tests (55 total), the 99-page/76-tool static checker and ZIP integrity. SHA-256: `9561b64db77248e02a5f06684735db7f1bafd0e3568909f88fa0b8daad63a683`. A headless Chromium attempt timed out because of this runtime's browser/DBus/proxy constraints; no browser pass is claimed.
