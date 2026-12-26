@@ -64,3 +64,7 @@ The static checker now also enforces one-to-one consistency between the 76-recor
 ### Run 71 trend provenance tests
 
 Seven tests now exercise the exact frontend trend-visibility gate. The old seeded placeholder feed is confirmed invisible; only fresh records from the allowlisted Hacker News and GitHub sources can pass; stale sources, unknown source labels, non-HTTPS URLs, duplicate IDs, stale timestamps and implausibly future timestamps are rejected. This reduces the risk of presenting seeded or unverified content as live trends. The Worker and provider are still mocked in tests.
+
+### Run 71 trend provenance verification
+
+The frontend trust gate is now covered by seven tests. The bundled stale seed record is confirmed invisible; only recent HTTPS-linked Hacker News/GitHub records pass. This reduces the risk of publishing placeholder data as live trends. The 55 local tests are mocked/unit tests and do not establish provider uptime or deployed Worker correctness.
