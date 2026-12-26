@@ -112,3 +112,7 @@ The site configurator and release preflight now reject private, loopback and lin
 Candidate v12 passes 53/53 Node tests plus 3/3 Python configuration tests (56 total), the 99-page/76-tool static checker, syntax checks and ZIP integrity. An isolated configuration fixture using a temporary preview origin and UUID-shaped D1 fixture passes preflight; this is not a live Cloudflare validation.
 
 Artifact SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9306`.
+
+### Run 71 PDF CDN integrity
+
+The six PDF tool pages in the recovery candidate now use the version-pinned cdnjs pdf-lib 1.17.1 UMD file with SHA-256 SRI and `crossorigin="anonymous"`. CSP was narrowed to the required CDN host, and the static checker now requires SRI for every external script. Hash source: cdnjs/cdnjs versioned asset, Git blob `edb12c72cdaa11b608eb5967cf1531892b7f3b31`. Browser-level CDN/SRI acceptance remains unverified because Chromium could not complete in this environment.
