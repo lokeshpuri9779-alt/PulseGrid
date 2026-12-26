@@ -75,3 +75,9 @@ The recovered candidate's six PDF tool pages now use a version-pinned pdf-lib UM
 Candidate v13 supersedes v12. It passes 56/56 local tests and the expanded static checker. The six PDF pages now use the exact pinned cdnjs pdf-lib UMD asset with SHA-256 SRI; CSP permits only the required CDN host, and the checker enforces SRI for all external scripts.
 
 SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`. Browser-level SRI acceptance remains to be verified in a real browser.
+
+### Candidate v14 — pinned CDN/SRI release check
+
+Candidate v14 supersedes v13. It passes 56/56 local tests and the expanded static checker. The checker now pins the exact pdf-lib 1.17.1 CDN URL and SHA-256 integrity value, and verifies that CSP allows the same CDN host. This prevents silent dependency/version drift.
+
+SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7b0a5559a`.
