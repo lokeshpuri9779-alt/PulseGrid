@@ -99,3 +99,9 @@ SHA-256: `6f4c7ef2311c811dc551ab764d20b44847dc8ebb3992f530718b13ed1db39daf`.
 Candidate v17 supersedes v16. The static checker now enforces exactly one H1 per page, sequential heading levels, accessible names for links, form controls and buttons, image alt attributes, duplicate-ID/attribute detection, and external-script SRI/CSP policy. The 99-page/76-tool candidate passes with no findings. All 56 tests pass.
 
 SHA-256: `bd495118143a80041010b4d9afe6614b7d0b66cb0f26b2933a267228df66b2a5`.
+
+### Candidate v16 — verified deal and opportunity feed hardening
+
+Candidate v16 supersedes v15. The local feed validators now reject HTTP, credentialed, localhost, reserved-domain and IP-literal links; cap processing at 100 records; remove duplicate IDs; and bound prices and compensation. Ten new Node tests cover valid/invalid records, source freshness, expiry, URL safety, duplicate suppression, record bounds, currencies, price ranges, job kinds and compensation fields.
+
+Candidate v16 passes 63 Node tests plus 6 Python tests (69 total), the 99-page/76-tool static checker, JS/MJS syntax checks, JSON/webmanifest parsing, exact PDF SRI/CSP checks and ZIP integrity. SHA-256: `c8e70411bf87be2fa4ee3c086f1f2aa154d91840c60c707c3cbbaefcf5f611bc`. The deal/opportunity feed files remain empty, so no unverified listings are displayed. Full frontend synchronization, browser validation and live Cloudflare checks remain outstanding.
