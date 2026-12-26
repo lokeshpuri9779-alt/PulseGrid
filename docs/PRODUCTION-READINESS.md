@@ -58,4 +58,4 @@ For each release, record the commit SHA, test command and result, manual browser
 
 ## Current known status
 
-As of the repository README's 2026-10-10 status note, the repository was explicitly marked incomplete and not deployable; the full prelaunch source was held outside the repository. This checklist does not change that status. Reassess it only after inspecting and validating the actual repository contents.
+As inspected on 2026-12-27, the tracked `assets/page-scripts` directory contains only `tools-age-1.js` and `tools-bmi-1.js`. The repository root contains status/readme/release documentation, the readiness checklist, and the calculator test file, but the inspected tree does not contain the complete static site, `cloudflare/src/worker.js`, D1 schema/migrations, or deployment scripts. The deployment status file also says the complete static site has not been uploaded. Therefore source completeness remains **blocked** and the repository must not be deployed as the website. The full prelaunch source is documented as being held outside this repository, but that archive is not available in the connected repository inspection.
