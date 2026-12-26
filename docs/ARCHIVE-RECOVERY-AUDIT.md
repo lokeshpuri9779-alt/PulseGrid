@@ -177,3 +177,8 @@ Added strict validation of upstream GitHub owner/repository names and bound acce
 ## Run 96 — canonical GitHub URL regression
 
 Added mocked coverage for mismatched GitHub repository paths and non-default ports. The Worker falls back to the canonical URL for the validated repository identity. Test inventory now contains 112 Node and 3 Python cases (115 total), including 19 Worker declarations. Execution is outstanding.
+
+
+## Run 97 — Cron-stall health correctness
+
+The Worker health endpoint now recalculates provider freshness on every request. This prevents a recent snapshot from appearing healthy after its source timestamps exceed the configured two-hour maximum because scheduled refreshes stopped. Added a three-hour stale-source regression. Test inventory: 113 Node and 3 Python cases (116 total), including 20 Worker declarations. Tests not executed on this revision.
