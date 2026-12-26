@@ -119,3 +119,7 @@ The earlier Run 68 SRI warning is resolved in the recovery candidate: six PDF pa
 ### Run 84 dashboard and release-contract validation
 
 The local admin dashboard now degrades safely if its telemetry module is unavailable. Regression coverage verifies consent controls, search-string escaping, event rendering, local clearing and aggregate export. Service-worker precache requirements and single every-minute Cron cardinality have dedicated tests. Candidate v25 passes 102 Node and 12 Python tests. Live browser and Cloudflare behavior remain unverified.
+
+### Run 85 — clock-skew handling
+
+The Worker no longer treats future-dated snapshots as fresh. A snapshot more than 60 seconds ahead is reported unavailable with both sources stale; future source timestamps also remain stale during retry backoff. Two mocked tests cover both cases. Candidate v26 passes 104 Node and 12 Python checks; real Cloudflare clock behavior remains unverified.
