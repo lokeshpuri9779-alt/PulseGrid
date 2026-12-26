@@ -296,8 +296,8 @@ function healthPayload(snapshot, now = Date.now()) {
   const staleSources = Array.isArray(snapshot?.stale_sources) ? [...snapshot.stale_sources] : [...SOURCES];
   for (const source of SOURCES) {
     const sourceTimestamp = Date.parse(snapshot?.source_updated_at?.[source] || '');
-    const failures = Number(snapshot?.source_health?.[source]?.failures ?? 0);
-    const invalidFailures = !Number.isInteger(failures) || failures < 0;
+    const failures = snapshot?.source_health?.[source]?.failures;
+    const invalidFailures = !Number.isInteger(failures) || failures < 0 || failures > 16;
     const sourceStale = !Number.isFinite(sourceTimestamp) || sourceTimestamp > now + 60_000 ||
       now - sourceTimestamp > SOURCE_MAX_AGE_MS || invalidFailures || failures > 0;
     if (sourceStale && !staleSources.includes(source)) staleSources.push(source);
