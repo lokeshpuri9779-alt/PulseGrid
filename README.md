@@ -18,22 +18,15 @@ The checked-in test suites are local mocked/unit regression tests only: 20 calcu
 
 ## Local validation
 
-Run without CI or third-party dependencies:
+Run the regression suites without CI or third-party dependencies:
 
 ```sh
-TZ=America/New_York node --test tests/calculators.test.cjs
-node --test tests/worker.test.cjs
-node --test tests/discovery-core.test.cjs
-node --test tests/listings-core.test.cjs
-node --test tests/telemetry.test.cjs
-node --test tests/pdf-tools.test.cjs
-node --test tests/trend-visibility.test.cjs
-node --test tests/service-worker.test.cjs
-node --test tests/release-preflight.test.cjs
-node --test tests/listings-core.test.cjs
-node --test tests/telemetry.test.cjs
-node --test tests/discovery-core.test.cjs
-python -m unittest discover -s tests -p 'test_*.py'
+sh scripts/test-all.sh
+```
+
+The runner executes the nine Node.js suites and the Python site-configuration suite. Run the release gate separately when checking a candidate; it is expected to fail on the current incomplete repository:
+
+```sh
 node scripts/release-preflight.cjs
 ```
 
