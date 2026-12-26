@@ -1,12 +1,12 @@
 # PulseGrid
 
-PulseGrid is intended to be a zero-cost-first utility and discovery website with browser-side tools, SEO guides, local personalization, and a Cloudflare Worker/D1 one-minute trend architecture. The production website is not currently present in this repository.
+PulseGrid is intended to be a zero-cost-first utility and discovery website with browser-side tools, SEO guides, local personalization, and a Cloudflare Worker/D1 one-minute trend architecture.
 
 ## Repository status (2026-12-27)
 
-**This repository is not currently verified as deployable.** The complete v45 prelaunch source is not present in the current tree. A history inspection recovered only `release/part00.b64` (9,942 bytes) from the 2026-10-08 commit `0223911a`; its commit message identifies it as chunk 1/4. The file was removed in the next commit, and the inspected commit history contains no remaining chunks 2/4–4/4. This is not enough to reconstruct or validate the release archive. Do not configure Cloudflare Pages to build from this repository until the complete source, including static pages, `cloudflare/src/worker.js`, D1 schema/migrations, and deployment scripts, has been synchronized and validated.
+**This repository is not currently verified as deployable.** The current tree includes two calculator scripts and their test harness, a candidate trend Worker with D1 schema/configuration template, and project/readiness documentation. The complete static website is still absent from `main`. Candidate static and older full-project ZIPs were recovered from the connected Library, but they have unresolved missing files, placeholder production URLs, and backend/frontend version differences. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md) and [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
 
-The production-readiness gates are documented in [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md). That checklist is a planning and verification aid; it is not evidence that deployment, tests, live refresh, traffic, or revenue have been achieved.
+The Worker candidate has 10 locally passing mocked tests; these do not prove live Cloudflare, D1, cron, or provider operation. The current 20-case calculator suite still needs a fresh run.
 
 ## Operating requirements
 
@@ -18,4 +18,4 @@ The production-readiness gates are documented in [docs/PRODUCTION-READINESS.md](
 
 ## Next steps
 
-Synchronize and audit the complete source, validate the Pages/Worker/D1 deployment, then verify live trends, accessibility, security, Core Web Vitals and consent-based analytics. No live traffic or revenue claims have been established.
+Synchronize and audit the complete static source with the candidate Worker, validate Pages/Worker/D1 configuration, then verify live trends, accessibility, security, Core Web Vitals and consent-based analytics. No live traffic or revenue claims have been established.
