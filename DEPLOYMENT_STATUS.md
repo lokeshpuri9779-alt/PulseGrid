@@ -122,3 +122,9 @@ The six PDF tool pages in the recovery candidate now use the version-pinned cdnj
 Candidate v13 passes 56/56 local tests and the expanded static checker. All six PDF tools now use the version-pinned cdnjs pdf-lib 1.17.1 UMD asset with SHA-256 SRI and anonymous CORS. CSP is restricted to the required CDN host for scripts, and the static checker rejects any external script without SRI. ZIP integrity passes.
 
 Candidate v13 SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`. Browser-level SRI acceptance remains unverified due to the Chromium runtime limitation.
+
+### Run 71 candidate v14 — pin the PDF dependency policy
+
+Candidate v14 adds strict static enforcement for the exact pdf-lib 1.17.1 UMD CDN URL, its computed SHA-256 SRI value, anonymous CORS, and the matching CSP script-src allowlist. The checker now fails if the URL, version, hash or CSP host drifts. All 56 local tests and the expanded static checker pass; ZIP integrity passes.
+
+Candidate v14 SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7b0a5559a`. Real-browser CDN/SRI verification remains outstanding.
