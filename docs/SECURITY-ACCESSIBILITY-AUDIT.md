@@ -26,3 +26,10 @@ Static review of the recovered 76-tool candidate ZIP. This is not a penetration 
 ## Release decision
 
 Not production-ready. Keep deployment blocked. No domain, Cloudflare account identifiers, DNS, or external service settings should be guessed.
+
+
+## Run 69 regression update
+
+The service-worker code now catches background cache-refresh and cache-write failures. Six mocked tests cover installation, cache cleanup boundaries, protected API/admin/trend paths, stale-cache refresh, cold offline asset fallback, and network-first navigation. A real Chromium/Playwright smoke test was attempted against a local server but the runtime blocked navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; no browser-level pass is claimed.
+
+The static HTML checks still show no missing image alt text, unnamed buttons, or unlabeled form controls across the 99-page candidate. These findings do not replace browser-based assistive-technology testing.
