@@ -162,3 +162,21 @@ test('health without a snapshot does not imply a zero-second-old snapshot', asyn
   assert.equal(data.age_seconds, 'unavailable');
   assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
 });
+
+
+test('OPTIONS preflight is allowed only for the configured browser origin', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/trends', {
+    method: 'OPTIONS',
+    headers: { Origin: 'https://pulsegrid.example', 'Access-Control-Request-Method': 'GET' },
+  }), envFor(makeDb()));
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('access-control-allow-origin'), 'https://pulsegrid.example');
+  assert.equal(response.headers.get('access-control-allow-methods'), 'GET, OPTIONS');
+});
+
+test('OPTIONS preflight without an Origin header is rejected', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/trends', { method: 'OPTIONS' }), envFor(makeDb()));
+  assert.equal(response.status, 403);
+});
