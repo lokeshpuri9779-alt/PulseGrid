@@ -95,6 +95,7 @@ test('health endpoint returns the shape expected by the static client', async ()
   assert.equal(data.ok, true);
   assert.equal(typeof data.age_seconds, 'number');
   assert.deepEqual(data.stale_sources, []);
+  assert.deepEqual(data.source_refresh_interval_seconds, { 'Hacker News': 60, GitHub: 300 });
 });
 
 test('disallowed browser origins are rejected', async () => {
