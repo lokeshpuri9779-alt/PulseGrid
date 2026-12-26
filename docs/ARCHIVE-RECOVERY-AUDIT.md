@@ -197,3 +197,8 @@ Added provider data validation for Hacker News and GitHub metrics and future tim
 ## Run 100 — syntax validation of current GitHub source
 
 Five current `main` sources were syntax-parsed in V8: Worker module, Worker tests, release-preflight, its tests, and the trend-visibility module. All parsed successfully. Runtime behavior and the full test suite remain unverified because the available runtime lacks Node/Web APIs and no CI was enabled. Test declarations: 116 Node and 3 Python (119 total).
+
+
+## Run 101 — provider refresh cadence
+
+Added five-minute GitHub polling while retaining the one-minute Cron/Hacker News cadence. Failed GitHub refreshes bypass the regular interval and use exponential retry backoff. Added two Worker regressions and per-source cadence metadata in the snapshot. Current declaration inventory: 120 Node and 3 Python (123 total), including 25 Worker and 17 release-preflight cases. No current test pass is claimed.
