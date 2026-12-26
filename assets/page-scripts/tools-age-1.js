@@ -23,7 +23,8 @@ function calc(){
   while(months<11&&anniversary(years*12+months+1)<=end)months++;
   const anchor=anniversary(years*12+months);
   const days=Math.round((Date.UTC(end.getFullYear(),end.getMonth(),end.getDate())-Date.UTC(anchor.getFullYear(),anchor.getMonth(),anchor.getDate()))/86400000);
-  result.textContent=`${years} years, ${months} months, ${days} days`;
+  const unit=(count,singular)=>`${count} ${singular}${count===1?'':'s'}`;
+  result.textContent=[unit(years,'year'),unit(months,'month'),unit(days,'day')].join(', ');
 }
 calc();
 document.querySelector('[data-pg-action="pg-0"]').addEventListener('click',calc);
