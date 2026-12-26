@@ -66,11 +66,18 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       const cached = await cache.match(request);
-      const network = fetch(request).then(response => {
-        if (response.ok && response.type === 'basic') cache.put(request, response.clone());
+      const network = fetch(request).then(async response => {
+        if (response.ok && response.type === 'basic') {
+          try { await cache.put(request, response.clone()); } catch {}
+        }
         return response;
-      });
-      return cached || network;
+      }).catch(() => null);
+      if (cached) {
+        if (typeof event.waitUntil === 'function') event.waitUntil(network);
+        else void network;
+        return cached;
+      }
+      return (await network) || new Response('Offline', { status: 503, statusText: 'Offline' });
     })());
   }
 });
