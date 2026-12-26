@@ -135,3 +135,8 @@ The frontend recovery ZIP was finalized with an updated recovery note and passed
 ### Run 90 — canonical precache URL and symlink containment
 
 The release preflight now restricts service-worker CORE entries to canonical root-relative URL paths, rejects encoded/non-canonical traversal forms, and checks the filesystem realpath to prevent a symlink from escaping the release root. Added encoded-traversal and symlink-escape regression cases. Test inventory audit found the Worker suite has 17 cases and release-preflight has 13; README now reports 108 Node plus 3 Python cases (111 total). These new tests have not been executed against a local checkout.
+
+
+### Run 91 — provider URL userinfo rejection
+
+`safeHttpsUrl` now requires HTTPS, a hostname, and empty username/password fields. The existing provider URL test now uses a credential-bearing GitHub URL to verify it falls back to the canonical trusted GitHub URL. This prevents userinfo-based host deception in links surfaced from upstream trend data. The regression was added but not executed here.
