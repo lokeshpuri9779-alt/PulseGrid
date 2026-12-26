@@ -33,9 +33,14 @@ const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
 if (fs.existsSync(wranglerPath)) {
   const wrangler = fs.readFileSync(wranglerPath, 'utf8');
   if (origin && !wrangler.includes('ALLOWED_ORIGIN = "' + origin + '"')) blockers.push('cloudflare/wrangler.toml ALLOWED_ORIGIN does not match PULSEGRID_SITE_ORIGIN');
-  if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
-}
-if (fs.existsSync(path.join(root, '.github/workflows'))) {
+  if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_-]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
+  if (!/binding\s*=\s*"DB"/.test(wrangler)) blockers.push('cloudflare/wrangler.toml must bind the D1 database as DB');
+  const databaseId = wrangler.match(/database_id\s*=\s*"([^"]+)"/i)?.[1] || '';
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain the real D1 database UUID');
+  const cronBlock = wrangler.match(/crons\s*=\s*\[([^\]]*)\]/i)?.[1] || '';
+  const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
+  if (crons.length !== 1 || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
+}if (fs.existsSync(path.join(root, '.github/workflows'))) {
   const workflows = fs.readdirSync(path.join(root, '.github/workflows'))
     .filter(file => /\.(ya?ml)$/i.test(file));
   if (workflows.length) blockers.push('GitHub Actions workflows exist; CI/scheduled automation is disabled by project policy');
