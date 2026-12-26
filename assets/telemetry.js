@@ -22,7 +22,7 @@
       prune();
       const ts=new Date().toISOString();
       const filtered={};
-      const strings=new Set(['q','id','filter','source','page','poll','option','surface','message']);
+      const strings=new Set(['q','id','filter','source','page','poll','option','surface']);
       const booleans=new Set(['saved','has_result']);
       for(const [k,v] of Object.entries(data||{})){
         if(strings.has(k)&&typeof v==='string')filtered[k]=v.slice(0,k==='q'?80:160);
@@ -50,7 +50,7 @@
   function clear(){for(const k of ['pg_events','pg_tool_usage','pg_learning'])try{localStorage.removeItem(k)}catch{}}
   function snapshot(){prune();return {events:readEvents(),usage:readUsage()};}
   function exportSummary(){
-    const {events,usage}=snapshot(),counts={};
+    const {events,usage}=snapshot(),counts=Object.create(null);
     for(const e of events)counts[e.name]=(counts[e.name]||0)+1;
     return {format:'pulsegrid-local-summary-v1',created_at:new Date().toISOString(),retention_days:30,consent:enabled(),event_counts:counts,tool_usage:usage,notes:'Local browser-only summary. Raw searches, profile names and event history excluded.'};
   }
