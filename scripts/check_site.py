@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Dependency-free static, link, metadata, and basic accessibility checks."""
+from pathlib import Path
+from html.parser import HTMLParser
+from collections import Counter
+import json, re, sys
+
+ROOT = Path(__file__).resolve().parents[1]
+errors = []
+required = ["index.html", "tools.html", "assets/styles.css", "assets/app.js",
+            "assets/tool-runtime.js", "data/tools.json", "manifest.webmanifest",
+            "sitemap.xml", "robots.txt", "_headers"]
+for rel in required:
+    if not (ROOT / rel).exists():
+        errors.append(f"missing required frontend source: {rel}")
+html_files = list(ROOT.rglob("*.html"))
+
+class PageAudit(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = Counter()
+        self.labels_for = set()
+        self.controls = []
+        self.buttons = []
+        self.label_depth = 0
+        self.button_stack = []
+        self.issues = []
+    def handle_starttag(self, tag, attrs):
+        counts = Counter(k for k, _ in attrs)
+        self.issues.extend(f"duplicate attribute {tag}[{k}]" for k,n in counts.items() if n > 1)
+        a = dict(attrs)
+        if "id" in a: self.ids[a["id"]] += 1
+        if tag == "label":
+            self.label_depth += 1
+            if a.get("for"): self.labels_for.add(a["for"])
+        if tag in ("input", "select", "textarea") and a.get("type") not in ("hidden","submit","button","reset","image"):
+            self.controls.append((a, self.label_depth > 0))
+        if tag == "button": self.button_stack.append([a, ""])
+        if tag == "img" and "alt" not in a: self.issues.append("img missing alt attribute")
+        if tag == "a" and a.get("target") == "_blank":
+            rel = set(a.get("rel", "").lower().split())
+            if not {"noopener", "noreferrer"}.issubset(rel):
+                self.issues.append("target=_blank missing rel=noopener noreferrer")
+    def handle_data(self, data):
+        for button in self.button_stack: button[1] += data
+    def handle_endtag(self, tag):
+        if tag == "button" and self.button_stack:
+            attrs, text = self.button_stack.pop()
+            if not (text.strip() or attrs.get("aria-label") or attrs.get("aria-labelledby") or attrs.get("title")):
+                self.issues.append("button has no accessible name")
+        if tag == "label" and self.label_depth: self.label_depth -= 1
+
+for page in html_files:
+    rel = page.relative_to(ROOT)
+    source = page.read_text(encoding="utf-8")
+    audit = PageAudit(); audit.feed(source); audit.close()
+    errors.extend(f"{rel}: {issue}" for issue in audit.issues)
+    for ident, count in audit.ids.items():
+        if count > 1: errors.append(f"{rel}: duplicate id {ident!r}")
+    for attrs, nested in audit.controls:
+        if not (nested or attrs.get("aria-label") or attrs.get("aria-labelledby") or attrs.get("id") in audit.labels_for):
+            errors.append(f"{rel}: form control lacks accessible label ({attrs.get('id', attrs.get('type', 'control'))})")
+    if not re.search(r"<title\b[^>]*>\s*[^<]+", source, re.I): errors.append(f"{rel}: missing title")
+    if "viewport" not in source.lower(): errors.append(f"{rel}: missing viewport")
+    if not re.search(r'<meta\b(?=[^>]*\bname=["\']description["\'])(?=[^>]*\bcontent=["\']\s*[^"\']+)[^>]*>', source, re.I):
+        errors.append(f"{rel}: missing meta description")
+    for attr in ("href", "src"):
+        for target in re.findall(rf'{attr}=["\'](/[^"\'#?]+)', source):
+            if target == "/" and attr == "href": continue
+            if not (ROOT / target.lstrip("/")).exists(): errors.append(f"{rel}: broken local {attr} {target}")
+
+if (ROOT / "data/trends.json").exists():
+    try:
+        trends = json.loads((ROOT / "data/trends.json").read_text(encoding="utf-8"))
+        if not isinstance(trends.get("items"), list): errors.append("trends.json items is not a list")
+    except Exception as exc: errors.append(f"trends.json invalid: {exc}")
+
+tool_count = len(list((ROOT / "tools").glob("*.html"))) if (ROOT / "tools").exists() else 0
+if tool_count < 70: errors.append(f"expected at least 70 tools, found {tool_count}")
+if errors:
+    print("\n".join("ERROR: " + item for item in errors))
+    sys.exit(1)
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
