@@ -187,3 +187,8 @@ The Worker health endpoint now recalculates provider freshness on every request.
 ## Run 98 — fail-closed provider health
 
 Added validation for provider failure counters in `/api/health`; malformed or negative counters now force that source stale. Added mocked regression coverage. Test inventory: 114 Node and 3 Python cases (117 total), including 21 Worker declarations. No execution claim.
+
+
+## Run 99 — provider metrics and URL binding
+
+Added provider data validation for Hacker News and GitHub metrics and future timestamps, plus exact GitHub URL path binding to validated repository identities. Mocked tests cover malformed metrics, future-dated records, and URL fallbacks. Current inventory: 116 Node and 3 Python cases (119 total), including 23 Worker cases. No current-revision test pass is claimed.
