@@ -370,3 +370,8 @@ The Worker source now rejects malformed/negative/implausibly large Hacker News p
 ## Run 100 — current-source syntax validation
 
 Fetched the latest committed Worker, Worker tests, release-preflight script/tests, and trend-visibility module directly from `main` and syntax-parsed all five in the available V8 runtime (module export syntax was normalized only for the parser). All five parsed successfully. This is syntax validation only; the runtime lacks Node and Cloudflare Web APIs, so it did not execute the regression suites or emulate Cloudflare. The 116 Node + 3 Python inventory remains a declaration count (119 total).
+
+
+## Run 101 — provider-specific refresh cadence
+
+Added provider-aware polling cadence: Hacker News refreshes on the one-minute schedule, while GitHub repository search is limited to once every five minutes to reduce rate-limit pressure. A failed GitHub refresh bypasses the normal five-minute wait and follows its bounded exponential retry schedule, preserving failure recovery. The snapshot publishes the per-source interval metadata. Added two regressions for normal throttling and retry bypass. Current test inventory: 120 Node cases across ten suites plus 3 Python cases (123 total); Worker has 25 and release-preflight has 17. Source review only; no test suite execution is claimed.
