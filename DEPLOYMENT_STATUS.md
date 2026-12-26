@@ -88,3 +88,9 @@ Artifact SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c34
 ### Run 71 trend trust-gate coverage
 
 Added `tests/trend-visibility.test.cjs` with seven cases against the actual frontend `selectVisibleTrends` module. The tests confirm the stale October seed record is hidden, fresh Hacker News/GitHub records remain visible, stale or unknown sources are suppressed, only HTTPS URLs are accepted, duplicate IDs are removed, and stale/future source timestamps are rejected. The candidate now passes 55/55 local mocked/unit tests. This is frontend contract validation, not live feed availability.
+
+### Run 71 candidate v10 — trend trust regression
+
+Added seven tests against the actual frontend trend visibility module. They verify that the seeded October placeholder is hidden and that only recent HTTPS-linked items from Hacker News/GitHub pass. Unknown sources, stale-source flags, duplicate IDs, stale timestamps and implausibly future timestamps are rejected.
+
+Candidate v10 passes 55/55 local mocked/unit tests (20 calculator, 12 Worker, 7 trend visibility, 6 service worker, 7 release preflight, 3 Python configuration). Static validation confirms 99 HTML pages, 76 tools, one-to-one tool index mapping, exact canonical/sitemap equality for 96 public pages and complete service-worker precache assets. SHA-256: `e3c775f94fbb12bf05043dab577a76ad6851722fde7b6f4e5ba39bc3480652e8`. No live providers, browser or Cloudflare deployment were tested.
