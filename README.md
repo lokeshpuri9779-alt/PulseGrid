@@ -4,9 +4,9 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 ## Repository status (2026-12-27)
 
-**This repository is not currently deployable.** The checked-in tree contains two calculator scripts, the trend-visibility gate and hidden seed feed, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
+**This repository is not currently deployable.** The checked-in tree contains two calculator scripts, the trend-visibility gate and hidden seed feed, the on-demand PDF engine loader and its regression tests, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
-The checked-in test suites are local mocked regression tests only: 20 calculator cases, 12 Worker cases, 7 trend-visibility cases, 6 service-worker cases, 8 release-preflight cases, and 3 Python site-configuration cases. They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
+The checked-in test suites are local mocked regression tests only: 20 calculator cases, 12 Worker cases, 5 PDF loader cases, 7 trend-visibility cases, 6 service-worker cases, 8 release-preflight cases, and 3 Python site-configuration cases. They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
 
 ## Operating requirements
 
@@ -23,6 +23,7 @@ Run without CI or third-party dependencies:
 ```sh
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
+node --test tests/pdf-tools.test.cjs
 node --test tests/trend-visibility.test.cjs
 node --test tests/service-worker.test.cjs
 node --test tests/release-preflight.test.cjs
@@ -111,3 +112,7 @@ Candidate v16 passes 63 Node tests plus 6 Python tests (69 total), the 99-page/7
 Candidate v17 supersedes v16. Browser-only telemetry now handles malformed localStorage safely, enforces typed event-field allowlists, bounds counters, rejects unsafe path-derived tool slugs, and preserves opt-in, 30-day retention and the 500-event cap. Eleven new tests cover consent, deletion, data minimization, retention, aggregate export, malformed storage and prototype-pollution resistance.
 
 Candidate v17 passes 74 Node tests and 6 Python tests (80 total), plus the 99-page/76-tool static checker, syntax, JSON/webmanifest, SRI/CSP and ZIP-integrity checks. SHA-256: `e52b19433f6b1d95c02b015ddd11d2a3e3ca3e0da0f08af3fef6246180e38efa`. All telemetry remains browser-local; no analytics events are sent to a server. The full frontend is still a local handoff archive and has not been imported into `main`.
+
+## PDF performance and privacy
+
+The six PDF tools now load pdf-lib only when a user starts a PDF operation. The loader pins the exact CDN asset with SRI, uses anonymous CORS, shares concurrent downloads, and allows retry after failure. Selected files are still processed locally in the browser.
