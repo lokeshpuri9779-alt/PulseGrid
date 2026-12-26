@@ -128,3 +128,9 @@ Candidate v13 SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53
 Candidate v14 adds strict static enforcement for the exact pdf-lib 1.17.1 UMD CDN URL, its computed SHA-256 SRI value, anonymous CORS, and the matching CSP script-src allowlist. The checker now fails if the URL, version, hash or CSP host drifts. All 56 local tests and the expanded static checker pass; ZIP integrity passes.
 
 Candidate v14 SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7b0a5559a`. Real-browser CDN/SRI verification remains outstanding.
+
+### Run 72 candidate v15 — privacy transparency
+
+Candidate v15 adds an explicit privacy disclosure that QR input text/URLs are sent to api.qrserver.com and warns against entering passwords, tokens, personal data or confidential content. The policy also names the pdf-lib CDN and clarifies local processing of selected PDF/image files. The static checker now enforces both provider disclosures and the exact pinned PDF CDN URL/version/SRI/CSP policy; three Python privacy tests were added.
+
+Candidate v15 passes 53 Node tests plus 6 Python tests (59 total), the 99-page/76-tool static checker, syntax/JSON checks and ZIP integrity. SHA-256: `1d6482ea075abe2a5016fff478a7a60b61ca86e25b8c62c31592c543c1f83c45`. This candidate remains a local handoff archive; full frontend synchronization, browser testing and live Cloudflare validation remain open. No deployment, CI activation, DNS or spending.
