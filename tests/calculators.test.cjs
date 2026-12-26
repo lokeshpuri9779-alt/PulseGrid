@@ -143,3 +143,39 @@ test('BMI calculator rejects weight above its supported input range', () => {
   });
   assert.match(elements['#result'].textContent, /Enter a weight/);
 });
+
+
+test('age calculator returns zero on the date of birth', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2025-03-01',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.equal(elements['#result'].textContent, '0 years, 0 months, 0 days');
+});
+
+test('age calculator clamps a month-end birthday consistently', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2000-01-31',
+    '#result': { textContent: '' },
+  }, '2025-02-28T12:00:00');
+  assert.equal(elements['#result'].textContent, '25 years, 1 month, 0 days');
+});
+
+test('age calculator rejects malformed date input', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '01/03/2025',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.equal(elements['#result'].textContent, 'Enter a valid date of birth.');
+});
+
+test('BMI calculator accepts supported minimum and maximum dimensions', () => {
+  for (const [weight, height] of [['1', '30'], ['500', '300']]) {
+    const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+      '#w': weight,
+      '#h': height,
+      '#result': { textContent: '' },
+    });
+    assert.match(elements['#result'].textContent, /BMI:/);
+  }
+});
