@@ -202,3 +202,8 @@ Five current `main` sources were syntax-parsed in V8: Worker module, Worker test
 ## Run 101 — provider refresh cadence
 
 Added five-minute GitHub polling while retaining the one-minute Cron/Hacker News cadence. Failed GitHub refreshes bypass the regular interval and use exponential retry backoff. Added two Worker regressions and per-source cadence metadata in the snapshot. Current declaration inventory: 120 Node and 3 Python (123 total), including 25 Worker and 17 release-preflight cases. No current test pass is claimed.
+
+
+## Run 102 — robots indexing policy
+
+Added a robots policy check to release preflight: noindex by default, with explicit indexing opt-in only when the production-origin sitemap is present and `Allow: /` replaces `Disallow: /`. Added two release-preflight regressions and deterministic environment defaults. Current test declarations remain 120 Node plus 3 Python (123 total). No execution claim.
