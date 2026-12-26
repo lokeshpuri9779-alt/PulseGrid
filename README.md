@@ -24,7 +24,8 @@ Run without CI or third-party dependencies:
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
 node --test tests/service-worker.test.cjs
+python -m unittest discover -s tests -p 'test_*.py'
 node scripts/release-preflight.cjs
 ```
 
-The release preflight is expected to fail on the current incomplete repository. Test success does not authorize deployment.
+After the real domain and deployed Worker URL are confirmed, configure local source with `python scripts/configure_site.py --origin https://your-domain.tld --worker-url https://your-worker.workers.dev/api/trends`. This leaves indexing blocked. Enabling indexing requires both `--enable-indexing` and `--confirm-public-indexing`, and should wait until the public audit is complete. The release preflight is expected to fail on the current incomplete repository. Test success does not authorize deployment.
