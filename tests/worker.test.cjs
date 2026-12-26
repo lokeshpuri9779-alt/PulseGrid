@@ -274,6 +274,19 @@ test('health marks sources stale when Cron stops refreshing beyond source max ag
   assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
 });
 
+test('health treats malformed provider failure counters as stale', async () => {
+  const w = await worker(), DB = makeDb(), fresh = new Date().toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: fresh, stale_sources: [],
+    source_updated_at: { 'Hacker News': fresh, GitHub: fresh },
+    source_health: { 'Hacker News': { failures: 'unknown' }, GitHub: { failures: 0 } },
+  });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(data.ok, false);
+  assert.deepEqual(data.stale_sources, ['Hacker News']);
+});
+
 test('health rejects snapshot timestamps more than one minute in the future', async () => {
   const w = await worker(), DB = makeDb();
   DB.state.payload = JSON.stringify({
