@@ -34,3 +34,7 @@ After the real domain and deployed Worker URL are confirmed, configure local sou
 ## Run 71 recovery validation
 
 The latest local candidate v7 includes the current Worker CPU guard, site configuration helper, release preflight and their test suites. The candidate passed 46 mocked/unit cases (20 calculator, 10 Worker, 6 service worker, 7 release preflight and 3 Python configuration tests), plus the 99-page/76-tool static checker. The release gate correctly remains blocked until actual production values and full Cloudflare configuration are supplied. See [issue #1](https://github.com/lokeshpuri9779-alt/PulseGrid/issues/1) for the complete frontend synchronization checklist.
+
+### Current regression count
+
+The checked-in regression suites now contain 20 calculator, 12 Worker, 6 service-worker, 7 release-preflight and 3 Python configuration cases. The candidate v8 archive passed all 48 cases locally. The Worker tests specifically include exact-origin CORS OPTIONS behavior; the service-worker tests include offline use of cached static assets.
