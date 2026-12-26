@@ -216,3 +216,11 @@ Added `scripts/test-all.sh` as a single dependency-free command for the nine Nod
 ## Run 80 — privacy dashboard regression coverage
 
 Added seven mocked DOM tests for dashboard initialization, consent controls, local data clearing, aggregate export, search rendering and event summaries. The local test runner now includes this tenth Node.js suite; README count is 98 Node cases plus 3 Python cases (101 total). The test source and runner were reviewed through repository reads, but tests were not executed in this environment. The full production frontend remains absent from `main`; no deployment or live browser validation occurred.
+
+### Run 79 — privacy and listing-source hardening
+
+Removed free-form `message` values from the telemetry allowlist, changed aggregate counters to a null-prototype object, and made startup purge old analytics whenever consent is explicitly off. Added a regression case for legacy data under opt-out.
+
+Listing validators now reject reserved example domains and their subdomains in addition to HTTP, credentials, IP literals and local/reserved suffixes.
+
+Main now contains 93 Node tests and 3 Python configuration tests. Candidate v23 passes 93/93 Node tests, 10/10 Python checks, the static checker and ZIP integrity. SHA-256: `d46e70df0d82bc35e14852b349a97bbdf4f61dc05b2ed5c5f7272f77fb6f7d6b`.
