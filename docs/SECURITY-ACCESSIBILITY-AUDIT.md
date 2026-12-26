@@ -103,3 +103,7 @@ The local candidate privacy page now explicitly identifies api.qrserver.com as t
 ### Run 71 endpoint guard completion
 
 The endpoint validator rejects private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 address ranges. IPv6 literals are rejected by the production endpoint validator; use a public DNS hostname for deployment.
+
+### Run 71 accessibility structure checks
+
+The checker enforces exactly one H1 per page, no heading-level jumps, accessible names for links, labeled form controls, accessible button names, image alt attributes, unique IDs and no duplicate HTML attributes. The candidate passes across all 99 pages. Keyboard, focus, contrast and screen-reader behavior still require a real browser/manual audit.
