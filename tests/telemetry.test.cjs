@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync(new URL('../assets/telemetry.js',\`file://\${__filename}\`),'utf8');
+const source=fs.readFileSync(new URL('../assets/telemetry.js',`file://${__filename}`),'utf8');
 function harness(seed={},pathname='/tools/bmi.html'){
   const store=new Map(Object.entries(seed));
   const localStorage={getItem:key=>store.has(key)?store.get(key):null,setItem:(key,value)=>store.set(key,String(value)),removeItem:key=>store.delete(key)};
