@@ -59,3 +59,7 @@ The local candidate now validates deals and opportunities at the client boundary
 ## Run 74 local telemetry safeguards
 
 Candidate v17 adds defensive handling for user-editable localStorage, typed event-field allowlists, bounded counters and safe tool-slug validation. Consent remains off by default, retained events expire after 30 days, the event list is capped at 500, and disabling consent deletes local analytics. Eleven tests cover the local-only behavior. This code is in the recovery archive; full frontend source synchronization is still pending.
+
+## Run 75 performance budget
+
+Candidate v18's static checker enforces HTML <=40 KB/page, JS <=50 KB/file, CSS <=50 KB/file and <=200 KB summed gzip for HTML plus assets. Current baseline is 149,644 bytes. These guardrails protect against obvious bundle/page growth but do not replace Lighthouse, real-device or Core Web Vitals validation.
