@@ -105,3 +105,11 @@ The corrected package also passed the 99-page/76-tool static checker, all packag
 - 219 files; includes 99 HTML pages, 76 tools, release preflight, security/accessibility audit, and three test suites.
 - Test results: calculators 20/20; mocked Worker 10/10; mocked service worker 5/5.
 - Site checker and ZIP integrity passed. Preflight correctly blocks the four known release conditions.
+
+## Run 69: service worker, release gate and candidate v3
+
+The service-worker cache-first path was hardened against unhandled background fetch rejections and cache-write errors. Six mocked service-worker regression tests pass. The checked-in test inventory is now 20 calculator tests, 10 Worker tests, and 6 service-worker tests; the local candidate archive has its own 8-case Worker harness, so its Worker count is not interchangeable with the checked-in suite.
+
+Candidate v3 contains 218 files, 99 HTML pages and 76 tools. Static link validation, all packaged JavaScript/MJS syntax checks, 20 calculator tests, 8 candidate Worker tests, 6 service-worker tests, JSON parsing and ZIP integrity checks passed. Its SHA-256 is `1ad4957c9966e660e04f71356407e8a50b5e9b1506100d39d262a82f16a14d2a`. Chromium/Playwright navigation was blocked by this runtime; no browser test pass is claimed.
+
+The release preflight intentionally fails: the real production origin and Worker URL are unset, the Cloudflare runtime config is still a template, and 97 publishable files contain `example.com` placeholders. The full site remains a local candidate, not synchronized to GitHub `main`.
