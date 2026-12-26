@@ -328,3 +328,8 @@ Release preflight now rejects dynamic expressions inside the service-worker `COR
 ## Run 94 — GitHub trend link host allowlist
 
 Added a provider-specific URL guard for GitHub trend records: only the exact `github.com` hostname is accepted. Lookalike hosts such as `github.com.attacker.example` now fall back to the canonical URL derived from the repository's validated full name. The existing URL regression fixture now covers both userinfo deception on Hacker News and a GitHub lookalike hostname. Test inventory remains 110 Node plus 3 Python cases (113 total). Source review only; no tests executed on this revision.
+
+
+## Run 95 — strict GitHub repository identity validation
+
+The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 111 Node cases across ten suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
