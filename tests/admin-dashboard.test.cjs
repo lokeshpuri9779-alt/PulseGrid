@@ -8,12 +8,12 @@ function harness({ api = null, elements = null } = {}) {
   const makeNode = () => ({ textContent: '', checked: false, className: '', children: [], listeners: {},
     replaceChildren() { this.children = []; }, append(child) { this.children.push(child); },
     addEventListener(name, fn) { this.listeners[name] = fn; }, click() { this.listeners.click?.({ currentTarget: this }); } });
-  const document = { getElementById(id) { if (!nodes.has(id)) nodes.set(id, makeNode()); return nodes.get(id); }, createElement: makeNode };
+  const created = []; const document = { getElementById(id) { if (!nodes.has(id)) nodes.set(id, makeNode()); return nodes.get(id); }, createElement() { const node = makeNode(); created.push(node); return node; } };
   const downloads = [];
   const URL = { createObjectURL(blob) { downloads.push(blob); return 'blob:test'; }, revokeObjectURL() {} };
   const window = { pgTelemetry: api };
   vm.runInNewContext(source, { window, document, URL, Blob, JSON, Number, Math, Object, String, setTimeout(fn) { fn(); } });
-  return { nodes, downloads, document };
+  return { nodes, downloads, document, created };
 }
 function api(overrides = {}) {
   const state = { enabled: false, cleared: 0, opted: [], events: [], usage: {} };
@@ -27,4 +27,4 @@ test('search terms are rendered as text, never interpreted as markup', () => { c
 test('unmatched searches and recent event summaries are displayed', () => { const a = api(); a.state.events = [{ name: 'search_unmatched', data: { q: 'rare tool' }, ts: 'today' }]; const h = harness({ api: a }); assert.match(h.nodes.get('unmet').children[0].textContent, /rare tool/); assert.match(h.nodes.get('events').textContent, /search_unmatched/); });
 test('consent toggle updates telemetry consent', () => { const a = api(), h = harness({ api: a }); h.nodes.get('consentToggle').listeners.change({ currentTarget: { checked: true } }); assert.equal(a.state.enabled, true); assert.deepEqual(a.state.opted, [true]); });
 test('clear button clears local analytics and refreshes dashboard', () => { const a = api(); a.state.events = [{ name: 'tool_use' }]; const h = harness({ api: a }); h.nodes.get('clearData').click(); assert.equal(a.state.cleared, 1); assert.equal(h.nodes.get('count').textContent, '0'); assert.match(h.nodes.get('consentStatus').textContent, /cleared/i); });
-test('export creates an aggregate JSON download', () => { const a = api(), h = harness({ api: a }); h.nodes.get('exportData').click(); assert.equal(h.downloads.length, 1); assert.equal(h.nodes.get('exportData').download, 'pulsegrid-local-summary.json'); });
+test('export creates an aggregate JSON download', () => { const a = api(), h = harness({ api: a }); h.nodes.get('exportData').click(); assert.equal(h.downloads.length, 1); assert.equal(h.created.length, 1); assert.equal(h.created[0].download, 'pulsegrid-local-summary.json'); assert.equal(h.created[0].href, 'blob:test'); });
