@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently verified as deployable.** The current tree includes two calculator scripts and their test harness, a candidate trend Worker with D1 schema/configuration template, and project/readiness documentation. The complete static website is still absent from `main`. Candidate static and older full-project ZIPs were recovered from the connected Library, but they have unresolved missing files, placeholder production URLs, and backend/frontend version differences. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md) and [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
 
-The checked-in Worker harness has 10 mocked cases; these do not prove live Cloudflare, D1, cron, or provider operation. In Run 68, the recovered candidate package passed its 20-case calculator suite (20/20) and its separate 8-case Worker suite (8/8). The static checker passed for 99 HTML pages and 76 tools. The package Worker harness and the checked-in 10-case Worker harness are distinct revisions; do not treat their counts as interchangeable.
+The checked-in Worker harness has 10 mocked cases, and the service-worker cache-boundary harness has 5 mocked cases; these do not prove live Cloudflare, D1, cron, provider, or browser lifecycle operation. In Run 68, the recovered candidate package passed its 20-case calculator suite (20/20) and its separate 8-case Worker suite (8/8). The static checker passed for 99 HTML pages and 76 tools. The package Worker harness and the checked-in 10-case Worker harness are distinct revisions; do not treat their counts as interchangeable.
 
 ## Operating requirements
 
@@ -33,6 +33,7 @@ Run without CI or third-party dependencies:
 ```sh
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
+node --test tests/service-worker.test.cjs
 python scripts/check_site.py
 node scripts/release-preflight.cjs
 ```
