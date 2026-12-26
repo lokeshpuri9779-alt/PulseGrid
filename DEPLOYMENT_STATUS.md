@@ -2,7 +2,7 @@
 
 **Current status (2026-12-27): blocked — the complete static production source is not yet in the repository.**
 
-The current `main` branch contains a candidate trend Worker, D1 schema and Wrangler template, Worker documentation and tests, two calculator scripts, and `admin.html`/`sw.js` entrypoint scaffolding. Their frontend dependencies are not yet present on `main`; the 76-tool frontend's production HTML pages, full CSS bundle, sitemap, manifest, data files and full page-script set have not been imported. Do not deploy `main` as the production site.
+The current `main` branch contains a candidate trend Worker, D1 schema and Wrangler template, Worker documentation and tests, two calculator scripts, the standalone trend-visibility gate and hidden seed feed, and `admin.html`/`sw.js` entrypoint scaffolding. Their frontend dependencies are not yet present on `main`; the 76-tool frontend's production HTML pages, full CSS bundle, sitemap, manifest, data files and full page-script set have not been imported. Do not deploy `main` as the production site.
 
 - The connected Library contains a 76-tool static frontend ZIP and an older 74-tool v10 ZIP. Both pass ZIP integrity checks, but they are not a matched release. See `docs/ARCHIVE-RECOVERY-AUDIT.md`.
 - The 76-tool frontend's missing local dashboard route and service-worker file have been reconstructed in `main`, but the referenced frontend assets still need to be imported before either can work as a complete site. The dashboard is a local-device privacy control, not a protected administrator console.
@@ -94,3 +94,7 @@ Added `tests/trend-visibility.test.cjs` with seven cases against the actual fron
 Added seven tests against the actual frontend trend visibility module. They verify that the seeded October placeholder is hidden and that only recent HTTPS-linked items from Hacker News/GitHub pass. Unknown sources, stale-source flags, duplicate IDs, stale timestamps and implausibly future timestamps are rejected.
 
 Candidate v10 passes 55/55 local mocked/unit tests (20 calculator, 12 Worker, 7 trend visibility, 6 service worker, 7 release preflight, 3 Python configuration). Static validation confirms 99 HTML pages, 76 tools, one-to-one tool index mapping, exact canonical/sitemap equality for 96 public pages and complete service-worker precache assets. SHA-256: `e3c775f94fbb12bf05043dab577a76ad6851722fde7b6f4e5ba39bc3480652e8`. No live providers, browser or Cloudflare deployment were tested.
+
+### Run 71 minimal trend-source synchronization
+
+Imported `assets/trend-visibility.mjs` and the intentionally stale `data/trends.json` seed record into `main` because the new provenance regression tests depend on those exact files. The stale `Seed` record is explicitly rejected by the UI gate and remains non-public. This is a narrow test dependency import, not the complete frontend synchronization. The rest of the site assets/pages remain absent.
