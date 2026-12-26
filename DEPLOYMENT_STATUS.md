@@ -134,3 +134,9 @@ Candidate v14 SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7
 Candidate v15 adds an explicit privacy disclosure that QR input text/URLs are sent to api.qrserver.com and warns against entering passwords, tokens, personal data or confidential content. The policy also names the pdf-lib CDN and clarifies local processing of selected PDF/image files. The static checker now enforces both provider disclosures and the exact pinned PDF CDN URL/version/SRI/CSP policy; three Python privacy tests were added.
 
 Candidate v15 passes 53 Node tests plus 6 Python tests (59 total), the 99-page/76-tool static checker, syntax/JSON checks and ZIP integrity. SHA-256: `1d6482ea075abe2a5016fff478a7a60b61ca86e25b8c62c31592c543c1f83c45`. This candidate remains a local handoff archive; full frontend synchronization, browser testing and live Cloudflare validation remain open. No deployment, CI activation, DNS or spending.
+
+### Run 71 candidate v16 — complete non-public IP guard
+
+The release preflight now rejects private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 ranges for both site and Worker endpoints. The Python configurator applies IP address classification and rejects multicast/reserved/unspecified IP literals. This is configuration validation only; it does not resolve hostnames or verify DNS ownership.
+
+Candidate v16 passes 56/56 local tests, the expanded 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `6f4c7ef2311c811dc551ab764d20b44847dc8ebb3992f530718b13ed1db39daf`.
