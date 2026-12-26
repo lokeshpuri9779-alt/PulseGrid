@@ -26,7 +26,15 @@ function validHttps(value, originOnly = false) {
 }
 
 if (!validHttps(origin, true)) blockers.push('PULSEGRID_SITE_ORIGIN must be a real HTTPS origin (scheme + host only)');
-if (!validHttps(workerUrl)) blockers.push('PULSEGRID_WORKER_URL must be a real HTTPS Worker endpoint');
+if (!validHttps(workerUrl) || (() => { try { return new URL(workerUrl).pathname !== '/api/trends'; } catch { return true; } })()) blockers.push('PULSEGRID_WORKER_URL must be an HTTPS endpoint ending in /api/trends');
+const runtimePath = path.join(root, 'assets/runtime-config.js');
+if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
+const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+if (fs.existsSync(wranglerPath)) {
+  const wrangler = fs.readFileSync(wranglerPath, 'utf8');
+  if (origin && !wrangler.includes('ALLOWED_ORIGIN = "' + origin + '"')) blockers.push('cloudflare/wrangler.toml ALLOWED_ORIGIN does not match PULSEGRID_SITE_ORIGIN');
+  if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
+}
 if (fs.existsSync(path.join(root, '.github/workflows'))) {
   const workflows = fs.readdirSync(path.join(root, '.github/workflows'))
     .filter(file => /\.(ya?ml)$/i.test(file));
@@ -46,7 +54,7 @@ function walk(dir) {
     const rel = path.relative(root, file);
     if (!scanExtensions.has(path.extname(entry.name)) || rel.endsWith('.example')) continue;
     const text = fs.readFileSync(file, 'utf8');
-    if (/https?:\/\/example\.com|YOUR_[A-Z0-9_]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/.test(text)) {
+    if (/https?:\/\/example\.com|YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/.test(text)) {
       placeholders.push(rel);
     }
   }
