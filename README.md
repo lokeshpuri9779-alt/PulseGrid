@@ -180,3 +180,9 @@ SHA-256: `15d0ea2f64d03a539709105e3c35d87d08f93732d74decbd9a6e47c9c80ea26b`.
 Candidate v26 supersedes v25. It passes 104/104 Node regression tests and 12/12 Python checks. Worker health now rejects snapshots more than 60 seconds in the future, and scheduled refresh marks future source timestamps stale even when a retry is deferred.
 
 SHA-256: `612e088662252126c55f5395c06b202068502b702bda1a1ecbbdcf69813f06d8`.
+
+### Candidate v27 — local dashboard privacy boundary
+
+Candidate v27 supersedes v26. It passes 104/104 Node regression tests and 13/13 Python checks. The privacy suite now verifies that the local dashboard clearly states it is not password-protected, remains noindex/nofollow, and uses Cache-Control: no-store. The static checker enforces the no-store header too.
+
+SHA-256: `737c631a678f7068243cec5bf16a7d73480bf083944c10bf8daaf97e18c564a6`.
