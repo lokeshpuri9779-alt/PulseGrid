@@ -52,3 +52,7 @@ The 99-page recovered candidate was re-audited using a structural HTML parser th
 The expanded parser found 16 duplicate `aria-live="polite"` attributes across 16 result containers, plus missing meta descriptions on the 404 and offline pages. Those issues were fixed in the local candidate. The enhanced `scripts/check_site.py` now checks duplicate attributes and IDs, form labels, button names, image alt text, external link protections, titles, viewport tags, descriptions and local links. It passes against the corrected 99-page/76-tool candidate.
 
 The release preflight and its tests were synchronized to the current checked-in revision. Six PDF pages still load pinned `pdf-lib@1.17.1` from jsDelivr without SRI. Browser-level keyboard, screen-reader, focus, contrast and responsive testing remains outstanding.
+
+### Run 71 Worker and offline coverage extension
+
+The checked-in Worker suite now includes exact-origin OPTIONS preflight success and no-Origin OPTIONS rejection tests (12 total). The service-worker suite includes a cached static asset offline fallback case (6 total). These improve mocked regression coverage but do not constitute live CORS or real browser cache-lifecycle validation.
