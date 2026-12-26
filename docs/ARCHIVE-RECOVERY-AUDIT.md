@@ -192,3 +192,8 @@ Added validation for provider failure counters in `/api/health`; malformed or ne
 ## Run 99 — provider metrics and URL binding
 
 Added provider data validation for Hacker News and GitHub metrics and future timestamps, plus exact GitHub URL path binding to validated repository identities. Mocked tests cover malformed metrics, future-dated records, and URL fallbacks. Current inventory: 116 Node and 3 Python cases (119 total), including 23 Worker cases. No current-revision test pass is claimed.
+
+
+## Run 100 — syntax validation of current GitHub source
+
+Five current `main` sources were syntax-parsed in V8: Worker module, Worker tests, release-preflight, its tests, and the trend-visibility module. All parsed successfully. Runtime behavior and the full test suite remain unverified because the available runtime lacks Node/Web APIs and no CI was enabled. Test declarations: 116 Node and 3 Python (119 total).
