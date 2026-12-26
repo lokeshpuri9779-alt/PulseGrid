@@ -15,13 +15,22 @@ const blockers = required.filter(file => !fs.existsSync(path.join(root, file)));
 const origin = process.env.PULSEGRID_SITE_ORIGIN || '';
 const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
 
+function isPrivateIp(host) {
+  if (host.includes(':') || host.startsWith('[')) return true;
+  const parts = host.split('.');
+  if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) return false;
+  const [a, b] = parts.map(Number);
+  return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+}
+
 function validHttps(value, originOnly = false) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
     const reserved = host === 'example.com' || host === 'example.net' || host === 'example.org' ||
       ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
-    return url.protocol === 'https:' && !reserved && host.includes('.') && !url.username && !url.password &&
+    return url.protocol === 'https:' && !reserved && host.includes('.') && !isPrivateIp(host) && !url.username && !url.password &&
       !url.search && !url.hash && (!originOnly || (url.pathname === '/' && !url.port));
   } catch {
     return false;
@@ -38,7 +47,7 @@ if (fs.existsSync(wranglerPath)) {
   if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_-]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
   if (!/binding\s*=\s*"DB"/.test(wrangler)) blockers.push('cloudflare/wrangler.toml must bind the D1 database as DB');
   const databaseId = wrangler.match(/database_id\s*=\s*"([^"]+)"/i)?.[1] || '';
-  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain the real D1 database UUID');
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain a nonzero UUID-shaped D1 database ID');
   const cronBlock = wrangler.match(/crons\s*=\s*\[([^\]]*)\]/i)?.[1] || '';
   const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
   if (crons.length !== 1 || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
