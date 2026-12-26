@@ -68,10 +68,10 @@ if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, 'utf8');
   const groups = [];
   let current = null;
-  for (const rawLine of robots.split(/\\r?\\n/)) {
+  for (const rawLine of robots.split(/\r?\n/)) {
     const line = rawLine.split('#', 1)[0].trim();
     if (!line) continue;
-    const agent = line.match(/^User-agent:\\s*(.+)$/i);
+    const agent = line.match(/^User-agent:\s*(.+)$/i);
     if (agent) {
       if (!current || current.rules.length) {
         current = { agents: [], rules: [] };
@@ -80,7 +80,7 @@ if (fs.existsSync(robotsPath)) {
       current.agents.push(agent[1].trim().toLowerCase());
       continue;
     }
-    const directive = line.match(/^(Disallow|Allow):\\s*(.*)$/i);
+    const directive = line.match(/^(Disallow|Allow):\s*(.*)$/i);
     if (directive && current) current.rules.push({ name: directive[1].toLowerCase(), value: directive[2].trim() });
   }
   const wildcard = groups.find(group => group.agents.includes('*'));
@@ -90,7 +90,7 @@ if (fs.existsSync(robotsPath)) {
   const hasAnyDisallow = Boolean(wildcard?.rules.some(rule => rule.name === 'disallow'));
   const indexingEnabled = process.env.PULSEGRID_ENABLE_INDEXING === '1';
   const sitemapLine = 'Sitemap: ' + origin + '/sitemap.xml';
-  const hasCanonicalSitemap = robots.split(/\\r?\\n/).some(rawLine =>
+  const hasCanonicalSitemap = robots.split(/\r?\n/).some(rawLine =>
     rawLine.split('#', 1)[0].trim() === sitemapLine
   );
   if (!wildcard) blockers.push('robots.txt must declare User-agent: *');
