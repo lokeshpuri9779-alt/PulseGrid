@@ -22,7 +22,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, file.endsWith('.json') ? '{}' : 'fixture');
   }
-  fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\\n");
+  fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -71,7 +71,7 @@ test('release preflight rejects required files replaced by symlinks', () => {
 test('release preflight blocks traversal paths before they can escape the release root', () => {
   const root = fixture();
   try {
-    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/../../outside.txt'];\\n");
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/../../outside.txt'];\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /service-worker precache path is not a canonical root URL/);
@@ -81,7 +81,7 @@ test('release preflight blocks traversal paths before they can escape the releas
 test('release preflight rejects dynamic service-worker CORE entries', () => {
   const root = fixture();
   try {
-    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', getDynamicPath()];\\n");
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', getDynamicPath()];\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /CORE manifest must contain only static quoted paths/);
@@ -91,7 +91,7 @@ test('release preflight rejects dynamic service-worker CORE entries', () => {
 test('release preflight blocks encoded or non-canonical precache URLs', () => {
   const root = fixture();
   try {
-    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/%2e%2e/outside.txt'];\\n");
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/%2e%2e/outside.txt'];\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /precache path is not a canonical root URL/);
@@ -104,7 +104,7 @@ test('release preflight blocks precache symlinks that resolve outside the releas
   try {
     fs.writeFileSync(outside, 'outside');
     fs.symlinkSync(outside, path.join(root, 'assets/outside-link.txt'));
-    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/outside-link.txt'];\\n");
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/outside-link.txt'];\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /precache target resolves outside release root/);
