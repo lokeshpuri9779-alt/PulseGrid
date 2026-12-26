@@ -168,3 +168,9 @@ SHA-256: `d46e70df0d82bc35e14852b349a97bbdf4f61dc05b2ed5c5f7272f77fb6f7d6b`.
 Candidate v24 supersedes v23. It passes 93/93 Node tests and 12/12 Python checks. The static checker now parses JSON-LD and verifies schema.org types; the new Python tests confirm each WebApplication URL matches its canonical page URL and includes required metadata.
 
 SHA-256: `62f3d4a8838a8c189d3dc2b6f809f45e6579156a3cf07be2fb0987da546a4c11`.
+
+### Candidate v25 — admin dashboard regression coverage
+
+Candidate v25 supersedes v24. It passes 102/102 Node regression tests and 12/12 Python checks. It adds seven dashboard tests, a missing-telemetry fallback, and verifies safe text rendering, consent controls, local clearing and aggregate export. The service-worker precache contract and multiple-Cron rejection are also covered.
+
+SHA-256: `15d0ea2f64d03a539709105e3c35d87d08f93732d74decbd9a6e47c9c80ea26b`.
