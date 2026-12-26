@@ -67,3 +67,5 @@ Candidate v11 passes 55/55 local tests and the full static checker. SHA-256: `95
 Candidate v12 supersedes v11. It passes 56/56 local tests (53 Node and 3 Python), plus the expanded static checker. The site configurator and release gate now reject private/loopback/link-local IP addresses. The preflight validates D1 UUID shape but explicitly does not claim the database exists; that must be verified in Cloudflare.
 
 SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9306`.
+
+The recovered candidate's six PDF tool pages now use a version-pinned pdf-lib UMD asset with SRI and anonymous CORS; the static checker enforces SRI on all external scripts.
