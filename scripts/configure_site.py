@@ -52,6 +52,8 @@ def _add_social_metadata(text: str) -> str:
     title = html.unescape(re.sub(r'<[^>]+>', '', title_match.group(1))).strip() if title_match else ''
     description = _content(_meta_tag(text, 'name', 'description')) or ''
     additions = []
+    if not _meta_tag(text, 'property', 'og:type'):
+        additions.append('<meta property="og:type" content="website">')
     if title and not _meta_tag(text, 'property', 'og:title'):
         additions.append(f'<meta property="og:title" content="{html.escape(title, quote=True)}">')
     if description and not _meta_tag(text, 'property', 'og:description'):
@@ -59,6 +61,8 @@ def _add_social_metadata(text: str) -> str:
     canonical = re.search(r'<link\b(?=[^>]*\brel\s*=\s*([\"\'])canonical\1)[^>]*\bhref\s*=\s*([\"\'])(.*?)\2[^>]*>', text, flags=re.I | re.S)
     if canonical and not _meta_tag(text, 'property', 'og:url'):
         additions.append(f'<meta property="og:url" content="{html.escape(html.unescape(canonical.group(3)), quote=True)}">')
+    if not _meta_tag(text, 'name', 'twitter:card'):
+        additions.append('<meta name="twitter:card" content="summary">')
     if additions:
         if title_match:
             text = text[:title_match.end()] + ''.join(additions) + text[title_match.end():]
