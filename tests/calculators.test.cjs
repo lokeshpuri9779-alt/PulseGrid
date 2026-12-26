@@ -92,3 +92,16 @@ test('age calculator rejects a future birth date', () => {
   }, '2025-03-01T12:00:00');
   assert.match(elements['#result'].textContent, /between 1900 and today/);
 });
+
+test('BMI calculator recalculates when its page action is clicked', () => {
+  const { elements, click } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+    '#w': '70',
+    '#h': '175',
+    '#result': { textContent: '' },
+  });
+  assert.equal(typeof click, 'function');
+  elements['#w'].value = '90';
+  click();
+  assert.match(elements['#result'].textContent, /BMI: 29\\.4/);
+  assert.match(elements['#result'].textContent, /Overweight/);
+});
