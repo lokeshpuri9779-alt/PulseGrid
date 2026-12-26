@@ -56,3 +56,19 @@ The latest local recovery candidate is v3 (222 files, 99 HTML pages, 76 tools; S
 
 
 Run 70 CPU-risk reduction: the candidate Worker now rejects upstream JSON bodies above 256 KiB before parsing. This bounds worst-case input but does not prove the Workers Free 10 ms CPU budget; measure actual scheduled CPU after a real Cloudflare deployment.
+
+## Run 71 — recovery package re-alignment
+
+The local recovery candidate was aligned with the latest checked-in Worker (256 KiB upstream JSON cap), current release-preflight/configuration scripts, and their regression tests. The service-worker source was aligned with the current checked-in version and gained a sixth regression case for serving cached static assets while offline.
+
+Latest local validation against candidate v7:
+- 20/20 calculator tests
+- 10/10 Worker tests
+- 6/6 service-worker tests
+- 7/7 release-preflight tests
+- 3/3 Python site-configuration tests
+- 99-page/76-tool static checker passed, including metadata and basic accessibility checks
+- All local JS/MJS syntax checks, Worker/service-worker syntax, JSON/webmanifest parsing and CSS asset references passed
+- ZIP integrity passed
+
+The release preflight intentionally exits non-zero because the real domain, Worker URL and configured `cloudflare/wrangler.toml` are absent and the recovered public URLs still use `example.com`. No live Cloudflare or browser validation was performed. Candidate v7 is a review artifact, not a production release.
