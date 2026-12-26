@@ -186,3 +186,9 @@ SHA-256: `612e088662252126c55f5395c06b202068502b702bda1a1ecbbdcf69813f06d8`.
 Candidate v27 supersedes v26. It passes 104/104 Node regression tests and 13/13 Python checks. The privacy suite now verifies that the local dashboard clearly states it is not password-protected, remains noindex/nofollow, and uses Cache-Control: no-store. The static checker enforces the no-store header too.
 
 SHA-256: `737c631a678f7068243cec5bf16a7d73480bf083944c10bf8daaf97e18c564a6`.
+
+### Candidate v28 — admin UI test alignment
+
+Candidate v28 supersedes v27. It passes 104/104 Node tests and 13/13 Python checks. The dashboard test harness now matches the current text-node-based admin UI, verifies search strings are rendered as text, and validates aggregate export without assuming a single DOM element is created.
+
+SHA-256: `6ecb774306310c9312eb2a6639bcfacbd0a4777052bd8000bf6fb766d240ecd5`.
