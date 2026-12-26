@@ -34,7 +34,7 @@ if (fs.existsSync(swPath)) {
   else {
     const manifest = sw.slice(manifestStart, manifestEnd + 1);
     const body = manifest.slice('const CORE = ['.length, -1);
-    const remainder = body.replace(/"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'/g, '').replace(/[\\s,]/g, '');
+    const remainder = body.replace(/(['"])[^'"]*\\1/g, '').replace(/[\\s,]/g, '');
     if (remainder) blockers.push('sw.js CORE manifest must contain only static quoted paths');
     const precachePaths = [...manifest.matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
     for (const target of precachePaths) {
