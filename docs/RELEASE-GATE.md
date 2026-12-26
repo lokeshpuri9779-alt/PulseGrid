@@ -90,3 +90,8 @@ The privacy dashboard now has seven mocked DOM regression cases, including a mar
 ### Run 81 — checker and test-source consistency
 
 The static checker now imports the `gzip` module it uses for the aggregate compressed-size budget. Test counts were recomputed from the checked-in sources: 100 Node.js test declarations and 3 Python unittest methods. The dashboard export test now asserts the generated download link's filename and blob URL. These fixes have not been executed in a local checkout; verify the entire runner and checker before relying on them.
+
+
+### Run 82 — service-worker precache contract
+
+A new regression case asserts that the service-worker core cache manifest includes the full first-party runtime dependency set. This verifies the declared cache contract, not that all files exist in the current checkout or that installation works in a browser. The current `main` tree still lacks most frontend assets; run the full static checker and browser lifecycle tests after source synchronization.
