@@ -393,3 +393,11 @@ Main now has 118 Node regression cases and 3 Python configuration cases. Candida
 ## Run 103 — robots wildcard-group correctness
 
 Tightened robots policy parsing to evaluate directives within the actual `User-agent: *` group rather than searching the whole file for a matching `Disallow: /` or `Allow: /` line. This closes a bypass where a separate crawler-specific group could accidentally satisfy the wildcard noindex check. Indexing opt-in also requires wildcard-group `Allow: /`, no wildcard-group `Disallow` rules, and the exact production sitemap line. Added a group-isolation regression. Test declarations: 121 Node cases across ten suites plus 3 Python cases (124 total); release-preflight now has 18 cases. Source syntax parsed; tests not executed.
+
+### Run 94 — strict source-health counter validation
+
+Tightened `/api/health`: each source must have an explicit integer failure counter from 0 through 16. Missing, null, nonnumeric, negative or excessive values mark that source stale rather than being coerced to zero. The malformed-counter regression now covers both a string and null.
+
+Documented the cadence in `cloudflare/README.md`: Cron every minute, Hacker News refresh every minute, GitHub search every five minutes; failed sources retry after backoff without waiting for the normal success interval.
+
+Candidate v35 passes 118/118 Node tests and 20/20 Python checks, the 99-page/76-tool static checker, syntax checks and ZIP integrity. SHA-256: `44dd1a8b13e3610028035e8d28b777d67c2d82bfbf45ca244768e56b2d88e4f4`.
