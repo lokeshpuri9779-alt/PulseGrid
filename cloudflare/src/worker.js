@@ -188,7 +188,7 @@ async function fetchGitHub(env) {
       desc: String(repo.description || 'Recently created open-source repository.').slice(0, 240),
       velocity: `★ ${stars} stars`,
       trend_score: Math.round((stars / (hours ** 0.55)) * 100) / 100,
-      url: safeGitHubUrl(repo.html_url, `https://github.com/${fullName.split('/').map(encodeURIComponent).join('/')}`),
+      url: safeGitHubUrl(repo.html_url, `https://github.com/${fullName.split('/').map(encodeURIComponent).join('/')}`, fullName),
       source: 'GitHub',
     };
   }).filter(Boolean);
