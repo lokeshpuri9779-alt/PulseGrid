@@ -111,6 +111,8 @@ if (ROOT / "_headers").exists():
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
     if "script-src" not in headers or "https://cdnjs.cloudflare.com" not in headers:
         errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
+    if "/admin.html" not in headers or "cache-control: no-store" not in headers.lower():
+        errors.append("admin dashboard must use a no-store response policy")
 pdf_core_path = ROOT / "assets/pdf-tool-core.js"
 if not pdf_core_path.exists():
     errors.append("missing PDF lazy-loader: assets/pdf-tool-core.js")
