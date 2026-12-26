@@ -257,3 +257,10 @@ Added seven admin-dashboard regression cases and hardened the dashboard to fail 
 Candidate v25 passes 102/102 Node tests and 12/12 Python checks, the 99-page/76-tool static checker, JS/MJS syntax checks and ZIP integrity. SHA-256: `15d0ea2f64d03a539709105e3c35d87d08f93732d74decbd9a6e47c9c80ea26b`.
 
 No deployment or live Cloudflare changes were made. The complete static frontend remains a local candidate package rather than a synchronized GitHub tree.
+
+
+## Run 86 — recovered frontend package reassembled and validated
+
+Materialized the two recovered Library ZIPs into the working container and independently revalidated their ZIP CRCs and SHA-256 hashes. Reassembled a frontend recovery handoff from the 76-tool static archive plus the current hardened `admin.html` and `sw.js` from `main`. The resulting package contains 99 HTML pages (98 recovered + dashboard), 76 tool pages, a 76-record unique tool index, and 15 service-worker CORE paths.
+
+Validation actually executed against the assembled package: all local HTML href/src targets resolve; all local CSS `url()` references resolve; every JavaScript/MJS file passes `node --check`; all JSON and web-manifest files parse; every CORE path exists; ZIP integrity passes. The package has 231 `example.com` occurrences across HTML and therefore is not production-ready. The Worker, D1 migration and Wrangler deployment config are deliberately not bundled because the older v10 Worker is incompatible with the current frontend freshness contract; use the separately reviewed current Worker source from this repository. Candidate ZIP: `PulseGrid-frontend-recovery-run85.zip`, SHA-256 `44f5acbb885aaf9b3edfb076cf1a27b517f7c468ba9a87299affa87313a5c245`. This artifact has not been synchronized to GitHub `main` and is not deployed.
