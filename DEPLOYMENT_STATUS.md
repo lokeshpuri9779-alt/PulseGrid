@@ -184,3 +184,9 @@ Candidate v19 passes 77 Node plus 10 Python tests (87 total), the 99-page/76-too
 Candidate v20 increments the cache namespace to `pulsegrid-static-v76-2`, forcing the updated telemetry/listings assets to be re-precached on the next service-worker installation. A new regression test checks the exact cache key.
 
 Candidate v20 passes 78 Node plus 10 Python tests (88 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP/performance checks and ZIP integrity. SHA-256: `0ee43c6eec7a8dcfb1a098476347e64ee101079f1e9d8da06629338838f69d8b`. Browser lifecycle, live Worker and Cloudflare checks remain outstanding.
+
+### Run 78 candidate v21 — Worker clock-skew guard
+
+Candidate v21 rejects snapshots more than 60 seconds in the future from being reported healthy and marks future source timestamps stale if a provider refresh fails. Two Worker regression tests cover these paths.
+
+Candidate v21 passes 80 Node plus 10 Python tests (90 total), static site/performance, syntax/JSON/SRI/CSP and ZIP integrity checks. SHA-256: `0d5969b47ad3c5e0a13c7ba4240f7c80e4aff07fdb7f9daf7fba23fb90cc67e1`. Live Cloudflare/D1/Cron verification remains outstanding.
