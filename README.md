@@ -216,3 +216,9 @@ SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
 Candidate v33 supersedes v32. It passes 114/114 Node tests and 20/20 Python checks. Hacker News and GitHub trend records with invalid, negative, excessive or future-dated metrics are now discarded; a source with no valid records remains stale instead of publishing malformed scores.
 
 SHA-256: `57f88b49be896f09eecfbcd2bb020a4ca70cc4e000e13308b067584c1aa19104`.
+
+### Candidate v34 — per-source health integrity
+
+Candidate v34 supersedes v33. It passes 118/118 Node tests and 20/20 Python checks. The Worker health endpoint now independently recomputes source freshness from each source timestamp and failure counter, so a fresh snapshot cannot mask a stopped Cron or malformed source-health state. GitHub refreshes are throttled to five minutes while Hacker News remains one-minute; failed sources still retry immediately when backoff expires.
+
+SHA-256: `c4af0eadd46b0e1f2e6d9fa9e6241b4d445e140ecf78ade1fa27e0b73c691c4e`.
