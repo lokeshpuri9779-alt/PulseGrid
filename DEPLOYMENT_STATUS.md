@@ -249,3 +249,11 @@ The release preflight now requires `sw.js`, the web manifest and app icon, and p
 ## Run 85 — precache path traversal protection
 
 Hardened release preflight so every service-worker precache path is resolved and checked to remain inside the release root before existence is tested. A traversal-style cache path now blocks release. Added a dedicated regression test. The checked-in inventory is now 105 Node.js cases across ten suites plus 3 Python unittest methods (108 total). These changes are source-reviewed only; no test execution is claimed. The eight missing static frontend resources remain unresolved in `main`.
+
+### Run 84 — admin dashboard, service-worker and Cron gates
+
+Added seven admin-dashboard regression cases and hardened the dashboard to fail safely if the telemetry module is unavailable. Tests cover safe rendering of search strings, consent toggle, local data clearing and aggregate export. Added a service-worker CORE manifest contract test and a multiple-Cron rejection test.
+
+Candidate v25 passes 102/102 Node tests and 12/12 Python checks, the 99-page/76-tool static checker, JS/MJS syntax checks and ZIP integrity. SHA-256: `15d0ea2f64d03a539709105e3c35d87d08f93732d74decbd9a6e47c9c80ea26b`.
+
+No deployment or live Cloudflare changes were made. The complete static frontend remains a local candidate package rather than a synchronized GitHub tree.
