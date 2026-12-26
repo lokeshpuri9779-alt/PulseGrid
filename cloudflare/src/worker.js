@@ -179,7 +179,7 @@ async function fetchGitHub(env) {
     const created = Date.parse(repo.created_at || '');
     const fullName = typeof repo.full_name === 'string' ? repo.full_name : '';
     if (!id || !validGitHubFullName(fullName) || !Number.isFinite(stars) || stars < 0 || stars > 1e9 ||
-        !Number.isFinite(created) || created > Date.now() + 60_000) return null;
+        !Number.isFinite(created) || created <= 0 || created > Date.now() + 60_000) return null;
     const hours = Math.max(1, (Date.now() - created) / 3600000);
     return {
       type: 'trend',
