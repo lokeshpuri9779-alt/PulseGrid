@@ -104,3 +104,11 @@ Imported `assets/trend-visibility.mjs` and the intentionally stale `data/trends.
 The guarded site configuration helper now adds missing `og:type`, `og:title`, `og:description`, `og:url` and `twitter:card` metadata using existing page titles, descriptions and canonical URLs. It skips noindex pages and preserves the robots disallow-all policy unless both explicit indexing flags are supplied. A whole-candidate dry run against a temporary preview origin completed all five social tags on 96 public pages and left the three noindex pages untouched.
 
 Candidate v11 passes 52/52 Node tests plus 3/3 Python configuration tests (55 total), the 99-page/76-tool static checker and ZIP integrity. SHA-256: `9561b64db77248e02a5f06684735db7f1bafd0e3568909f88fa0b8daad63a683`. A headless Chromium attempt timed out because of this runtime's browser/DBus/proxy constraints; no browser pass is claimed.
+
+### Run 71 candidate v12 — endpoint and D1 guard hardening
+
+The site configurator and release preflight now reject private, loopback and link-local IP addresses as site or Worker endpoints. D1 preflight wording now accurately describes what it can prove: a nonzero UUID-shaped identifier, not the existence of the database. The release gate still requires the owner to verify the identifier in Cloudflare.
+
+Candidate v12 passes 53/53 Node tests plus 3/3 Python configuration tests (56 total), the 99-page/76-tool static checker, syntax checks and ZIP integrity. An isolated configuration fixture using a temporary preview origin and UUID-shaped D1 fixture passes preflight; this is not a live Cloudflare validation.
+
+Artifact SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9306`.
