@@ -152,3 +152,9 @@ Candidate v17 passes 56/56 local tests, the expanded static checker across 99 HT
 Candidate v16 adds hardened pure validators for deal and opportunity feeds. They reject HTTP links, embedded URL credentials, IP literals, localhost/reserved domains, duplicate IDs and malformed or stale records. Input processing is capped at 100 records; deal prices and opportunity compensation are bounded and validated against supported currencies, periods and record types.
 
 Ten Node regression tests cover valid records, freshness/expiry, unsafe URLs, duplicate suppression, record bounds, currencies, prices, kinds and compensation. Candidate v16 passes 63 Node plus 6 Python tests (69 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP checks and ZIP integrity. Artifact SHA-256: `c8e70411bf87be2fa4ee3c086f1f2aa154d91840c60c707c3cbbaefcf5f611bc`. The listing feeds remain empty; no unverified claims are shown. The full frontend remains unsynchronized to `main`; browser/live Cloudflare validation and production configuration remain open.
+
+### Run 74 candidate v17 — browser-local analytics safeguards
+
+Candidate v17 hardens the local telemetry module against malformed or tampered localStorage, unexpected event field types, oversized counters and unsafe path-derived tool slugs. It retains explicit opt-in, 30-day retention, a 500-event cap, aggregate-only export and deletion when consent is disabled. Eleven new tests cover the telemetry boundary.
+
+Candidate v17 passes 74 Node plus 6 Python tests (80 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP checks and ZIP integrity. SHA-256: `e52b19433f6b1d95c02b015ddd11d2a3e3ca3e0da0f08af3fef6246180e38efa`. This is still a local handoff package; full frontend source synchronization, browser tests and live Cloudflare validation remain outstanding.
