@@ -175,3 +175,8 @@ Added regression coverage for valid-host URLs that still point to a different re
 ### Run 98 — malformed source-health state
 
 The health endpoint now treats non-integer or negative provider failure counters as stale, rather than allowing malformed metadata to be coerced into a healthy zero. Added a regression with a fresh source timestamp and invalid failure count. Inventory is 114 Node plus 3 Python cases (117 total); latest test execution remains outstanding.
+
+
+### Run 99 — upstream record validation
+
+Trend ingestion now fails closed on invalid provider metrics and implausible timestamps. Hacker News records require finite, bounded non-negative points/comments and a positive timestamp no more than one minute in the future. GitHub records require finite bounded stars and a valid creation timestamp no more than one minute ahead. GitHub links are checked against the exact validated repository path, with canonical fallback for mismatches. Two provider regression cases were added. Inventory is 116 Node plus 3 Python cases (119 total); latest execution is outstanding.
