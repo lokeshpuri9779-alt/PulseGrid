@@ -5,7 +5,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(new URL('../sw.js', \`file://\${__filename}\`), 'utf8');
 
-function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline') } = {}) {
+function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null } = {}) {
   const listeners = {};
   const deleted = [];
   const stored = [];
@@ -13,8 +13,9 @@ function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = n
     async addAll(paths) { stored.push(...paths); },
     async put(request) { stored.push(new URL(request.url).pathname); },
     async match(request) {
-      if (request === '/offline.html') return cachedOffline;
-      return null;
+      const pathname = typeof request === 'string' ? request : new URL(request.url).pathname;
+      if (pathname === '/offline.html') return cachedOffline;
+      return cachedAsset;
     },
   };
   const caches = {
@@ -85,4 +86,11 @@ test('install precaches only the declared core resources', async () => {
   assert.ok(h.stored.includes('/assets/styles.css'));
   assert.ok(!h.stored.includes('/admin.html'));
   assert.ok(!h.stored.includes('/data/trends.json'));
+});
+
+test('cached static assets remain available when the network is offline', async () => {
+  const cached = new Response('cached stylesheet');
+  const h = harness({ fetchImpl: async () => { throw new Error('offline'); }, cachedAsset: cached });
+  const response = await dispatchFetch(h, 'https://pulsegrid.example/assets/styles.css');
+  assert.equal(await response.text(), 'cached stylesheet');
 });
