@@ -114,14 +114,14 @@ function safeHttpsUrl(value, fallback) {
   }
 }
 
-async function fetchHackerNews() {
+async function fetchHackerNews(now = Date.now()) {
   const data = await fetchJson('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=10');
   const items = (Array.isArray(data.hits) ? data.hits : []).slice(0, 10).map(hit => {
     const id = String(hit.objectID || '').slice(0, 100);
     const points = Number(hit.points || 0);
     const comments = Number(hit.num_comments || 0);
     const created = Number(hit.created_at_i || 0);
-    const nowSeconds = Date.now() / 1000;
+    const nowSeconds = now / 1000;
     if (!id || !String(hit.title || '').trim() || !Number.isFinite(points) || points < 0 || points > 1e9 ||
         !Number.isFinite(comments) || comments < 0 || comments > 1e9 ||
         !Number.isFinite(created) || created <= 0 || created > nowSeconds + 60) return null;
@@ -165,8 +165,8 @@ function validGitHubFullName(value) {
   return ownerOk && repoOk;
 }
 
-async function fetchGitHub(env) {
-  const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+async function fetchGitHub(env, now = Date.now()) {
+  const since = new Date(now - 7 * 86400000).toISOString().slice(0, 10);
   const query = encodeURIComponent(`created:>=${since}`);
   const headers = {
     accept: 'application/vnd.github+json',
@@ -180,8 +180,8 @@ async function fetchGitHub(env) {
     const created = Date.parse(repo.created_at || '');
     const fullName = typeof repo.full_name === 'string' ? repo.full_name : '';
     if (!id || !validGitHubFullName(fullName) || !Number.isFinite(stars) || stars < 0 || stars > 1e9 ||
-        !Number.isFinite(created) || created <= 0 || created > Date.now() + 60_000) return null;
-    const hours = Math.max(1, (Date.now() - created) / 3600000);
+        !Number.isFinite(created) || created <= 0 || created > now + 60_000) return null;
+    const hours = Math.max(1, (now - created) / 3600000);
     return {
       type: 'trend',
       id: `gh-${id}`,
@@ -218,9 +218,8 @@ function sourceState(previous, source) {
   };
 }
 
-async function refreshAndStore(env) {
+async function refreshAndStore(env, now = Date.now()) {
   const previous = await readSnapshot(env);
-  const now = Date.now();
   const updatedAt = { ...(previous?.source_updated_at || {}) };
   const health = {};
   const errors = [];
@@ -242,7 +241,7 @@ async function refreshAndStore(env) {
     }
 
     try {
-      const fresh = source === 'Hacker News' ? await fetchHackerNews() : await fetchGitHub(env);
+      const fresh = source === 'Hacker News' ? await fetchHackerNews(now) : await fetchGitHub(env, now);
       items = items.filter(item => item?.source !== source).concat(fresh);
       updatedAt[source] = nowIso(now);
       health[source] = { failures: 0, next_attempt_at: null, last_success_at: updatedAt[source] };
@@ -317,8 +316,9 @@ function healthPayload(snapshot, now = Date.now()) {
 }
 
 export default {
-  async scheduled(_controller, env, ctx) {
-    ctx.waitUntil(refreshAndStore(env));
+  async scheduled(controller, env, ctx) {
+    const scheduledAt = Number.isFinite(controller?.scheduledTime) ? controller.scheduledTime : Date.now();
+    ctx.waitUntil(refreshAndStore(env, scheduledAt));
   },
 
   async fetch(request, env) {
