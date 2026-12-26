@@ -91,3 +91,7 @@ The six PDF pages use the pinned cdnjs pdf-lib 1.17.1 UMD asset with an SRI hash
 ### Run 71 superseding corrections
 
 The earlier note that six PDF pages lacked SRI describes the pre-v13 candidate only. Candidate v13 has SHA-256 SRI on all six PDF scripts, and the static checker enforces it. The release-preflight suite now has eight tests, including private-IP endpoint rejection and malformed D1 ID checks.
+
+### Run 71 pinned dependency enforcement
+
+The static checker now requires the exact versioned pdf-lib UMD URL, matching computed SHA-256 SRI value, `crossorigin="anonymous"`, and CSP permission for the same cdnjs host. This prevents a future change from silently swapping to an unreviewed CDN file. Browser-level SRI acceptance remains outstanding.
