@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const source = fs.readFileSync(new URL('../sw.js', \`file://\${__filename}\`), 'utf8');
+const source = fs.readFileSync(new URL('../sw.js', `file://${__filename}`), 'utf8');
 function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null } = {}) {
  const listeners = {}, deleted = [], stored = [], opened = [];
  const cache = { async addAll(paths){stored.push(...paths)}, async put(request){stored.push(new URL(request.url).pathname)}, async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(pathname==='/offline.html')return cachedOffline;return cachedAsset} };
