@@ -111,3 +111,7 @@ The checker enforces exactly one H1 per page, no heading-level jumps, accessible
 ### Run 73 — feed trust-boundary hardening
 
 In the local candidate, deal and opportunity feed validators now accept only HTTPS hostname URLs without credentials, IP literals, localhost or reserved test domains. Each feed processes at most 100 records and suppresses duplicate IDs. Deal prices and opportunity compensation are bounded and validated against supported currencies, periods and record kinds. Ten Node tests cover these boundaries. The JSON feeds remain empty; no fabricated deals or job opportunities are supplied.
+
+### Run 74 — telemetry storage safety
+
+The local candidate telemetry module now reads malformed localStorage defensively, validates event data types against an allowlist, caps search strings and numeric counters, rejects unsafe tool slugs, and preserves the default-off consent model, 30-day retention and 500-event cap. Eleven Node tests cover consent, deletion, data minimization, retention, aggregate export, malformed storage and prototype-pollution resistance. Analytics remain browser-local; no network telemetry is sent.
