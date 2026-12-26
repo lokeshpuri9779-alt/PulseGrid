@@ -147,3 +147,7 @@ Telemetry no longer stores free-form message fields, clears legacy analytics whe
 ### Run 87 admin dashboard DOM-safety coverage
 
 Dashboard search and unmatched-search labels are created as DOM text nodes rather than interpolated HTML. The regression suite now asserts untrusted search strings remain text and validates the aggregate JSON export action.
+
+### Run 88 WCAG color contrast tests
+
+The candidate stylesheet now uses WCAG AA-safe text accents in the light theme and higher-contrast button gradient stops. Three automated Python tests calculate contrast ratios for both themes and the primary buttons. These are static color-token checks, not a substitute for a full browser-based accessibility audit.
