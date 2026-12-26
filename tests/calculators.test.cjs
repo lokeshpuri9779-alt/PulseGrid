@@ -208,3 +208,31 @@ test('BMI calculator rejects empty form fields', () => {
   });
   assert.match(elements['#result'].textContent, /Enter a weight/);
 });
+
+
+test('age calculator rejects dates before its documented minimum year', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '1899-12-31',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.match(elements['#result'].textContent, /between 1900 and today/);
+});
+
+test('BMI calculator rejects non-finite numeric strings', () => {
+  for (const weight of ['NaN', 'Infinity', '-Infinity']) {
+    const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+      '#w': weight,
+      '#h': '175',
+      '#result': { textContent: '' },
+    });
+    assert.match(elements['#result'].textContent, /Enter a weight/);
+  }
+});
+
+test('age calculator handles a full calendar year with no residual days', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2024-06-15',
+    '#result': { textContent: '' },
+  }, '2025-06-15T12:00:00');
+  assert.equal(elements['#result'].textContent, '1 year, 0 months, 0 days');
+});
