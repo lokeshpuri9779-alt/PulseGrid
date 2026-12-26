@@ -102,6 +102,13 @@ if (ROOT / "_headers").exists():
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
     if "script-src" not in headers or "https://cdnjs.cloudflare.com" not in headers:
         errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
+pdf_core_path = ROOT / "assets/pdf-tool-core.js"
+if not pdf_core_path.exists():
+    errors.append("missing PDF lazy-loader: assets/pdf-tool-core.js")
+else:
+    pdf_core = pdf_core_path.read_text(encoding="utf-8")
+    if "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" not in pdf_core or "sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8=" not in pdf_core or "crossOrigin" not in pdf_core:
+        errors.append("PDF lazy-loader CDN URL/version/SRI/CORS does not match the audited asset")
 
 tool_count = len(list((ROOT / "tools").glob("*.html"))) if (ROOT / "tools").exists() else 0
 if tool_count < 70: errors.append(f"expected at least 70 tools, found {tool_count}")
@@ -150,4 +157,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, lazy PDF loader SRI, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
