@@ -152,3 +152,8 @@ Added canonical URL validation and realpath containment to the service-worker pr
 ## Run 91 — upstream URL credential handling
 
 Hardened the contract-aligned Worker so upstream trend links with URL userinfo are rejected and replaced by provider-generated HTTPS fallbacks. The regression fixture covers a deceptive `attacker.example@github.com` URL. This is source-level coverage only; no live provider or deployed Worker validation was performed.
+
+
+## Run 92 — symlink containment
+
+Release preflight now rejects symlinks in the repository walk and requires all release-critical files to be regular in-root files. Added a regression for an external symlink replacing `index.html`. The checked-in suite inventory now contains 109 Node and 3 Python test cases (112 total). Changes have not been executed in a local checkout.
