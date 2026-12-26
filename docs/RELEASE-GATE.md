@@ -165,3 +165,8 @@ Upstream GitHub records must now provide a syntactically valid `owner/repository
 ### Run 96 — GitHub URL path and port coverage
 
 Added regression coverage for valid-host URLs that still point to a different repository path or use a non-default port. Both cases must resolve to the exact canonical GitHub repository URL. Worker suite: 19 declarations. Total inventory: 112 Node plus 3 Python (115 total); no test pass is claimed for the latest changes.
+
+
+### Run 97 — independent source freshness in health endpoint
+
+`/api/health` no longer relies only on the last scheduled payload's stale-source list. It recomputes freshness from each provider timestamp and recorded failures, so a stopped Cron cannot leave the endpoint falsely healthy beyond the two-hour source limit. Added a regression for a recent snapshot containing three-hour-old provider data and made the healthy fixture include fresh timestamps. Inventory is 113 Node plus 3 Python cases (116 total). Execution remains outstanding.
