@@ -198,3 +198,9 @@ SHA-256: `6ecb774306310c9312eb2a6639bcfacbd0a4777052bd8000bf6fb766d240ecd5`.
 Candidate v29 supersedes v28. It passes 104/104 Node tests and 16/16 Python checks. The light theme now uses darker accent/live-status text, a darker hero emphasis color and a higher-contrast primary-button gradient. Three automated tests calculate contrast ratios and verify the tested text/background pairs meet WCAG AA 4.5:1.
 
 SHA-256: `80bffdf8f0c4095c158ba804852743a1e181da1c0f9349539b2aac1849e853f6`.
+
+### Candidate v30 — keyboard navigation coverage
+
+Candidate v30 supersedes v29. It passes 104/104 Node tests and 20/20 Python checks. All 99 pages now have exactly one keyboard-visible skip link and one `main#main-content` landmark. The static checker enforces both; four tests also verify focus visibility, 44px interactive targets and reduced-motion support.
+
+SHA-256: `9f71e2bc7bba9d95690b2c80938087a83af3f3b233949ea0b71ae3982a85d880`.
