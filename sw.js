@@ -1,83 +1,36 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-1';
+const CACHE = 'pulsegrid-static-v76-2';
 const CORE = [
-  '/',
-  '/offline.html',
-  '/tools.html',
-  '/assets/styles.css',
-  '/assets/app.js',
-  '/assets/tool-runtime.js',
-  '/assets/trend-visibility.mjs',
-  '/assets/discovery-core.mjs',
-  '/assets/listings.js',
-  '/assets/listings-core.mjs',
-  '/assets/runtime-config.js',
-  '/assets/telemetry.js',
-  '/data/tools.json',
-  '/manifest.webmanifest',
-  '/assets/icon-192.png'
+  '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
+  '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
+  '/assets/listings.js', '/assets/listings-core.mjs', '/assets/runtime-config.js',
+  '/assets/telemetry.js', '/data/tools.json', '/manifest.webmanifest', '/assets/icon-192.png'
 ];
-const NEVER_CACHE = new Set([
-  '/admin.html',
-  '/data/trends.json',
-  '/data/deals.json',
-  '/data/opportunities.json'
-]);
-
+const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json','/data/opportunities.json']);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith('pulsegrid-static-') && key !== CACHE).map(key => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('pulsegrid-static-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/') || NEVER_CACHE.has(url.pathname)) return;
-
-  if (request.mode === 'navigate' || url.pathname.endsWith('.html')) {
-    event.respondWith((async () => {
-      try {
-        const response = await fetch(request);
-        if (response.ok && response.type === 'basic' && !NEVER_CACHE.has(url.pathname)) {
-          const cache = await caches.open(CACHE);
-          await cache.put(request, response.clone());
-        }
-        return response;
-      } catch {
-        const cached = await caches.match(request);
-        return cached || caches.match('/offline.html');
-      }
-    })());
-    return;
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
+  if(request.mode==='navigate'||url.pathname.endsWith('.html')){
+    event.respondWith((async()=>{
+      try{const response=await fetch(request);if(response.ok&&response.type==='basic'&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await cache.put(request,response.clone())}return response}
+      catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
+    })());return;
   }
-
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/tools/') ||
-      url.pathname.startsWith('/categories/') || url.pathname.startsWith('/guides/') ||
-      url.pathname === '/data/tools.json' || url.pathname === '/manifest.webmanifest') {
-    event.respondWith((async () => {
-      const cache = await caches.open(CACHE);
-      const cached = await cache.match(request);
-      const network = fetch(request).then(async response => {
-        if (response.ok && response.type === 'basic') {
-          try { await cache.put(request, response.clone()); } catch {}
-        }
-        return response;
-      }).catch(() => null);
-      if (cached) {
-        if (typeof event.waitUntil === 'function') event.waitUntil(network);
-        else void network;
-        return cached;
-      }
-      return (await network) || new Response('Offline', { status: 503, statusText: 'Offline' });
+  if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE),cached=await cache.match(request);
+      const network=fetch(request).then(async response=>{if(response.ok&&response.type==='basic'){try{await cache.put(request,response.clone())}catch{}}return response}).catch(()=>null);
+      if(cached){if(typeof event.waitUntil==='function')event.waitUntil(network);else void network;return cached}
+      return (await network)||new Response('Offline',{status:503,statusText:'Offline'});
     })());
   }
 });
