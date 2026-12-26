@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 import html
+import ipaddress
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -17,6 +18,14 @@ def validate_origin(value: str) -> str:
             parsed.query or parsed.fragment or parsed.path not in ('', '/') or
             parsed.port not in (None, 443)):
         raise ValueError('Origin must be HTTPS scheme + hostname only, without path, credentials, query, or fragment.')
+    if '.' not in host:
+        raise ValueError('Origin must use a public hostname or globally routable IP address.')
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        address = None
+    if address is not None and not address.is_global:
+        raise ValueError('Private, loopback, link-local and reserved IP addresses cannot be production origins.')
     if host in {'example.com', 'example.net', 'example.org'} or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')):
         raise ValueError('Reserved/example hostnames cannot be used as a production origin.')
     return f'https://{host}'
@@ -28,7 +37,11 @@ def validate_worker_url(value: str) -> str:
         port = parsed.port
     except ValueError as error:
         raise ValueError('Worker URL has an invalid port.') from error
-    if (parsed.scheme != 'https' or not host or '.' not in host or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')) or
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        address = None
+    if (parsed.scheme != 'https' or not host or '.' not in host or (address is not None and not address.is_global) or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')) or
             parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path.rstrip('/') != '/api/trends' or port not in (None, 443)):
         raise ValueError('Worker URL must be a public HTTPS endpoint ending exactly in /api/trends.')
     return f'https://{host}/api/trends'
