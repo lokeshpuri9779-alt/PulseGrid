@@ -129,7 +129,7 @@ test('failed source refresh is marked stale and receives bounded retry backoff',
   const previous = JSON.parse(DB.state.payload);
   const originalUpdatedAt = previous.source_updated_at['Hacker News'];
   global.fetch = upstreamFetch({ failHN: true });
-  try { await scheduled(w, envFor(DB)); }
+  try { await scheduled(w, envFor(DB), Date.now() + 60_000); }
   finally { global.fetch = original; }
   const current = JSON.parse(DB.state.payload);
   assert.ok(current.stale_sources.includes('Hacker News'));
