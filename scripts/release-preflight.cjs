@@ -46,6 +46,35 @@ for (const file of scanFiles) {
   }
 }
 
+
+const htmlFiles = scanFiles.filter(file => file.toLowerCase().endsWith('.html'));
+const canonicalUrls = [];
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const tags = html.match(/<link\b[^>]*>/gi) || [];
+  const canonicalTag = tags.find(tag => {
+    const rel = tag.match(/\brel\s*=\s*(["'])(.*?)\1/i);
+    return rel && rel[2].toLowerCase() === 'canonical';
+  });
+  if (!canonicalTag) continue;
+  const href = canonicalTag.match(/\bhref\s*=\s*(["'])(.*?)\1/i);
+  if (!href || !href[2].trim()) {
+    block(\`Canonical link has no href in \${path.relative(root, file)}.\`);
+    continue;
+  }
+  canonicalUrls.push(href[2].trim());
+  const hasDescription = /<meta\b(?=[^>]*\bname\s*=\s*(["'])description\1)(?=[^>]*\bcontent\s*=\s*(["'])\s*[^"']+\2)[^>]*>/i.test(html);
+  if (!hasDescription) block(\`Canonical page is missing a meta description: \${path.relative(root, file)}.\`);
+}
+if (exists('sitemap.xml')) {
+  const sitemapUrls = [...read('sitemap.xml').matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)].map(match => match[1].trim());
+  if (new Set(sitemapUrls).size !== sitemapUrls.length) block('sitemap.xml contains duplicate URLs.');
+  const sitemapSet = new Set(sitemapUrls);
+  for (const url of canonicalUrls) if (!sitemapSet.has(url)) block(\`Canonical URL is missing from sitemap.xml: \${url}\`);
+  const canonicalSet = new Set(canonicalUrls);
+  for (const url of sitemapUrls) if (!canonicalSet.has(url)) block(\`Sitemap URL has no matching canonical page: \${url}\`);
+}
+
 if (exists('assets/runtime-config.js') && /PULSEGRID_TREND_API\s*=\s*window\.PULSEGRID_TREND_API\s*\|\|\s*['"]['"]/.test(read('assets/runtime-config.js')))
   block('Trend Worker endpoint is not configured in assets/runtime-config.js.');
 
