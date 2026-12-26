@@ -28,8 +28,10 @@ This checklist is intentionally documentation-only. It does not deploy resources
 - Configure the one-minute Cron Trigger only after the Worker and D1 binding are ready.
 - Keep provider credentials in Worker secrets, never in source files or client-side JavaScript.
 - Verify free-tier usage limits and add bounded upstream response sizes, timeouts, and per-source backoff.
-- For the current D1 Free limits, design within 500 MB per database, 10 databases per account, and 1,000 queries per Worker invocation; batch writes where appropriate and monitor storage/usage before approaching caps.
-- Cloudflare Cron Triggers run on UTC. The every-minute expression is `* * * * *`; allow for trigger configuration propagation (documented as up to 15 minutes) before judging a missing first invocation.
+- For the current D1 Free limits, design within 500 MB per database, 5 GB total account storage, 10 databases per account, 5 million rows read/day, 100,000 rows written/day, and 1,000 D1 queries per Worker invocation. Free-tier reads/writes are enforced and queries fail after daily limits are exceeded until reset at 00:00 UTC.
+- Prefer indexed lookups and `db.batch()` for related writes: a batch counts as one D1 query invocation even when it contains multiple statements. Keep trend retention bounded and avoid full-table scans.
+- Workers Free currently allows 100,000 requests/day, 10 ms CPU per invocation, 50 subrequests per invocation, and five Cron Triggers per account. A Cron invocation is limited to 15 minutes wall time. Design for these ceilings rather than assuming paid-tier headroom.
+- Cloudflare Cron Triggers run on UTC. The every-minute expression is `* * * * *`; allow for trigger configuration propagation (documented as up to 15 minutes) before judging a missing first invocation. A one-minute trigger is a polling opportunity, not a guarantee that every upstream source publishes new data each minute.
 
 ### 3. Live-trend acceptance
 
@@ -60,4 +62,4 @@ For each release, record the commit SHA, test command and result, manual browser
 
 ## Current known status
 
-As inspected on 2026-12-27, the tracked `assets/page-scripts` directory contains only `tools-age-1.js` and `tools-bmi-1.js`. The repository root contains status/readme/release documentation, the readiness checklist, and the calculator test file, but the inspected tree does not contain the complete static site, `cloudflare/src/worker.js`, D1 schema/migrations, or deployment scripts. The deployment status file also says the complete static site has not been uploaded. Therefore source completeness remains **blocked** and the repository must not be deployed as the website. The full prelaunch source is documented as being held outside this repository, but that archive is not available in the connected repository inspection.
+As inspected on 2026-12-27, the tracked `assets/page-scripts` directory contains only `tools-age-1.js` and `tools-bmi-1.js`. The repository root contains status/readme/release documentation, the readiness checklist, and the calculator test file, but the inspected tree does not contain the complete static site, `cloudflare/src/worker.js`, D1 schema/migrations, or deployment scripts. The deployment status file also says the complete static site has not been uploaded. Therefore source completeness remains **blocked** and the repository must not be deployed as the website. The full prelaunch source is documented as being held outside this repository, but that archive is not available in the connected repository inspection. The age-calculator singular-unit formatting and matching regression expectation were updated in commits `9928054` and `b4957d6`; test execution has not been independently verified in this run.
