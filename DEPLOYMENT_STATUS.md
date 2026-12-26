@@ -388,3 +388,8 @@ The Worker health endpoint independently checks each source's timestamp and fail
 The scheduled Worker still runs every minute. Hacker News refreshes every minute; GitHub search is throttled to every five minutes to reduce rate-limit pressure. Failed sources bypass the normal success interval once retry backoff expires. The Worker receives the scheduled timestamp explicitly, making cadence tests deterministic without mutating global clocks.
 
 Main now has 118 Node regression cases and 3 Python configuration cases. Candidate v34 passes 118/118 Node tests, 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `c4af0eadd46b0e1f2e6d9fa9e6241b4d445e140ecf78ade1fa27e0b73c691c4e`.
+
+
+## Run 103 — robots wildcard-group correctness
+
+Tightened robots policy parsing to evaluate directives within the actual `User-agent: *` group rather than searching the whole file for a matching `Disallow: /` or `Allow: /` line. This closes a bypass where a separate crawler-specific group could accidentally satisfy the wildcard noindex check. Indexing opt-in also requires wildcard-group `Allow: /`, no wildcard-group `Disallow` rules, and the exact production sitemap line. Added a group-isolation regression. Test declarations: 121 Node cases across ten suites plus 3 Python cases (124 total); release-preflight now has 18 cases. Source syntax parsed; tests not executed.
