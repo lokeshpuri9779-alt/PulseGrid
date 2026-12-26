@@ -1,11 +1,34 @@
-# Release preflight gate
+# PulseGrid release gate
 
-Run from the repository root with a current Node.js runtime:
+Production release is blocked until every gate below is evidenced against the same source revision.
+
+## Current repository blockers
+
+- The complete static frontend is not synchronized into `main`; the root pages, tool pages, styles, runtime scripts, manifests, sitemap and headers are missing.
+- A real production HTTPS origin and matching canonical/OG/JSON-LD/sitemap URLs have not been supplied.
+- The Worker endpoint, Cloudflare account configuration, D1 binding/database and Cron Trigger have not been configured or verified.
+- The candidate Worker is tested with mocks only; no live provider, D1 or Cron test has been performed.
+- Browser-level functional, responsive, accessibility, CSP, security-header and Core Web Vitals audits remain outstanding.
+- Search indexing must remain disabled until the production audit is complete.
+
+## Required preflight
+
+Run:
 
 ```sh
 node scripts/release-preflight.cjs
 ```
 
-The command is dependency-free and exits non-zero while any release blocker remains. It deliberately requires a real `wrangler.toml`; the example template is not a deployable configuration. It also blocks release while canonical URLs still point at `example.com`, the trend Worker URL is blank, or the safe pre-launch `robots.txt` disallow rule remains.
+The preflight requires a complete static source tree, `wrangler.toml`, an HTTPS site origin and HTTPS Worker endpoint, no unresolved production placeholders, and no GitHub Actions workflows. Supply configuration deliberately through environment variables:
 
-Do not bypass these checks by guessing the production domain, inventing Cloudflare identifiers, enabling indexing early, or deploying an unreviewed Worker. After the real domain and Cloudflare account/database are deliberately configured, rerun this gate and the full static-site, calculator, and Worker test suites. A passing gate is necessary, not sufficient: browser, accessibility, performance, security-header, and live-provider validation remain separate release requirements.
+```sh
+PULSEGRID_SITE_ORIGIN=https://your-real-domain.example \
+PULSEGRID_WORKER_URL=https://your-worker.example.workers.dev \
+node scripts/release-preflight.cjs
+```
+
+The example values above are placeholders, not approved production values. The preflight is a local guard, not a substitute for live verification or explicit deployment approval.
+
+## Approval boundary
+
+No DNS changes, deployment, paid upgrades, production credentials, CI activation, or irreversible external actions without explicit user approval.
