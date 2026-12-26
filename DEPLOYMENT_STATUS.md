@@ -190,3 +190,11 @@ Candidate v20 passes 78 Node plus 10 Python tests (88 total), the 99-page/76-too
 Candidate v21 rejects snapshots more than 60 seconds in the future from being reported healthy and marks future source timestamps stale if a provider refresh fails. Two Worker regression tests cover these paths.
 
 Candidate v21 passes 80 Node plus 10 Python tests (90 total), static site/performance, syntax/JSON/SRI/CSP and ZIP integrity checks. SHA-256: `0d5969b47ad3c5e0a13c7ba4240f7c80e4aff07fdb7f9daf7fba23fb90cc67e1`. Live Cloudflare/D1/Cron verification remains outstanding.
+
+
+## Run 74 — discovery regression coverage and repository inventory
+
+- Added `tests/discovery-core.test.cjs` with nine cases for type filtering, title ranking, salary/wage aliases, multi-token matching, saved-item ranking, consent-gated usage boosts, bounded limits, canonical tool routes and result de-duplication.
+- Updated the README's current suite inventory to 91 Node.js test cases plus 3 Python configuration cases (94 total), and added the missing test commands. These are source-level test counts, not a claim that all tests were executed on this revision.
+- Verified the current `main` tree contains 47 tracked paths, includes the discovery module and test, and has no `.github/workflows/` files. Latest verified commit: `c1a0f854d878c9030e3115612738841c9e5afc25`.
+- No production deployment, CI activation, Cloudflare configuration, scheduled refresh, paid service, or indexing change was performed. The full static frontend is still not synchronized into `main`; release remains blocked.
