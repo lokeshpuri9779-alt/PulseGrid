@@ -62,6 +62,32 @@ test('release preflight blocks precache paths that escape the release root', () 
   } finally { clean(root); }
 });
 
+test('release preflight blocks encoded or non-canonical precache URLs', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/%2e%2e/outside.txt'];\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /precache path is not a canonical root URL/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks precache symlinks that resolve outside the release root', () => {
+  const root = fixture();
+  const outside = path.join(path.dirname(root), 'pulsegrid-outside-precache.txt');
+  try {
+    fs.writeFileSync(outside, 'outside');
+    fs.symlinkSync(outside, path.join(root, 'assets/outside-link.txt'));
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/outside-link.txt'];\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /precache target resolves outside release root/);
+  } finally {
+    clean(root);
+    fs.rmSync(outside, { force: true });
+  }
+});
+
 test('release preflight blocks a missing service-worker precache dependency', () => {
   const root = fixture();
   try {
