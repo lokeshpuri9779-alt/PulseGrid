@@ -291,3 +291,9 @@ Candidate v27 passes 104/104 Node tests and 13/13 Python checks, static site aud
 ## Run 89 — frontend recovery handoff finalized
 
 Updated the package's `RECOVERY-NOTES.md` with the PDF dependency reconciliation and exact validation scope. Repacked the handoff and rechecked ZIP integrity. Final artifact: `PulseGrid-frontend-recovery-final.zip`, SHA-256 `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. The artifact contains the 76-tool frontend, hardened dashboard and service worker, and the current lazy PDF loader with its five passing regression cases. It is frontend-only: the current Worker/D1 source remains separate in `main`, production origin is unconfirmed, Worker runtime URL is blank, and `example.com` placeholders remain. No deployment.
+
+### Run 87 — admin dashboard test alignment
+
+Updated the dashboard regression harness to match the current text-node rendering implementation. It verifies missing-telemetry fallback, consent state, saved/tracked counts, escaped search text via textContent, unmatched searches, local clearing and aggregate export. No dashboard behavior relies on injecting user search strings as HTML.
+
+Candidate v28 passes 104/104 Node tests and 13/13 Python checks, static site checker, syntax checks and ZIP integrity. SHA-256: `6ecb774306310c9312eb2a6639bcfacbd0a4777052bd8000bf6fb766d240ecd5`.
