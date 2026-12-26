@@ -172,3 +172,9 @@ Candidate v18 SHA-256: `7fb03aef724a728fc6b07ca6a14827b9b81c0c64d06acd930c9611d4
 Candidate v18 adds a 40 KB HTML-page budget, 50 KB JS/CSS per-file budgets and a 200 KB summed-gzip budget across HTML plus assets. The current measured baseline is 149,644 bytes for 99 HTML pages and 98 asset files. Four Python tests and the static checker enforce the budget.
 
 Candidate v18 passes 74 Node plus 10 Python tests (84 total), static site checks, syntax/JSON/SRI/CSP checks and ZIP integrity. SHA-256: `a469b746e5ea84ab8677214275fe34cc5e519dabaea192806f356482c8377d2f`. This is a static transfer-size baseline, not browser or Core Web Vitals validation.
+
+### Run 76 candidate v19 — upstream trust boundaries
+
+Candidate v19 adds three Worker regression tests: redirect responses are rejected, unsafe Hacker News/GitHub item URLs are replaced with safe HTTPS fallbacks, and empty provider result sets are treated as failed/stale refreshes rather than fresh data.
+
+Candidate v19 passes 77 Node plus 10 Python tests (87 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP/performance checks and ZIP integrity. SHA-256: `5a83bfdd39d6f0646f68f1d8d4fdbe7420b7c40821a7ee228f9b08f334029ecc`. All provider responses are mocked in tests; no live Worker, D1 or Cron validation is claimed.
