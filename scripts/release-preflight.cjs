@@ -21,15 +21,13 @@ if (fs.existsSync(swPath)) {
   else {
     const manifest = sw.slice(manifestStart, manifestEnd + 1);
     const precachePaths = [...manifest.matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
+    const rootReal = fs.realpathSync(root);
     for (const target of precachePaths) {
-      let decoded = target;
-      try { decoded = decodeURIComponent(target); } catch { decoded = ''; }
       const relative = target.startsWith('/') ? target.slice(1) : target;
       const resolved = path.resolve(root, relative);
-      const canonical = '/' + relative.split(path.sep).join('/');
-      if (target !== '/' && (!target.startsWith('/') || !decoded || decoded.includes('\\\\') ||
-          decoded.includes('?') || decoded.includes('#') || path.posix.normalize(decoded) !== decoded ||
-          decoded.startsWith('//'))) {
+      const segments = relative.split('/');
+      if (target !== '/' && (!/^\/[A-Za-z0-9._~/-]+$/.test(target) ||
+          segments.some(segment => segment === '.' || segment === '..') || target.includes('//'))) {
         blockers.push('service-worker precache path is not a canonical root URL: ' + target);
       } else if (target !== '/' && !resolved.startsWith(root + path.sep)) {
         blockers.push('service-worker precache path escapes release root: ' + target);
@@ -38,7 +36,7 @@ if (fs.existsSync(swPath)) {
       } else if (target !== '/') {
         try {
           const real = fs.realpathSync(resolved);
-          if (!real.startsWith(fs.realpathSync(root) + path.sep)) {
+          if (!real.startsWith(rootReal + path.sep)) {
             blockers.push('service-worker precache target resolves outside release root: ' + target);
           }
         } catch {
