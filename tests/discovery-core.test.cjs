@@ -6,13 +6,13 @@ const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(source).toString(
 let loaded;
 async function api(){ if(!loaded) loaded=import(moduleUrl); return loaded; }
 const records=[
- {id:'1',slug:'salary-calculator',title:'Salary Calculator',description:'Estimate income and take home pay',category:'Finance',url:'/tools/salary-calculator.html'},
- {id:'2',slug:'loan-emi',title:'Loan EMI Calculator',description:'Calculate monthly loan repayments',category:'Finance',url:'/tools/loan-emi.html'},
- {id:'3',slug:'image-resizer',title:'Image Resizer',description:'Resize pictures and photos',category:'Images',url:'/tools/image-resizer.html'},
- {id:'4',slug:'pdf-merge',title:'PDF Merger',description:'Combine PDF documents',category:'Documents',url:'/tools/pdf-merge.html'},
- {id:'5',slug:'bad slug',title:'Salary notes',description:'Income notes',category:'Finance',url:'/outside.html'}
+ {type:'tool',id:'1',slug:'salary-calculator',title:'Salary Calculator',description:'Estimate income and take home pay',category:'Finance',url:'/tools/salary-calculator.html'},
+ {type:'tool',id:'2',slug:'loan-emi',title:'Loan EMI Calculator',description:'Calculate monthly loan repayments',category:'Finance',url:'/tools/loan-emi.html'},
+ {type:'tool',id:'3',slug:'image-resizer',title:'Image Resizer',description:'Resize pictures and photos',category:'Images',url:'/tools/image-resizer.html'},
+ {type:'tool',id:'4',slug:'pdf-merge',title:'PDF Merger',description:'Combine PDF documents',category:'Documents',url:'/tools/pdf-merge.html'},
+ {type:'tool',id:'5',slug:'bad slug',title:'Salary notes',description:'Income notes',category:'Finance',url:'/outside.html'}
 ];
-test('discovery filters by type and safely handles non-arrays',async()=>{const m=await api();assert.equal(m.filterDiscoveryItems(records,'Finance').length,0);assert.equal(m.filterDiscoveryItems([{type:'tool'},{type:'guide'}],'tool').length,1);assert.deepEqual(m.filterDiscoveryItems(null),[])});
+test('discovery filters by type and safely handles non-arrays',async()=>{const m=await api();assert.equal(m.filterDiscoveryItems(records,'tool').length,5);assert.equal(m.filterDiscoveryItems([{type:'tool'},{type:'guide'}],'guide').length,1);assert.deepEqual(m.filterDiscoveryItems(null),[])});
 test('search ranks exact title matches above partial matches',async()=>{const m=await api();const out=m.rankDiscoveryItems(records,'Salary Calculator');assert.equal(out[0].slug,'salary-calculator')});
 test('salary and wage aliases find income tools',async()=>{const m=await api();assert.equal(m.rankDiscoveryItems(records,'wages')[0].slug,'salary-calculator')});
 test('multi-token queries require every token to match',async()=>{const m=await api();assert.equal(m.rankDiscoveryItems(records,'salary spaceship').length,0)});
