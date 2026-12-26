@@ -27,6 +27,8 @@ class PageAudit(HTMLParser):
         self.anchor_stack = []
         self.issues = []
         self.heading_levels = []
+        self.jsonld_buffer = None
+        self.jsonld = []
     def handle_starttag(self, tag, attrs):
         counts = Counter(k for k, _ in attrs)
         self.issues.extend(f"duplicate attribute {tag}[{k}]" for k,n in counts.items() if n > 1)
@@ -41,6 +43,8 @@ class PageAudit(HTMLParser):
         if tag == "button": self.button_stack.append([a, ""])
         if tag == "a": self.anchor_stack.append([a, ""])
         if tag == "img" and "alt" not in a: self.issues.append("img missing alt attribute")
+        if tag == "img" and not ("width" in a and "height" in a): self.issues.append("img missing explicit width/height")
+        if tag == "script" and a.get("type", "").lower() == "application/ld+json": self.jsonld_buffer = []
         if tag == "img" and self.anchor_stack: self.anchor_stack[-1][1] += a.get("alt", "")
         if tag == "script" and a.get("src", "").startswith(("https://", "http://")):
             if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
@@ -54,7 +58,12 @@ class PageAudit(HTMLParser):
     def handle_data(self, data):
         for button in self.button_stack: button[1] += data
         for anchor in self.anchor_stack: anchor[1] += data
+        if self.jsonld_buffer is not None: self.jsonld_buffer.append(data)
     def handle_endtag(self, tag):
+        if tag == "script" and self.jsonld_buffer is not None:
+            try: self.jsonld.append(json.loads("".join(self.jsonld_buffer)))
+            except Exception: self.issues.append("invalid JSON-LD structured data")
+            self.jsonld_buffer = None
         if tag == "a" and self.anchor_stack:
             attrs, text = self.anchor_stack.pop()
             if not (text.strip() or attrs.get("aria-label") or attrs.get("aria-labelledby") or attrs.get("title")):
@@ -70,6 +79,9 @@ for page in html_files:
     source = page.read_text(encoding="utf-8")
     audit = PageAudit(); audit.feed(source); audit.close()
     errors.extend(f"{rel}: {issue}" for issue in audit.issues)
+    for structured in audit.jsonld:
+        if not isinstance(structured, dict) or structured.get("@context") != "https://schema.org" or structured.get("@type") not in {"WebSite", "WebApplication"}:
+            errors.append(f"{rel}: JSON-LD must use schema.org WebSite/WebApplication types")
     if audit.heading_levels.count(1) != 1:
         errors.append(f"{rel}: expected exactly one h1, found {audit.heading_levels.count(1)}")
     for previous, current in zip(audit.heading_levels, audit.heading_levels[1:]):
