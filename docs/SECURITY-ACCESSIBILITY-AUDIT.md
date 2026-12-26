@@ -95,3 +95,7 @@ The earlier note that six PDF pages lacked SRI describes the pre-v13 candidate o
 ### Run 71 pinned dependency enforcement
 
 The static checker now requires the exact versioned pdf-lib UMD URL, matching computed SHA-256 SRI value, `crossorigin="anonymous"`, and CSP permission for the same cdnjs host. This prevents a future change from silently swapping to an unreviewed CDN file. Browser-level SRI acceptance remains outstanding.
+
+### Run 72 — privacy policy disclosure correction
+
+The local candidate privacy page now explicitly identifies api.qrserver.com as the recipient of submitted QR text/URLs and warns users not to submit passwords, private tokens, personal data or confidential content. It also identifies cdnjs.cloudflare.com as the pdf-lib library host and explains that selected PDF/image files are processed locally. The local static checker requires both disclosures; three Python tests cover these statements, analytics default-off and 30-day retention. This privacy page has not yet been imported into the incomplete GitHub frontend tree.
