@@ -61,3 +61,9 @@ SHA-256: `e3c775f94fbb12bf05043dab577a76ad6851722fde7b6f4e5ba39bc3480652e8`. The
 Candidate v11 supersedes v10. The site-configuration helper now completes missing Open Graph and Twitter card metadata from existing page content while preserving all noindex pages and keeping robots disallow-all by default. A temporary-origin integration check completed metadata for all 96 public pages without writing the preview domain into the handoff package.
 
 Candidate v11 passes 55/55 local tests and the full static checker. SHA-256: `9561b64db77248e02a5f06684735db7f1bafd0e3568909f88fa0b8daad63a683`. Headless Chromium could not complete in this runtime; no browser pass is claimed.
+
+### Candidate v12 — safer endpoint validation
+
+Candidate v12 supersedes v11. It passes 56/56 local tests (53 Node and 3 Python), plus the expanded static checker. The site configurator and release gate now reject private/loopback/link-local IP addresses. The preflight validates D1 UUID shape but explicitly does not claim the database exists; that must be verified in Cloudflare.
+
+SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9306`.
