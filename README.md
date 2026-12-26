@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 92 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
+The current `main` branch has 93 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
@@ -156,3 +156,9 @@ The recovered v20 archive has an additional seven Python performance/privacy che
 Candidate v22 supersedes v20. It passes 92/92 Node regression tests and 10/10 Python checks. The package includes 99 HTML pages, 76 tools, validated listing feeds, consent-gated local telemetry, discovery ranking tests, the versioned service-worker cache and an on-demand PDF loader with SRI. The PDF library is fetched only when the user starts a PDF operation.
 
 SHA-256: `96833867dcdbd8436916c8fe2bacdd72f98f66ad13cbd45129e3235b0f6b4328`.
+
+### Candidate v23 — telemetry and source-domain hardening
+
+Candidate v23 supersedes v22. It passes 93/93 Node regression tests and 10/10 Python checks. Telemetry now purges legacy data whenever consent is off, excludes free-form message fields, and uses safe aggregate counters. Listing validators reject reserved example domains as well as insecure, local and IP-literal sources.
+
+SHA-256: `d46e70df0d82bc35e14852b349a97bbdf4f61dc05b2ed5c5f7272f77fb6f7d6b`.
