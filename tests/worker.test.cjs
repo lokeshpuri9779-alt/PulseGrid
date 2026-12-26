@@ -210,6 +210,22 @@ test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', asy
   } finally { global.fetch = original; }
 });
 
+test('GitHub links with mismatched paths or non-default ports use canonical fallbacks', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'safe-url', title: 'Safe HN story', points: 1, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'https://news.ycombinator.com/item?id=safe-url' }] })
+    : Response.json({ items: [
+      { id: 505, full_name: 'owner/project', description: 'Wrong path', stargazers_count: 3, created_at: new Date().toISOString(), html_url: 'https://github.com/attacker/other' },
+      { id: 506, full_name: 'owner/project-two', description: 'Wrong port', stargazers_count: 4, created_at: new Date().toISOString(), html_url: 'https://github.com:8443/owner/project-two' },
+    ] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.items.some(item => item.url === 'https://github.com/owner/project'));
+    assert.ok(payload.items.some(item => item.url === 'https://github.com/owner/project-two'));
+  } finally { global.fetch = original; }
+});
+
 test('GitHub records with malformed repository identities are discarded', async () => {
   const w = await worker(), original = global.fetch, DB = makeDb();
   global.fetch = async url => String(url).includes('hn.algolia.com')
