@@ -125,3 +125,8 @@ A follow-up HTML audit found missing meta descriptions on `404.html` and `offlin
 ### Run 88 — PDF lazy-load integrity
 
 The assembled frontend handoff now uses the current PDF helper from `main`. All six PDF pages remove the eager jsDelivr script, load the pinned cdnjs UMD only after user action, and disclose the third-party connection metadata. CSP allows the exact CDN host. The checked-in five-case PDF loader suite passed 5/5 against the package. The final static run passed local HTML/CSS references, JS/MJS syntax, JSON/webmanifest, 99 HTML descriptions and H1 counts, 76-tool index consistency, 15 service-worker precache paths, canonical/sitemap equality, external script SRI/CORS, and ZIP CRC. Production still blocked by 231 `example.com` placeholders, blank Worker endpoint and lack of live browser/Cloudflare validation.
+
+
+### Run 89 — handoff artifact integrity
+
+The frontend recovery ZIP was finalized with an updated recovery note and passed `unzip -t`. SHA-256: `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. Treat it as a validated frontend handoff, not a deployable release. The production domain has not been confirmed, 231 `example.com` occurrences remain, and the Cloudflare Worker endpoint/configuration are unset.
