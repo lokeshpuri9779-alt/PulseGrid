@@ -37,7 +37,7 @@ function run(root, env = {}) {
   return spawnSync(process.execPath, [path.join(root, 'scripts/release-preflight.cjs')], {
     cwd: root,
     encoding: 'utf8',
-    env: { ...process.env, PULSEGRID_SITE_ORIGIN: origin, PULSEGRID_WORKER_URL: workerUrl, ...env },
+    env: { ...process.env, PULSEGRID_ENABLE_INDEXING: '0', PULSEGRID_SITE_ORIGIN: origin, PULSEGRID_WORKER_URL: workerUrl, ...env },
   });
 }
 
