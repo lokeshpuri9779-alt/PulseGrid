@@ -18,13 +18,15 @@ const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
 function validHttps(value, originOnly = false) {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && !url.username && !url.password &&
+    const host = url.hostname.toLowerCase();
+    const reserved = host === 'example.com' || host === 'example.net' || host === 'example.org' ||
+      ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
+    return url.protocol === 'https:' && !reserved && host.includes('.') && !url.username && !url.password &&
       !url.search && !url.hash && (!originOnly || (url.pathname === '/' && !url.port));
   } catch {
     return false;
   }
 }
-
 if (!validHttps(origin, true)) blockers.push('PULSEGRID_SITE_ORIGIN must be a real HTTPS origin (scheme + host only)');
 if (!validHttps(workerUrl) || (() => { try { return new URL(workerUrl).pathname !== '/api/trends'; } catch { return true; } })()) blockers.push('PULSEGRID_WORKER_URL must be an HTTPS endpoint ending in /api/trends');
 const runtimePath = path.join(root, 'assets/runtime-config.js');
