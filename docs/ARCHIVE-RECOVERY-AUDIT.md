@@ -70,5 +70,6 @@ Validation of the assembled local candidate:
 - All 96 remaining `example.com` occurrences are production-domain placeholders and must not be replaced until the domain is confirmed.
 - The trends JSON is an October 2026 seed placeholder; the frontend rejects its untrusted `Seed` source. It is not live trend data.
 - Six PDF tools load pdf-lib 1.17.1 from jsDelivr without Subresource Integrity metadata; review CDN/SRI policy before release.
+- The recovered dashboard's rendering code was hardened in the candidate package: local-storage numeric fields are coerced to bounded numbers before interpolation, while stored labels/search text are HTML-escaped.
 
-The local candidate ZIP is `PulseGrid-recovered-candidate.zip` (SHA-256 `60506c68dfd660d658f9433ad985aed62dbc145b9613e7ec0bca389f28c5a32c`). It is a recovery/validation artifact, not a production release. The full static frontend has not yet been expanded into GitHub `main`; only the restored `admin.html` and `sw.js` have been committed there. No deployment, Cloudflare configuration, DNS, secret or CI activation occurred.
+The local candidate ZIP is `PulseGrid-recovered-candidate.zip` (SHA-256 `394ea79f212478f02a7c77190524818005b79dedaa14bbd5862c641a8d1eb2b4`). It is a recovery/validation artifact, not a production release. The full static frontend has not yet been expanded into GitHub `main`; only the restored `admin.html` and `sw.js` have been committed there. No deployment, Cloudflare configuration, DNS, secret or CI activation occurred.
