@@ -130,3 +130,8 @@ The assembled frontend handoff now uses the current PDF helper from `main`. All 
 ### Run 89 — handoff artifact integrity
 
 The frontend recovery ZIP was finalized with an updated recovery note and passed `unzip -t`. SHA-256: `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. Treat it as a validated frontend handoff, not a deployable release. The production domain has not been confirmed, 231 `example.com` occurrences remain, and the Cloudflare Worker endpoint/configuration are unset.
+
+
+### Run 90 — canonical precache URL and symlink containment
+
+The release preflight now restricts service-worker CORE entries to canonical root-relative URL paths, rejects encoded/non-canonical traversal forms, and checks the filesystem realpath to prevent a symlink from escaping the release root. Added encoded-traversal and symlink-escape regression cases. Test inventory audit found the Worker suite has 17 cases and release-preflight has 13; README now reports 108 Node plus 3 Python cases (111 total). These new tests have not been executed against a local checkout.
