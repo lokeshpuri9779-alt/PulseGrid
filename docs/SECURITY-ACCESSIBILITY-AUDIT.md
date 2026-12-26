@@ -131,3 +131,7 @@ The Worker regression suite now verifies redirect rejection, HTTPS fallback for 
 ### Run 77 — service-worker cache revision
 
 The local candidate's cache namespace is now `pulsegrid-static-v76-2`. This forces updated frontend assets to be precached when the service worker is installed, avoiding stale returning-client bundles after telemetry/listing code changes. A regression test asserts the new cache key. Real browser install/activate lifecycle behavior remains unverified.
+
+### Run 78 — Worker timestamp integrity
+
+The Worker no longer reports snapshots with timestamps more than 60 seconds in the future as healthy. Scheduled refresh also marks future source timestamps stale when an upstream refresh fails. Two regression tests cover both cases; tests remain mocked.
