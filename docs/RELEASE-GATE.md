@@ -105,3 +105,8 @@ The preflight test suite now separately checks that a non-minute schedule and mu
 ### Run 84 — service-worker install integrity
 
 Preflight now requires the service worker, web manifest and app icon, and checks that every path declared in `sw.js` `CORE` exists in the release tree. A regression case verifies that a missing cache dependency blocks release. This catches install-time `cache.addAll()` failure before deployment. Browser install/activate/fetch lifecycle testing remains required after the full frontend is restored.
+
+
+### Run 85 — precache path containment
+
+The preflight resolves each declared cache path and rejects paths escaping the release root, preventing a malformed service-worker manifest from validating arbitrary files outside the release tree. A traversal regression test was added. It remains unexecuted pending a real local checkout.
