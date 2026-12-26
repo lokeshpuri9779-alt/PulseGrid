@@ -139,3 +139,7 @@ The Worker no longer reports snapshots with timestamps more than 60 seconds in t
 ### Run 78 feed, telemetry and discovery regression coverage
 
 The main branch now includes the feed validators, local listing renderer, discovery helpers and consent-gated telemetry module with 21 additional tests across listing validation and telemetry, plus discovery-core tests. The telemetry suite confirms no collection before opt-in, allowlisted typed fields, 30-day pruning, local-only aggregate export, consent revocation cleanup and safe handling of tampered storage. The listing suite rejects stale/expired feeds, unsafe/IP-literal URLs, malformed currencies/prices/compensation and duplicate records.
+
+### Run 79 privacy and source URL safeguards
+
+Telemetry no longer stores free-form message fields, clears legacy analytics whenever consent is off, and safely aggregates event names. Listing source validators reject reserved example domains/subdomains to prevent placeholder links from being treated as current offers.
