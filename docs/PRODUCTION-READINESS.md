@@ -96,3 +96,7 @@ Six PDF pages load pinned `pdf-lib@1.17.1` from jsDelivr without SRI. Do not att
 ### Run 68 v3 package update
 
 The latest handoff package is `PulseGrid-recovered-candidate-v3.zip` (217 files; SHA-256 `c774808a81d058ab92d65c35dc0083adffc96851c5187e7747ff5f5f6230c70f`). It includes the release preflight gate and security/accessibility audit notes. The candidate package now passes 20/20 calculator tests and 10/10 mocked Worker tests. The preflight gate correctly reports four blockers: placeholder domain, robots disallow-all, blank Worker endpoint, and missing configured Wrangler file. This is not a production release.
+
+### Run 68 v4 package update
+
+The latest candidate is `PulseGrid-recovered-candidate-v4.zip` (219 files; SHA-256 `7e98157a5710efd740daf2f2dc1bcb012aa3157d4c8387c60a890fd43a162ed2`). It now includes service-worker regression coverage. All 35 local mocked tests pass: 20 calculator, 10 Worker and 5 service-worker cases. The static checker and archive integrity pass. Release preflight still reports four blockers; no production deployment is authorized by these local results.
