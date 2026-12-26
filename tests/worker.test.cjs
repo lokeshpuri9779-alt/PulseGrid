@@ -342,6 +342,7 @@ test('GitHub rejects invalid star metrics and future-dated repositories', async 
     : Response.json({ items: [
       { id: 808, full_name: 'owner/bad-stars', description: 'Bad stars', stargazers_count: 'NaN', created_at: new Date().toISOString(), html_url: 'https://github.com/owner/bad-stars' },
       { id: 809, full_name: 'owner/future', description: 'Future date', stargazers_count: 5, created_at: new Date(Date.now() + 3600_000).toISOString(), html_url: 'https://github.com/owner/future' },
+      { id: 810, full_name: 'owner/invalid-date', description: 'Invalid date', stargazers_count: 3, created_at: 'not-a-date', html_url: 'https://github.com/owner/invalid-date' },
     ] });
   try {
     await scheduled(w, envFor(DB));
