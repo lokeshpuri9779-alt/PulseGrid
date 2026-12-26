@@ -26,7 +26,7 @@ export function rankDiscoveryItems(records, query, limit=12, preferences={}) {
     }
     if(matches){
       const slug=typeof item.slug==='string'?item.slug:/^\/tools\/([a-z0-9-]+)\.html$/.exec(item.url||'')?.[1];
-      const saved=Array.isArray(preferences.saved)&&(preferences.saved.includes(item.id)||preferences.saved.includes(\`tool-\${slug}\`));
+      const saved=Array.isArray(preferences.saved)&&(preferences.saved.includes(item.id)||preferences.saved.includes(`tool-${slug}`));
       const usage=preferences.consent===true&&slug&&preferences.usage?.[slug];
       const views=Number.isSafeInteger(usage?.views)&&usage.views>0?usage.views:0,uses=Number.isSafeInteger(usage?.uses)&&usage.uses>0?usage.uses:0;
       const personalBoost=(saved?3:0)+Math.min(3,Math.log2(1+views+uses*2));
@@ -38,8 +38,8 @@ export function rankDiscoveryItems(records, query, limit=12, preferences={}) {
 }
 export function searchToolIndex(records,query,limit=12,preferences={}) {
   return rankDiscoveryItems(records,query,limit,preferences)
-    .filter(record=>/^[a-z0-9-]+$/.test(record.slug||'')&&record.url===\`/tools/\${record.slug}.html\`)
-    .map(record=>({type:'tool',id:\`tool-\${record.slug}\`,title:record.title,desc:record.description,velocity:record.category,url:record.url,source:'PulseGrid tool'}));
+    .filter(record=>/^[a-z0-9-]+$/.test(record.slug||'')&&record.url===`/tools/${record.slug}.html`)
+    .map(record=>({type:'tool',id:`tool-${record.slug}`,title:record.title,desc:record.description,velocity:record.category,url:record.url,source:'PulseGrid tool'}));
 }
 export function mergeDiscoveryResults(...groups) {
   const seen=new Set();
