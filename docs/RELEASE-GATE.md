@@ -120,3 +120,8 @@ The 76-tool static archive was reassembled with the current hardened dashboard a
 ### Run 87 — utility-page metadata
 
 A follow-up HTML audit found missing meta descriptions on `404.html` and `offline.html`; both have been added without removing their `noindex` directives. Static audit now finds descriptions on all 99 pages, exactly one H1 per page, no duplicate IDs, no unlabeled controls, no missing image alt/dimensions, no unnamed links/buttons, and no executable inline scripts. This is not a substitute for browser accessibility testing.
+
+
+### Run 88 — PDF lazy-load integrity
+
+The assembled frontend handoff now uses the current PDF helper from `main`. All six PDF pages remove the eager jsDelivr script, load the pinned cdnjs UMD only after user action, and disclose the third-party connection metadata. CSP allows the exact CDN host. The checked-in five-case PDF loader suite passed 5/5 against the package. The final static run passed local HTML/CSS references, JS/MJS syntax, JSON/webmanifest, 99 HTML descriptions and H1 counts, 76-tool index consistency, 15 service-worker precache paths, canonical/sitemap equality, external script SRI/CORS, and ZIP CRC. Production still blocked by 231 `example.com` placeholders, blank Worker endpoint and lack of live browser/Cloudflare validation.
