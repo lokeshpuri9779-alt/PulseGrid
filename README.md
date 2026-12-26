@@ -105,3 +105,9 @@ SHA-256: `bd495118143a80041010b4d9afe6614b7d0b66cb0f26b2933a267228df66b2a5`.
 Candidate v16 supersedes v15. The local feed validators now reject HTTP, credentialed, localhost, reserved-domain and IP-literal links; cap processing at 100 records; remove duplicate IDs; and bound prices and compensation. Ten new Node tests cover valid/invalid records, source freshness, expiry, URL safety, duplicate suppression, record bounds, currencies, price ranges, job kinds and compensation fields.
 
 Candidate v16 passes 63 Node tests plus 6 Python tests (69 total), the 99-page/76-tool static checker, JS/MJS syntax checks, JSON/webmanifest parsing, exact PDF SRI/CSP checks and ZIP integrity. SHA-256: `c8e70411bf87be2fa4ee3c086f1f2aa154d91840c60c707c3cbbaefcf5f611bc`. The deal/opportunity feed files remain empty, so no unverified listings are displayed. Full frontend synchronization, browser validation and live Cloudflare checks remain outstanding.
+
+### Candidate v17 — local analytics integrity
+
+Candidate v17 supersedes v16. Browser-only telemetry now handles malformed localStorage safely, enforces typed event-field allowlists, bounds counters, rejects unsafe path-derived tool slugs, and preserves opt-in, 30-day retention and the 500-event cap. Eleven new tests cover consent, deletion, data minimization, retention, aggregate export, malformed storage and prototype-pollution resistance.
+
+Candidate v17 passes 74 Node tests and 6 Python tests (80 total), plus the 99-page/76-tool static checker, syntax, JSON/webmanifest, SRI/CSP and ZIP-integrity checks. SHA-256: `e52b19433f6b1d95c02b015ddd11d2a3e3ca3e0da0f08af3fef6246180e38efa`. All telemetry remains browser-local; no analytics events are sent to a server. The full frontend is still a local handoff archive and has not been imported into `main`.
