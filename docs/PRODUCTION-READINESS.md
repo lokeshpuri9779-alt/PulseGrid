@@ -127,3 +127,7 @@ The Worker no longer treats future-dated snapshots as fresh. A snapshot more tha
 ### Run 86 — dashboard privacy boundary
 
 The local usage dashboard is explicitly not a password-protected administrator login. It remains noindex/nofollow and uses a no-store response policy. The static checker and Python privacy suite enforce these constraints. Candidate v27 passes 104 Node and 13 Python tests; no live browser security validation has been completed.
+
+### Run 91 — GitHub trend identity boundary
+
+GitHub trend records now require a conservative owner/repository identity and canonical repository URL. Lookalike hosts, userinfo, mismatched paths, non-default ports and malformed repository names are rejected or replaced with canonical fallbacks. Candidate v32 passes 112 Node and 20 Python tests; provider behavior remains mocked, not live.
