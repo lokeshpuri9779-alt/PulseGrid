@@ -139,3 +139,7 @@ The Worker validates points/comments/stars and provider creation timestamps befo
 ### Run 93 — source health and rate-aware refresh
 
 The health endpoint now recomputes freshness from per-source timestamps and failure counters; stale snapshots cannot mask a source that stopped updating. Cron remains one-minute, Hacker News refreshes each minute and GitHub search every five minutes; retries bypass the success interval after backoff. Candidate v34 passes 118 Node and 20 Python checks. Live provider rate limits and Cloudflare execution still require production validation.
+
+### Run 94 — strict health counters
+
+Per-source health now requires an explicit bounded integer failure counter. Missing, null, malformed, negative or excessive counters make the source stale. The documented refresh policy is one-minute Cron, one-minute Hacker News, five-minute GitHub, with retries taking priority after backoff. Candidate v35 passes 118 Node and 20 Python checks; live API quota behavior remains unverified.
