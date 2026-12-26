@@ -97,3 +97,11 @@ The corrected package also passed the 99-page/76-tool static checker, all packag
 - Candidate Worker test harness expanded to 10 cases; 10/10 pass. Calculator suite: 20/20 pass.
 - Release preflight correctly returns four blockers. This is intentional and confirms the gate does not accidentally permit a pre-launch build.
 - ZIP CRC and static site checker pass.
+
+### Run 68 v4 handoff package
+
+- Artifact: `PulseGrid-recovered-candidate-v4.zip`
+- SHA-256: `7e98157a5710efd740daf2f2dc1bcb012aa3157d4c8387c60a890fd43a162ed2`
+- 219 files; includes 99 HTML pages, 76 tools, release preflight, security/accessibility audit, and three test suites.
+- Test results: calculators 20/20; mocked Worker 10/10; mocked service worker 5/5.
+- Site checker and ZIP integrity passed. Preflight correctly blocks the four known release conditions.
