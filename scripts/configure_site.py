@@ -21,6 +21,13 @@ def validate_origin(value: str) -> str:
         raise ValueError('Reserved/example hostnames cannot be used as a production origin.')
     return f'https://{host}'
 
+def validate_worker_url(value: str) -> str:
+    parsed = urlsplit(value)
+    if (parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password or
+            parsed.query or parsed.fragment or parsed.path.rstrip('/') != '/api/trends'):
+        raise ValueError('Worker URL must be an HTTPS endpoint ending exactly in /api/trends.')
+    return f'https://{parsed.netloc}/api/trends'
+
 def _meta_tag(text: str, attribute: str, value: str) -> str | None:
     for tag in re.findall(r'<meta\b[^>]*>', text, flags=re.I):
         if re.search(rf'\b{attribute}\s*=\s*([\"\']){re.escape(value)}\1', tag, flags=re.I):
@@ -54,8 +61,21 @@ def _add_social_metadata(text: str) -> str:
             text = re.sub(r'</head>', ''.join(additions) + '</head>', text, count=1, flags=re.I)
     return text
 
-def configure_site(root: Path, origin: str, *, enable_indexing: bool = False, confirm_public_indexing: bool = False) -> list[str]:
+def configure_site(root: Path, origin: str, *, worker_url: str | None = None, enable_indexing: bool = False, confirm_public_indexing: bool = False) -> list[str]:
     origin = validate_origin(origin)
+    runtime_config = None
+    runtime_updated = None
+    if worker_url:
+        worker_url = validate_worker_url(worker_url)
+        runtime_config = root / 'assets' / 'runtime-config.js'
+        if not runtime_config.exists():
+            raise ValueError('assets/runtime-config.js is missing; cannot configure the trend Worker endpoint.')
+        current_runtime = runtime_config.read_text(encoding='utf-8')
+        pattern = r"window\.PULSEGRID_TREND_API\s*=\s*window\.PULSEGRID_TREND_API\s*\|\|\s*(['\"])[^'\"]*\1\s*;"
+        replacement = "window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '" + worker_url + "';"
+        runtime_updated = re.sub(pattern, replacement, current_runtime, count=1)
+        if runtime_updated == current_runtime:
+            raise ValueError('Could not find the expected trend endpoint assignment in assets/runtime-config.js.')
     if enable_indexing and not confirm_public_indexing:
         raise ValueError('Enabling indexing requires the explicit --confirm-public-indexing flag.')
     changed = []
@@ -75,6 +95,9 @@ def configure_site(root: Path, origin: str, *, enable_indexing: bool = False, co
         if updated != original:
             path.write_text(updated, encoding='utf-8')
             changed.append(relative.as_posix())
+    if runtime_config and runtime_updated is not None:
+        runtime_config.write_text(runtime_updated, encoding='utf-8')
+        changed.append('assets/runtime-config.js')
     robots = root / 'robots.txt'
     if enable_indexing and robots.exists():
         content = robots.read_text(encoding='utf-8')
@@ -89,12 +112,13 @@ def configure_site(root: Path, origin: str, *, enable_indexing: bool = False, co
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--origin', required=True, help='Actual production HTTPS origin, e.g. https://your-domain.tld')
+    parser.add_argument('--worker-url', help='Deployed HTTPS Worker endpoint ending in /api/trends')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1], help=argparse.SUPPRESS)
     parser.add_argument('--enable-indexing', action='store_true', help='Change robots.txt from disallow-all to allow-all and add sitemap')
     parser.add_argument('--confirm-public-indexing', action='store_true', help='Required together with --enable-indexing')
     args = parser.parse_args()
     try:
-        changed = configure_site(args.root.resolve(), args.origin, enable_indexing=args.enable_indexing, confirm_public_indexing=args.confirm_public_indexing)
+        changed = configure_site(args.root.resolve(), args.origin, worker_url=args.worker_url, enable_indexing=args.enable_indexing, confirm_public_indexing=args.confirm_public_indexing)
     except ValueError as error:
         parser.error(str(error))
     print(f'Updated {len(changed)} files for {validate_origin(args.origin)}')
