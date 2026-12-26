@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 110 Node regression cases and 3 Python configuration cases (113 total), across ten Node test files. Run the complete checked-in suites with:
+The current `main` branch has 112 Node regression cases and 3 Python configuration cases (113 total), across ten Node test files. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
@@ -204,3 +204,9 @@ SHA-256: `80bffdf8f0c4095c158ba804852743a1e181da1c0f9349539b2aac1849e853f6`.
 Candidate v30 supersedes v29. It passes 104/104 Node tests and 20/20 Python checks. All 99 pages now have exactly one keyboard-visible skip link and one `main#main-content` landmark. The static checker enforces both; four tests also verify focus visibility, 44px interactive targets and reduced-motion support.
 
 SHA-256: `9f71e2bc7bba9d95690b2c80938087a83af3f3b233949ea0b71ae3982a85d880`.
+
+### Candidate v32 — strict GitHub repository identity
+
+Candidate v32 supersedes v31. It passes 112/112 Node regression tests and 20/20 Python checks. The Worker validates GitHub `owner/repository` identity syntax and requires returned links to match the exact GitHub host and repository path, with no credentials, non-default port, query or fragment. Invalid identities are discarded and invalid links fall back to canonical URLs.
+
+SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
