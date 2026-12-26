@@ -32,3 +32,23 @@ These tests use mocked upstream responses and an in-memory D1 substitute. They d
 6. Set `window.PULSEGRID_TREND_API` in the static site's runtime config to the deployed `/api/trends` URL.
 
 No deployment, database creation, secret configuration, CI activation, or paid service operation has been performed.
+
+
+## Zero-cost plan feasibility (checked 2026-12-27)
+
+The configured `* * * * *` expression is a documented every-minute Cron Trigger. The Workers Free plan currently lists up to five Cron Triggers per account, 100,000 Worker requests per day, 10 ms CPU per HTTP/Cron invocation, and 50 subrequests per invocation. D1 Free currently lists 5 million rows read/day, 100,000 rows written/day, 500 MB maximum size per database, and 10 databases per account. Official limits can change; check the linked documentation again before provisioning.
+
+Design implications:
+
+- Keep this project to one Cron Trigger and one D1 database.
+- A one-minute schedule represents 1,440 scheduled runs/day before visitor traffic; budget conservatively against account quotas and inspect actual usage in Cloudflare analytics.
+- Keep Worker CPU under the 10 ms Free-plan ceiling. Network waiting does not count as CPU, but parsing, filtering, serialization and D1 work do.
+- Keep each invocation below 50 subrequests, including redirects and service calls.
+- Keep D1 queries indexed and batched; avoid broad table scans and per-item query loops.
+- Add retention/cleanup for old snapshots so the 500 MB database ceiling is not approached.
+- Do not enable extra triggers or upgrade plans automatically.
+
+Official references:
+- [Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
+- [D1 limits](https://developers.cloudflare.com/d1/platform/limits/)
+- [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
