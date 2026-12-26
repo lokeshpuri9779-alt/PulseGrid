@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently verified as deployable.** The current tree includes two calculator scripts and their test harness, a candidate trend Worker with D1 schema/configuration template, and project/readiness documentation. The complete static website is still absent from `main`. Candidate static and older full-project ZIPs were recovered from the connected Library, but they have unresolved missing files, placeholder production URLs, and backend/frontend version differences. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md) and [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md).
 
-The Worker candidate has 10 locally passing mocked tests; these do not prove live Cloudflare, D1, cron, or provider operation. The current 20-case calculator suite still needs a fresh run.
+The checked-in Worker harness has 10 mocked cases; these do not prove live Cloudflare, D1, cron, or provider operation. In Run 68, the recovered candidate package passed its 20-case calculator suite (20/20) and its separate 8-case Worker suite (8/8). The static checker passed for 99 HTML pages and 76 tools. The package Worker harness and the checked-in 10-case Worker harness are distinct revisions; do not treat their counts as interchangeable.
 
 ## Operating requirements
 
@@ -24,3 +24,17 @@ Synchronize and audit the complete static source with the candidate Worker, vali
 ## Release preflight
 
 Before any production release, run `node scripts/release-preflight.cjs`. The gate documents its current blockers in [`docs/RELEASE-GATE.md`](docs/RELEASE-GATE.md); it intentionally fails while the canonical domain, Worker endpoint, and Cloudflare configuration remain placeholders.
+
+
+## Local validation commands
+
+Run without CI or third-party dependencies:
+
+```sh
+TZ=America/New_York node --test tests/calculators.test.cjs
+node --test tests/worker.test.cjs
+python scripts/check_site.py
+node scripts/release-preflight.cjs
+```
+
+The release preflight is expected to fail until production domain and Cloudflare settings are supplied deliberately. Test success does not authorize deployment.
