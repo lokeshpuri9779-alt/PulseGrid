@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently deployable.** The checked-in tree contains two calculator scripts, the trend-visibility gate and hidden seed feed, the on-demand PDF engine loader and its regression tests, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
-The checked-in test suites are local mocked/unit regression tests only: 20 calculator, 15 Worker, 5 PDF loader, 7 trend-visibility, 8 service-worker, 11 release-preflight, 10 listings-validation, 12 telemetry/privacy, 9 discovery, and 7 admin-dashboard cases, plus 3 Python site-configuration cases (107 total). They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
+The checked-in test suites are local mocked/unit regression tests only: 20 calculator, 15 Worker, 5 PDF loader, 7 trend-visibility, 8 service-worker, 12 release-preflight, 10 listings-validation, 12 telemetry/privacy, 9 discovery, and 7 admin-dashboard cases, plus 3 Python site-configuration cases (108 total). They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
 
 ## Operating requirements
 
@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 104 Node regression cases and 3 Python configuration cases (107 total), across ten Node test files. Run the complete checked-in suites with:
+The current `main` branch has 105 Node regression cases and 3 Python configuration cases (108 total), across ten Node test files. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
