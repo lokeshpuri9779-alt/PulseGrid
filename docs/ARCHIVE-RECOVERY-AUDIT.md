@@ -207,3 +207,8 @@ Added five-minute GitHub polling while retaining the one-minute Cron/Hacker News
 ## Run 102 — robots indexing policy
 
 Added a robots policy check to release preflight: noindex by default, with explicit indexing opt-in only when the production-origin sitemap is present and `Allow: /` replaces `Disallow: /`. Added two release-preflight regressions and deterministic environment defaults. Current test declarations remain 120 Node plus 3 Python (123 total). No execution claim.
+
+
+## Run 103 — robots group scoping
+
+The release gate now parses robots.txt groups and validates only directives attached to `User-agent: *`. Added regression coverage preventing a separate crawler's `Disallow: /` from satisfying the default noindex gate. Indexing opt-in is also scoped to the wildcard group. Current test inventory: 121 Node and 3 Python cases (124 total). Source syntax parsed; tests not executed.
