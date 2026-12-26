@@ -34,3 +34,7 @@ This is validation of a local recovery candidate only. The complete frontend is 
 - No live browser, Cloudflare, D1, Cron, DNS, production or performance validation was performed.
 
 **Release remains blocked.** Complete frontend source is not synchronized into `main`; production domain and Cloudflare settings remain intentionally unset.
+
+### Run 68 v3 handoff update
+
+The latest local candidate package (v3) contains 217 files, 99 HTML pages and 76 tools. It includes a zero-dependency release preflight script and static security/accessibility audit. Revalidation: site checker passed; calculator tests 20/20; candidate Worker tests 10/10; syntax checks and ZIP integrity passed. Preflight correctly blocks on the placeholder production domain, safe robots disallow rule, blank Worker endpoint, and missing configured `wrangler.toml`. Full static source is still not synchronized into GitHub `main`; no deployment occurred.
