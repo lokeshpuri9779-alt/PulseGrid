@@ -100,3 +100,8 @@ A new regression case asserts that the service-worker core cache manifest includ
 ### Run 83 — Cron cardinality regression
 
 The preflight test suite now separately checks that a non-minute schedule and multiple Cron triggers are rejected. This matches the release gate's requirement for exactly one every-minute trigger. Tests were added but not executed against the repository checkout. Production configuration and live Cron verification remain outstanding.
+
+
+### Run 84 — service-worker install integrity
+
+Preflight now requires the service worker, web manifest and app icon, and checks that every path declared in `sw.js` `CORE` exists in the release tree. A regression case verifies that a missing cache dependency blocks release. This catches install-time `cache.addAll()` failure before deployment. Browser install/activate/fetch lifecycle testing remains required after the full frontend is restored.
