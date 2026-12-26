@@ -72,3 +72,9 @@ Latest local validation against candidate v7:
 - ZIP integrity passed
 
 The release preflight intentionally exits non-zero because the real domain, Worker URL and configured `cloudflare/wrangler.toml` are absent and the recovered public URLs still use `example.com`. No live Cloudflare or browser validation was performed. Candidate v7 is a review artifact, not a production release.
+
+### Run 71 follow-up — CORS and offline regression coverage
+
+Added two Worker tests for exact-origin OPTIONS preflight and rejection of preflight without an Origin header. The checked-in Worker suite now has 12 cases. The service-worker suite now has six cases, including a cached-static-asset offline fallback regression. The current local candidate v8 passes 48/48 mocked/unit cases (20 calculator, 12 Worker, 6 service worker, 7 release preflight, 3 Python configuration) and the 99-page/76-tool static checker.
+
+Candidate v8 SHA-256: `f87e406ce94ecea720e5c61910d15cc2a80b22956b99efa20e34db5ab5f2ba78`. This package includes the latest 256 KiB Worker response cap and current configuration/preflight scripts. Production remains blocked and no live deployment test has been performed.
