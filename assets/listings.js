@@ -26,7 +26,10 @@ async function loadHealth(){
     let response;try{response=await fetch(url.href,{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timer)}
     if(!response.ok)throw new Error('Health check failed');
     const health=await response.json(),age=Number(health.age_seconds),partial=Array.isArray(health.stale_sources)&&health.stale_sources.length>0;
-    el.textContent=partial&&Number.isFinite(age)&&age<300?`Partially degraded · ${health.stale_sources.join(', ')} unavailable; last successful snapshot ${Math.max(0,Math.round(age))}s ago`:health.ok?`Live source healthy · last snapshot ${Math.max(0,Math.round(age))}s ago`:'Live source stale or unavailable · fallback active';
+    const updated=health.source_updated_at||{},intervals=health.source_refresh_interval_seconds||{'Hacker News':60,GitHub:300};
+    const detail=['Hacker News','GitHub'].map(source=>{const stamp=Date.parse(updated[source]||''),sourceAge=Number.isFinite(stamp)?Math.max(0,Math.round((Date.now()-stamp)/1000)):'unknown',cadence=Number(intervals[source])|| (source==='GitHub'?300:60);return `${source}: ${sourceAge}s old · refresh every ${cadence}s`}).join(' · ');
+    const summary=partial&&Number.isFinite(age)&&age<300?`Partially degraded · ${health.stale_sources.join(', ')} unavailable; last successful snapshot ${Math.max(0,Math.round(age))}s ago`:health.ok?`Live source healthy · last snapshot ${Math.max(0,Math.round(age))}s ago`:'Live source stale or unavailable · fallback active';
+    el.textContent=`${summary} · ${detail}`;
   }catch{el.textContent='Live source unreachable · fallback active';}
 }
 Promise.all([load('/data/deals.json',verifiedDeals),load('/data/opportunities.json',verifiedOpportunities)]).then(([deals,opps])=>{drawDeals(deals);drawOpportunities(opps)});
