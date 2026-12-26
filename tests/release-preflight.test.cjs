@@ -68,13 +68,13 @@ test('release preflight rejects required files replaced by symlinks', () => {
   }
 });
 
-test('release preflight blocks precache paths that escape the release root', () => {
+test('release preflight blocks traversal paths before they can escape the release root', () => {
   const root = fixture();
   try {
     fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/../../outside.txt'];\\n");
     const result = run(root);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /service-worker precache path escapes release root/);
+    assert.match(result.stderr, /service-worker precache path is not a canonical root URL/);
   } finally { clean(root); }
 });
 
