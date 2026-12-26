@@ -60,3 +60,7 @@ The checked-in Worker suite now includes exact-origin OPTIONS preflight success 
 ### Run 71 discovery and offline-integrity checks
 
 The static checker now also enforces one-to-one consistency between the 76-record tool index and 76 tool pages, exact set equality between 96 canonical URLs and 96 unique sitemap locations, and existence of all service-worker precache assets. All checks pass in candidate v9. This provides a static guard against broken tool discovery, sitemap drift and install-time cache failures.
+
+### Run 71 trend provenance tests
+
+Seven tests now exercise the exact frontend trend-visibility gate. The old seeded placeholder feed is confirmed invisible; only fresh records from the allowlisted Hacker News and GitHub sources can pass; stale sources, unknown source labels, non-HTTPS URLs, duplicate IDs, stale timestamps and implausibly future timestamps are rejected. This reduces the risk of presenting seeded or unverified content as live trends. The Worker and provider are still mocked in tests.
