@@ -40,6 +40,11 @@ class PageAudit(HTMLParser):
         if tag == "script" and a.get("src", "").startswith(("https://", "http://")):
             if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
                 self.issues.append("external script missing SRI or crossorigin=anonymous")
+            if "pdf-lib" in a.get("src", ""):
+                expected_url = "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+                expected_integrity = "sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8="
+                if a.get("src") != expected_url or a.get("integrity") != expected_integrity:
+                    self.issues.append("pdf-lib CDN URL/version/SRI does not match the audited asset")
         if tag == "a" and a.get("target") == "_blank":
             rel = set(a.get("rel", "").lower().split())
             if not {"noopener", "noreferrer"}.issubset(rel):
@@ -77,6 +82,11 @@ if (ROOT / "data/trends.json").exists():
         trends = json.loads((ROOT / "data/trends.json").read_text(encoding="utf-8"))
         if not isinstance(trends.get("items"), list): errors.append("trends.json items is not a list")
     except Exception as exc: errors.append(f"trends.json invalid: {exc}")
+
+if (ROOT / "_headers").exists():
+    headers = (ROOT / "_headers").read_text(encoding="utf-8")
+    if "script-src" not in headers or "https://cdnjs.cloudflare.com" not in headers:
+        errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
 
 tool_count = len(list((ROOT / "tools").glob("*.html"))) if (ROOT / "tools").exists() else 0
 if tool_count < 70: errors.append(f"expected at least 70 tools, found {tool_count}")
@@ -125,4 +135,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
