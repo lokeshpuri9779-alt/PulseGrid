@@ -1,0 +1,28 @@
+# Static security and accessibility audit
+
+## Scope
+
+Static review of the recovered 76-tool candidate ZIP. This is not a penetration test, browser test, or Cloudflare deployment test.
+
+## Checks completed
+
+- All 99 HTML files parsed by the static audit.
+- No missing `alt` attributes found on image elements.
+- No unlabelled form controls found in the scan.
+- No unnamed buttons found after checking rendered button text and accessible-name attributes.
+- No external links with `target="_blank"` missing both `noopener` and `noreferrer`.
+- No executable inline script blocks found; inline JSON-LD structured data was excluded from that count.
+- No occurrences of `eval()`, `new Function()`, or `document.write()` found in the scanned local JavaScript/MJS assets.
+- The global response headers include content-type sniffing protection, frame denial, a restrictive permissions policy, and a CSP with `object-src 'none'` and `base-uri 'self'`.
+- Admin page is marked noindex and receives no-store response policy.
+
+## Findings requiring release follow-up
+
+1. Six PDF tool pages load `pdf-lib@1.17.1` from jsDelivr without Subresource Integrity. The package version is pinned, and the pages disclose the third-party connection, but exact integrity metadata still needs to be generated from the exact UMD asset bytes or the library should be vendored and reviewed. Do not copy a hash for a different ESM build.
+2. The CSP currently permits inline styles via `style-src 'unsafe-inline'`. This appears to support the current static design; a nonce/hash migration can be considered after the full site is restored and browser-tested.
+3. Canonical, Open Graph, JSON-LD, and sitemap URLs still contain `example.com`. The safe robots policy currently blocks indexing. Keep both safeguards until the actual production domain is confirmed.
+4. Static review does not prove that all dynamic content remains safe at runtime. Re-run browser-based accessibility, CSP, DOM-XSS, and file-handling checks before release.
+
+## Release decision
+
+Not production-ready. Keep deployment blocked. No domain, Cloudflare account identifiers, DNS, or external service settings should be guessed.
