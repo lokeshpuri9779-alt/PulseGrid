@@ -28,6 +28,8 @@ This checklist is intentionally documentation-only. It does not deploy resources
 - Configure the one-minute Cron Trigger only after the Worker and D1 binding are ready.
 - Keep provider credentials in Worker secrets, never in source files or client-side JavaScript.
 - Verify free-tier usage limits and add bounded upstream response sizes, timeouts, and per-source backoff.
+- For the current D1 Free limits, design within 500 MB per database, 10 databases per account, and 1,000 queries per Worker invocation; batch writes where appropriate and monitor storage/usage before approaching caps.
+- Cloudflare Cron Triggers run on UTC. The every-minute expression is `* * * * *`; allow for trigger configuration propagation (documented as up to 15 minutes) before judging a missing first invocation.
 
 ### 3. Live-trend acceptance
 
