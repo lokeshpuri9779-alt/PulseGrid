@@ -56,3 +56,7 @@ The release preflight and its tests were synchronized to the current checked-in 
 ### Run 71 Worker and offline coverage extension
 
 The checked-in Worker suite now includes exact-origin OPTIONS preflight success and no-Origin OPTIONS rejection tests (12 total). The service-worker suite includes a cached static asset offline fallback case (6 total). These improve mocked regression coverage but do not constitute live CORS or real browser cache-lifecycle validation.
+
+### Run 71 discovery and offline-integrity checks
+
+The static checker now also enforces one-to-one consistency between the 76-record tool index and 76 tool pages, exact set equality between 96 canonical URLs and 96 unique sitemap locations, and existence of all service-worker precache assets. All checks pass in candidate v9. This provides a static guard against broken tool discovery, sitemap drift and install-time cache failures.
