@@ -14,7 +14,8 @@ TZ=America/New_York node --test \
   tests/pdf-tools.test.cjs \
   tests/trend-visibility.test.cjs \
   tests/service-worker.test.cjs \
-  tests/release-preflight.test.cjs
+  tests/release-preflight.test.cjs \
+  tests/admin-dashboard.test.cjs
 
 python -m unittest discover -s tests -p 'test_*.py'
 
