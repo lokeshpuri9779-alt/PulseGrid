@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently deployable.** The checked-in tree contains two calculator scripts and regression tests, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
-The checked-in test suites are local mocked regression tests only: 20 calculator cases, 10 Worker cases, 6 service-worker cases, and 3 Python site-configuration cases. They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
+The checked-in test suites are local mocked regression tests only: 20 calculator cases, 10 Worker cases, 6 service-worker cases, 6 release-preflight cases, and 3 Python site-configuration cases. They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
 
 ## Operating requirements
 
@@ -24,6 +24,7 @@ Run without CI or third-party dependencies:
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
 node --test tests/service-worker.test.cjs
+node --test tests/release-preflight.test.cjs
 python -m unittest discover -s tests -p 'test_*.py'
 node scripts/release-preflight.cjs
 ```
