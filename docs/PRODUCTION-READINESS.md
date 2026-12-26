@@ -106,3 +106,7 @@ The latest candidate is `PulseGrid-recovered-candidate-v4.zip` (219 files; SHA-2
 The checked-in service worker now catches background cache-refresh failures, tolerates cache-write failures, serves a valid stale cache when available, and returns a controlled 503 for cold offline asset requests. Six mocked service-worker regression tests were added, covering installation, activation cache cleanup boundaries, exclusions for API/admin/trend routes, cache refresh, offline fallback, and navigation fallback.
 
 A deterministic `scripts/release-preflight.cjs` and `docs/RELEASE-GATE.md` now make deployment blockers explicit. The preflight is expected to fail until the complete static source, Cloudflare config, real HTTPS origin/Worker URL, and production URL cleanup are present. It also guards the no-GitHub-Actions requirement. A local Chromium/Playwright attempt was blocked by the runtime with `ERR_BLOCKED_BY_ADMINISTRATOR`; no browser-level pass is claimed.
+
+## Run 71 superseding security update
+
+The Run 68 note about six PDF pages lacking SRI is historical and superseded by candidate v13. All six candidate pages now use the pinned cdnjs pdf-lib 1.17.1 UMD asset with SHA-256 SRI and anonymous CORS; CSP and the static checker enforce the external-script policy. Browser-level acceptance remains unverified.
