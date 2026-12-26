@@ -2,9 +2,11 @@
 
 PulseGrid is a zero-cost-first utility and discovery website with browser-side tools, SEO guides, local personalization, and a Cloudflare Worker/D1 one-minute trend architecture.
 
-## Repository status (2026-10-10)
+## Repository status (2026-12-27)
 
-**This repository is not currently deployable.** The complete v45 prelaunch source is maintained in the release archive outside this repository. Do not configure Cloudflare Pages to build from this repository until the complete source, including the static pages, `cloudflare/src/worker.js`, and deployment scripts, has been synchronized and validated.
+**This repository is not currently verified as deployable.** The complete v45 prelaunch source is documented as being maintained in a release archive outside this repository. Do not configure Cloudflare Pages to build from this repository until the complete source, including the static pages, `cloudflare/src/worker.js`, and deployment scripts, has been synchronized and validated.
+
+The production-readiness gates are documented in [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md). That checklist is a planning and verification aid; it is not evidence that deployment, tests, live refresh, traffic, or revenue have been achieved.
 
 ## Operating requirements
 
