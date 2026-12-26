@@ -24,7 +24,7 @@ def validate_origin(value: str) -> str:
         address = ipaddress.ip_address(host)
     except ValueError:
         address = None
-    if address is not None and not address.is_global:
+    if address is not None and (not address.is_global or address.is_multicast or address.is_reserved or address.is_unspecified):
         raise ValueError('Private, loopback, link-local and reserved IP addresses cannot be production origins.')
     if host in {'example.com', 'example.net', 'example.org'} or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')):
         raise ValueError('Reserved/example hostnames cannot be used as a production origin.')
