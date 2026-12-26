@@ -24,7 +24,7 @@ Run the regression suites without CI or third-party dependencies:
 sh scripts/test-all.sh
 ```
 
-The runner executes the nine Node.js suites and the Python site-configuration suite. Run the release gate separately when checking a candidate; it is expected to fail on the current incomplete repository:
+The runner executes the ten Node.js suites and the Python site-configuration suite. Run the release gate separately when checking a candidate; it is expected to fail on the current incomplete repository:
 
 ```sh
 node scripts/release-preflight.cjs
