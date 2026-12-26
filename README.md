@@ -38,3 +38,7 @@ The latest local candidate v7 includes the current Worker CPU guard, site config
 ### Current regression count
 
 The checked-in regression suites now contain 20 calculator, 12 Worker, 6 service-worker, 7 release-preflight and 3 Python configuration cases. The candidate v8 archive passed all 48 cases locally. The Worker tests specifically include exact-origin CORS OPTIONS behavior; the service-worker tests include offline use of cached static assets.
+
+### Candidate v9
+
+Candidate v9 supersedes v7/v8. It passes all 48 local mocked/unit cases and the expanded static checker, which also validates all 76 tool-index records against real pages, exact equality of 96 canonical URLs and 96 sitemap locations, and every service-worker precache dependency. SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c349ec`. The complete frontend remains a local handoff package, not synchronized into `main`.
