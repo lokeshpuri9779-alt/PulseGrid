@@ -225,7 +225,8 @@ async function refreshAndStore(env) {
 
   const staleSources = SOURCES.filter(source => {
     const timestamp = Date.parse(updatedAt[source] || '');
-    return health[source]?.failures > 0 || !Number.isFinite(timestamp) || now - timestamp > SOURCE_MAX_AGE_MS;
+    return health[source]?.failures > 0 || !Number.isFinite(timestamp) ||
+      timestamp > now + 60_000 || now - timestamp > SOURCE_MAX_AGE_MS;
   });
 
   const payload = {
@@ -253,8 +254,12 @@ async function refreshAndStore(env) {
 
 function healthPayload(snapshot, now = Date.now()) {
   const generated = Date.parse(snapshot?.generated_at || '');
-  const age = Number.isFinite(generated) ? Math.max(0, Math.floor((now - generated) / 1000)) : null;
-  const staleSources = Array.isArray(snapshot?.stale_sources) ? snapshot.stale_sources : SOURCES;
+  const timestampInvalid = !Number.isFinite(generated) || generated > now + 60_000;
+  const age = timestampInvalid ? null : Math.max(0, Math.floor((now - generated) / 1000));
+  const staleSources = Array.isArray(snapshot?.stale_sources) ? [...snapshot.stale_sources] : [...SOURCES];
+  if (timestampInvalid) {
+    for (const source of SOURCES) if (!staleSources.includes(source)) staleSources.push(source);
+  }
   return {
     ok: Boolean(snapshot && age !== null && age <= SNAPSHOT_MAX_AGE_MS / 1000 && staleSources.length === 0),
     generated_at: snapshot?.generated_at || null,
