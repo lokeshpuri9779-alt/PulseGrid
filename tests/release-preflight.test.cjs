@@ -80,7 +80,7 @@ test('release preflight blocks zero or malformed D1 database IDs', () => {
   }
 });
 
-test('release preflight blocks multiple or non-minute Cron schedules', () => {
+test('release preflight blocks non-minute Cron schedules', () => {
   const root = fixture({ cron: '*/5 * * * *' });
   try {
     const result = run(root);
