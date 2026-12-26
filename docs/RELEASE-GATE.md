@@ -85,3 +85,8 @@ A single shell entrypoint now runs the checked-in Node and Python regression sui
 ### Run 80 — dashboard test coverage
 
 The privacy dashboard now has seven mocked DOM regression cases, including a markup-injection regression check for user-entered search text. `scripts/test-all.sh` includes the new suite. Run the complete suite from a local checkout before relying on these tests; repository API inspection is not test execution. The dashboard remains a local-device control, not an authenticated admin panel.
+
+
+### Run 81 — checker and test-source consistency
+
+The static checker now imports the `gzip` module it uses for the aggregate compressed-size budget. Test counts were recomputed from the checked-in sources: 100 Node.js test declarations and 3 Python unittest methods. The dashboard export test now asserts the generated download link's filename and blob URL. These fixes have not been executed in a local checkout; verify the entire runner and checker before relying on them.
