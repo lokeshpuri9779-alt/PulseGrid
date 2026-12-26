@@ -49,3 +49,9 @@ Candidate v9 supersedes v7/v8. It passes all 48 local mocked/unit cases and the 
 Added seven tests for the frontend trend-visibility gate: stale seed data, trusted-source allowlisting, source freshness, stale-source suppression, HTTPS-only URLs, duplicate IDs and future timestamps. This protects users from seeing placeholder or unverified trends as live content.
 
 The current trend feed is guarded by a trusted-source/freshness gate. The bundled October seed placeholder is intentionally hidden; only recent, HTTPS-linked records with source timestamps from the allowlisted providers can render.
+
+### Candidate v10 — trend provenance
+
+Candidate v10 supersedes v9 and passes 55/55 local cases: 20 calculator, 12 Worker, 7 trend-visibility, 6 service-worker, 7 release-preflight and 3 Python configuration tests. The static checker passes all 99 pages and 76 tools, including tool-index/page mapping, canonical/sitemap equality and service-worker precache dependencies.
+
+SHA-256: `e3c775f94fbb12bf05043dab577a76ad6851722fde7b6f4e5ba39bc3480652e8`. The old seed trend record is confirmed hidden by the frontend gate.
