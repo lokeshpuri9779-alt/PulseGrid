@@ -110,14 +110,18 @@ test('release preflight blocks GitHub Actions workflow files', () => {
   } finally { clean(root); }
 });
 
-test('release preflight blocks private-network site and Worker IP addresses', () => {
+test('release preflight blocks private and reserved IPv4 site and Worker endpoints', () => {
   const root = fixture();
+  const blocked = ['0.0.0.0', '10.0.0.8', '100.64.0.1', '127.0.0.1', '169.254.1.1',
+    '172.16.1.1', '192.0.2.1', '192.168.1.20', '198.18.0.1', '203.0.113.1', '224.0.0.1'];
   try {
-    const site = run(root, { PULSEGRID_SITE_ORIGIN: 'https://192.168.1.20' });
-    assert.equal(site.status, 1);
-    assert.match(site.stderr, /PULSEGRID_SITE_ORIGIN/);
-    const worker = run(root, { PULSEGRID_WORKER_URL: 'https://10.0.0.8/api/trends' });
-    assert.equal(worker.status, 1);
-    assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
+    for (const ip of blocked) {
+      const site = run(root, { PULSEGRID_SITE_ORIGIN: `https://${ip}` });
+      assert.equal(site.status, 1, ip);
+      assert.match(site.stderr, /PULSEGRID_SITE_ORIGIN/);
+      const worker = run(root, { PULSEGRID_WORKER_URL: `https://${ip}/api/trends` });
+      assert.equal(worker.status, 1, ip);
+      assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
+    }
   } finally { clean(root); }
 });
