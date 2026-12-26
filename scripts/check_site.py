@@ -37,6 +37,9 @@ class PageAudit(HTMLParser):
             self.controls.append((a, self.label_depth > 0))
         if tag == "button": self.button_stack.append([a, ""])
         if tag == "img" and "alt" not in a: self.issues.append("img missing alt attribute")
+        if tag == "script" and a.get("src", "").startswith(("https://", "http://")):
+            if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
+                self.issues.append("external script missing SRI or crossorigin=anonymous")
         if tag == "a" and a.get("target") == "_blank":
             rel = set(a.get("rel", "").lower().split())
             if not {"noopener", "noreferrer"}.issubset(rel):
@@ -122,4 +125,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
