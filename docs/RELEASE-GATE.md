@@ -51,3 +51,7 @@ The preflight rejects private/loopback/link-local IP literals for both the site 
 ## Run 72 privacy and third-party dependency gate
 
 The local candidate now discloses that QR text/URLs are transmitted to api.qrserver.com. Users are warned not to submit passwords, tokens or confidential information. The PDF tools load a pinned pdf-lib UMD library from cdnjs with SRI and anonymous CORS; selected documents are processed locally. Static checks enforce the exact PDF URL/version/hash and matching CSP host, and require both provider disclosures in the candidate privacy policy. Live browser validation remains required.
+
+## Run 73 feed validation gate
+
+The local candidate now validates deals and opportunities at the client boundary: HTTPS-only public hostname links, no embedded credentials or IP literals, bounded record counts, unique IDs, fresh verification timestamps, valid expiry windows, supported currencies and constrained compensation fields. The ten regression tests pass. Both bundled listing feeds remain empty until genuinely verified records are available.
