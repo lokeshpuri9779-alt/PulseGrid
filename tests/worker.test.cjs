@@ -210,6 +210,19 @@ test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', asy
   } finally { global.fetch = original; }
 });
 
+test('GitHub records with malformed repository identities are discarded', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'safe', title: 'Safe HN story', points: 1, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'https://news.ycombinator.com/item?id=safe' }] })
+    : Response.json({ items: [{ id: 404, full_name: 'owner/../attacker', description: 'Malformed identity', stargazers_count: 999, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/../attacker' }] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('GitHub'));
+    assert.ok(payload.items.every(item => !item.title.includes('attacker')));
+  } finally { global.fetch = original; }
+});
+
 test('empty upstream result sets are treated as failed refreshes', async () => {
   const w = await worker(), original = global.fetch, DB = makeDb();
   global.fetch = async url => String(url).includes('hn.algolia.com')
