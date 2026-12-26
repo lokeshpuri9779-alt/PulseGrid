@@ -16,3 +16,9 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 ## Release gate
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
+
+## Run 68 validation update
+
+The recovered frontend candidate now has a second ZIP revision with current checked-in age/BMI scripts and local test harnesses. The static checker reports 99 HTML pages and 76 tools with valid local links; JavaScript/MJS and Worker syntax checks pass; manifest JSON and ZIP CRC checks pass. The 20-case calculator suite passed 20/20 under the New York timezone. An additional eight-case mocked Worker check passed 8/8, and the Worker payload passed the frontend's trend-visibility gate for both trusted sources.
+
+This is validation of a local recovery candidate only. The complete frontend is not yet synchronized into `main`, and no production deployment has been performed.
