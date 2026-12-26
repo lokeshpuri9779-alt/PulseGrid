@@ -140,3 +140,8 @@ The release preflight now restricts service-worker CORE entries to canonical roo
 ### Run 91 — provider URL userinfo rejection
 
 `safeHttpsUrl` now requires HTTPS, a hostname, and empty username/password fields. The existing provider URL test now uses a credential-bearing GitHub URL to verify it falls back to the canonical trusted GitHub URL. This prevents userinfo-based host deception in links surfaced from upstream trend data. The regression was added but not executed here.
+
+
+### Run 92 — release-tree symlink containment
+
+Required release files must now be regular files with realpaths contained by the release root. The release-tree scanner rejects symbolic links instead of following them. Added a regression for a required `index.html` symlink pointing outside the fixture. Inventory is now 109 Node plus 3 Python cases (112 total); no execution claim is made for this revision.
