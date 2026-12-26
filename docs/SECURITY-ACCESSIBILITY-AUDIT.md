@@ -68,3 +68,7 @@ Seven tests now exercise the exact frontend trend-visibility gate. The old seede
 ### Run 71 trend provenance verification
 
 The frontend trust gate is now covered by seven tests. The bundled stale seed record is confirmed invisible; only recent HTTPS-linked Hacker News/GitHub records pass. This reduces the risk of publishing placeholder data as live trends. The 55 local tests are mocked/unit tests and do not establish provider uptime or deployed Worker correctness.
+
+### Run 71 social metadata and browser attempt
+
+The configuration helper now completes Open Graph and Twitter card metadata for public pages and leaves noindex pages unchanged. A whole-site temporary-origin dry run covered all 96 canonical public pages and preserved the robots lock. A headless Chromium smoke attempt timed out in the execution environment due to single-process proxy resolver and missing DBus errors; this is an environment limitation, not a successful browser test. Browser-level verification remains outstanding.
