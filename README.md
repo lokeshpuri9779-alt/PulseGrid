@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently deployable.** The checked-in tree contains two calculator scripts, the trend-visibility gate and hidden seed feed, the on-demand PDF engine loader and its regression tests, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
-The checked-in test suites are local mocked regression tests only: 20 calculator cases, 12 Worker cases, 5 PDF loader cases, 7 trend-visibility cases, 6 service-worker cases, 8 release-preflight cases, and 3 Python site-configuration cases. They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
+The checked-in test suites are local mocked/unit regression tests only: 20 calculator, 15 Worker, 5 PDF loader, 7 trend-visibility, 6 service-worker, 8 release-preflight, 10 listings-validation, 11 telemetry/privacy, and 9 discovery cases, plus 3 Python site-configuration cases (94 total). They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
 
 ## Operating requirements
 
@@ -27,6 +27,9 @@ node --test tests/pdf-tools.test.cjs
 node --test tests/trend-visibility.test.cjs
 node --test tests/service-worker.test.cjs
 node --test tests/release-preflight.test.cjs
+node --test tests/listings-core.test.cjs
+node --test tests/telemetry.test.cjs
+node --test tests/discovery-core.test.cjs
 python -m unittest discover -s tests -p 'test_*.py'
 node scripts/release-preflight.cjs
 ```
@@ -39,11 +42,11 @@ The latest local candidate v7 includes the current Worker CPU guard, site config
 
 ### Current regression count
 
-The checked-in regression suites now contain 20 calculator, 12 Worker, 6 service-worker, 7 release-preflight and 3 Python configuration cases. The candidate v8 archive passed all 48 cases locally. The Worker tests specifically include exact-origin CORS OPTIONS behavior; the service-worker tests include offline use of cached static assets.
+The checked-in regression suites now cover calculators, Worker routes and CORS, PDF loading, trend visibility, service-worker caching, release preflight, feed validation, local telemetry privacy, discovery ranking, and Python site configuration. Historical candidate v8 results below refer to that earlier test set and are not a validation claim for the current repository head.
 
-### Candidate v9
+### Historical recovery candidates
 
-Candidate v9 supersedes v7/v8. It passes all 48 local mocked/unit cases and the expanded static checker, which also validates all 76 tool-index records against real pages, exact equality of 96 canonical URLs and 96 sitemap locations, and every service-worker precache dependency. SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c349ec`. The complete frontend remains a local handoff package, not synchronized into `main`.
+Candidate v9 and later ZIP validation results describe local handoff artifacts at the time they were built. They are not test results for the current `main` revision, and the complete frontend remains a local handoff package rather than a synchronized production source tree.
 
 ### Trend trust gate
 
