@@ -180,3 +180,46 @@ test('OPTIONS preflight without an Origin header is rejected', async () => {
   const response = await w.fetch(new Request('https://worker.example/api/trends', { method: 'OPTIONS' }), envFor(makeDb()));
   assert.equal(response.status, 403);
 });
+
+
+test('upstream redirects are rejected and do not mark a source fresh', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? new Response(null, { status: 302, headers: { location: 'https://attacker.example/collect' } })
+    : Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'Project', stargazers_count: 1, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('Hacker News'));
+    assert.equal(payload.source_updated_at['Hacker News'], undefined);
+    assert.match(payload.source_errors.join(' '), /HTTP 302/);
+  } finally { global.fetch = original; }
+});
+
+test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'unsafe', title: 'HN story', points: 1, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'javascript:alert(1)' }] })
+    : Response.json({ items: [{ id: 303, full_name: 'owner/safe-project', description: 'Project', stargazers_count: 2, created_at: new Date().toISOString(), html_url: 'http://unsafe.example/project' }] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.items.every(item => item.url.startsWith('https://')));
+    assert.ok(payload.items.some(item => item.url === 'https://news.ycombinator.com/item?id=unsafe'));
+    assert.ok(payload.items.some(item => item.url === 'https://github.com/owner/safe-project'));
+  } finally { global.fetch = original; }
+});
+
+test('empty upstream result sets are treated as failed refreshes', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [] }) : Response.json({ items: [] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.deepEqual(payload.stale_sources, ['Hacker News', 'GitHub']);
+    assert.equal(payload.items.length, 0);
+    assert.equal(payload.source_updated_at['Hacker News'], undefined);
+    assert.equal(payload.source_updated_at.GitHub, undefined);
+  } finally { global.fetch = original; }
+});
