@@ -180,3 +180,8 @@ The health endpoint now treats non-integer or negative provider failure counters
 ### Run 99 — upstream record validation
 
 Trend ingestion now fails closed on invalid provider metrics and implausible timestamps. Hacker News records require finite, bounded non-negative points/comments and a positive timestamp no more than one minute in the future. GitHub records require finite bounded stars and a valid creation timestamp no more than one minute ahead. GitHub links are checked against the exact validated repository path, with canonical fallback for mismatches. Two provider regression cases were added. Inventory is 116 Node plus 3 Python cases (119 total); latest execution is outstanding.
+
+
+### Run 100 — source syntax parse
+
+The latest committed `cloudflare/src/worker.js`, `tests/worker.test.cjs`, `scripts/release-preflight.cjs`, `tests/release-preflight.test.cjs`, and `assets/trend-visibility.mjs` were syntax-parsed in the available V8 runtime; all five parsed. This is not execution of the Node test suites or a Cloudflare runtime test. Current checked-in inventory is 116 Node plus 3 Python declarations (119 total).
