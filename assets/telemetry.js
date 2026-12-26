@@ -55,6 +55,6 @@
     return {format:'pulsegrid-local-summary-v1',created_at:new Date().toISOString(),retention_days:30,consent:enabled(),event_counts:counts,tool_usage:usage,notes:'Local browser-only summary. Raw searches, profile names and event history excluded.'};
   }
   window.pgTelemetry={enabled,setEnabled,clear,record,prune,snapshot,exportSummary};
-  try{if(localStorage.getItem('pg_analytics_consent')===null){clear();localStorage.setItem('pg_analytics_consent','no')}}catch{}
+  try{if(localStorage.getItem('pg_analytics_consent')===null)localStorage.setItem('pg_analytics_consent','no');if(!enabled())clear()}catch{}
   if(enabled())prune();
 })();
