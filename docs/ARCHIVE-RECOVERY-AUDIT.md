@@ -127,3 +127,8 @@ Candidate v13 passes 53 Node tests and 3 Python tests, plus the 99-page/76-tool 
 ## Run 86 — current frontend handoff package
 
 The two source archives were rematerialized and their original ZIP SHA-256 hashes and CRC integrity were rechecked. A local frontend handoff package was created from the 76-tool static archive plus the current `main` versions of `admin.html` and `sw.js`. It contains 99 HTML pages and 76 tools. All local HTML references, CSS `url()` references, JavaScript/MJS syntax, JSON/web-manifest files and 15 service-worker CORE paths passed checks. ZIP CRC passed. SHA-256: `44f5acbb885aaf9b3edfb076cf1a27b517f7c468ba9a87299affa87313a5c245`. It still contains 231 `example.com` occurrences across HTML. Backend source is intentionally excluded: the older v10 Worker is incompatible with the current frontend contract, and the contract-aligned Worker remains separately maintained in `main`. The handoff is not yet committed as 200+ separate source files and is not deployed.
+
+
+## Run 87 — metadata/accessibility static pass
+
+The frontend handoff's 404 and offline pages now include meta descriptions while retaining `noindex`. A static HTML audit across 99 pages found exactly one H1 per page, no duplicate IDs, no unlabeled form controls, no missing image alt/dimensions, no unnamed links/buttons, and no executable inline scripts. These checks are static, not browser or assistive-technology acceptance. Latest package SHA-256: `f6de918d23fc547f0c3247022cc8876c0e61863be6ece6a08fa87a7e6ebbb958`.
