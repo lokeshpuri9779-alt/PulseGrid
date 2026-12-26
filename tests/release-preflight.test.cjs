@@ -52,6 +52,22 @@ test('release preflight passes only with complete matching production configurat
   } finally { clean(root); }
 });
 
+test('release preflight rejects required files replaced by symlinks', () => {
+  const root = fixture();
+  const outside = path.join(path.dirname(root), 'pulsegrid-outside-index.html');
+  try {
+    fs.writeFileSync(outside, '<!doctype html>');
+    fs.unlinkSync(path.join(root, 'index.html'));
+    fs.symlinkSync(outside, path.join(root, 'index.html'));
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /required release path must be a regular in-root file: index.html/);
+  } finally {
+    clean(root);
+    fs.rmSync(outside, { force: true });
+  }
+});
+
 test('release preflight blocks precache paths that escape the release root', () => {
   const root = fixture();
   try {
