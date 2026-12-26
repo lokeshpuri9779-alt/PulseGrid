@@ -23,6 +23,7 @@ Run without CI or third-party dependencies:
 ```sh
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
+node --test tests/trend-visibility.test.cjs
 node --test tests/service-worker.test.cjs
 node --test tests/release-preflight.test.cjs
 python -m unittest discover -s tests -p 'test_*.py'
@@ -42,3 +43,7 @@ The checked-in regression suites now contain 20 calculator, 12 Worker, 6 service
 ### Candidate v9
 
 Candidate v9 supersedes v7/v8. It passes all 48 local mocked/unit cases and the expanded static checker, which also validates all 76 tool-index records against real pages, exact equality of 96 canonical URLs and 96 sitemap locations, and every service-worker precache dependency. SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c349ec`. The complete frontend remains a local handoff package, not synchronized into `main`.
+
+### Trend trust gate
+
+Added seven tests for the frontend trend-visibility gate: stale seed data, trusted-source allowlisting, source freshness, stale-source suppression, HTTPS-only URLs, duplicate IDs and future timestamps. This protects users from seeing placeholder or unverified trends as live content.
