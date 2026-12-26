@@ -167,3 +167,8 @@ Added validation that the service-worker `CORE` manifest consists only of litera
 ## Run 94 — GitHub URL host validation
 
 The Worker now validates GitHub trend links against the exact `github.com` hostname rather than accepting any HTTPS host returned by the provider. The regression fixture covers lookalike-host fallback and credential-bearing Hacker News links. This is source-level hardening; no live provider or deployed Worker test was run.
+
+
+## Run 95 — GitHub identity validation
+
+Added strict validation of upstream GitHub owner/repository names and bound accepted URLs to the exact canonical GitHub host and repository path. Malformed identities are discarded, and invalid links fall back to the validated canonical path. Added regression coverage. Checked-in test inventory: 111 Node and 3 Python cases (114 total). This is a declaration count, not a passing test result.
