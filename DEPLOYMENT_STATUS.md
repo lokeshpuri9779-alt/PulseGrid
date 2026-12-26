@@ -323,3 +323,8 @@ Extended release preflight beyond the service-worker manifest: every required re
 ## Run 93 — static service-worker precache manifest
 
 Release preflight now rejects dynamic expressions inside the service-worker `CORE` array; only literal quoted paths are accepted and checked for canonical form, existence and realpath containment. Added a regression for a dynamic function call in the cache list. Recounted coverage: 110 Node cases across ten suites plus 3 Python cases (113 total); release-preflight now has 15 cases. Source review only; no tests executed on this repository revision.
+
+
+## Run 94 — GitHub trend link host allowlist
+
+Added a provider-specific URL guard for GitHub trend records: only the exact `github.com` hostname is accepted. Lookalike hosts such as `github.com.attacker.example` now fall back to the canonical URL derived from the repository's validated full name. The existing URL regression fixture now covers both userinfo deception on Hacker News and a GitHub lookalike hostname. Test inventory remains 110 Node plus 3 Python cases (113 total). Source review only; no tests executed on this revision.
