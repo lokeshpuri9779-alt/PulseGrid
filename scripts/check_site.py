@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from collections import Counter
-import json, re, sys
+import gzip, json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
