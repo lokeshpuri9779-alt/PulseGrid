@@ -52,7 +52,7 @@ Candidate v4 contains 219 files and all three regression suites. Latest local va
 
 The service worker was hardened for offline failures and now has six mocked regression cases. A local release preflight script and release-gate document were added. Checked-in test coverage is 20 calculator + 10 Worker + 6 service-worker cases; the separate recovery ZIP uses an 10-case Worker harness.
 
-The latest local recovery candidate is v3 (222 files, 99 HTML pages, 76 tools; SHA-256 `c545cc000be4212aa4d26fcfda64195ac882c4146e7a9ba526a40cadb85936b7`). It passed static link, syntax, JSON, ZIP, and local mocked test checks. Browser-level smoke testing was attempted but blocked by this runtime. Production remains blocked by missing synchronized source, unset domain/Worker configuration, and `example.com` placeholders.
+The latest local recovery candidate is v3 (222 files, 99 HTML pages, 76 tools; SHA-256 `edae6baa095665d9f84bc480f5de7f6859f39dce8206ec6853034305921d9deb`). It passed static link, syntax, JSON, ZIP, and local mocked test checks. Browser-level smoke testing was attempted but blocked by this runtime. Production remains blocked by missing synchronized source, unset domain/Worker configuration, and `example.com` placeholders.
 
 
 Run 70 CPU-risk reduction: the candidate Worker now rejects upstream JSON bodies above 256 KiB before parsing. This bounds worst-case input but does not prove the Workers Free 10 ms CPU budget; measure actual scheduled CPU after a real Cloudflare deployment.
