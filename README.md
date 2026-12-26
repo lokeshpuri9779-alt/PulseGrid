@@ -157,3 +157,9 @@ python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 The recovered v20 archive has an additional seven Python performance/privacy checks against its complete static frontend; those are not run from `main` while the HTML source is still absent.
+
+### Candidate v22 — discovery suite and lazy PDF load
+
+Candidate v22 supersedes v20. It passes 92/92 Node regression tests and 10/10 Python checks. The package includes 99 HTML pages, 76 tools, validated listing feeds, consent-gated local telemetry, discovery ranking tests, the versioned service-worker cache and an on-demand PDF loader with SRI. The PDF library is fetched only when the user starts a PDF operation.
+
+SHA-256: `96833867dcdbd8436916c8fe2bacdd72f98f66ad13cbd45129e3235b0f6b4328`.
