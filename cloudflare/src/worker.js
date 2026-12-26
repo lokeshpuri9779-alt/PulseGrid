@@ -1,0 +1,296 @@
+const SOURCES = ['Hacker News', 'GitHub'];
+const MAX_RESPONSE_BYTES = 1_000_000;
+const FETCH_TIMEOUT_MS = 8_000;
+const SOURCE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
+const SNAPSHOT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
+const MAX_BACKOFF_MS = 60 * 60 * 1000;
+
+function nowIso(now = Date.now()) {
+  return new Date(now).toISOString();
+}
+
+function jsonResponse(data, status = 200, cors = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
+      vary: 'Origin',
+      ...cors,
+    },
+  });
+}
+
+function corsFor(request, env) {
+  const origin = request.headers.get('Origin');
+  if (!origin) return {};
+  let allowed;
+  let supplied;
+  try {
+    allowed = new URL(env.ALLOWED_ORIGIN || '').origin;
+    supplied = new URL(origin).origin;
+  } catch {
+    return null;
+  }
+  if (!allowed || supplied !== allowed) return null;
+  return {
+    'access-control-allow-origin': allowed,
+    'access-control-allow-methods': 'GET, OPTIONS',
+    'access-control-allow-headers': 'Content-Type',
+    'access-control-max-age': '600',
+  };
+}
+
+async function readBoundedText(response, limit = MAX_RESPONSE_BYTES) {
+  const declared = Number(response.headers.get('content-length'));
+  if (Number.isFinite(declared) && declared > limit) throw new Error('Upstream response exceeded size limit');
+  if (!response.body) {
+    const text = await response.text();
+    if (new TextEncoder().encode(text).byteLength > limit) throw new Error('Upstream response exceeded size limit');
+    return text;
+  }
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > limit) {
+        await reader.cancel();
+        throw new Error('Upstream response exceeded size limit');
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
+}
+
+async function fetchJson(url, headers = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort('Upstream timeout'), FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      redirect: 'error',
+      signal: controller.signal,
+      headers: {
+        accept: 'application/json',
+        'user-agent': 'PulseGrid-Trends/2.0',
+        ...headers,
+      },
+    });
+    if (!response.ok) throw new Error(`Upstream HTTP ${response.status}`);
+    const text = await readBoundedText(response);
+    try {
+      return JSON.parse(text);
+    } catch {
+      throw new Error('Upstream returned invalid JSON');
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function safeHttpsUrl(value, fallback) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+async function fetchHackerNews() {
+  const data = await fetchJson('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=10');
+  const items = (Array.isArray(data.hits) ? data.hits : []).slice(0, 10).map(hit => {
+    const id = String(hit.objectID || '').slice(0, 100);
+    const points = Number(hit.points || 0);
+    const comments = Number(hit.num_comments || 0);
+    const created = Number(hit.created_at_i || 0);
+    const freshness = created > 0 ? Math.max(0, 72 - (Date.now() / 1000 - created) / 3600) : 0;
+    if (!id || !String(hit.title || '').trim()) return null;
+    return {
+      type: 'trend',
+      id: `hn-${id}`,
+      title: String(hit.title).slice(0, 180),
+      desc: 'Trending discussion from Hacker News.',
+      velocity: `▲ ${points} pts · ${comments} comments`,
+      trend_score: Math.round((points + comments * 1.5 + freshness * 2) * 100) / 100,
+      url: safeHttpsUrl(hit.url, `https://news.ycombinator.com/item?id=${encodeURIComponent(id)}`),
+      source: 'Hacker News',
+    };
+  }).filter(Boolean);
+  if (!items.length) throw new Error('Hacker News returned no usable items');
+  return items;
+}
+
+async function fetchGitHub(env) {
+  const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
+  const query = encodeURIComponent(`created:>=${since}`);
+  const headers = {
+    accept: 'application/vnd.github+json',
+    'x-github-api-version': '2022-11-28',
+  };
+  if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  const data = await fetchJson(`https://api.github.com/search/repositories?q=${query}&sort=stars&order=desc&per_page=8`, headers);
+  const items = (Array.isArray(data.items) ? data.items : []).slice(0, 8).map(repo => {
+    const id = String(repo.id || '').slice(0, 100);
+    const stars = Number(repo.stargazers_count || 0);
+    const created = Date.parse(repo.created_at || '') || Date.now();
+    const hours = Math.max(1, (Date.now() - created) / 3600000);
+    const fullName = String(repo.full_name || '').slice(0, 180);
+    if (!id || !fullName) return null;
+    return {
+      type: 'trend',
+      id: `gh-${id}`,
+      title: fullName,
+      desc: String(repo.description || 'Recently created open-source repository.').slice(0, 240),
+      velocity: `★ ${stars} stars`,
+      trend_score: Math.round((stars / (hours ** 0.55)) * 100) / 100,
+      url: safeHttpsUrl(repo.html_url, `https://github.com/${fullName.split('/').map(encodeURIComponent).join('/')}`),
+      source: 'GitHub',
+    };
+  }).filter(Boolean);
+  if (!items.length) throw new Error('GitHub returned no usable repositories');
+  return items;
+}
+
+async function readSnapshot(env) {
+  const row = await env.DB.prepare('SELECT payload FROM trend_snapshot WHERE id = 1').first();
+  if (!row?.payload) return null;
+  try {
+    const value = JSON.parse(row.payload);
+    return value && typeof value === 'object' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function sourceState(previous, source) {
+  const old = previous?.source_health?.[source] || {};
+  return {
+    failures: Number.isInteger(old.failures) && old.failures > 0 ? Math.min(old.failures, 16) : 0,
+    next_attempt_at: typeof old.next_attempt_at === 'string' ? old.next_attempt_at : null,
+    last_success_at: typeof previous?.source_updated_at?.[source] === 'string'
+      ? previous.source_updated_at[source] : null,
+  };
+}
+
+async function refreshAndStore(env) {
+  const previous = await readSnapshot(env);
+  const now = Date.now();
+  const updatedAt = { ...(previous?.source_updated_at || {}) };
+  const health = {};
+  const errors = [];
+  let items = Array.isArray(previous?.items) ? [...previous.items] : [];
+
+  for (const source of SOURCES) {
+    const state = sourceState(previous, source);
+    const retryAt = Date.parse(state.next_attempt_at || '');
+    if (Number.isFinite(retryAt) && retryAt > now) {
+      health[source] = state;
+      continue;
+    }
+
+    try {
+      const fresh = source === 'Hacker News' ? await fetchHackerNews() : await fetchGitHub(env);
+      items = items.filter(item => item?.source !== source).concat(fresh);
+      updatedAt[source] = nowIso(now);
+      health[source] = { failures: 0, next_attempt_at: null, last_success_at: updatedAt[source] };
+    } catch (error) {
+      const failures = Math.min(state.failures + 1, 16);
+      const delay = Math.min(60_000 * (2 ** (failures - 1)), MAX_BACKOFF_MS);
+      const nextAttempt = nowIso(now + delay);
+      health[source] = { failures, next_attempt_at: nextAttempt, last_success_at: state.last_success_at };
+      errors.push(`${source}: ${String(error?.message || error).slice(0, 180)}`);
+    }
+  }
+
+  const seen = new Set();
+  items = items.filter(item => item?.id && item?.title && !seen.has(item.id) && seen.add(item.id))
+    .sort((a, b) => Number(b.trend_score || 0) - Number(a.trend_score || 0))
+    .slice(0, 18);
+
+  const staleSources = SOURCES.filter(source => {
+    const timestamp = Date.parse(updatedAt[source] || '');
+    return health[source]?.failures > 0 || !Number.isFinite(timestamp) || now - timestamp > SOURCE_MAX_AGE_MS;
+  });
+
+  const payload = {
+    generated_at: nowIso(now),
+    cadence_seconds: 60,
+    items,
+    source_updated_at: updatedAt,
+    source_health: health,
+    stale_sources: staleSources,
+    stale: staleSources.length > 0,
+    source_errors: errors,
+  };
+
+  await env.DB.prepare(`
+    INSERT INTO trend_snapshot (id, payload, generated_at, source_errors)
+    VALUES (1, ?1, ?2, ?3)
+    ON CONFLICT(id) DO UPDATE SET
+      payload = excluded.payload,
+      generated_at = excluded.generated_at,
+      source_errors = excluded.source_errors
+  `).bind(JSON.stringify(payload), payload.generated_at, JSON.stringify(errors)).run();
+
+  return payload;
+}
+
+function healthPayload(snapshot, now = Date.now()) {
+  const generated = Date.parse(snapshot?.generated_at || '');
+  const age = Number.isFinite(generated) ? Math.max(0, Math.floor((now - generated) / 1000)) : null;
+  const staleSources = Array.isArray(snapshot?.stale_sources) ? snapshot.stale_sources : SOURCES;
+  return {
+    ok: Boolean(snapshot && age !== null && age <= SNAPSHOT_MAX_AGE_MS / 1000 && staleSources.length === 0),
+    generated_at: snapshot?.generated_at || null,
+    age_seconds: age === null ? 'unavailable' : age,
+    stale_sources: staleSources,
+    source_updated_at: snapshot?.source_updated_at || {},
+    source_health: snapshot?.source_health || {},
+  };
+}
+
+export default {
+  async scheduled(_controller, env, ctx) {
+    ctx.waitUntil(refreshAndStore(env));
+  },
+
+  async fetch(request, env) {
+    const cors = corsFor(request, env);
+    if (cors === null) return jsonResponse({ error: 'Origin not allowed' }, 403);
+    if (request.method === 'OPTIONS') {
+      if (!request.headers.get('Origin')) return jsonResponse({ error: 'Origin required' }, 403);
+      return new Response(null, { status: 204, headers: { ...cors, vary: 'Origin' } });
+    }
+    if (request.method !== 'GET') return jsonResponse({ error: 'Method not allowed' }, 405, cors);
+    if (!env.DB) return jsonResponse({ error: 'Trend storage unavailable' }, 503, cors);
+
+    const url = new URL(request.url);
+    if (url.pathname !== '/api/trends' && url.pathname !== '/api/health' && url.pathname !== '/trends.json' && url.pathname !== '/') {
+      return jsonResponse({ error: 'Not found' }, 404, cors);
+    }
+
+    try {
+      const snapshot = await readSnapshot(env);
+      if (url.pathname === '/api/health') return jsonResponse(healthPayload(snapshot), 200, cors);
+      if (!snapshot) return jsonResponse({ error: 'Trend snapshot not ready' }, 503, cors);
+      return jsonResponse(snapshot, 200, cors);
+    } catch {
+      return jsonResponse({ error: 'Trend storage unavailable' }, 503, cors);
+    }
+  },
+};
