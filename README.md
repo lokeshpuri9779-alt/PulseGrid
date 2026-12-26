@@ -222,3 +222,9 @@ SHA-256: `57f88b49be896f09eecfbcd2bb020a4ca70cc4e000e13308b067584c1aa19104`.
 Candidate v34 supersedes v33. It passes 118/118 Node tests and 20/20 Python checks. The Worker health endpoint now independently recomputes source freshness from each source timestamp and failure counter, so a fresh snapshot cannot mask a stopped Cron or malformed source-health state. GitHub refreshes are throttled to five minutes while Hacker News remains one-minute; failed sources still retry immediately when backoff expires.
 
 SHA-256: `c4af0eadd46b0e1f2e6d9fa9e6241b4d445e140ecf78ade1fa27e0b73c691c4e`.
+
+### Candidate v35 — strict source-health counters
+
+Candidate v35 supersedes v34. It passes 118/118 Node tests and 20/20 Python checks. Health now requires an explicit integer failure counter within the Worker’s bounded range for each source; missing, null, nonnumeric, negative or excessive counters mark the source stale. The Worker README documents the one-minute Cron, one-minute Hacker News cadence and five-minute GitHub cadence.
+
+SHA-256: `44dd1a8b13e3610028035e8d28b777d67c2d82bfbf45ca244768e56b2d88e4f4`.
