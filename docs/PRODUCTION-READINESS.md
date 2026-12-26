@@ -110,3 +110,8 @@ A deterministic `scripts/release-preflight.cjs` and `docs/RELEASE-GATE.md` now m
 ## Run 71 superseding security update
 
 The Run 68 note about six PDF pages lacking SRI is historical and superseded by candidate v13. All six candidate pages now use the pinned cdnjs pdf-lib 1.17.1 UMD asset with SHA-256 SRI and anonymous CORS; CSP and the static checker enforce the external-script policy. Browser-level acceptance remains unverified.
+
+
+## Run 71 candidate v14 security status
+
+The earlier Run 68 SRI warning is resolved in the recovery candidate: six PDF pages use pinned pdf-lib 1.17.1 from cdnjs with a SHA-256 integrity attribute and anonymous CORS. CSP allows that CDN host, and the static checker pins the exact URL/hash and checks CSP alignment. Candidate v14 passes 56/56 local tests. Browser-level SRI acceptance is still unverified; production release remains blocked for the separate full-source, domain and Cloudflare reasons.
