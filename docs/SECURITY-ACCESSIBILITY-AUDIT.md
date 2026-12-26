@@ -99,3 +99,7 @@ The static checker now requires the exact versioned pdf-lib UMD URL, matching co
 ### Run 72 — privacy policy disclosure correction
 
 The local candidate privacy page now explicitly identifies api.qrserver.com as the recipient of submitted QR text/URLs and warns users not to submit passwords, private tokens, personal data or confidential content. It also identifies cdnjs.cloudflare.com as the pdf-lib library host and explains that selected PDF/image files are processed locally. The local static checker requires both disclosures; three Python tests cover these statements, analytics default-off and 30-day retention. This privacy page has not yet been imported into the incomplete GitHub frontend tree.
+
+### Run 71 endpoint guard completion
+
+The endpoint validator rejects private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 address ranges. IPv6 literals are rejected by the production endpoint validator; use a public DNS hostname for deployment.
