@@ -1,0 +1,61 @@
+# PulseGrid production-readiness gates
+
+This checklist is intentionally documentation-only. It does not deploy resources, create a database, enable GitHub Actions, change DNS, or incur charges.
+
+## Non-negotiable operating constraints
+
+- Keep GitHub Actions CI and scheduled workflows disabled.
+- Prefer Cloudflare free-tier Pages, Workers, and D1. Do not upgrade plans or enable paid services without explicit approval.
+- Keep the live-trend design at a one-minute Worker Cron Trigger cadence, while honoring per-source rate limits, retry backoff, and provider terms.
+- Do not claim live trends are operational until the deployed Worker, D1 binding, cron trigger, and browser response have all been verified.
+- Keep search indexing disabled until the production HTTPS origin is deployed and audited.
+- Never commit API tokens, account IDs that are treated as secrets, database credentials, or local environment files.
+
+## Deployment gates
+
+### 1. Source completeness
+
+- Confirm the repository contains the full static site, all referenced assets, the Worker source, D1 schema/migrations, and deployment instructions.
+- Check that every referenced script, stylesheet, icon, manifest, and offline-cache entry exists.
+- Confirm the documented build/deploy commands match files that actually exist.
+- Run the project's local tests and static checks manually; do not add or enable CI as a shortcut.
+
+### 2. Cloudflare configuration
+
+- Confirm the Pages project points to the intended production branch and correct output directory.
+- Configure the Worker route/API URL and exact allowed website origin.
+- Bind the intended D1 database and apply migrations deliberately.
+- Configure the one-minute Cron Trigger only after the Worker and D1 binding are ready.
+- Keep provider credentials in Worker secrets, never in source files or client-side JavaScript.
+- Verify free-tier usage limits and add bounded upstream response sizes, timeouts, and per-source backoff.
+
+### 3. Live-trend acceptance
+
+- Verify a successful Worker response from the deployed origin, including correct CORS headers.
+- Verify a browser request receives valid JSON and a trustworthy freshness timestamp.
+- Verify a D1 outage, upstream 429, malformed payload, and oversized response fail safely.
+- Verify retry/backoff behavior does not turn a failed refresh into a fresh-data claim.
+- Verify the browser refreshes approximately every 60 seconds while visible, pauses or reduces work in background tabs, and recovers after temporary failures.
+
+### 4. Security, accessibility, and performance
+
+- Check CSP and cross-origin policy against the actual deployed origin.
+- Confirm external links are safe, user content is rendered as text, and no secrets enter browser bundles.
+- Test keyboard-only navigation, visible focus, dialog focus handling, reduced motion, labels, and error announcements.
+- Measure mobile Core Web Vitals on the deployed site; do not substitute static estimates for field measurements.
+- Verify third-party dependencies, license terms, pinned versions, and integrity strategy before production use.
+
+### 5. SEO, analytics, and monetization
+
+- Enable indexing only after the canonical HTTPS domain, redirects, sitemap, robots rules, metadata, and structured data are verified.
+- Use consent-based, data-minimizing analytics. Do not collect raw calculator inputs or sensitive search terms.
+- Do not add ad scripts or paid analytics until their privacy, performance, and cost implications are reviewed.
+- Evaluate monetization only with measured traffic, engagement, page performance, and policy compliance. Do not infer revenue from impressions or test results.
+
+## Release evidence to record
+
+For each release, record the commit SHA, test command and result, manual browser/device checks, deployed URL, Worker URL, D1 migration status, Cron Trigger status, and any known limitations. Mark an item **unverified** when no direct evidence exists.
+
+## Current known status
+
+As of the repository README's 2026-10-10 status note, the repository was explicitly marked incomplete and not deployable; the full prelaunch source was held outside the repository. This checklist does not change that status. Reassess it only after inspecting and validating the actual repository contents.
