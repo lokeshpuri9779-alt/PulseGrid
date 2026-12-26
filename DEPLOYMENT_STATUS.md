@@ -229,3 +229,8 @@ Main now contains 93 Node tests and 3 Python configuration tests. Candidate v23 
 ## Run 81 — static-checker and regression-accounting fixes
 
 Fixed a missing Python `gzip` import in `scripts/check_site.py`, which otherwise would raise `NameError` when the HTML/asset compression budget was evaluated. Audited the checked-in test declarations and corrected README counts to 100 Node.js cases plus 3 Python unittest methods (103 total). Also corrected the dashboard export test to inspect the generated anchor element rather than the export button. These are source-level corrections only; the full test runner and static checker have not been executed against this repository head. Production remains blocked by missing frontend source and live configuration.
+
+
+## Run 82 — service-worker precache contract regression
+
+Added a regression case that checks the service-worker `CORE` manifest contains the first-party app runtime, discovery, listings, telemetry, tool index and web-manifest dependencies. The README inventory now reflects 101 Node declarations plus 3 Python unittest methods (104 total). The test source and repository metadata were inspected through GitHub; the suite was not executed. The service worker still cannot install from the current incomplete `main` tree because the full frontend assets are not synchronized.
