@@ -1,0 +1,100 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+
+const script = path.join(__dirname, '..', 'scripts', 'release-preflight.cjs');
+const origin = 'https://pulsegrid.test';
+const workerUrl = 'https://trends.pulsegrid.test/api/trends';
+
+function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '* * * * *', runtimeUrl = workerUrl } = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pulsegrid-preflight-'));
+  const files = [
+    'index.html', 'tools.html', '404.html', 'offline.html', 'assets/styles.css',
+    'assets/app.js', 'assets/tool-runtime.js', 'data/tools.json', 'sitemap.xml',
+    'robots.txt', '_headers', 'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql',
+    'cloudflare/wrangler.toml',
+  ];
+  for (const file of files) {
+    const target = path.join(root, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, file.endsWith('.json') ? '{}' : 'fixture');
+  }
+  fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
+  fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
+  fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
+  fs.writeFileSync(path.join(root, 'cloudflare/wrangler.toml'), [
+    '[[d1_databases]]', 'binding = "DB"', `database_id = "${databaseId}"`,
+    '[vars]', `ALLOWED_ORIGIN = "${origin}"`, '[triggers]', `crons = ["${cron}"]`, '',
+  ].join('\n'));
+  return root;
+}
+
+function run(root, env = {}) {
+  return spawnSync(process.execPath, [path.join(root, 'scripts/release-preflight.cjs')], {
+    cwd: root,
+    encoding: 'utf8',
+    env: { ...process.env, PULSEGRID_SITE_ORIGIN: origin, PULSEGRID_WORKER_URL: workerUrl, ...env },
+  });
+}
+
+function clean(root) { fs.rmSync(root, { recursive: true, force: true }); }
+
+test('release preflight passes only with complete matching production configuration', () => {
+  const root = fixture();
+  try {
+    const result = run(root);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks missing production origin', () => {
+  const root = fixture();
+  try {
+    const result = run(root, { PULSEGRID_SITE_ORIGIN: '' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /PULSEGRID_SITE_ORIGIN/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks a Worker URL that differs from frontend runtime config', () => {
+  const root = fixture({ runtimeUrl: 'https://old.pulsegrid.test/api/trends' });
+  try {
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /runtime-config.js/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks a missing or dummy D1 database ID', () => {
+  const root = fixture({ databaseId: '00000000-0000-0000-0000-000000000000' });
+  try {
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /real D1 database UUID/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks multiple or non-minute Cron schedules', () => {
+  const root = fixture({ cron: '*/5 * * * *' });
+  try {
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /exactly one every-minute Cron Trigger/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks GitHub Actions workflow files', () => {
+  const root = fixture();
+  try {
+    const workflow = path.join(root, '.github/workflows/ci.yml');
+    fs.mkdirSync(path.dirname(workflow), { recursive: true });
+    fs.writeFileSync(workflow, 'name: CI');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /GitHub Actions workflows exist/);
+  } finally { clean(root); }
+});
