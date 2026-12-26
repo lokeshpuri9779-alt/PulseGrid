@@ -353,3 +353,52 @@ test('GitHub rejects invalid star metrics and future-dated repositories', async 
     assert.ok(payload.items.every(item => item.source !== 'GitHub'));
   } finally { global.fetch = original; }
 });
+
+
+test('GitHub searches are throttled to five minutes while Hacker News refreshes every minute', async () => {
+  const w = await worker(), originalFetch = global.fetch, originalNow = Date.now, DB = makeDb();
+  let clock = originalNow();
+  const calls = { hn: 0, github: 0 };
+  Date.now = () => clock;
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      calls.hn++;
+      return Response.json({ hits: [{ objectID: 'cadence-hn', title: 'Cadence HN', points: 3, num_comments: 1, created_at_i: Math.floor(clock / 1000), url: 'https://news.ycombinator.com/item?id=cadence-hn' }] });
+    }
+    calls.github++;
+    return Response.json({ items: [{ id: 901, full_name: 'owner/cadence', description: 'Cadence project', stargazers_count: 9, created_at: new Date(clock).toISOString(), html_url: 'https://github.com/owner/cadence' }] });
+  };
+  try {
+    await scheduled(w, envFor(DB));
+    clock += 60_000;
+    await scheduled(w, envFor(DB));
+    clock += 240_000;
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.deepEqual(calls, { hn: 3, github: 2 });
+    assert.deepEqual(payload.source_refresh_interval_seconds, { 'Hacker News': 60, GitHub: 300 });
+  } finally { global.fetch = originalFetch; Date.now = originalNow; }
+});
+
+test('failed GitHub source retries bypass the normal five-minute refresh interval', async () => {
+  const w = await worker(), originalFetch = global.fetch, originalNow = Date.now, DB = makeDb();
+  let clock = originalNow(), githubCalls = 0;
+  Date.now = () => clock;
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      return Response.json({ hits: [{ objectID: 'retry-hn', title: 'Retry HN', points: 2, num_comments: 1, created_at_i: Math.floor(clock / 1000), url: 'https://news.ycombinator.com/item?id=retry-hn' }] });
+    }
+    githubCalls++;
+    if (githubCalls === 1) return new Response('temporarily unavailable', { status: 503 });
+    return Response.json({ items: [{ id: 902, full_name: 'owner/retry', description: 'Retry project', stargazers_count: 4, created_at: new Date(clock).toISOString(), html_url: 'https://github.com/owner/retry' }] });
+  };
+  try {
+    await scheduled(w, envFor(DB));
+    assert.equal(githubCalls, 1);
+    clock += 60_000;
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.equal(githubCalls, 2);
+    assert.ok(!payload.stale_sources.includes('GitHub'));
+  } finally { global.fetch = originalFetch; Date.now = originalNow; }
+});
