@@ -122,3 +122,24 @@ test('age calculator formats singular year and month units', () => {
   }, '2025-12-27T12:00:00');
   assert.equal(elements['#result'].textContent, '1 year, 1 month, 0 days');
 });
+
+
+test('BMI calculator rejects non-numeric and implausible height values', () => {
+  for (const height of ['abc', '0', '301']) {
+    const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+      '#w': '70',
+      '#h': height,
+      '#result': { textContent: '' },
+    });
+    assert.match(elements['#result'].textContent, /Enter a weight/);
+  }
+});
+
+test('BMI calculator rejects weight above its supported input range', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+    '#w': '501',
+    '#h': '175',
+    '#result': { textContent: '' },
+  });
+  assert.match(elements['#result'].textContent, /Enter a weight/);
+});
