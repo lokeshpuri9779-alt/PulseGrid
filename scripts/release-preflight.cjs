@@ -5,13 +5,27 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const required = [
-  'index.html', 'tools.html', '404.html', 'offline.html',
+  'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png',
   'assets/styles.css', 'assets/app.js', 'assets/tool-runtime.js',
   'assets/runtime-config.js', 'data/tools.json', 'sitemap.xml',
   'robots.txt', '_headers', 'cloudflare/src/worker.js',
   'cloudflare/migrations/0001_trends.sql', 'cloudflare/wrangler.toml',
 ];
 const blockers = required.filter(file => !fs.existsSync(path.join(root, file)));
+const swPath = path.join(root, 'sw.js');
+if (fs.existsSync(swPath)) {
+  const sw = fs.readFileSync(swPath, 'utf8');
+  const core = sw.match(/const\\s+CORE\\s*=\\s*\\[(.*?)\\]/s);
+  if (!core) blockers.push('sw.js must declare a parseable CORE precache manifest');
+  else {
+    const precachePaths = [...core[1].matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
+    for (const target of precachePaths) {
+      if (target !== '/' && !fs.existsSync(path.join(root, target.replace(/^\\//, '')))) {
+        blockers.push('service-worker precache file missing: ' + target);
+      }
+    }
+  }
+}
 const origin = process.env.PULSEGRID_SITE_ORIGIN || '';
 const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
 
