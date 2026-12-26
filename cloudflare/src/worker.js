@@ -312,6 +312,7 @@ function healthPayload(snapshot, now = Date.now()) {
     stale_sources: staleSources,
     source_updated_at: snapshot?.source_updated_at || {},
     source_health: snapshot?.source_health || {},
+    source_refresh_interval_seconds: { 'Hacker News': 60, GitHub: 300 },
   };
 }
 
