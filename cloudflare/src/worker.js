@@ -120,8 +120,12 @@ async function fetchHackerNews() {
     const points = Number(hit.points || 0);
     const comments = Number(hit.num_comments || 0);
     const created = Number(hit.created_at_i || 0);
-    const freshness = created > 0 ? Math.max(0, 72 - (Date.now() / 1000 - created) / 3600) : 0;
-    if (!id || !String(hit.title || '').trim()) return null;
+    const nowSeconds = Date.now() / 1000;
+    if (!id || !String(hit.title || '').trim() || !Number.isFinite(points) || points < 0 || points > 1e9 ||
+        !Number.isFinite(comments) || comments < 0 || comments > 1e9 ||
+        !Number.isFinite(created) || created <= 0 || created > nowSeconds + 60) return null;
+    const ageHours = Math.max(0, (nowSeconds - created) / 3600);
+    const freshness = Math.max(0, 72 - ageHours);
     return {
       type: 'trend',
       id: `hn-${id}`,
@@ -172,10 +176,11 @@ async function fetchGitHub(env) {
   const items = (Array.isArray(data.items) ? data.items : []).slice(0, 8).map(repo => {
     const id = String(repo.id || '').slice(0, 100);
     const stars = Number(repo.stargazers_count || 0);
-    const created = Date.parse(repo.created_at || '') || Date.now();
-    const hours = Math.max(1, (Date.now() - created) / 3600000);
+    const created = Date.parse(repo.created_at || '');
     const fullName = typeof repo.full_name === 'string' ? repo.full_name : '';
-    if (!id || !validGitHubFullName(fullName)) return null;
+    if (!id || !validGitHubFullName(fullName) || !Number.isFinite(stars) || stars < 0 || stars > 1e9 ||
+        !Number.isFinite(created) || created > Date.now() + 60_000) return null;
+    const hours = Math.max(1, (Date.now() - created) / 3600000);
     return {
       type: 'trend',
       id: `gh-${id}`,
