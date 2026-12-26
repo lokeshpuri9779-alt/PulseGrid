@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Local learning dashboard — PulseGrid</title>
+  <meta name="description" content="Review and control optional browser-only PulseGrid analytics stored on this device.">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="/">Pulse<span>Grid</span></a>
+    <nav aria-label="Dashboard navigation"><a href="/">Home</a><a href="/privacy.html">Privacy</a></nav>
+  </header>
+  <main id="main-content">
+    <section class="section prose">
+      <p class="eyebrow">LOCAL LEARNING · THIS DEVICE ONLY</p>
+      <h1>Privacy and usage dashboard</h1>
+      <p>Optional usage analytics are stored only in this browser. They are off by default, limited to 30 days and are not sent to a PulseGrid server. This dashboard is not password-protected; it is a local-device privacy control, not an administrator login.</p>
+      <div class="card tool-card">
+        <label for="consentToggle"><input id="consentToggle" type="checkbox"> Allow optional local usage analytics on this device</label>
+        <p id="consentStatus" role="status" aria-live="polite">Loading consent status…</p>
+        <p>Stored events: <strong id="count">0</strong> · Saved items: <strong id="saved">0</strong> · Tracked tools: <strong id="tracked">0</strong></p>
+      </div>
+      <div class="split section">
+        <div><h2>Tool usage</h2><div id="toolScores" class="mini-list"></div></div>
+        <div><h2>Search activity</h2><div id="searches" class="mini-list"></div><h2>Unmatched searches</h2><div id="unmet" class="mini-list"></div></div>
+      </div>
+      <h2>Recent local events</h2>
+      <pre id="events" class="card" style="white-space:pre-wrap;overflow:auto" aria-live="polite"></pre>
+      <div class="row">
+        <button class="primary" id="exportData" type="button">Export aggregate summary</button>
+        <button class="ghost" id="clearData" type="button">Clear local analytics</button>
+      </div>
+      <p class="muted">Export includes aggregate event counts and tool usage, not raw search terms or event history. Clearing analytics does not delete saved tools or other browser preferences.</p>
+    </section>
+  </main>
+  <footer><span>PulseGrid</span><a href="/privacy.html">Privacy details</a></footer>
+  <script src="/assets/telemetry.js" defer></script>
+  <script src="/assets/admin.js" defer></script>
+</body>
+</html>
