@@ -37,3 +37,8 @@ The static HTML checks still show no missing image alt text, unnamed buttons, or
 ## Run 70 guarded origin configuration
 
 A local `scripts/configure_site.py` helper now validates an HTTPS origin and optional HTTPS `/api/trends` endpoint, replaces placeholder URLs in public files, fills missing Open Graph metadata from existing page data, and configures the frontend Worker endpoint. It does not enable indexing by default. Turning indexing on requires both `--enable-indexing` and `--confirm-public-indexing`. Three Python unit tests cover URL validation, safe replacement, Worker endpoint setup, and the indexing confirmation boundary.
+
+
+## SEO structure check
+
+The 99-page candidate has 96 public canonical URLs and 96 unique sitemap locations; the two sets match exactly. The remaining three pages are the admin, offline, and 404 pages, each marked noindex and intentionally excluded from canonical indexing. The sitemap and canonical host still use the recovery placeholder and must be configured with the actual domain before release.
