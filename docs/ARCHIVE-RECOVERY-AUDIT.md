@@ -157,3 +157,8 @@ Hardened the contract-aligned Worker so upstream trend links with URL userinfo a
 ## Run 92 — symlink containment
 
 Release preflight now rejects symlinks in the repository walk and requires all release-critical files to be regular in-root files. Added a regression for an external symlink replacing `index.html`. The checked-in suite inventory now contains 109 Node and 3 Python test cases (112 total). Changes have not been executed in a local checkout.
+
+
+## Run 93 — static CORE manifest validation
+
+Added validation that the service-worker `CORE` manifest consists only of literal quoted paths; dynamic expressions are now a release blocker. Added a regression test for a dynamic cache entry. The checked-in inventory is now 110 Node and 3 Python cases (113 total). This change has not been executed against a local checkout.
