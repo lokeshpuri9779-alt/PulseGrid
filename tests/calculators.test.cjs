@@ -1,0 +1,94 @@
+// Run with: node --test tests/calculators.test.cjs
+// Uses only Node's built-in test and VM modules; no dependencies or CI required.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+
+function runCalculator(relativePath, selectors, fixedToday) {
+  let clickHandler;
+  const elements = Object.fromEntries(
+    Object.entries(selectors).map(([selector, value]) => [
+      selector,
+      typeof value === 'string' ? { value, textContent: '' } : value,
+    ]),
+  );
+  const document = {
+    querySelector(selector) {
+      if (!elements[selector]) throw new Error(`Unexpected selector: ${selector}`);
+      return elements[selector];
+    },
+  };
+  const action = {
+    addEventListener(event, handler) {
+      assert.equal(event, 'click');
+      clickHandler = handler;
+    },
+  };
+  elements['[data-pg-action="pg-0"]'] = action;
+
+  const NativeDate = Date;
+  class FixedDate extends NativeDate {
+    constructor(...args) {
+      super(...(args.length ? args : [fixedToday]));
+    }
+  }
+
+  const source = fs.readFileSync(path.join(root, relativePath), 'utf8');
+  vm.runInNewContext(source, { document, Date: FixedDate, Number, Math });
+  return { elements, click: clickHandler };
+}
+
+test('BMI calculator reports a valid result and screening disclaimer', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+    '#w': '70',
+    '#h': '175',
+    '#result': { textContent: '' },
+  });
+  assert.match(elements['#result'].textContent, /BMI: 22\.9/);
+  assert.match(elements['#result'].textContent, /Healthy range/);
+  assert.match(elements['#result'].textContent, /not a diagnosis/);
+});
+
+test('BMI category boundaries are inclusive at 18.5, 25, and 30', () => {
+  for (const [weight, expected] of [
+    ['18.5', 'Healthy range'],
+    ['25', 'Overweight'],
+    ['30', 'Obesity range'],
+  ]) {
+    const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+      '#w': weight,
+      '#h': '100',
+      '#result': { textContent: '' },
+    });
+    assert.match(elements['#result'].textContent, new RegExp(expected));
+  }
+});
+
+test('BMI calculator rejects out-of-range values', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+    '#w': '0',
+    '#h': '175',
+    '#result': { textContent: '' },
+  });
+  assert.match(elements['#result'].textContent, /Enter a weight/);
+});
+
+test('age calculator clamps a leap-day birthday in a non-leap year', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2000-02-29',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.equal(elements['#result'].textContent, '25 years, 0 months, 1 days');
+});
+
+test('age calculator rejects a future birth date', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2025-03-02',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.match(elements['#result'].textContent, /between 1900 and today/);
+});
