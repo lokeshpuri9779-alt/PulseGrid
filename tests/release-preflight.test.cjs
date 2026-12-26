@@ -89,6 +89,15 @@ test('release preflight blocks non-minute Cron schedules', () => {
   } finally { clean(root); }
 });
 
+test('release preflight blocks multiple Cron schedules', () => {
+  const root = fixture({ cron: '* * * * *", "*/5 * * * *' });
+  try {
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /exactly one every-minute Cron Trigger/);
+  } finally { clean(root); }
+});
+
 test('release preflight blocks reserved test domains', () => {
   const root = fixture();
   try {
