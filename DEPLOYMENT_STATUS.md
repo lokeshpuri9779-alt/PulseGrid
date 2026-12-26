@@ -78,3 +78,9 @@ The release preflight intentionally exits non-zero because the real domain, Work
 Added two Worker tests for exact-origin OPTIONS preflight and rejection of preflight without an Origin header. The checked-in Worker suite now has 12 cases. The service-worker suite now has six cases, including a cached-static-asset offline fallback regression. The current local candidate v8 passes 48/48 mocked/unit cases (20 calculator, 12 Worker, 6 service worker, 7 release preflight, 3 Python configuration) and the 99-page/76-tool static checker.
 
 Candidate v8 SHA-256: `f87e406ce94ecea720e5c61910d15cc2a80b22956b99efa20e34db5ab5f2ba78`. This package includes the latest 256 KiB Worker response cap and current configuration/preflight scripts. Production remains blocked and no live deployment test has been performed.
+
+### Run 71 candidate v9 — final audit expansion
+
+Candidate v9 supersedes earlier handoff archives. It contains the latest Worker source and 12 Worker tests, six service-worker tests, the 20-case calculator suite, seven release-preflight tests, three Python configuration tests, and the enhanced static checker. It passes all 48 tests. The checker also confirms 76 unique tool-index records map to 76 existing pages, 96 canonical URLs exactly match 96 unique sitemap locations, and all service-worker precache assets exist.
+
+Artifact SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c349ec`. The release preflight still correctly blocks on missing production origin, Worker URL and configured Wrangler file, plus `example.com` placeholders. No live deployment or browser pass is claimed.
