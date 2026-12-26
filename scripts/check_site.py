@@ -25,11 +25,13 @@ class PageAudit(HTMLParser):
         self.label_depth = 0
         self.button_stack = []
         self.issues = []
+        self.heading_levels = []
     def handle_starttag(self, tag, attrs):
         counts = Counter(k for k, _ in attrs)
         self.issues.extend(f"duplicate attribute {tag}[{k}]" for k,n in counts.items() if n > 1)
         a = dict(attrs)
         if "id" in a: self.ids[a["id"]] += 1
+        if tag in ("h1", "h2", "h3", "h4", "h5", "h6"): self.heading_levels.append(int(tag[1]))
         if tag == "label":
             self.label_depth += 1
             if a.get("for"): self.labels_for.add(a["for"])
@@ -63,6 +65,11 @@ for page in html_files:
     source = page.read_text(encoding="utf-8")
     audit = PageAudit(); audit.feed(source); audit.close()
     errors.extend(f"{rel}: {issue}" for issue in audit.issues)
+    if audit.heading_levels.count(1) != 1:
+        errors.append(f"{rel}: expected exactly one h1, found {audit.heading_levels.count(1)}")
+    for previous, current in zip(audit.heading_levels, audit.heading_levels[1:]):
+        if current > previous + 1:
+            errors.append(f"{rel}: heading level skips from h{previous} to h{current}")
     for ident, count in audit.ids.items():
         if count > 1: errors.append(f"{rel}: duplicate id {ident!r}")
     for attrs, nested in audit.controls:
@@ -135,4 +142,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, heading hierarchy, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
