@@ -27,11 +27,11 @@ Run:
 node scripts/release-preflight.cjs
 ```
 
-The preflight requires a complete static source tree, `wrangler.toml`, an HTTPS site origin and HTTPS Worker endpoint, no unresolved production placeholders, and no GitHub Actions workflows. Supply configuration deliberately through environment variables:
+The preflight requires a complete static source tree, `cloudflare/wrangler.toml`, an HTTPS site origin and HTTPS Worker endpoint, no unresolved production placeholders, and no GitHub Actions workflows. Supply configuration deliberately through environment variables:
 
 ```sh
-PULSEGRID_SITE_ORIGIN=https://your-real-domain.example \
-PULSEGRID_WORKER_URL=https://your-worker.example.workers.dev \
+PULSEGRID_SITE_ORIGIN=https://your-domain.tld \
+PULSEGRID_WORKER_URL=https://your-worker.workers.dev/api/trends \
 node scripts/release-preflight.cjs
 ```
 
