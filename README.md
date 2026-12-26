@@ -69,3 +69,9 @@ Candidate v12 supersedes v11. It passes 56/56 local tests (53 Node and 3 Python)
 SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9306`.
 
 The recovered candidate's six PDF tool pages now use a version-pinned pdf-lib UMD asset with SRI and anonymous CORS; the static checker enforces SRI on all external scripts.
+
+### Candidate v13 — PDF supply-chain integrity
+
+Candidate v13 supersedes v12. It passes 56/56 local tests and the expanded static checker. The six PDF pages now use the exact pinned cdnjs pdf-lib UMD asset with SHA-256 SRI; CSP permits only the required CDN host, and the checker enforces SRI for all external scripts.
+
+SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`. Browser-level SRI acceptance remains to be verified in a real browser.
