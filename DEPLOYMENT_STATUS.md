@@ -50,7 +50,7 @@ Candidate v4 contains 219 files and all three regression suites. Latest local va
 
 ## Run 69 status
 
-The service worker was hardened for offline failures and now has six mocked regression cases. A local release preflight script and release-gate document were added. Checked-in test coverage is 20 calculator + 10 Worker + 6 service-worker cases; the separate recovery ZIP uses an 8-case Worker harness.
+The service worker was hardened for offline failures and now has six mocked regression cases. A local release preflight script and release-gate document were added. Checked-in test coverage is 20 calculator + 10 Worker + 6 service-worker cases; the separate recovery ZIP uses an 10-case Worker harness.
 
 The latest local recovery candidate is v3 (222 files, 99 HTML pages, 76 tools; SHA-256 `c545cc000be4212aa4d26fcfda64195ac882c4146e7a9ba526a40cadb85936b7`). It passed static link, syntax, JSON, ZIP, and local mocked test checks. Browser-level smoke testing was attempted but blocked by this runtime. Production remains blocked by missing synchronized source, unset domain/Worker configuration, and `example.com` placeholders.
 
