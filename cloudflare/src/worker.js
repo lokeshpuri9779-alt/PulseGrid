@@ -137,13 +137,27 @@ async function fetchHackerNews() {
   return items;
 }
 
-function safeGitHubUrl(value, fallback) {
+function safeGitHubUrl(value, fallback, fullName) {
   const safe = safeHttpsUrl(value, fallback);
   try {
-    return new URL(safe).hostname === 'github.com' ? safe : fallback;
+    const url = new URL(safe);
+    return url.hostname === 'github.com' && (!url.port || url.port === '443') &&
+      url.pathname === `/${fullName}` && !url.search && !url.hash
+      ? fallback : fallback;
   } catch {
     return fallback;
   }
+}
+
+function validGitHubFullName(value) {
+  if (typeof value !== 'string') return false;
+  const parts = value.split('/');
+  if (parts.length !== 2) return false;
+  const [owner, repo] = parts;
+  const ownerOk = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(owner);
+  const repoOk = /^[A-Za-z0-9](?:[A-Za-z0-9._-]{0,98}[A-Za-z0-9])?$/.test(repo) &&
+    !repo.includes('..');
+  return ownerOk && repoOk;
 }
 
 async function fetchGitHub(env) {
@@ -160,8 +174,8 @@ async function fetchGitHub(env) {
     const stars = Number(repo.stargazers_count || 0);
     const created = Date.parse(repo.created_at || '') || Date.now();
     const hours = Math.max(1, (Date.now() - created) / 3600000);
-    const fullName = String(repo.full_name || '').slice(0, 180);
-    if (!id || !fullName) return null;
+    const fullName = typeof repo.full_name === 'string' ? repo.full_name : '';
+    if (!id || !validGitHubFullName(fullName)) return null;
     return {
       type: 'trend',
       id: `gh-${id}`,
