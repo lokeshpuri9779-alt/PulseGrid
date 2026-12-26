@@ -151,6 +151,30 @@ if (ROOT / "sw.js").exists():
             if target != "/" and not (ROOT / target.lstrip("/")).exists():
                 errors.append(f"service-worker precache file missing: {target}")
 
+
+# Privacy policy must disclose third-party processors and local-only analytics.
+privacy_path = ROOT / "privacy.html"
+if privacy_path.exists():
+    privacy = privacy_path.read_text(encoding="utf-8").lower()
+    for phrase in ["api.qrserver.com", "do not enter passwords", "cdnjs.cloudflare.com",
+                   "selected pdf or image files are processed in your browser", "off by default", "30 days"]:
+        if phrase not in privacy: errors.append(f"privacy.html missing disclosure: {phrase}")
+
+# Lightweight performance budgets for static pages and first-party assets.
+if html_files:
+    largest_page = max(page.stat().st_size for page in html_files)
+    if largest_page > 40_000: errors.append(f"HTML page exceeds 40 KB budget: {largest_page} bytes")
+asset_files = [p for p in (ROOT / "assets").rglob("*") if p.is_file()] if (ROOT / "assets").exists() else []
+scripts = [p for p in asset_files if p.suffix.lower() in {".js", ".mjs"}]
+styles = [p for p in asset_files if p.suffix.lower() == ".css"]
+if scripts and max(p.stat().st_size for p in scripts) > 50_000:
+    errors.append("JavaScript/MJS asset exceeds 50 KB budget")
+if styles and max(p.stat().st_size for p in styles) > 50_000:
+    errors.append("CSS asset exceeds 50 KB budget")
+if html_files and asset_files:
+    total_gzip = sum(len(gzip.compress(p.read_bytes(), compresslevel=9)) for p in html_files + asset_files)
+    if total_gzip > 200_000: errors.append(f"HTML and asset gzip budget exceeded: {total_gzip} bytes")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
