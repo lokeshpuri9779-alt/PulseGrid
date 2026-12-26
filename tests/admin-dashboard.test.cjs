@@ -1,0 +1,30 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(new URL('../assets/admin.js', `file://${__filename}`), 'utf8');
+function harness({ api = null, elements = null } = {}) {
+  const nodes = new Map();
+  const makeNode = () => ({ textContent: '', checked: false, className: '', children: [], listeners: {},
+    replaceChildren() { this.children = []; }, append(child) { this.children.push(child); },
+    addEventListener(name, fn) { this.listeners[name] = fn; }, click() { this.listeners.click?.({ currentTarget: this }); } });
+  const document = { getElementById(id) { if (!nodes.has(id)) nodes.set(id, makeNode()); return nodes.get(id); }, createElement: makeNode };
+  const downloads = [];
+  const URL = { createObjectURL(blob) { downloads.push(blob); return 'blob:test'; }, revokeObjectURL() {} };
+  const window = { pgTelemetry: api };
+  vm.runInNewContext(source, { window, document, URL, Blob, JSON, Number, Math, Object, String, setTimeout(fn) { fn(); } });
+  return { nodes, downloads, document };
+}
+function api(overrides = {}) {
+  const state = { enabled: false, cleared: 0, opted: [], events: [], usage: {} };
+  return { state, enabled: () => state.enabled, setEnabled(value) { state.enabled = value; state.opted.push(value); if (!value) this.clear(); },
+    clear() { state.cleared++; state.events = []; state.usage = {}; }, snapshot: () => ({ events: state.events, usage: state.usage }),
+    exportSummary: () => ({ format: 'test-summary', event_counts: { tool_use: 1 }, tool_usage: {} }), ...overrides };
+}
+test('dashboard safely reports missing telemetry module', () => { const h = harness(); assert.match(h.nodes.get('consentStatus').textContent, /unavailable/i); });
+test('dashboard initializes consent and local usage summaries', () => { const a = api(); a.state.enabled = true; a.state.events = [{ name: 'tool_saved', data: { saved: true } }]; a.state.usage = { bmi: { views: 2, uses: 3 } }; const h = harness({ api: a }); assert.equal(h.nodes.get('consentToggle').checked, true); assert.equal(h.nodes.get('count').textContent, '1'); assert.equal(h.nodes.get('saved').textContent, '1'); assert.equal(h.nodes.get('tracked').textContent, '1'); assert.match(h.nodes.get('toolScores').children[0].textContent, /bmi: 8/); });
+test('search terms are rendered as text, never interpreted as markup', () => { const a = api(); a.state.events = [{ name: 'search', data: { q: '<img src=x onerror=alert(1)>' } }]; const h = harness({ api: a }); const row = h.nodes.get('searches').children[0]; assert.equal(row.textContent, '<img src=x onerror=alert(1)>: 1'); assert.equal(row.children.length, 0); });
+test('unmatched searches and recent event summaries are displayed', () => { const a = api(); a.state.events = [{ name: 'search_unmatched', data: { q: 'rare tool' }, ts: 'today' }]; const h = harness({ api: a }); assert.match(h.nodes.get('unmet').children[0].textContent, /rare tool/); assert.match(h.nodes.get('events').textContent, /search_unmatched/); });
+test('consent toggle updates telemetry consent', () => { const a = api(), h = harness({ api: a }); h.nodes.get('consentToggle').listeners.change({ currentTarget: { checked: true } }); assert.equal(a.state.enabled, true); assert.deepEqual(a.state.opted, [true]); });
+test('clear button clears local analytics and refreshes dashboard', () => { const a = api(); a.state.events = [{ name: 'tool_use' }]; const h = harness({ api: a }); h.nodes.get('clearData').click(); assert.equal(a.state.cleared, 1); assert.equal(h.nodes.get('count').textContent, '0'); assert.match(h.nodes.get('consentStatus').textContent, /cleared/i); });
+test('export creates an aggregate JSON download', () => { const a = api(), h = harness({ api: a }); h.nodes.get('exportData').click(); assert.equal(h.downloads.length, 1); assert.equal(h.nodes.get('exportData').download, 'pulsegrid-local-summary.json'); });
