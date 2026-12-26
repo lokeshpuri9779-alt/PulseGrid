@@ -128,3 +128,9 @@ Candidate v18 passes 74 Node and 10 Python tests (84 total), the expanded static
 Candidate v19 supersedes v18. Three additional Worker tests verify that redirect responses are rejected, unsafe provider URLs are replaced with HTTPS fallbacks, and empty provider results remain stale rather than being reported fresh.
 
 Candidate v19 passes 77 Node and 10 Python tests (87 total), the 99-page/76-tool static checker, syntax/JSON/webmanifest/SRI/CSP/performance checks and ZIP integrity. SHA-256: `5a83bfdd39d6f0646f68f1d8d4fdbe7420b7c40821a7ee228f9b08f334029ecc`. Provider tests are mocked; live provider availability and deployed Cron remain unverified.
+
+### Candidate v20 — service-worker cache update
+
+Candidate v20 increments the static cache namespace to `pulsegrid-static-v76-2` so the updated telemetry and listing assets are re-precached on the next service-worker installation instead of leaving returning visitors with the prior cached bundle. A regression test asserts the new cache namespace.
+
+Candidate v20 passes 78 Node plus 10 Python tests (88 total), static site checks, syntax/JSON/SRI/CSP/performance checks and ZIP integrity. SHA-256: `0ee43c6eec7a8dcfb1a098476347e64ee101079f1e9d8da06629338838f69d8b`. Real browser service-worker lifecycle testing remains outstanding.
