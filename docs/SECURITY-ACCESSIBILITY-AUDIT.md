@@ -42,3 +42,5 @@ A local `scripts/configure_site.py` helper now validates an HTTPS origin and opt
 ## SEO structure check
 
 The 99-page candidate has 96 public canonical URLs and 96 unique sitemap locations; the two sets match exactly. The remaining three pages are the admin, offline, and 404 pages, each marked noindex and intentionally excluded from canonical indexing. The sitemap and canonical host still use the recovery placeholder and must be configured with the actual domain before release.
+
+The release preflight now has seven regression cases, including rejection of reserved domains, dummy D1 UUIDs, Worker URL mismatches, extra Cron schedules, and GitHub Actions workflows. A configured temporary fixture passes the guard; the real repository correctly remains blocked.
