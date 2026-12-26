@@ -30,7 +30,7 @@ function upstreamFetch({ failHN = false, failGitHub = false, oversizedHN = false
     const value = String(url);
     if (value.includes('hn.algolia.com')) {
       if (failHN) return new Response('unavailable', { status: 503 });
-      if (oversizedHN) return new Response('x'.repeat(1_000_001), { status: 200 });
+      if (oversizedHN) return new Response('x'.repeat(262_145), { status: 200 });
       return Response.json({ hits: [{ objectID: '101', title: 'HN story', points: 10, num_comments: 2, created_at_i: Math.floor(Date.now() / 1000), url: 'https://example.org/story' }] });
     }
     if (value.includes('api.github.com')) {
