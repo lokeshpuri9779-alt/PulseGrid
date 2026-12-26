@@ -23,6 +23,8 @@ Run without CI or third-party dependencies:
 ```sh
 TZ=America/New_York node --test tests/calculators.test.cjs
 node --test tests/worker.test.cjs
+node --test tests/listings-core.test.cjs
+node --test tests/telemetry.test.cjs
 node --test tests/pdf-tools.test.cjs
 node --test tests/trend-visibility.test.cjs
 node --test tests/service-worker.test.cjs
@@ -143,3 +145,14 @@ Candidate v20 passes 78 Node plus 10 Python tests (88 total), static site checks
 Candidate v21 supersedes v20. Worker health now rejects snapshot timestamps more than 60 seconds in the future, and scheduled refresh marks future source timestamps stale if refresh fails. Two new tests cover clock-skew and corrupted-snapshot behavior.
 
 Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/performance checks, syntax/JSON/webmanifest/SRI/CSP checks and ZIP integrity. SHA-256: `0d5969b47ad3c5e0a13c7ba4240f7c80e4aff07fdb7f9daf7fba23fb90cc67e1`. Live Cloudflare clock, D1 and Cron behavior remains unverified.
+
+## Checked-in test inventory
+
+The current `main` branch has 83 Node regression cases and 3 Python configuration cases. Run the complete checked-in suites with:
+
+```sh
+TZ=America/New_York node --test tests/*.test.cjs
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The recovered v20 archive has an additional seven Python performance/privacy checks against its complete static frontend; those are not run from `main` while the HTML source is still absent.
