@@ -338,3 +338,8 @@ The trend Worker now validates upstream GitHub `full_name` as exactly one owner/
 ## Run 96 — GitHub URL canonical-path regression
 
 Added a Worker regression covering GitHub provider URLs with a mismatched repository path and a non-default port. Both must fall back to the canonical URL derived from the validated `owner/repository` identity. The Worker now has 19 test declarations. Recounted total: 112 Node cases across ten suites plus 3 Python cases (115 total). These new cases have not been executed locally; this is source-level regression coverage only.
+
+
+## Run 97 — health freshness when Cron stops
+
+Fixed a false-healthy condition: `/api/health` previously trusted the snapshot's stored `stale_sources` list and could report healthy for up to six hours even after the two-hour source freshness limit had expired, if Cron stopped running. Health now independently recomputes each source's freshness from `source_updated_at` and failure state. Updated the healthy fixture to contain fresh per-source timestamps and added a Cron-stall regression with three-hour-old source data. Test inventory: 113 Node cases across ten suites plus 3 Python cases (116 total); Worker now has 20 declarations. Source review only; latest tests have not been executed locally.
