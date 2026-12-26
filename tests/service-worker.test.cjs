@@ -37,7 +37,7 @@ function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = n
 function dispatchFetch(h, url, { method = 'GET', mode = 'cors' } = {}) {
   let responsePromise;
   h.listeners.fetch({
-    request: new Request(url, { method, mode }),
+    request: { url, method, mode },
     respondWith(promise) { responsePromise = promise; },
   });
   return responsePromise;
