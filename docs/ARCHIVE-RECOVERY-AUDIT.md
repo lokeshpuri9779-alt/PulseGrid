@@ -73,3 +73,9 @@ Validation of the assembled local candidate:
 - The recovered dashboard's rendering code was hardened in the candidate package: local-storage numeric fields are coerced to bounded numbers before interpolation, while stored labels/search text are HTML-escaped.
 
 The local candidate ZIP is `PulseGrid-recovered-candidate.zip` (SHA-256 `394ea79f212478f02a7c77190524818005b79dedaa14bbd5862c641a8d1eb2b4`). It is a recovery/validation artifact, not a production release. The full static frontend has not yet been expanded into GitHub `main`; only the restored `admin.html` and `sw.js` have been committed there. No deployment, Cloudflare configuration, DNS, secret or CI activation occurred.
+
+## Run 68 package alignment and validation
+
+A first-pass assembled ZIP contained older age and BMI page scripts than the scripts checked into GitHub `main`. This was caught when the 20-case regression harness was run against the ZIP's versions. The candidate was corrected by overlaying the current checked-in `tools-age-1.js` and `tools-bmi-1.js` contents and adding local test harnesses. With those current scripts, all 20 calculator cases passed under `TZ=America/New_York`.
+
+The corrected package also passed the 99-page/76-tool static checker, all packaged JavaScript/MJS syntax checks, Worker module syntax, manifest JSON parsing, and ZIP CRC validation. An additional eight-case mocked Worker test passed, and a mocked scheduled refresh passed the recovered frontend's actual `selectVisibleTrends` gate with two trusted sources visible. The corrected handoff archive is `PulseGrid-recovered-candidate-v2.zip`; it remains a local candidate and has not been imported into GitHub `main` or deployed.
