@@ -33,3 +33,7 @@ Not production-ready. Keep deployment blocked. No domain, Cloudflare account ide
 The service-worker code now catches background cache-refresh and cache-write failures. Six mocked tests cover installation, cache cleanup boundaries, protected API/admin/trend paths, stale-cache refresh, cold offline asset fallback, and network-first navigation. A real Chromium/Playwright smoke test was attempted against a local server but the runtime blocked navigation with `ERR_BLOCKED_BY_ADMINISTRATOR`; no browser-level pass is claimed.
 
 The static HTML checks still show no missing image alt text, unnamed buttons, or unlabeled form controls across the 99-page candidate. These findings do not replace browser-based assistive-technology testing.
+
+## Run 70 guarded origin configuration
+
+A local `scripts/configure_site.py` helper now validates an HTTPS origin and optional HTTPS `/api/trends` endpoint, replaces placeholder URLs in public files, fills missing Open Graph metadata from existing page data, and configures the frontend Worker endpoint. It does not enable indexing by default. Turning indexing on requires both `--enable-indexing` and `--confirm-public-indexing`. Three Python unit tests cover URL validation, safe replacement, Worker endpoint setup, and the indexing confirmation boundary.
