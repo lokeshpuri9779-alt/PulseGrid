@@ -131,3 +131,7 @@ The local usage dashboard is explicitly not a password-protected administrator l
 ### Run 91 — GitHub trend identity boundary
 
 GitHub trend records now require a conservative owner/repository identity and canonical repository URL. Lookalike hosts, userinfo, mismatched paths, non-default ports and malformed repository names are rejected or replaced with canonical fallbacks. Candidate v32 passes 112 Node and 20 Python tests; provider behavior remains mocked, not live.
+
+### Run 92 — trend source data quality
+
+The Worker validates points/comments/stars and provider creation timestamps before scoring trend items. Malformed, excessive, missing or future-dated records are dropped; empty valid source results are marked stale. Candidate v33 passes 114 Node and 20 Python tests. Provider integration remains mocked and needs live validation.
