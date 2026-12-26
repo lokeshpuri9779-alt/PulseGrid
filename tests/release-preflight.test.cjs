@@ -78,6 +78,16 @@ test('release preflight blocks precache paths that escape the release root', () 
   } finally { clean(root); }
 });
 
+test('release preflight rejects dynamic service-worker CORE entries', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', getDynamicPath()];\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /CORE manifest must contain only static quoted paths/);
+  } finally { clean(root); }
+});
+
 test('release preflight blocks encoded or non-canonical precache URLs', () => {
   const root = fixture();
   try {
