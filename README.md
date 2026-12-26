@@ -122,3 +122,9 @@ The six PDF tools now load pdf-lib only when a user starts a PDF operation. The 
 Candidate v18 supersedes v17. The static checker now enforces per-page and per-asset limits: HTML <=40 KB, JavaScript <=50 KB, CSS <=50 KB, and all HTML plus assets <=200 KB summed gzip. Current baseline: 149,644 bytes summed gzip across 99 HTML pages and 98 asset files; largest page 15,156 bytes, largest JS 16,523 bytes and largest CSS 11,930 bytes. Four Python tests enforce these budgets.
 
 Candidate v18 passes 74 Node and 10 Python tests (84 total), the expanded static checker, syntax/JSON/webmanifest/SRI/CSP checks and ZIP integrity. SHA-256: `a469b746e5ea84ab8677214275fe34cc5e519dabaea192806f356482c8377d2f`. These are static transfer-size guards, not Core Web Vitals or real-device measurements.
+
+### Candidate v19 — upstream source trust checks
+
+Candidate v19 supersedes v18. Three additional Worker tests verify that redirect responses are rejected, unsafe provider URLs are replaced with HTTPS fallbacks, and empty provider results remain stale rather than being reported fresh.
+
+Candidate v19 passes 77 Node and 10 Python tests (87 total), the 99-page/76-tool static checker, syntax/JSON/webmanifest/SRI/CSP/performance checks and ZIP integrity. SHA-256: `5a83bfdd39d6f0646f68f1d8d4fdbe7420b7c40821a7ee228f9b08f334029ecc`. Provider tests are mocked; live provider availability and deployed Cron remain unverified.
