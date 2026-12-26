@@ -115,3 +115,8 @@ The preflight resolves each declared cache path and rejects paths escaping the r
 ### Run 86 — frontend recovery package validation
 
 The 76-tool static archive was reassembled with the current hardened dashboard and service worker into a local frontend handoff. Executed checks passed: 99 HTML pages, 76 tool pages, unique 76-record tool index, local HTML references, local CSS assets, JavaScript/MJS syntax, JSON/web-manifest parsing, all 15 service-worker precache paths, and ZIP CRC. The package still has 231 `example.com` occurrences across HTML; no production domain has been inferred. It excludes backend deployment files because the older archive Worker does not match the current frontend contract. The package is not synchronized to `main` and is not a release.
+
+
+### Run 87 — utility-page metadata
+
+A follow-up HTML audit found missing meta descriptions on `404.html` and `offline.html`; both have been added without removing their `noindex` directives. Static audit now finds descriptions on all 99 pages, exactly one H1 per page, no duplicate IDs, no unlabeled controls, no missing image alt/dimensions, no unnamed links/buttons, and no executable inline scripts. This is not a substitute for browser accessibility testing.
