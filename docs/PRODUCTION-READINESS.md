@@ -135,3 +135,7 @@ GitHub trend records now require a conservative owner/repository identity and ca
 ### Run 92 — trend source data quality
 
 The Worker validates points/comments/stars and provider creation timestamps before scoring trend items. Malformed, excessive, missing or future-dated records are dropped; empty valid source results are marked stale. Candidate v33 passes 114 Node and 20 Python tests. Provider integration remains mocked and needs live validation.
+
+### Run 93 — source health and rate-aware refresh
+
+The health endpoint now recomputes freshness from per-source timestamps and failure counters; stale snapshots cannot mask a source that stopped updating. Cron remains one-minute, Hacker News refreshes each minute and GitHub search every five minutes; retries bypass the success interval after backoff. Candidate v34 passes 118 Node and 20 Python checks. Live provider rate limits and Cloudflare execution still require production validation.
