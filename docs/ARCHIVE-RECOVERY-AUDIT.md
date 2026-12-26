@@ -172,3 +172,8 @@ The Worker now validates GitHub trend links against the exact `github.com` hostn
 ## Run 95 — GitHub identity validation
 
 Added strict validation of upstream GitHub owner/repository names and bound accepted URLs to the exact canonical GitHub host and repository path. Malformed identities are discarded, and invalid links fall back to the validated canonical path. Added regression coverage. Checked-in test inventory: 111 Node and 3 Python cases (114 total). This is a declaration count, not a passing test result.
+
+
+## Run 96 — canonical GitHub URL regression
+
+Added mocked coverage for mismatched GitHub repository paths and non-default ports. The Worker falls back to the canonical URL for the validated repository identity. Test inventory now contains 112 Node and 3 Python cases (115 total), including 19 Worker declarations. Execution is outstanding.
