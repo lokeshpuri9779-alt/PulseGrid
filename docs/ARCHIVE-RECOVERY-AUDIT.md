@@ -53,3 +53,22 @@ Treat `PulseGrid-Cloudflare-Deploy.zip` as the strongest recovered candidate for
 The separate historical `PULSEFALL_BLACKSITE` four-part archive remains unreassembled; these PulseGrid ZIPs are independent recovery evidence and do not prove that its four payload parts were found.
 
 No files were imported into `main`, no deployment was made, and CI remains disabled.
+
+
+## Run 67 — static recovery validation
+
+The 76-tool frontend candidate was combined in a local recovery package with a newly authored `admin.html`, a versioned `sw.js`, and the current contract-aligned Worker/D1 source from this repository. The original frontend's missing `/admin.html` route is now supplied; the new dashboard uses the archive's `telemetry.js` and `admin.js` modules, external scripts compatible with the existing CSP, and an explicit notice that it is a local-device dashboard rather than an authenticated admin console. The service worker caches static assets and navigated pages but excludes `/admin.html`, API routes, trends, deals and opportunities from caching.
+
+Validation of the assembled local candidate:
+
+- ZIP CRC check passed.
+- Static checker: `OK: 99 HTML files, 76 tools, local links valid`.
+- All original JS/MJS files passed `node --check`; the new service worker and Worker passed syntax checks.
+- All JSON and web-manifest files parsed successfully.
+- The tool index contains 76 unique records with no duplicate slugs.
+- CSS local asset references: zero missing files.
+- All 96 remaining `example.com` occurrences are production-domain placeholders and must not be replaced until the domain is confirmed.
+- The trends JSON is an October 2026 seed placeholder; the frontend rejects its untrusted `Seed` source. It is not live trend data.
+- Six PDF tools load pdf-lib 1.17.1 from jsDelivr without Subresource Integrity metadata; review CDN/SRI policy before release.
+
+The local candidate ZIP is `PulseGrid-recovered-candidate.zip` (SHA-256 `60506c68dfd660d658f9433ad985aed62dbc145b9613e7ec0bca389f28c5a32c`). It is a recovery/validation artifact, not a production release. The full static frontend has not yet been expanded into GitHub `main`; only the restored `admin.html` and `sw.js` have been committed there. No deployment, Cloudflare configuration, DNS, secret or CI activation occurred.
