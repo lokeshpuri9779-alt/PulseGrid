@@ -76,3 +76,9 @@ The configuration helper now completes Open Graph and Twitter card metadata for 
 ### Run 71 endpoint hardening
 
 The site configuration helper and release preflight now reject private, loopback, link-local and reserved IP literals for site and Worker endpoints. The D1 preflight only verifies a nonzero UUID-shaped ID; it cannot validate Cloudflare account ownership or database existence. The owner must verify the D1 ID in Cloudflare before deployment.
+
+## Run 71 PDF CDN integrity fix
+
+All six PDF pages in the recovery candidate now load the pinned pdf-lib 1.17.1 UMD build from cdnjs with SRI `sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8=` and `crossorigin="anonymous"`. The hash was computed from the exact 525,099-byte UTF-8 file in the cdnjs/cdnjs repository at [the versioned asset](https://github.com/cdnjs/cdnjs/blob/master/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js), Git blob `edb12c72cdaa11b608eb5967cf1531892b7f3b31`. The site's CSP now permits that CDN host for scripts. The static checker now rejects external scripts without SRI and anonymous CORS.
+
+The browser runtime could not complete Chromium smoke testing, so live CDN delivery and browser SRI acceptance still require a real-browser check before release.
