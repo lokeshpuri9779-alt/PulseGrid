@@ -66,16 +66,39 @@ const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
 const robotsPath = path.join(root, 'robots.txt');
 if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, 'utf8');
-  const hasWildcardAgent = /^\s*User-agent:\s*\*\s*$/im.test(robots);
-  const hasDisallowAll = /^\s*Disallow:\s*\/\s*$/im.test(robots);
-  const hasAllowAll = /^\s*Allow:\s*\/\s*$/im.test(robots);
+  const groups = [];
+  let current = null;
+  for (const rawLine of robots.split(/\\r?\\n/)) {
+    const line = rawLine.split('#', 1)[0].trim();
+    if (!line) continue;
+    const agent = line.match(/^User-agent:\\s*(.+)$/i);
+    if (agent) {
+      if (!current || current.rules.length) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
+      current.agents.push(agent[1].trim().toLowerCase());
+      continue;
+    }
+    const directive = line.match(/^(Disallow|Allow):\\s*(.*)$/i);
+    if (directive && current) current.rules.push({ name: directive[1].toLowerCase(), value: directive[2].trim() });
+  }
+  const wildcard = groups.find(group => group.agents.includes('*'));
+  const hasDisallowAll = Boolean(wildcard?.rules.some(rule => rule.name === 'disallow' && rule.value === '/'));
+  const hasAnyAllow = Boolean(wildcard?.rules.some(rule => rule.name === 'allow'));
+  const hasAllowAll = Boolean(wildcard?.rules.some(rule => rule.name === 'allow' && rule.value === '/'));
+  const hasAnyDisallow = Boolean(wildcard?.rules.some(rule => rule.name === 'disallow'));
   const indexingEnabled = process.env.PULSEGRID_ENABLE_INDEXING === '1';
-  if (!hasWildcardAgent) blockers.push('robots.txt must declare User-agent: *');
+  const sitemapLine = 'Sitemap: ' + origin + '/sitemap.xml';
+  const hasCanonicalSitemap = robots.split(/\\r?\\n/).some(rawLine =>
+    rawLine.split('#', 1)[0].trim() === sitemapLine
+  );
+  if (!wildcard) blockers.push('robots.txt must declare User-agent: *');
   if (indexingEnabled) {
-    if (!hasAllowAll || hasDisallowAll) blockers.push('indexing requires robots.txt Allow: / and no Disallow: /');
-    if (!origin || !robots.includes('Sitemap: ' + origin + '/sitemap.xml')) blockers.push('indexing requires the production-origin sitemap URL in robots.txt');
-  } else if (!hasDisallowAll || hasAllowAll) {
-    blockers.push('robots.txt must keep indexing disabled with User-agent: * and Disallow: /');
+    if (!hasAllowAll || hasAnyDisallow) blockers.push('indexing requires wildcard-group Allow: / and no wildcard-group Disallow rules');
+    if (!origin || !hasCanonicalSitemap) blockers.push('indexing requires the production-origin sitemap URL in robots.txt');
+  } else if (!hasDisallowAll || hasAnyAllow) {
+    blockers.push('robots.txt must keep indexing disabled with wildcard-group Disallow: / and no wildcard-group Allow rules');
   }
 } else {
   blockers.push('robots.txt is required for the indexing release gate');
