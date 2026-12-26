@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
+const rootReal = fs.realpathSync(root);
 const required = [
   'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png',
   'assets/styles.css', 'assets/app.js', 'assets/tool-runtime.js',
@@ -11,7 +12,19 @@ const required = [
   'robots.txt', '_headers', 'cloudflare/src/worker.js',
   'cloudflare/migrations/0001_trends.sql', 'cloudflare/wrangler.toml',
 ];
-const blockers = required.filter(file => !fs.existsSync(path.join(root, file)));
+const blockers = [];
+for (const file of required) {
+  const target = path.resolve(root, file);
+  try {
+    const stat = fs.lstatSync(target);
+    const real = fs.realpathSync(target);
+    if (stat.isSymbolicLink() || !stat.isFile() || !real.startsWith(rootReal + path.sep)) {
+      blockers.push('required release path must be a regular in-root file: ' + file);
+    }
+  } catch {
+    blockers.push('required release file missing: ' + file);
+  }
+}
 const swPath = path.join(root, 'sw.js');
 if (fs.existsSync(swPath)) {
   const sw = fs.readFileSync(swPath, 'utf8');
@@ -21,7 +34,6 @@ if (fs.existsSync(swPath)) {
   else {
     const manifest = sw.slice(manifestStart, manifestEnd + 1);
     const precachePaths = [...manifest.matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
-    const rootReal = fs.realpathSync(root);
     for (const target of precachePaths) {
       const relative = target.startsWith('/') ? target.slice(1) : target;
       const resolved = path.resolve(root, relative);
@@ -99,6 +111,10 @@ const ignoredDirs = new Set(['.git', 'node_modules', '.wrangler']);
 const placeholders = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) {
+      blockers.push('release tree contains symbolic link: ' + path.relative(root, path.join(dir, entry.name)));
+      continue;
+    }
     if (entry.isDirectory()) {
       if (!ignoredDirs.has(entry.name)) walk(path.join(dir, entry.name));
       continue;
