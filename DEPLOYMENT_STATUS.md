@@ -198,3 +198,11 @@ Candidate v21 passes 80 Node plus 10 Python tests (90 total), static site/perfor
 - Updated the README's current suite inventory to 91 Node.js test cases plus 3 Python configuration cases (94 total), and added the missing test commands. These are source-level test counts, not a claim that all tests were executed on this revision.
 - Verified the current `main` tree contains 47 tracked paths, includes the discovery module and test, and has no `.github/workflows/` files. Latest verified commit: `c1a0f854d878c9030e3115612738841c9e5afc25`.
 - No production deployment, CI activation, Cloudflare configuration, scheduled refresh, paid service, or indexing change was performed. The full static frontend is still not synchronized into `main`; release remains blocked.
+
+### Run 78 — source modules and regression synchronization
+
+Imported the pure listing validator, listing UI module, discovery core, opt-in local telemetry, runtime config and empty deals/opportunities feeds into `main`. Added regression suites for listing validation and telemetry, synchronized the service-worker cache to `pulsegrid-static-v76-2`, and expanded Worker coverage for redirects, unsafe URLs and empty provider results. Main now has 92 Node tests and 3 Python configuration tests.
+
+Candidate v22 also includes the full recovered static frontend, the privacy/performance Python checks, and the lazy PDF loader. It passes 92/92 Node tests, 10/10 Python tests, the 99-page/76-tool checker and ZIP integrity. SHA-256: `96833867dcdbd8436916c8fe2bacdd72f98f66ad13cbd45129e3235b0f6b4328`.
+
+The complete static pages, styles, tool pages and manifest are still not synchronized into `main`; no production deployment occurred.
