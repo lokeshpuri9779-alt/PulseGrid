@@ -170,3 +170,8 @@ Added regression coverage for valid-host URLs that still point to a different re
 ### Run 97 — independent source freshness in health endpoint
 
 `/api/health` no longer relies only on the last scheduled payload's stale-source list. It recomputes freshness from each provider timestamp and recorded failures, so a stopped Cron cannot leave the endpoint falsely healthy beyond the two-hour source limit. Added a regression for a recent snapshot containing three-hour-old provider data and made the healthy fixture include fresh timestamps. Inventory is 113 Node plus 3 Python cases (116 total). Execution remains outstanding.
+
+
+### Run 98 — malformed source-health state
+
+The health endpoint now treats non-integer or negative provider failure counters as stale, rather than allowing malformed metadata to be coerced into a healthy zero. Added a regression with a fresh source timestamp and invalid failure count. Inventory is 114 Node plus 3 Python cases (117 total); latest test execution remains outstanding.
