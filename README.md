@@ -1,6 +1,6 @@
 # PulseGrid
 
-PulseGrid is a zero-cost-first utility and discovery website with browser-side tools, SEO guides, local personalization, and a Cloudflare Worker/D1 one-minute trend architecture.
+PulseGrid is intended to be a zero-cost-first utility and discovery website with browser-side tools, SEO guides, local personalization, and a Cloudflare Worker/D1 one-minute trend architecture. The production website is not currently present in this repository.
 
 ## Repository status (2026-12-27)
 
