@@ -75,3 +75,8 @@ The candidate advances its cache namespace to `pulsegrid-static-v76-2` so update
 ## Run 78 Worker clock-skew guard
 
 The candidate rejects implausibly future snapshot timestamps and marks future source timestamps stale when refresh fails. Two mocked tests cover these paths. Live Cloudflare D1/Cron behavior remains a release requirement.
+
+
+### Run 79 — local test runner and local dashboard script
+
+A single shell entrypoint now runs the checked-in Node and Python regression suites without CI or network access. The README no longer repeats test suites in its manual command list. The local privacy dashboard now has a dedicated script for consent toggle, local summary display, clearing local analytics and aggregate JSON export. Verify `sh scripts/test-all.sh`, dashboard browser behavior and static asset integration from a full local checkout before treating these additions as validated. This is not a production deployment approval.
