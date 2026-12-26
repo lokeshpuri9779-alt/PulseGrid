@@ -1,0 +1,164 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const source = fs.readFileSync(new URL('../cloudflare/src/worker.js', `file://${__filename}`), 'utf8');
+const encoded = Buffer.from(source).toString('base64');
+let workerPromise;
+async function worker() {
+  if (!workerPromise) workerPromise = import(`data:text/javascript;base64,${encoded}`);
+  return (await workerPromise).default;
+}
+
+function makeDb() {
+  const state = { payload: null, writes: 0 };
+  return {
+    state,
+    prepare() {
+      return {
+        async first() { return state.payload ? { payload: state.payload } : null; },
+        bind(payload) {
+          return { async run() { state.payload = payload; state.writes += 1; return { success: true }; } };
+        },
+      };
+    },
+  };
+}
+
+function upstreamFetch({ failHN = false, failGitHub = false, oversizedHN = false } = {}) {
+  return async url => {
+    const value = String(url);
+    if (value.includes('hn.algolia.com')) {
+      if (failHN) return new Response('unavailable', { status: 503 });
+      if (oversizedHN) return new Response('x'.repeat(1_000_001), { status: 200 });
+      return Response.json({ hits: [{ objectID: '101', title: 'HN story', points: 10, num_comments: 2, created_at_i: Math.floor(Date.now() / 1000), url: 'https://example.org/story' }] });
+    }
+    if (value.includes('api.github.com')) {
+      if (failGitHub) return new Response('unavailable', { status: 429 });
+      return Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'GitHub project', stargazers_count: 20, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+    }
+    throw new Error(`Unexpected upstream ${value}`);
+  };
+}
+
+async function scheduled(w, env) {
+  let pending;
+  await w.scheduled({}, env, { waitUntil(promise) { pending = promise; } });
+  await pending;
+}
+
+const envFor = DB => ({ DB, ALLOWED_ORIGIN: 'https://pulsegrid.example' });
+
+test('scheduled refresh writes source timestamps and client-compatible trend contract', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = upstreamFetch();
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.equal(DB.state.writes, 1);
+    assert.equal(payload.items.length, 2);
+    assert.deepEqual(payload.stale_sources, []);
+    assert.ok(payload.source_updated_at['Hacker News']);
+    assert.ok(payload.source_updated_at.GitHub);
+    assert.equal(payload.source_health['Hacker News'].failures, 0);
+  } finally { global.fetch = original; }
+});
+
+test('trends endpoint serves stored snapshot and does not call upstream on demand', async () => {
+  const w = await worker();
+  const DB = makeDb();
+  DB.state.payload = JSON.stringify({ generated_at: new Date().toISOString(), items: [{ id: 'x' }] });
+  const original = global.fetch;
+  global.fetch = async () => { throw new Error('unexpected upstream request'); };
+  try {
+    const response = await w.fetch(new Request('https://worker.example/api/trends'), envFor(DB));
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).items[0].id, 'x');
+  } finally { global.fetch = original; }
+});
+
+test('health endpoint returns the shape expected by the static client', async () => {
+  const w = await worker();
+  const DB = makeDb();
+  DB.state.payload = JSON.stringify({ generated_at: new Date().toISOString(), stale_sources: [], source_updated_at: {}, source_health: {} });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.ok, true);
+  assert.equal(typeof data.age_seconds, 'number');
+  assert.deepEqual(data.stale_sources, []);
+});
+
+test('disallowed browser origins are rejected', async () => {
+  const w = await worker();
+  const DB = makeDb();
+  const response = await w.fetch(new Request('https://worker.example/api/health', { headers: { Origin: 'https://attacker.example' } }), envFor(DB));
+  assert.equal(response.status, 403);
+  assert.equal(response.headers.get('access-control-allow-origin'), null);
+});
+
+test('allowed browser origin receives exact CORS response', async () => {
+  const w = await worker();
+  const DB = makeDb();
+  DB.state.payload = JSON.stringify({ generated_at: new Date().toISOString(), stale_sources: [] });
+  const response = await w.fetch(new Request('https://worker.example/api/health', { headers: { Origin: 'https://pulsegrid.example' } }), envFor(DB));
+  assert.equal(response.headers.get('access-control-allow-origin'), 'https://pulsegrid.example');
+});
+
+test('non-GET methods are rejected', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/trends', { method: 'POST' }), envFor(makeDb()));
+  assert.equal(response.status, 405);
+});
+
+test('failed source refresh is marked stale and receives bounded retry backoff', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  const DB = makeDb();
+  global.fetch = upstreamFetch();
+  try { await scheduled(w, envFor(DB)); }
+  finally { global.fetch = original; }
+  const previous = JSON.parse(DB.state.payload);
+  const originalUpdatedAt = previous.source_updated_at['Hacker News'];
+  global.fetch = upstreamFetch({ failHN: true });
+  try { await scheduled(w, envFor(DB)); }
+  finally { global.fetch = original; }
+  const current = JSON.parse(DB.state.payload);
+  assert.ok(current.stale_sources.includes('Hacker News'));
+  assert.equal(current.source_updated_at['Hacker News'], originalUpdatedAt);
+  assert.equal(current.source_health['Hacker News'].failures, 1);
+  assert.ok(Date.parse(current.source_health['Hacker News'].next_attempt_at) > Date.now());
+});
+
+test('oversized upstream payload is rejected and never marked fresh', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = upstreamFetch({ oversizedHN: true });
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('Hacker News'));
+    assert.equal(payload.source_updated_at['Hacker News'], undefined);
+    assert.match(payload.source_errors.join(' '), /size limit/i);
+  } finally { global.fetch = original; }
+});
+
+test('missing snapshot is reported unavailable rather than fetched by a visitor', async () => {
+  const w = await worker();
+  const DB = makeDb();
+  const response = await w.fetch(new Request('https://worker.example/api/trends'), envFor(DB));
+  assert.equal(response.status, 503);
+  assert.equal(DB.state.writes, 0);
+});
+
+test('health without a snapshot does not imply a zero-second-old snapshot', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(makeDb()));
+  const data = await response.json();
+  assert.equal(data.ok, false);
+  assert.equal(data.age_seconds, 'unavailable');
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
+});
