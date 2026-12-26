@@ -41,9 +41,9 @@ function upstreamFetch({ failHN = false, failGitHub = false, oversizedHN = false
   };
 }
 
-async function scheduled(w, env) {
+async function scheduled(w, env, scheduledTime = Date.now()) {
   let pending;
-  await w.scheduled({}, env, { waitUntil(promise) { pending = promise; } });
+  await w.scheduled({ scheduledTime }, env, { waitUntil(promise) { pending = promise; } });
   await pending;
 }
 
@@ -356,10 +356,9 @@ test('GitHub rejects invalid star metrics and future-dated repositories', async 
 
 
 test('GitHub searches are throttled to five minutes while Hacker News refreshes every minute', async () => {
-  const w = await worker(), originalFetch = global.fetch, originalNow = Date.now, DB = makeDb();
-  let clock = originalNow();
+  const w = await worker(), originalFetch = global.fetch, DB = makeDb();
+  let clock = Date.now();
   const calls = { hn: 0, github: 0 };
-  Date.now = () => clock;
   global.fetch = async url => {
     if (String(url).includes('hn.algolia.com')) {
       calls.hn++;
@@ -369,21 +368,20 @@ test('GitHub searches are throttled to five minutes while Hacker News refreshes 
     return Response.json({ items: [{ id: 901, full_name: 'owner/cadence', description: 'Cadence project', stargazers_count: 9, created_at: new Date(clock).toISOString(), html_url: 'https://github.com/owner/cadence' }] });
   };
   try {
-    await scheduled(w, envFor(DB));
+    await scheduled(w, envFor(DB), clock);
     clock += 60_000;
-    await scheduled(w, envFor(DB));
+    await scheduled(w, envFor(DB), clock);
     clock += 240_000;
-    await scheduled(w, envFor(DB));
+    await scheduled(w, envFor(DB), clock);
     const payload = JSON.parse(DB.state.payload);
     assert.deepEqual(calls, { hn: 3, github: 2 });
     assert.deepEqual(payload.source_refresh_interval_seconds, { 'Hacker News': 60, GitHub: 300 });
-  } finally { global.fetch = originalFetch; Date.now = originalNow; }
+  } finally { global.fetch = originalFetch; }
 });
 
 test('failed GitHub source retries bypass the normal five-minute refresh interval', async () => {
-  const w = await worker(), originalFetch = global.fetch, originalNow = Date.now, DB = makeDb();
-  let clock = originalNow(), githubCalls = 0;
-  Date.now = () => clock;
+  const w = await worker(), originalFetch = global.fetch, DB = makeDb();
+  let clock = Date.now(), githubCalls = 0;
   global.fetch = async url => {
     if (String(url).includes('hn.algolia.com')) {
       return Response.json({ hits: [{ objectID: 'retry-hn', title: 'Retry HN', points: 2, num_comments: 1, created_at_i: Math.floor(clock / 1000), url: 'https://news.ycombinator.com/item?id=retry-hn' }] });
@@ -393,12 +391,12 @@ test('failed GitHub source retries bypass the normal five-minute refresh interva
     return Response.json({ items: [{ id: 902, full_name: 'owner/retry', description: 'Retry project', stargazers_count: 4, created_at: new Date(clock).toISOString(), html_url: 'https://github.com/owner/retry' }] });
   };
   try {
-    await scheduled(w, envFor(DB));
+    await scheduled(w, envFor(DB), clock);
     assert.equal(githubCalls, 1);
     clock += 60_000;
-    await scheduled(w, envFor(DB));
+    await scheduled(w, envFor(DB), clock);
     const payload = JSON.parse(DB.state.payload);
     assert.equal(githubCalls, 2);
     assert.ok(!payload.stale_sources.includes('GitHub'));
-  } finally { global.fetch = originalFetch; Date.now = originalNow; }
+  } finally { global.fetch = originalFetch; }
 });
