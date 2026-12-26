@@ -67,5 +67,5 @@ As inspected on 2026-12-27, the tracked `assets/page-scripts` directory contains
 
 ## Validation evidence
 
-- 2026-12-27: Ran the repository's current `tests/calculators.test.cjs` against the exact checked-in age and BMI calculator scripts using Node's built-in test runner in an isolated local workspace. Result: 17 tests passed, 0 failed, including a daylight-saving transition case under `TZ=America/New_York`. No dependencies were installed and no CI workflow was enabled.
+- 2026-12-27: A local run of the then-current calculator suite reported 17 tests passed, 0 failed, including a daylight-saving transition case under `TZ=America/New_York`. Three additional regression cases (pre-1900 date rejection, non-finite BMI inputs, and exact one-calendar-year age) were subsequently committed. The current 20-case suite has not yet been re-run; treat those three additions as unverified until a fresh local run. No dependencies were installed and no CI workflow was enabled.
 - Scope is limited to the two checked-in calculator scripts and their VM-based regression harness. This does not validate the missing website pages, browser integration, Worker, D1, deployment, SEO, accessibility, or production security.
