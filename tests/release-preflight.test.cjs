@@ -69,13 +69,15 @@ test('release preflight blocks a Worker URL that differs from frontend runtime c
   } finally { clean(root); }
 });
 
-test('release preflight blocks a missing or dummy D1 database ID', () => {
-  const root = fixture({ databaseId: '00000000-0000-0000-0000-000000000000' });
-  try {
-    const result = run(root);
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /real D1 database UUID/);
-  } finally { clean(root); }
+test('release preflight blocks zero or malformed D1 database IDs', () => {
+  for (const databaseId of ['00000000-0000-0000-0000-000000000000', 'not-a-uuid']) {
+    const root = fixture({ databaseId });
+    try {
+      const result = run(root);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, /nonzero UUID-shaped D1 database ID/);
+    } finally { clean(root); }
+  }
 });
 
 test('release preflight blocks multiple or non-minute Cron schedules', () => {
@@ -105,5 +107,17 @@ test('release preflight blocks GitHub Actions workflow files', () => {
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /GitHub Actions workflows exist/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks private-network site and Worker IP addresses', () => {
+  const root = fixture();
+  try {
+    const site = run(root, { PULSEGRID_SITE_ORIGIN: 'https://192.168.1.20' });
+    assert.equal(site.status, 1);
+    assert.match(site.stderr, /PULSEGRID_SITE_ORIGIN/);
+    const worker = run(root, { PULSEGRID_WORKER_URL: 'https://10.0.0.8/api/trends' });
+    assert.equal(worker.status, 1);
+    assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
   } finally { clean(root); }
 });
