@@ -195,3 +195,8 @@ The scheduled Worker now refreshes Hacker News every minute and GitHub search ev
 ### Run 102 — robots.txt indexing enforcement
 
 The release gate now requires a wildcard-agent `Disallow: /` policy by default. A public-indexing release requires the explicit `PULSEGRID_ENABLE_INDEXING=1` flag, `Allow: /`, no `Disallow: /`, and an exact `Sitemap: {production-origin}/sitemap.xml` entry. Added regressions for default blocking and explicit opt-in; test harnesses default the flag to off for determinism. Inventory: 120 Node and 3 Python declarations (123 total). Execution remains outstanding.
+
+
+### Run 103 — robots group-aware policy
+
+Robots directives are now parsed by user-agent group. A `Disallow: /` belonging only to a named crawler no longer satisfies the wildcard-agent noindex requirement. Conversely, explicit indexing requires wildcard-group `Allow: /`, no wildcard-group `Disallow` directives, and the exact configured sitemap URL. Added a group-scope regression. Inventory is 121 Node plus 3 Python cases (124 total); no runtime test pass is claimed.
