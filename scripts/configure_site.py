@@ -23,10 +23,15 @@ def validate_origin(value: str) -> str:
 
 def validate_worker_url(value: str) -> str:
     parsed = urlsplit(value)
-    if (parsed.scheme != 'https' or not parsed.netloc or parsed.username or parsed.password or
-            parsed.query or parsed.fragment or parsed.path.rstrip('/') != '/api/trends'):
-        raise ValueError('Worker URL must be an HTTPS endpoint ending exactly in /api/trends.')
-    return f'https://{parsed.netloc}/api/trends'
+    host = (parsed.hostname or '').lower().rstrip('.')
+    try:
+        port = parsed.port
+    except ValueError as error:
+        raise ValueError('Worker URL has an invalid port.') from error
+    if (parsed.scheme != 'https' or not host or '.' not in host or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')) or
+            parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path.rstrip('/') != '/api/trends' or port not in (None, 443)):
+        raise ValueError('Worker URL must be a public HTTPS endpoint ending exactly in /api/trends.')
+    return f'https://{host}/api/trends'
 
 def _meta_tag(text: str, attribute: str, value: str) -> str | None:
     for tag in re.findall(r'<meta\b[^>]*>', text, flags=re.I):
@@ -73,9 +78,9 @@ def configure_site(root: Path, origin: str, *, worker_url: str | None = None, en
         current_runtime = runtime_config.read_text(encoding='utf-8')
         pattern = r"window\.PULSEGRID_TREND_API\s*=\s*window\.PULSEGRID_TREND_API\s*\|\|\s*(['\"])[^'\"]*\1\s*;"
         replacement = "window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '" + worker_url + "';"
-        runtime_updated = re.sub(pattern, replacement, current_runtime, count=1)
-        if runtime_updated == current_runtime:
+        if not re.search(pattern, current_runtime):
             raise ValueError('Could not find the expected trend endpoint assignment in assets/runtime-config.js.')
+        runtime_updated = re.sub(pattern, replacement, current_runtime, count=1)
     if enable_indexing and not confirm_public_indexing:
         raise ValueError('Enabling indexing requires the explicit --confirm-public-indexing flag.')
     changed = []
@@ -95,7 +100,7 @@ def configure_site(root: Path, origin: str, *, worker_url: str | None = None, en
         if updated != original:
             path.write_text(updated, encoding='utf-8')
             changed.append(relative.as_posix())
-    if runtime_config and runtime_updated is not None:
+    if runtime_config and runtime_updated is not None and runtime_updated != current_runtime:
         runtime_config.write_text(runtime_updated, encoding='utf-8')
         changed.append('assets/runtime-config.js')
     robots = root / 'robots.txt'
