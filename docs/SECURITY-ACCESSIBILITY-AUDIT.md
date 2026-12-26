@@ -127,3 +127,7 @@ The local candidate now enforces a 40 KB maximum HTML page, 50 KB maximum JS ass
 ### Run 76 — upstream source trust
 
 The Worker regression suite now verifies redirect rejection, HTTPS fallback for unsafe upstream item URLs and stale handling when a provider returns no usable items. These checks complement bounded fetch size, timeout, source-specific freshness and retry backoff. They remain mocked tests, not live provider validation.
+
+### Run 77 — service-worker cache revision
+
+The local candidate's cache namespace is now `pulsegrid-static-v76-2`. This forces updated frontend assets to be precached when the service worker is installed, avoiding stale returning-client bundles after telemetry/listing code changes. A regression test asserts the new cache key. Real browser install/activate lifecycle behavior remains unverified.
