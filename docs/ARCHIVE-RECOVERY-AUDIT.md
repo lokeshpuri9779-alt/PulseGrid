@@ -142,3 +142,8 @@ The initial 76-tool static ZIP had six eager jsDelivr pdf-lib script tags and an
 ## Run 89 — finalized frontend handoff
 
 The final frontend-only handoff archive includes the original 76-tool static site, current hardened dashboard and service worker, repaired utility-page descriptions, and the current lazy PDF loader/CSP integration. The five PDF lazy-loader tests passed against the package. ZIP integrity passed. Final archive SHA-256: `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. This is not the backend-complete release and is not synchronized into GitHub `main`.
+
+
+## Run 90 — precache path canonicalization
+
+Added canonical URL validation and realpath containment to the service-worker precache release gate, including encoded traversal and symlink escape defenses. Two regression cases were added. The repository test inventory was re-counted from declarations: 108 Node tests and 3 Python tests (111 total), across ten Node suites. This is a source-level count, not an execution result.
