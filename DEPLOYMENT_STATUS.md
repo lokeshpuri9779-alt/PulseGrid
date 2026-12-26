@@ -84,3 +84,7 @@ Candidate v8 SHA-256: `f87e406ce94ecea720e5c61910d15cc2a80b22956b99efa20e34db5ab
 Candidate v9 supersedes earlier handoff archives. It contains the latest Worker source and 12 Worker tests, six service-worker tests, the 20-case calculator suite, seven release-preflight tests, three Python configuration tests, and the enhanced static checker. It passes all 48 tests. The checker also confirms 76 unique tool-index records map to 76 existing pages, 96 canonical URLs exactly match 96 unique sitemap locations, and all service-worker precache assets exist.
 
 Artifact SHA-256: `20eb900fdf446f8dcce218c77585e5fb9a39d6d23ec6eafd7190e52996c349ec`. The release preflight still correctly blocks on missing production origin, Worker URL and configured Wrangler file, plus `example.com` placeholders. No live deployment or browser pass is claimed.
+
+### Run 71 trend trust-gate coverage
+
+Added `tests/trend-visibility.test.cjs` with seven cases against the actual frontend `selectVisibleTrends` module. The tests confirm the stale October seed record is hidden, fresh Hacker News/GitHub records remain visible, stale or unknown sources are suppressed, only HTTPS URLs are accepted, duplicate IDs are removed, and stale/future source timestamps are rejected. The candidate now passes 55/55 local mocked/unit tests. This is frontend contract validation, not live feed availability.
