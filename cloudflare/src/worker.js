@@ -1,5 +1,6 @@
 const SOURCES = ['Hacker News', 'GitHub'];
-const MAX_RESPONSE_BYTES = 1_000_000;
+// Bound JSON parsing work to protect the Workers Free 10 ms CPU budget.
+const MAX_RESPONSE_BYTES = 256 * 1024;
 const FETCH_TIMEOUT_MS = 8_000;
 const SOURCE_MAX_AGE_MS = 2 * 60 * 60 * 1000;
 const SNAPSHOT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
