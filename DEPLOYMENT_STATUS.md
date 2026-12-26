@@ -307,3 +307,9 @@ Extended the release gate to reject non-canonical service-worker cache URLs, enc
 ## Run 91 — trend URL credential hardening
 
 The Worker now rejects HTTPS URLs containing username/password credentials before including provider items in the trend payload. This prevents deceptive userinfo URLs such as `attacker.example@github.com` from being emitted as apparently trusted links. Extended the existing provider URL regression fixture to cover the credential case. The suite declaration count remains 17 Worker cases; total checked-in inventory remains 108 Node plus 3 Python cases (111). Source review only; no tests executed on this revision.
+
+### Run 88 — color contrast accessibility
+
+The recovered candidate's light theme now uses darker accent/live-status text and hero emphasis colors, and the primary-button gradient was darkened for readable white text. Added three Python WCAG contrast tests for dark/light body, muted and accent text plus primary button gradient stops. All checked ratios meet 4.5:1.
+
+Candidate v29 passes 104/104 Node tests and 16/16 Python checks, static checker, syntax checks and ZIP integrity. SHA-256: `80bffdf8f0c4095c158ba804852743a1e181da1c0f9349539b2aac1849e853f6`. Note: the complete CSS/frontend remains in the recovery package, not fully synchronized into `main`.
