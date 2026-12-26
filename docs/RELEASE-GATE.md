@@ -110,3 +110,8 @@ Preflight now requires the service worker, web manifest and app icon, and checks
 ### Run 85 — precache path containment
 
 The preflight resolves each declared cache path and rejects paths escaping the release root, preventing a malformed service-worker manifest from validating arbitrary files outside the release tree. A traversal regression test was added. It remains unexecuted pending a real local checkout.
+
+
+### Run 86 — frontend recovery package validation
+
+The 76-tool static archive was reassembled with the current hardened dashboard and service worker into a local frontend handoff. Executed checks passed: 99 HTML pages, 76 tool pages, unique 76-record tool index, local HTML references, local CSS assets, JavaScript/MJS syntax, JSON/web-manifest parsing, all 15 service-worker precache paths, and ZIP CRC. The package still has 231 `example.com` occurrences across HTML; no production domain has been inferred. It excludes backend deployment files because the older archive Worker does not match the current frontend contract. The package is not synchronized to `main` and is not a release.
