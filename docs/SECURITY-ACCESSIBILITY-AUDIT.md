@@ -107,3 +107,7 @@ The endpoint validator rejects private, loopback, link-local, carrier-grade NAT,
 ### Run 71 accessibility structure checks
 
 The checker enforces exactly one H1 per page, no heading-level jumps, accessible names for links, labeled form controls, accessible button names, image alt attributes, unique IDs and no duplicate HTML attributes. The candidate passes across all 99 pages. Keyboard, focus, contrast and screen-reader behavior still require a real browser/manual audit.
+
+### Run 73 — feed trust-boundary hardening
+
+In the local candidate, deal and opportunity feed validators now accept only HTTPS hostname URLs without credentials, IP literals, localhost or reserved test domains. Each feed processes at most 100 records and suppresses duplicate IDs. Deal prices and opportunity compensation are bounded and validated against supported currencies, periods and record kinds. Ten Node tests cover these boundaries. The JSON feeds remain empty; no fabricated deals or job opportunities are supplied.
