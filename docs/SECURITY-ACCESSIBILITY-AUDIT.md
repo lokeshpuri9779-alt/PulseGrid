@@ -119,3 +119,7 @@ The local candidate telemetry module now reads malformed localStorage defensivel
 ### Run 71 on-demand PDF dependency
 
 The PDF engine is now lazy-loaded only after the user initiates a PDF action. The loader uses the exact pinned cdnjs UMD URL, SHA-256 SRI, anonymous CORS and no-referrer; concurrent actions share one request and failed requests can be retried. Five mocked tests cover these behaviors. The six PDF pages disclose that the library is fetched when the tool is used, while document bytes remain local. Real browser acceptance remains outstanding.
+
+### Run 75 — static performance budgets
+
+The local candidate now enforces a 40 KB maximum HTML page, 50 KB maximum JS asset, 50 KB maximum CSS asset and 200 KB summed-gzip budget for HTML plus assets. Measured baseline: 149,644 bytes across 99 HTML pages and 98 asset files; largest page 15,156 bytes, largest JS 16,523 bytes, largest CSS 11,930 bytes. Four Python tests cover these limits. No browser/device/Core Web Vitals pass is implied.
