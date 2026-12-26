@@ -4,7 +4,7 @@ PulseGrid is a zero-cost-first utility and discovery website with browser-side t
 
 ## Repository status (2026-12-27)
 
-**This repository is not currently verified as deployable.** The complete v45 prelaunch source is documented as being maintained in a release archive outside this repository. Do not configure Cloudflare Pages to build from this repository until the complete source, including the static pages, `cloudflare/src/worker.js`, and deployment scripts, has been synchronized and validated.
+**This repository is not currently verified as deployable.** The complete v45 prelaunch source is not present in the current tree. A history inspection recovered only `release/part00.b64` (9,942 bytes) from the 2026-10-08 commit `0223911a`; its commit message identifies it as chunk 1/4. The file was removed in the next commit, and the inspected commit history contains no remaining chunks 2/4–4/4. This is not enough to reconstruct or validate the release archive. Do not configure Cloudflare Pages to build from this repository until the complete source, including static pages, `cloudflare/src/worker.js`, D1 schema/migrations, and deployment scripts, has been synchronized and validated.
 
 The production-readiness gates are documented in [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md). That checklist is a planning and verification aid; it is not evidence that deployment, tests, live refresh, traffic, or revenue have been achieved.
 
