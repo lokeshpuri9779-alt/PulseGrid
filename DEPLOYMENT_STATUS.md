@@ -234,3 +234,8 @@ Fixed a missing Python `gzip` import in `scripts/check_site.py`, which otherwise
 ## Run 82 — service-worker precache contract regression
 
 Added a regression case that checks the service-worker `CORE` manifest contains the first-party app runtime, discovery, listings, telemetry, tool index and web-manifest dependencies. The README inventory now reflects 101 Node declarations plus 3 Python unittest methods (104 total). The test source and repository metadata were inspected through GitHub; the suite was not executed. The service worker still cannot install from the current incomplete `main` tree because the full frontend assets are not synchronized.
+
+
+## Run 83 — release preflight Cron cardinality
+
+Corrected a release-preflight test title so it describes the non-minute schedule actually exercised, and added a separate regression case proving that two Cron triggers are rejected. Recomputed the checked-in inventory: 102 Node.js cases across ten suites plus 3 Python unittest methods (105 total). README totals are aligned. Source-level review only; no tests were executed. Full frontend source synchronization remains the primary blocker.
