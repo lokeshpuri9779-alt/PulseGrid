@@ -365,3 +365,8 @@ Main now has 114 Node regression cases and 3 Python configuration cases. Candida
 ## Run 99 — upstream metric and date validation
 
 The Worker source now rejects malformed/negative/implausibly large Hacker News point/comment metrics, missing or non-positive timestamps, and future-dated stories. GitHub repository records are similarly rejected when star counts are invalid or creation timestamps are missing/future-dated. Added mocked regressions for malformed metrics and future dates from both providers. Also bound GitHub URL acceptance to the exact validated `owner/repository` path by passing the validated identity into the URL validator; wrong paths, lookalike hosts, credentials and non-default ports fall back to the canonical repository URL. Current declaration inventory: 116 Node cases across ten suites plus 3 Python cases (119 total); Worker has 23 cases. These are source-level changes; tests have not been executed on the current revision.
+
+
+## Run 100 — current-source syntax validation
+
+Fetched the latest committed Worker, Worker tests, release-preflight script/tests, and trend-visibility module directly from `main` and syntax-parsed all five in the available V8 runtime (module export syntax was normalized only for the parser). All five parsed successfully. This is syntax validation only; the runtime lacks Node and Cloudflare Web APIs, so it did not execute the regression suites or emulate Cloudflare. The 116 Node + 3 Python inventory remains a declaration count (119 total).
