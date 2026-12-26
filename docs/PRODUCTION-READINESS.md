@@ -143,3 +143,7 @@ The health endpoint now recomputes freshness from per-source timestamps and fail
 ### Run 94 — strict health counters
 
 Per-source health now requires an explicit bounded integer failure counter. Missing, null, malformed, negative or excessive counters make the source stale. The documented refresh policy is one-minute Cron, one-minute Hacker News, five-minute GitHub, with retries taking priority after backoff. Candidate v35 passes 118 Node and 20 Python checks; live API quota behavior remains unverified.
+
+### Run 95 — source freshness UI
+
+The homepage now shows per-source last-success age and refresh cadence: Hacker News every minute, GitHub every five minutes. Healthy, degraded, unconfigured and unreachable states have UI regression tests. Candidate v36 passes 122 Node and 20 Python tests; real-browser layout and live Worker display still require validation.
