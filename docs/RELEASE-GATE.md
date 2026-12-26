@@ -185,3 +185,8 @@ Trend ingestion now fails closed on invalid provider metrics and implausible tim
 ### Run 100 — source syntax parse
 
 The latest committed `cloudflare/src/worker.js`, `tests/worker.test.cjs`, `scripts/release-preflight.cjs`, `tests/release-preflight.test.cjs`, and `assets/trend-visibility.mjs` were syntax-parsed in the available V8 runtime; all five parsed. This is not execution of the Node test suites or a Cloudflare runtime test. Current checked-in inventory is 116 Node plus 3 Python declarations (119 total).
+
+
+### Run 101 — provider cadence and rate-limit protection
+
+The scheduled Worker now refreshes Hacker News every minute and GitHub search every five minutes. GitHub failures bypass the normal interval and retry according to bounded exponential backoff, so the rate-limit protection does not suppress recovery. The payload exposes the configured per-source intervals. Two mocked regressions cover normal cadence and retry bypass. Inventory is 120 Node plus 3 Python cases (123 total); execution remains outstanding.
