@@ -105,3 +105,20 @@ test('BMI calculator recalculates when its page action is clicked', () => {
   assert.match(elements['#result'].textContent, /BMI: 29\.4/);
   assert.match(elements['#result'].textContent, /Overweight/);
 });
+
+
+test('age calculator rejects impossible calendar dates', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2025-02-30',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.match(elements['#result'].textContent, /between 1900 and today/);
+});
+
+test('age calculator formats singular year and month units', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2024-11-27',
+    '#result': { textContent: '' },
+  }, '2025-12-27T12:00:00');
+  assert.equal(elements['#result'].textContent, '1 year, 1 month, 0 days');
+});
