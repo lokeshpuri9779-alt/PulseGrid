@@ -332,7 +332,7 @@ Added a provider-specific URL guard for GitHub trend records: only the exact `gi
 
 ## Run 95 — strict GitHub repository identity validation
 
-The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 118 Node cases across ten suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
+The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 122 Node cases across eleven suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
 
 
 ## Run 96 — GitHub URL canonical-path regression
@@ -348,7 +348,7 @@ Fixed a false-healthy condition: `/api/health` previously trusted the snapshot's
 
 The Worker now validates GitHub `full_name` as exactly one owner/repository pair with conservative character rules and no traversal-like `..` segments. GitHub URLs must match the exact `github.com` host and canonical repository path, use HTTPS, have no credentials, non-default port, query or fragment. Invalid links fall back to the canonical URL derived from the validated identity; malformed identities are discarded. Added two regressions for path/port mismatch and malformed names.
 
-Main now has 118 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
+Main now has 122 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
 
 
 ## Run 98 — fail-closed health metadata
@@ -401,3 +401,9 @@ Tightened `/api/health`: each source must have an explicit integer failure count
 Documented the cadence in `cloudflare/README.md`: Cron every minute, Hacker News refresh every minute, GitHub search every five minutes; failed sources retry after backoff without waiting for the normal success interval.
 
 Candidate v35 passes 118/118 Node tests and 20/20 Python checks, the 99-page/76-tool static checker, syntax checks and ZIP integrity. SHA-256: `44dd1a8b13e3610028035e8d28b777d67c2d82bfbf45ca244768e56b2d88e4f4`.
+
+### Run 95 — homepage source freshness transparency
+
+The Worker health endpoint now exposes the per-source refresh interval (Hacker News 60s; GitHub 300s). The homepage displays each source's last successful update age and expected cadence alongside the overall health state. Added four UI regression cases for healthy cadence, partial degradation, an unconfigured Worker endpoint and an unreachable health API.
+
+Main now has 122 Node regression cases and 3 Python configuration cases. Candidate v36 passes 122/122 Node tests and 20/20 Python checks, static site audit, syntax checks and ZIP integrity. SHA-256: `160b9af8f8955302dff0299b91a249dd887d97ddf237b1ae112b00ded7d11389`.
