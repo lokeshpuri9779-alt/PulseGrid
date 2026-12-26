@@ -82,3 +82,7 @@ The site configuration helper and release preflight now reject private, loopback
 All six PDF pages in the recovery candidate now load the pinned pdf-lib 1.17.1 UMD build from cdnjs with SRI `sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8=` and `crossorigin="anonymous"`. The hash was computed from the exact 525,099-byte UTF-8 file in the cdnjs/cdnjs repository at [the versioned asset](https://github.com/cdnjs/cdnjs/blob/master/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js), Git blob `edb12c72cdaa11b608eb5967cf1531892b7f3b31`. The site's CSP now permits that CDN host for scripts. The static checker now rejects external scripts without SRI and anonymous CORS.
 
 The browser runtime could not complete Chromium smoke testing, so live CDN delivery and browser SRI acceptance still require a real-browser check before release.
+
+### Run 71 external script integrity enforcement
+
+The six PDF pages use the pinned cdnjs pdf-lib 1.17.1 UMD asset with an SRI hash computed from the exact CDNJS repository asset and `crossorigin="anonymous"`. CSP now allows that CDN host, and the structural checker enforces SRI for external scripts. This closes the static SRI gap; real-browser verification is still required.
