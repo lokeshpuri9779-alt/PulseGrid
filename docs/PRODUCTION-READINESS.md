@@ -92,3 +92,7 @@ Candidate ZIP v2 contains the corrected scripts and test harnesses, but the comp
 A static scan of the recovered candidate found no missing image alt attributes, unlabelled form controls, unnamed buttons, unsafe target-blank links, executable inline script blocks, or uses of `eval()`, `new Function()`, or `document.write()` in local JS/MJS assets. These are static observations only, not proof of runtime safety.
 
 Six PDF pages load pinned `pdf-lib@1.17.1` from jsDelivr without SRI. Do not attach an integrity hash for a different build; either compute it from the exact UMD file or vendor and review the library. CSP currently permits inline styles. Full findings and remaining browser-test requirements are in `docs/SECURITY-ACCESSIBILITY-AUDIT.md`. Release remains blocked.
+
+### Run 68 v3 package update
+
+The latest handoff package is `PulseGrid-recovered-candidate-v3.zip` (217 files; SHA-256 `c774808a81d058ab92d65c35dc0083adffc96851c5187e7747ff5f5f6230c70f`). It includes the release preflight gate and security/accessibility audit notes. The candidate package now passes 20/20 calculator tests and 10/10 mocked Worker tests. The preflight gate correctly reports four blockers: placeholder domain, robots disallow-all, blank Worker endpoint, and missing configured Wrangler file. This is not a production release.
