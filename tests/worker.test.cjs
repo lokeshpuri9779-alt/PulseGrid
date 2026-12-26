@@ -82,7 +82,12 @@ test('trends endpoint serves stored snapshot and does not call upstream on deman
 test('health endpoint returns the shape expected by the static client', async () => {
   const w = await worker();
   const DB = makeDb();
-  DB.state.payload = JSON.stringify({ generated_at: new Date().toISOString(), stale_sources: [], source_updated_at: {}, source_health: {} });
+  const fresh = new Date().toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: fresh, stale_sources: [],
+    source_updated_at: { 'Hacker News': fresh, GitHub: fresh },
+    source_health: { 'Hacker News': { failures: 0 }, GitHub: { failures: 0 } },
+  });
   const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
   const data = await response.json();
   assert.equal(response.status, 200);
@@ -253,6 +258,21 @@ test('empty upstream result sets are treated as failed refreshes', async () => {
   } finally { global.fetch = original; }
 });
 
+
+test('health marks sources stale when Cron stops refreshing beyond source max age', async () => {
+  const w = await worker(), DB = makeDb();
+  const old = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: new Date().toISOString(), stale_sources: [],
+    source_updated_at: { 'Hacker News': old, GitHub: old },
+    source_health: { 'Hacker News': { failures: 0 }, GitHub: { failures: 0 } },
+  });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.ok, false);
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
+});
 
 test('health rejects snapshot timestamps more than one minute in the future', async () => {
   const w = await worker(), DB = makeDb();
