@@ -9,7 +9,7 @@ const required = [
   'assets/styles.css', 'assets/app.js', 'assets/tool-runtime.js',
   'assets/runtime-config.js', 'data/tools.json', 'sitemap.xml',
   'robots.txt', '_headers', 'cloudflare/src/worker.js',
-  'cloudflare/migrations/0001_trends.sql', 'wrangler.toml',
+  'cloudflare/migrations/0001_trends.sql', 'cloudflare/wrangler.toml',
 ];
 const blockers = required.filter(file => !fs.existsSync(path.join(root, file)));
 const origin = process.env.PULSEGRID_SITE_ORIGIN || '';
