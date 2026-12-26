@@ -66,7 +66,7 @@ const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
 const robotsPath = path.join(root, 'robots.txt');
 if (fs.existsSync(robotsPath)) {
   const robots = fs.readFileSync(robotsPath, 'utf8');
-  const hasWildcardAgent = /^\s*User-agent:\s*\\*\s*$/im.test(robots);
+  const hasWildcardAgent = /^\s*User-agent:\s*\*\s*$/im.test(robots);
   const hasDisallowAll = /^\s*Disallow:\s*\/\s*$/im.test(robots);
   const hasAllowAll = /^\s*Allow:\s*\/\s*$/im.test(robots);
   const indexingEnabled = process.env.PULSEGRID_ENABLE_INDEXING === '1';
