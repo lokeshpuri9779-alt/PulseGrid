@@ -87,3 +87,9 @@ SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7b0a5559a`.
 The local recovery candidate v15 supersedes v14. It adds explicit privacy-policy disclosure that QR text/URLs are sent to api.qrserver.com, warns against submitting credentials or confidential content, and explains the PDF CDN connection while selected files remain browser-local. Three additional Python tests cover QR transmission, PDF CDN disclosure, analytics default-off and 30-day retention.
 
 Candidate v15 passes 53 Node tests and 6 Python tests (59 total), the 99-page/76-tool static checker, JS/MJS syntax checks, JSON/webmanifest parsing, six external-script SRI checks and ZIP integrity. SHA-256: `1d6482ea075abe2a5016fff478a7a60b61ca86e25b8c62c31592c543c1f83c45`. The complete frontend is still a local handoff archive, not synchronized into `main`; browser and live Cloudflare checks remain outstanding.
+
+### Candidate v16 — non-public IP rejection
+
+Candidate v16 supersedes v14. The endpoint configurator and release gate now reject private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 ranges. It passes 56/56 local tests, the full static checker and ZIP integrity.
+
+SHA-256: `6f4c7ef2311c811dc551ab764d20b44847dc8ebb3992f530718b13ed1db39daf`.
