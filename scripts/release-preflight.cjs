@@ -63,6 +63,23 @@ if (fs.existsSync(swPath)) {
 }
 const origin = process.env.PULSEGRID_SITE_ORIGIN || '';
 const workerUrl = process.env.PULSEGRID_WORKER_URL || '';
+const robotsPath = path.join(root, 'robots.txt');
+if (fs.existsSync(robotsPath)) {
+  const robots = fs.readFileSync(robotsPath, 'utf8');
+  const hasWildcardAgent = /^\\s*User-agent:\\s*\\*\\s*$/im.test(robots);
+  const hasDisallowAll = /^\\s*Disallow:\\s*\\/\\s*$/im.test(robots);
+  const hasAllowAll = /^\\s*Allow:\\s*\\/\\s*$/im.test(robots);
+  const indexingEnabled = process.env.PULSEGRID_ENABLE_INDEXING === '1';
+  if (!hasWildcardAgent) blockers.push('robots.txt must declare User-agent: *');
+  if (indexingEnabled) {
+    if (!hasAllowAll || hasDisallowAll) blockers.push('indexing requires robots.txt Allow: / and no Disallow: /');
+    if (!origin || !robots.includes('Sitemap: ' + origin + '/sitemap.xml')) blockers.push('indexing requires the production-origin sitemap URL in robots.txt');
+  } else if (!hasDisallowAll || hasAllowAll) {
+    blockers.push('robots.txt must keep indexing disabled with User-agent: * and Disallow: /');
+  }
+} else {
+  blockers.push('robots.txt is required for the indexing release gate');
+}
 
 function isPrivateIp(host) {
   if (host.includes(':') || host.startsWith('[')) return true;
