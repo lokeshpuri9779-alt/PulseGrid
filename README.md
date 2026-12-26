@@ -81,3 +81,9 @@ SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`. Bro
 Candidate v14 supersedes v13. It passes 56/56 local tests and the expanded static checker. The checker now pins the exact pdf-lib 1.17.1 CDN URL and SHA-256 integrity value, and verifies that CSP allows the same CDN host. This prevents silent dependency/version drift.
 
 SHA-256: `b26edc8f471f20bc23872ffaecf9cdc0d3d1cfe4e734f93aa79fa5b7b0a5559a`.
+
+### Candidate v15 — privacy transparency and SRI policy
+
+The local recovery candidate v15 supersedes v14. It adds explicit privacy-policy disclosure that QR text/URLs are sent to api.qrserver.com, warns against submitting credentials or confidential content, and explains the PDF CDN connection while selected files remain browser-local. Three additional Python tests cover QR transmission, PDF CDN disclosure, analytics default-off and 30-day retention.
+
+Candidate v15 passes 53 Node tests and 6 Python tests (59 total), the 99-page/76-tool static checker, JS/MJS syntax checks, JSON/webmanifest parsing, six external-script SRI checks and ZIP integrity. SHA-256: `1d6482ea075abe2a5016fff478a7a60b61ca86e25b8c62c31592c543c1f83c45`. The complete frontend is still a local handoff archive, not synchronized into `main`; browser and live Cloudflare checks remain outstanding.
