@@ -179,3 +179,32 @@ test('BMI calculator accepts supported minimum and maximum dimensions', () => {
     assert.match(elements['#result'].textContent, /BMI:/);
   }
 });
+
+
+test('age calculator counts calendar days correctly across a daylight-saving transition', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2025-03-08',
+    '#result': { textContent: '' },
+  }, '2025-03-10T12:00:00');
+  assert.equal(elements['#result'].textContent, '0 years, 0 months, 2 days');
+});
+
+test('age calculator recalculates when its page action is clicked', () => {
+  const { elements, click } = runCalculator('assets/page-scripts/tools-age-1.js', {
+    '#dob': '2024-03-01',
+    '#result': { textContent: '' },
+  }, '2025-03-01T12:00:00');
+  assert.equal(elements['#result'].textContent, '1 year, 0 months, 0 days');
+  elements['#dob'].value = '2023-03-01';
+  click();
+  assert.equal(elements['#result'].textContent, '2 years, 0 months, 0 days');
+});
+
+test('BMI calculator rejects empty form fields', () => {
+  const { elements } = runCalculator('assets/page-scripts/tools-bmi-1.js', {
+    '#w': '',
+    '#h': '',
+    '#result': { textContent: '' },
+  });
+  assert.match(elements['#result'].textContent, /Enter a weight/);
+});
