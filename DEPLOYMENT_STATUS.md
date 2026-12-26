@@ -297,3 +297,8 @@ Updated the package's `RECOVERY-NOTES.md` with the PDF dependency reconciliation
 Updated the dashboard regression harness to match the current text-node rendering implementation. It verifies missing-telemetry fallback, consent state, saved/tracked counts, escaped search text via textContent, unmatched searches, local clearing and aggregate export. No dashboard behavior relies on injecting user search strings as HTML.
 
 Candidate v28 passes 104/104 Node tests and 13/13 Python checks, static site checker, syntax checks and ZIP integrity. SHA-256: `6ecb774306310c9312eb2a6639bcfacbd0a4777052bd8000bf6fb766d240ecd5`.
+
+
+## Run 90 — release-preflight path canonicalization
+
+Extended the release gate to reject non-canonical service-worker cache URLs, encoded traversal, query/fragment-bearing paths, and cache targets whose filesystem realpath escapes the release root through a symlink. Added regressions for encoded traversal and symlink escape. A fresh audit of test declarations also corrected stale README counts: 108 Node cases across ten suites plus 3 Python cases (111 total); Worker coverage is 17 and release-preflight coverage is 13. Source review only; these new changes have not been executed locally. The release gate remains blocked by missing full frontend source in `main`.
