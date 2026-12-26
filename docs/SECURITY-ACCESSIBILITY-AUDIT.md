@@ -143,3 +143,7 @@ The main branch now includes the feed validators, local listing renderer, discov
 ### Run 79 privacy and source URL safeguards
 
 Telemetry no longer stores free-form message fields, clears legacy analytics whenever consent is off, and safely aggregates event names. Listing source validators reject reserved example domains/subdomains to prevent placeholder links from being treated as current offers.
+
+### Run 87 admin dashboard DOM-safety coverage
+
+Dashboard search and unmatched-search labels are created as DOM text nodes rather than interpolated HTML. The regression suite now asserts untrusted search strings remain text and validates the aggregate JSON export action.
