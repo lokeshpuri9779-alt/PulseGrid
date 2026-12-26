@@ -35,6 +35,17 @@ Both ZIP archives passed Python ZIP CRC validation (`testzip() == None`).
 - Its Worker is not drop-in compatible with the 76-tool static export. The newer `assets/trend-visibility.mjs` requires `source_updated_at` timestamps and `stale_sources` metadata, while the v10 Worker returns `generated_at`, `items`, `source_errors`, and `cadence_seconds` only. The newer client will therefore reject the v10 Worker items as unverified.
 - Preliminary Worker safety gaps: wildcard CORS, no explicit upstream timeout or response-size bound, no source-specific last-success timestamps, and no bounded per-source retry/backoff state. These need correction before any production use.
 
+## Follow-up implementation
+
+A contract-aligned Worker candidate was added to the repository after this archive review:
+
+- `cloudflare/src/worker.js` — scheduled-only source refresh, exact-origin CORS, GET/OPTIONS routes, bounded eight-second upstream fetches and one-megabyte response bodies, source-specific timestamps, immediate stale marking after a failed refresh, and exponential backoff capped at one hour.
+- `cloudflare/migrations/0001_trends.sql` and `cloudflare/wrangler.toml.example` — D1 snapshot schema and non-deployable configuration template with placeholders.
+- `tests/worker.test.cjs` — 10 mocked regression cases; all 10 passed in the local Node test run.
+- A separate local integration check imported the exact recovered `assets/trend-visibility.mjs` and confirmed that the candidate Worker payload exposes both expected source items.
+
+The Worker was written to match the 76-tool frontend's `source_updated_at`, `source_health`, `stale_sources`, and `/api/health` contract. This resolves the identified v10 schema mismatch at the candidate-code level, but it is not yet a live deployment or a complete end-to-end test. No static files have been imported into `main`; the missing admin page, service worker, production canonical domain, and runtime endpoint still need to be reconciled.
+
 ## Recovery decision
 
 Treat `PulseGrid-Cloudflare-Deploy.zip` as the strongest recovered candidate for the latest static frontend, and v10 as a useful but older reference for backend and missing PWA/admin components. Do not combine or deploy them unchanged. First align the API contract, repair the missing static references, replace placeholder canonical URLs only after the production domain is confirmed, and test the assembled source.
