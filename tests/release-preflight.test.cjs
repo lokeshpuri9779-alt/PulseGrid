@@ -52,6 +52,16 @@ test('release preflight passes only with complete matching production configurat
   } finally { clean(root); }
 });
 
+test('release preflight blocks precache paths that escape the release root', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/../../outside.txt'];\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /service-worker precache path escapes release root/);
+  } finally { clean(root); }
+});
+
 test('release preflight blocks a missing service-worker precache dependency', () => {
   const root = fixture();
   try {
