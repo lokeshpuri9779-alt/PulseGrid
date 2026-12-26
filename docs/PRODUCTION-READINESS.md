@@ -85,3 +85,10 @@ The recovered candidate ZIP was independently reopened and checked. The static c
 The current checked-in 20-case calculator harness was reproduced against the exact checked-in age/BMI script contents and passed 20/20 under `TZ=America/New_York`. An additional eight-case local Worker harness passed 8/8 against the packaged Worker. A mocked end-to-end check passed the Worker payload through the recovered frontend's actual `selectVisibleTrends` gate and returned both trusted sources. The repository's separate committed 10-case Worker test harness was previously recorded as passing; this run did not re-execute that exact checked-in harness.
 
 Candidate ZIP v2 contains the corrected scripts and test harnesses, but the complete 76-tool frontend is still not imported into GitHub `main`. These checks do not establish real browser behavior, live provider reliability, Cloudflare D1 operation, deployment, SEO, accessibility, or production security.
+
+
+### Run 68 static security and accessibility review
+
+A static scan of the recovered candidate found no missing image alt attributes, unlabelled form controls, unnamed buttons, unsafe target-blank links, executable inline script blocks, or uses of `eval()`, `new Function()`, or `document.write()` in local JS/MJS assets. These are static observations only, not proof of runtime safety.
+
+Six PDF pages load pinned `pdf-lib@1.17.1` from jsDelivr without SRI. Do not attach an integrity hash for a different build; either compute it from the exact UMD file or vendor and review the library. CSP currently permits inline styles. Full findings and remaining browser-test requirements are in `docs/SECURITY-ACCESSIBILITY-AUDIT.md`. Release remains blocked.
