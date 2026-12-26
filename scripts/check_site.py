@@ -29,12 +29,16 @@ class PageAudit(HTMLParser):
         self.heading_levels = []
         self.jsonld_buffer = None
         self.jsonld = []
+        self.skip_links = 0
+        self.main_targets = 0
     def handle_starttag(self, tag, attrs):
         counts = Counter(k for k, _ in attrs)
         self.issues.extend(f"duplicate attribute {tag}[{k}]" for k,n in counts.items() if n > 1)
         a = dict(attrs)
         if "id" in a: self.ids[a["id"]] += 1
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"): self.heading_levels.append(int(tag[1]))
+        if tag == "main" and a.get("id") == "main-content": self.main_targets += 1
+        if tag == "a" and "skip-link" in a.get("class", "").split() and a.get("href") == "#main-content": self.skip_links += 1
         if tag == "label":
             self.label_depth += 1
             if a.get("for"): self.labels_for.add(a["for"])
@@ -79,6 +83,8 @@ for page in html_files:
     source = page.read_text(encoding="utf-8")
     audit = PageAudit(); audit.feed(source); audit.close()
     errors.extend(f"{rel}: {issue}" for issue in audit.issues)
+    if audit.skip_links != 1: errors.append(f"{rel}: expected exactly one skip link to #main-content, found {audit.skip_links}")
+    if audit.main_targets != 1: errors.append(f"{rel}: expected exactly one main#main-content target, found {audit.main_targets}")
     for structured in audit.jsonld:
         if not isinstance(structured, dict) or structured.get("@context") != "https://schema.org" or structured.get("@type") not in {"WebSite", "WebApplication"}:
             errors.append(f"{rel}: JSON-LD must use schema.org WebSite/WebApplication types")
