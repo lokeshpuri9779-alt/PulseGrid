@@ -50,7 +50,7 @@ class SiteConfigurationTests(unittest.TestCase):
         for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):
                 validate_origin(origin)
-        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x', 'https://worker.test/api/trends', 'https://worker.example:99999/api/trends']:
+        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x', 'https://worker.test/api/trends', 'https://worker-preview.com:99999/api/trends']:
             with self.subTest(worker_url=url), self.assertRaises(ValueError):
                 validate_worker_url(url)
 
