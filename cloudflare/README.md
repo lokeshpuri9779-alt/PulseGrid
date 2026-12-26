@@ -9,7 +9,7 @@ This Worker is designed for the recovered 76-tool static frontend. Its JSON resp
 - `OPTIONS`: allows browser preflight only for the exact `ALLOWED_ORIGIN`.
 - Only GET and OPTIONS are accepted. Visitor requests never trigger upstream refreshes; the Cron Trigger does that work.
 
-Each source is fetched independently. A failed source retains its last snapshot but is immediately listed as stale, so the frontend does not present those items as verified. Retry backoff starts at one minute and doubles up to one hour. Upstream requests have an eight-second timeout and a one-megabyte response limit.
+Each source is fetched independently. A failed source retains its last snapshot but is immediately listed as stale, so the frontend does not present those items as verified. Retry backoff starts at one minute and doubles up to one hour. Upstream requests have an eight-second timeout and a 256 KiB response limit.
 
 ## Local checks
 
@@ -18,6 +18,7 @@ From the repository root:
 ```bash
 node --input-type=module --check < cloudflare/src/worker.js
 node --test tests/worker.test.cjs
+node --test tests/service-worker.test.cjs
 ```
 
 These tests use mocked upstream responses and an in-memory D1 substitute. They do not validate a live Cloudflare account, D1 binding, Cron Trigger, deployed CORS, or provider availability.
