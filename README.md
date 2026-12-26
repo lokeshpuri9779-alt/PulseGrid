@@ -162,3 +162,9 @@ SHA-256: `96833867dcdbd8436916c8fe2bacdd72f98f66ad13cbd45129e3235b0f6b4328`.
 Candidate v23 supersedes v22. It passes 93/93 Node regression tests and 10/10 Python checks. Telemetry now purges legacy data whenever consent is off, excludes free-form message fields, and uses safe aggregate counters. Listing validators reject reserved example domains as well as insecure, local and IP-literal sources.
 
 SHA-256: `d46e70df0d82bc35e14852b349a97bbdf4f61dc05b2ed5c5f7272f77fb6f7d6b`.
+
+### Candidate v24 — structured-data release checks
+
+Candidate v24 supersedes v23. It passes 93/93 Node tests and 12/12 Python checks. The static checker now parses JSON-LD and verifies schema.org types; the new Python tests confirm each WebApplication URL matches its canonical page URL and includes required metadata.
+
+SHA-256: `62f3d4a8838a8c189d3dc2b6f809f45e6579156a3cf07be2fb0987da546a4c11`.
