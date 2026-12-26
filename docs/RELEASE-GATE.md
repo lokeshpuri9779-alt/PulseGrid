@@ -190,3 +190,8 @@ The latest committed `cloudflare/src/worker.js`, `tests/worker.test.cjs`, `scrip
 ### Run 101 — provider cadence and rate-limit protection
 
 The scheduled Worker now refreshes Hacker News every minute and GitHub search every five minutes. GitHub failures bypass the normal interval and retry according to bounded exponential backoff, so the rate-limit protection does not suppress recovery. The payload exposes the configured per-source intervals. Two mocked regressions cover normal cadence and retry bypass. Inventory is 120 Node plus 3 Python cases (123 total); execution remains outstanding.
+
+
+### Run 102 — robots.txt indexing enforcement
+
+The release gate now requires a wildcard-agent `Disallow: /` policy by default. A public-indexing release requires the explicit `PULSEGRID_ENABLE_INDEXING=1` flag, `Allow: /`, no `Disallow: /`, and an exact `Sitemap: {production-origin}/sitemap.xml` entry. Added regressions for default blocking and explicit opt-in; test harnesses default the flag to off for determinism. Inventory: 120 Node and 3 Python declarations (123 total). Execution remains outstanding.
