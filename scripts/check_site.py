@@ -24,6 +24,7 @@ class PageAudit(HTMLParser):
         self.buttons = []
         self.label_depth = 0
         self.button_stack = []
+        self.anchor_stack = []
         self.issues = []
         self.heading_levels = []
     def handle_starttag(self, tag, attrs):
@@ -38,7 +39,9 @@ class PageAudit(HTMLParser):
         if tag in ("input", "select", "textarea") and a.get("type") not in ("hidden","submit","button","reset","image"):
             self.controls.append((a, self.label_depth > 0))
         if tag == "button": self.button_stack.append([a, ""])
+        if tag == "a": self.anchor_stack.append([a, ""])
         if tag == "img" and "alt" not in a: self.issues.append("img missing alt attribute")
+        if tag == "img" and self.anchor_stack: self.anchor_stack[-1][1] += a.get("alt", "")
         if tag == "script" and a.get("src", "").startswith(("https://", "http://")):
             if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
                 self.issues.append("external script missing SRI or crossorigin=anonymous")
@@ -53,7 +56,12 @@ class PageAudit(HTMLParser):
                 self.issues.append("target=_blank missing rel=noopener noreferrer")
     def handle_data(self, data):
         for button in self.button_stack: button[1] += data
+        for anchor in self.anchor_stack: anchor[1] += data
     def handle_endtag(self, tag):
+        if tag == "a" and self.anchor_stack:
+            attrs, text = self.anchor_stack.pop()
+            if not (text.strip() or attrs.get("aria-label") or attrs.get("aria-labelledby") or attrs.get("title")):
+                self.issues.append("link has no accessible name")
         if tag == "button" and self.button_stack:
             attrs, text = self.button_stack.pop()
             if not (text.strip() or attrs.get("aria-label") or attrs.get("aria-labelledby") or attrs.get("title")):
@@ -142,4 +150,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, heading hierarchy, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
