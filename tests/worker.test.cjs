@@ -59,6 +59,7 @@ test('scheduled refresh writes source timestamps and client-compatible trend con
     const payload = JSON.parse(DB.state.payload);
     assert.equal(DB.state.writes, 1);
     assert.equal(payload.items.length, 2);
+    assert.ok(payload.items.some(item => item.url === 'https://github.com/owner/project'));
     assert.deepEqual(payload.stale_sources, []);
     assert.ok(payload.source_updated_at['Hacker News']);
     assert.ok(payload.source_updated_at.GitHub);
