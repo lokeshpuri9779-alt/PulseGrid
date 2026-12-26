@@ -269,3 +269,9 @@ Validation actually executed against the assembled package: all local HTML href/
 ## Run 87 — recovery package metadata polish
 
 The frontend handoff package was rechecked with a lightweight HTML audit. It found that the 404 and offline utility pages lacked meta descriptions; both now have concise descriptions while retaining their existing `noindex` directives. The rerun confirms all 99 HTML pages have descriptions. Other audit findings: exactly one H1 per page, no duplicate IDs, no unlabeled form controls, no missing image alt/dimensions, no unnamed links/buttons, and no executable inline scripts. These are static checks only. Updated local handoff: `PulseGrid-frontend-recovery-run86.zip`, SHA-256 `f6de918d23fc547f0c3247022cc8876c0e61863be6ece6a08fa87a7e6ebbb958`.
+
+### Run 85 — Worker timestamp integrity
+
+The Worker now treats a snapshot timestamp more than 60 seconds in the future as unavailable, reports all sources stale, and refuses to mark future source timestamps fresh even when retry backoff defers a refresh. Added two regression cases for corrupted snapshot time and future source time.
+
+Candidate v26 passes 104/104 Node tests, 12/12 Python checks, the 99-page/76-tool static checker, syntax checks and ZIP integrity. SHA-256: `612e088662252126c55f5395c06b202068502b702bda1a1ecbbdcf69813f06d8`. Live Cloudflare clock, D1 and Cron behavior remains unverified.
