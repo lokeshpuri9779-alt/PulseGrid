@@ -166,3 +166,9 @@ The six PDF pages no longer fetch pdf-lib during initial page load. `assets/pdf-
 Added five mocked PDF loader tests: lazy loading, exact URL/SRI/CORS, concurrent deduplication, safe failure state and retry. Candidate v18 passes 58/58 Node tests plus 3/3 Python tests (61 total), the 99-page/76-tool static checker and ZIP integrity.
 
 Candidate v18 SHA-256: `7fb03aef724a728fc6b07ca6a14827b9b81c0c64d06acd930c9611d4b7084542`.
+
+### Run 75 candidate v18 — static performance budget
+
+Candidate v18 adds a 40 KB HTML-page budget, 50 KB JS/CSS per-file budgets and a 200 KB summed-gzip budget across HTML plus assets. The current measured baseline is 149,644 bytes for 99 HTML pages and 98 asset files. Four Python tests and the static checker enforce the budget.
+
+Candidate v18 passes 74 Node plus 10 Python tests (84 total), static site checks, syntax/JSON/SRI/CSP checks and ZIP integrity. SHA-256: `a469b746e5ea84ab8677214275fe34cc5e519dabaea192806f356482c8377d2f`. This is a static transfer-size baseline, not browser or Core Web Vitals validation.
