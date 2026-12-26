@@ -5,7 +5,7 @@ This Worker is designed for the recovered 76-tool static frontend. Its JSON resp
 ## Runtime contract
 
 - `GET /api/trends`: returns the latest D1 snapshot, including `generated_at`, `items`, `source_updated_at`, `source_health`, `stale_sources`, `stale`, and `source_errors`.
-- `GET /api/health`: returns `ok`, `age_seconds`, `stale_sources`, `source_updated_at`, and `source_health`.
+- `GET /api/health`: returns `ok`, `age_seconds`, `stale_sources`, `source_updated_at`, and `source_health`. It recomputes source freshness from provider timestamps on each request, so a stopped Cron cannot leave an old source marked healthy merely because the stored snapshot's `generated_at` is recent.
 - `OPTIONS`: allows browser preflight only for the exact `ALLOWED_ORIGIN`.
 - Only GET and OPTIONS are accepted. Visitor requests never trigger upstream refreshes; the Cron Trigger does that work.
 
