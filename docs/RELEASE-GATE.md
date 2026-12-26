@@ -71,3 +71,7 @@ The candidate Worker tests now cover redirect rejection, invalid item URL fallba
 ## Run 77 service-worker cache revision
 
 The candidate advances its cache namespace to `pulsegrid-static-v76-2` so updated assets are installed into a new cache generation. A mocked regression test checks the install cache key. Browser lifecycle verification remains part of the release gate.
+
+## Run 78 Worker clock-skew guard
+
+The candidate rejects implausibly future snapshot timestamps and marks future source timestamps stale when refresh fails. Two mocked tests cover these paths. Live Cloudflare D1/Cron behavior remains a release requirement.
