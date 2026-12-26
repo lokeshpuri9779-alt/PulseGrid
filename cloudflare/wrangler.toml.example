@@ -1,0 +1,17 @@
+name = "pulsegrid-trends"
+main = "src/worker.js"
+compatibility_date = "2026-12-26"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pulsegrid-trends"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-PRODUCTION-DOMAIN"
+
+# Optional: configure as a Worker secret, never as a plain-text variable.
+# GITHUB_TOKEN
