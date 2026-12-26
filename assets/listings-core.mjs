@@ -2,7 +2,7 @@
 const httpsUrl=value=>{
   try{
     const url=new URL(value),host=url.hostname.toLowerCase().replace(/^\[|\]$/g,'');
-    if(url.protocol!=='https:'||url.username||url.password||!host.includes('.')||['.localhost','.local','.internal','.test','.invalid','.example'].some(suffix=>host.endsWith(suffix))||host==='localhost'||host.includes(':')||/^\d+(?:\.\d+){3}$/.test(host))return null;
+    if(url.protocol!=='https:'||url.username||url.password||!host.includes('.')||host==='example.com'||host==='example.net'||host==='example.org'||['.example.com','.example.net','.example.org','.localhost','.local','.internal','.test','.invalid','.example'].some(suffix=>host.endsWith(suffix))||host==='localhost'||host.includes(':')||/^\d+(?:\.\d+){3}$/.test(host))return null;
     return url.href;
   }catch{return null}
 };
