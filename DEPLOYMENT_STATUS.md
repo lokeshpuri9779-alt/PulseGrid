@@ -206,3 +206,8 @@ Imported the pure listing validator, listing UI module, discovery core, opt-in l
 Candidate v22 also includes the full recovered static frontend, the privacy/performance Python checks, and the lazy PDF loader. It passes 92/92 Node tests, 10/10 Python tests, the 99-page/76-tool checker and ZIP integrity. SHA-256: `96833867dcdbd8436916c8fe2bacdd72f98f66ad13cbd45129e3235b0f6b4328`.
 
 The complete static pages, styles, tool pages and manifest are still not synchronized into `main`; no production deployment occurred.
+
+
+## Run 79 — local regression entrypoint and dashboard completion
+
+Added `scripts/test-all.sh` as a single dependency-free command for the nine Node.js suites and Python configuration tests; removed duplicate test invocations from the README and documented the separate release-gate command. Added `assets/admin.js` to connect the local privacy dashboard controls to the consent-gated telemetry API using text-only DOM rendering and aggregate-only export. These files were committed to `main`; this run did not execute the runner because the repository is accessed through GitHub file operations rather than a checked-out working tree. The runner and dashboard script still require local syntax/test execution and full-frontend integration. Production remains blocked: the complete static source and referenced styles are not synchronized into `main`, and no live Cloudflare or browser checks were performed.
