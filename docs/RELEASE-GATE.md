@@ -55,3 +55,7 @@ The local candidate now discloses that QR text/URLs are transmitted to api.qrser
 ## Run 73 feed validation gate
 
 The local candidate now validates deals and opportunities at the client boundary: HTTPS-only public hostname links, no embedded credentials or IP literals, bounded record counts, unique IDs, fresh verification timestamps, valid expiry windows, supported currencies and constrained compensation fields. The ten regression tests pass. Both bundled listing feeds remain empty until genuinely verified records are available.
+
+## Run 74 local telemetry safeguards
+
+Candidate v17 adds defensive handling for user-editable localStorage, typed event-field allowlists, bounded counters and safe tool-slug validation. Consent remains off by default, retained events expire after 30 days, the event list is capped at 500, and disabling consent deletes local analytics. Eleven tests cover the local-only behavior. This code is in the recovery archive; full frontend source synchronization is still pending.
