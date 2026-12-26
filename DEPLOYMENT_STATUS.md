@@ -38,3 +38,8 @@ This is validation of a local recovery candidate only. The complete frontend is 
 ### Run 68 v3 handoff update
 
 The latest local candidate package (v3) contains 217 files, 99 HTML pages and 76 tools. It includes a zero-dependency release preflight script and static security/accessibility audit. Revalidation: site checker passed; calculator tests 20/20; candidate Worker tests 10/10; syntax checks and ZIP integrity passed. Preflight correctly blocks on the placeholder production domain, safe robots disallow rule, blank Worker endpoint, and missing configured `wrangler.toml`. Full static source is still not synchronized into GitHub `main`; no deployment occurred.
+
+
+### Service-worker regression suite
+
+Added `tests/service-worker.test.cjs` with five mocked checks: admin/feed/API/cross-origin bypass, non-GET bypass, offline navigation fallback, safe old-cache cleanup, and precache allowlist. The suite passes 5/5 locally against the recovered service worker. This does not replace browser lifecycle/cache testing.
