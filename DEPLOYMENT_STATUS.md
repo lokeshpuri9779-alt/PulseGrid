@@ -239,3 +239,8 @@ Added a regression case that checks the service-worker `CORE` manifest contains 
 ## Run 83 — release preflight Cron cardinality
 
 Corrected a release-preflight test title so it describes the non-minute schedule actually exercised, and added a separate regression case proving that two Cron triggers are rejected. Recomputed the checked-in inventory: 102 Node.js cases across ten suites plus 3 Python unittest methods (105 total). README totals are aligned. Source-level review only; no tests were executed. Full frontend source synchronization remains the primary blocker.
+
+
+## Run 84 — release preflight validates precache resources
+
+The release preflight now requires `sw.js`, the web manifest and app icon, and parses the service-worker `CORE` manifest to reject any missing precache path. Its fixture now supplies a minimal valid cache manifest, and a regression case removes one declared dependency to verify the gate blocks it. This closes a gap where a production preflight could otherwise pass despite a service worker guaranteed to fail installation. The repository's current eight missing precache paths are now explicit blockers. Tests have not been executed; source-level changes only.
