@@ -145,3 +145,8 @@ The release preflight now restricts service-worker CORE entries to canonical roo
 ### Run 92 — release-tree symlink containment
 
 Required release files must now be regular files with realpaths contained by the release root. The release-tree scanner rejects symbolic links instead of following them. Added a regression for a required `index.html` symlink pointing outside the fixture. Inventory is now 109 Node plus 3 Python cases (112 total); no execution claim is made for this revision.
+
+
+### Run 93 — literal-only service-worker CORE manifest
+
+The release gate now verifies that `CORE` contains only static quoted path literals before validating the path values. Dynamic expressions are blocked because a static preflight cannot prove which resources will be cached at runtime. Added a regression for a function call in `CORE`. Test inventory is 110 Node plus 3 Python cases (113 total); execution remains outstanding.
