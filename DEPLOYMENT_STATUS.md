@@ -280,3 +280,9 @@ Candidate v26 passes 104/104 Node tests, 12/12 Python checks, the 99-page/76-too
 ## Run 88 — PDF library loading and final frontend handoff validation
 
 A source-to-package comparison found that the recovered ZIP's six PDF pages still eagerly loaded the old jsDelivr script, while its bundled `pdf-tool-core.js` predated the lazy loader in `main`. Corrected the handoff by replacing the helper with the current pinned cdnjs/SRI loader, removing all six eager CDN script tags, updating privacy text to disclose on-demand loading, and aligning CSP to cdnjs. Executed the exact checked-in five-case PDF loader regression suite against the package: 5/5 passed. Re-ran package checks: 99 HTML pages, 76 tool pages, 76 unique index entries, 15 valid CORE paths, 96 canonical URLs matching 96 unique sitemap locations, all JS/MJS syntax, JSON/web-manifest parsing, local HTML/CSS references, external script SRI/CORS, all page descriptions, and ZIP CRC passed. Static checks reported zero errors. The 231 `example.com` occurrences remain a production-domain blocker. Latest handoff: `PulseGrid-frontend-recovery-run87.zip`, SHA-256 `ffb48a7817873178bfe65af39f62bdc335374a15fd8d2ecd6d61ef1ace3698a7`. This remains a local artifact, not synchronized to `main` or deployed.
+
+### Run 86 — local dashboard privacy boundary
+
+The privacy suite now checks that the local dashboard is explicitly described as not password-protected, remains noindex/nofollow and receives Cache-Control: no-store. The static checker enforces the no-store response policy as well as the robots restriction.
+
+Candidate v27 passes 104/104 Node tests and 13/13 Python checks, static site audit and ZIP integrity. SHA-256: `737c631a678f7068243cec5bf16a7d73480bf083944c10bf8daaf97e18c564a6`.
