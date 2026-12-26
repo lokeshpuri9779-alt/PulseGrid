@@ -67,3 +67,7 @@ Candidate v18's static checker enforces HTML <=40 KB/page, JS <=50 KB/file, CSS 
 ## Run 76 Worker upstream checks
 
 The candidate Worker tests now cover redirect rejection, invalid item URL fallback and empty-provider stale handling. Live provider requests, Cloudflare D1 writes and actual Cron execution still require post-configuration verification.
+
+## Run 77 service-worker cache revision
+
+The candidate advances its cache namespace to `pulsegrid-static-v76-2` so updated assets are installed into a new cache generation. A mocked regression test checks the install cache key. Browser lifecycle verification remains part of the release gate.
