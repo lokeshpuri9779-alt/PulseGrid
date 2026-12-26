@@ -142,7 +142,7 @@ Candidate v21 passes 80 Node and 10 Python tests (90 total), static site/perform
 
 ## Checked-in test inventory
 
-The current `main` branch has 112 Node regression cases and 3 Python configuration cases (113 total), across ten Node test files. Run the complete checked-in suites with:
+The current `main` branch has 114 Node regression cases and 3 Python configuration cases (113 total), across ten Node test files. Run the complete checked-in suites with:
 
 ```sh
 TZ=America/New_York node --test tests/*.test.cjs
@@ -210,3 +210,9 @@ SHA-256: `9f71e2bc7bba9d95690b2c80938087a83af3f3b233949ea0b71ae3982a85d880`.
 Candidate v32 supersedes v31. It passes 112/112 Node regression tests and 20/20 Python checks. The Worker validates GitHub `owner/repository` identity syntax and requires returned links to match the exact GitHub host and repository path, with no credentials, non-default port, query or fragment. Invalid identities are discarded and invalid links fall back to canonical URLs.
 
 SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
+
+### Candidate v33 — provider metric integrity
+
+Candidate v33 supersedes v32. It passes 114/114 Node tests and 20/20 Python checks. Hacker News and GitHub trend records with invalid, negative, excessive or future-dated metrics are now discarded; a source with no valid records remains stale instead of publishing malformed scores.
+
+SHA-256: `57f88b49be896f09eecfbcd2bb020a4ca70cc4e000e13308b067584c1aa19104`.
