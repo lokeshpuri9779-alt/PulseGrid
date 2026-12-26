@@ -360,3 +360,8 @@ Hardened `/api/health` so malformed provider failure counters are treated as sta
 The Worker now discards Hacker News records with invalid or excessive points/comments, missing or invalid creation times, or future timestamps beyond the one-minute skew allowance. GitHub records with invalid/excessive star counts, invalid dates or future creation times are also discarded. If no valid records remain, the source is marked failed/stale instead of emitting malformed trend scores. Added two mocked regressions.
 
 Main now has 114 Node regression cases and 3 Python configuration cases. Candidate v33 passes 114/114 Node tests, 20/20 Python checks, the 99-page/76-tool static checker, syntax checks and ZIP integrity. SHA-256: `57f88b49be896f09eecfbcd2bb020a4ca70cc4e000e13308b067584c1aa19104`.
+
+
+## Run 99 — upstream metric and date validation
+
+The Worker source now rejects malformed/negative/implausibly large Hacker News point/comment metrics, missing or non-positive timestamps, and future-dated stories. GitHub repository records are similarly rejected when star counts are invalid or creation timestamps are missing/future-dated. Added mocked regressions for malformed metrics and future dates from both providers. Also bound GitHub URL acceptance to the exact validated `owner/repository` path by passing the validated identity into the URL validator; wrong paths, lookalike hosts, credentials and non-default ports fall back to the canonical repository URL. Current declaration inventory: 116 Node cases across ten suites plus 3 Python cases (119 total); Worker has 23 cases. These are source-level changes; tests have not been executed on the current revision.
