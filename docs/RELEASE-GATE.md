@@ -150,3 +150,8 @@ Required release files must now be regular files with realpaths contained by the
 ### Run 93 — literal-only service-worker CORE manifest
 
 The release gate now verifies that `CORE` contains only static quoted path literals before validating the path values. Dynamic expressions are blocked because a static preflight cannot prove which resources will be cached at runtime. Added a regression for a function call in `CORE`. Test inventory is 110 Node plus 3 Python cases (113 total); execution remains outstanding.
+
+
+### Run 94 — GitHub provider hostname validation
+
+GitHub repository trend URLs now require the exact `github.com` hostname after HTTPS and userinfo validation. Lookalike domains fall back to the canonical `https://github.com/{owner}/{repo}` URL. The existing mocked provider test covers userinfo deception and a `github.com.attacker.example` lookalike. No live provider validation or test execution is claimed.
