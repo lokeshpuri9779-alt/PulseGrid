@@ -43,3 +43,7 @@ No DNS changes, deployment, paid upgrades, production credentials, CI activation
 
 
 The preflight also rejects a missing/dummy D1 UUID, a non-`DB` binding, any Cron schedule other than exactly one `* * * * *` trigger, mismatched frontend Worker URL, and any GitHub Actions workflow file. Its seven regression tests run with `node --test tests/release-preflight.test.cjs`.
+
+## Run 71 preflight accuracy note
+
+The preflight rejects private/loopback/link-local IP literals for both the site origin and Worker URL. It validates the D1 identifier's UUID format and rejects the all-zero placeholder, but it cannot prove that a nonzero UUID belongs to an existing Cloudflare D1 database. Confirm the ID against the actual Cloudflare account before deployment.
