@@ -174,3 +174,9 @@ SHA-256: `62f3d4a8838a8c189d3dc2b6f809f45e6579156a3cf07be2fb0987da546a4c11`.
 Candidate v25 supersedes v24. It passes 102/102 Node regression tests and 12/12 Python checks. It adds seven dashboard tests, a missing-telemetry fallback, and verifies safe text rendering, consent controls, local clearing and aggregate export. The service-worker precache contract and multiple-Cron rejection are also covered.
 
 SHA-256: `15d0ea2f64d03a539709105e3c35d87d08f93732d74decbd9a6e47c9c80ea26b`.
+
+### Candidate v26 — Worker clock-skew integrity
+
+Candidate v26 supersedes v25. It passes 104/104 Node regression tests and 12/12 Python checks. Worker health now rejects snapshots more than 60 seconds in the future, and scheduled refresh marks future source timestamps stale even when a retry is deferred.
+
+SHA-256: `612e088662252126c55f5395c06b202068502b702bda1a1ecbbdcf69813f06d8`.
