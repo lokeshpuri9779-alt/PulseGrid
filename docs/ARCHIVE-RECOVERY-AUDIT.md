@@ -87,3 +87,13 @@ The corrected package also passed the 99-page/76-tool static checker, all packag
 - SHA-256: `4fea50cba66066f46b703846e49158c71cc4f77993fac74362604eaca0f4bda6`
 - 214 files; includes both `tests/calculators.test.cjs` and `tests/worker.test.cjs`.
 - Final rerun from the package source: static checker passed; calculator tests 20/20; Worker mock tests 8/8; ZIP CRC passed.
+
+### Run 68 v3 handoff package
+
+- Artifact: `PulseGrid-recovered-candidate-v3.zip`
+- SHA-256: `c774808a81d058ab92d65c35dc0083adffc96851c5187e7747ff5f5f6230c70f`
+- 217 files, 99 HTML pages, 76 tools.
+- Adds the release preflight script and static security/accessibility audit notes.
+- Candidate Worker test harness expanded to 10 cases; 10/10 pass. Calculator suite: 20/20 pass.
+- Release preflight correctly returns four blockers. This is intentional and confirms the gate does not accidentally permit a pre-launch build.
+- ZIP CRC and static site checker pass.
