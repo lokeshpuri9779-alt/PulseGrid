@@ -302,3 +302,8 @@ Candidate v28 passes 104/104 Node tests and 13/13 Python checks, static site che
 ## Run 90 — release-preflight path canonicalization
 
 Extended the release gate to reject non-canonical service-worker cache URLs, encoded traversal, query/fragment-bearing paths, and cache targets whose filesystem realpath escapes the release root through a symlink. Added regressions for encoded traversal and symlink escape. A fresh audit of test declarations also corrected stale README counts: 108 Node cases across ten suites plus 3 Python cases (111 total); Worker coverage is 17 and release-preflight coverage is 13. Source review only; these new changes have not been executed locally. The release gate remains blocked by missing full frontend source in `main`.
+
+
+## Run 91 — trend URL credential hardening
+
+The Worker now rejects HTTPS URLs containing username/password credentials before including provider items in the trend payload. This prevents deceptive userinfo URLs such as `attacker.example@github.com` from being emitted as apparently trusted links. Extended the existing provider URL regression fixture to cover the credential case. The suite declaration count remains 17 Worker cases; total checked-in inventory remains 108 Node plus 3 Python cases (111). Source review only; no tests executed on this revision.
