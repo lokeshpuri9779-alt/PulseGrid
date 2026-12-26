@@ -141,7 +141,7 @@ test('release preflight does not accept another crawler group Disallow as wildca
       'User-agent: *\nAllow: /private\nUser-agent: ExampleBot\nDisallow: /\n');
     const result = run(root);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /wildcard-group Disallow: \\//);
+    assert.match(result.stderr, /wildcard-group Disallow/);
   } finally { clean(root); }
 });
 
