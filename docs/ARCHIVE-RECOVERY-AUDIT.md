@@ -132,3 +132,8 @@ The two source archives were rematerialized and their original ZIP SHA-256 hashe
 ## Run 87 — metadata/accessibility static pass
 
 The frontend handoff's 404 and offline pages now include meta descriptions while retaining `noindex`. A static HTML audit across 99 pages found exactly one H1 per page, no duplicate IDs, no unlabeled form controls, no missing image alt/dimensions, no unnamed links/buttons, and no executable inline scripts. These checks are static, not browser or assistive-technology acceptance. Latest package SHA-256: `f6de918d23fc547f0c3247022cc8876c0e61863be6ece6a08fa87a7e6ebbb958`.
+
+
+## Run 88 — PDF dependency reconciliation
+
+The initial 76-tool static ZIP had six eager jsDelivr pdf-lib script tags and an older `pdf-tool-core.js`, despite a later helper already existing in `main`. The current frontend handoff replaces that helper with the checked-in lazy loader pinned to cdnjs pdf-lib 1.17.1 with SHA-256 SRI, removes all six eager tags, updates page privacy copy, and updates CSP. The five checked-in PDF loader regression tests pass 5/5 against the assembled handoff. Final static validation: zero local HTML/CSS reference errors; 99 pages, 76 tools, 76 unique index records; 15 valid service-worker CORE paths; 96 canonical URLs equal 96 sitemap entries; JS/MJS syntax, JSON/webmanifest, external script SRI/CORS and ZIP CRC all pass. Latest ZIP SHA-256 `ffb48a7817873178bfe65af39f62bdc335374a15fd8d2ecd6d61ef1ace3698a7`. No live CDN, browser or deployment validation is claimed.
