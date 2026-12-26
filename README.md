@@ -116,3 +116,9 @@ Candidate v17 passes 74 Node tests and 6 Python tests (80 total), plus the 99-pa
 ## PDF performance and privacy
 
 The six PDF tools now load pdf-lib only when a user starts a PDF operation. The loader pins the exact CDN asset with SRI, uses anonymous CORS, shares concurrent downloads, and allows retry after failure. Selected files are still processed locally in the browser.
+
+### Candidate v18 — performance budgets
+
+Candidate v18 supersedes v17. The static checker now enforces per-page and per-asset limits: HTML <=40 KB, JavaScript <=50 KB, CSS <=50 KB, and all HTML plus assets <=200 KB summed gzip. Current baseline: 149,644 bytes summed gzip across 99 HTML pages and 98 asset files; largest page 15,156 bytes, largest JS 16,523 bytes and largest CSS 11,930 bytes. Four Python tests enforce these budgets.
+
+Candidate v18 passes 74 Node and 10 Python tests (84 total), the expanded static checker, syntax/JSON/webmanifest/SRI/CSP checks and ZIP integrity. SHA-256: `a469b746e5ea84ab8677214275fe34cc5e519dabaea192806f356482c8377d2f`. These are static transfer-size guards, not Core Web Vitals or real-device measurements.
