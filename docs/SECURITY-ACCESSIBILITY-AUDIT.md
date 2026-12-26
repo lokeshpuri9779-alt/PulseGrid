@@ -86,3 +86,8 @@ The browser runtime could not complete Chromium smoke testing, so live CDN deliv
 ### Run 71 external script integrity enforcement
 
 The six PDF pages use the pinned cdnjs pdf-lib 1.17.1 UMD asset with an SRI hash computed from the exact CDNJS repository asset and `crossorigin="anonymous"`. CSP now allows that CDN host, and the structural checker enforces SRI for external scripts. This closes the static SRI gap; real-browser verification is still required.
+
+
+### Run 71 superseding corrections
+
+The earlier note that six PDF pages lacked SRI describes the pre-v13 candidate only. Candidate v13 has SHA-256 SRI on all six PDF scripts, and the static checker enforces it. The release-preflight suite now has eight tests, including private-IP endpoint rejection and malformed D1 ID checks.
