@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Replace the recovery placeholder origin after the owner supplies the real HTTPS domain."""
+from __future__ import annotations
+import argparse
+import html
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+TEXT_SUFFIXES = {'.html', '.xml', '.json', '.webmanifest', '.txt', '.js', '.mjs', '.css'}
+SKIP_DIRS = {'.git', 'node_modules', '.wrangler', '__pycache__', 'docs', 'tests'}
+
+def validate_origin(value: str) -> str:
+    parsed = urlsplit(value)
+    host = (parsed.hostname or '').lower().rstrip('.')
+    if (parsed.scheme != 'https' or not host or parsed.username or parsed.password or
+            parsed.query or parsed.fragment or parsed.path not in ('', '/') or
+            parsed.port not in (None, 443)):
+        raise ValueError('Origin must be HTTPS scheme + hostname only, without path, credentials, query, or fragment.')
+    if host in {'example.com', 'example.net', 'example.org'} or host.endswith(('.example', '.invalid', '.test', '.localhost', '.local')):
+        raise ValueError('Reserved/example hostnames cannot be used as a production origin.')
+    return f'https://{host}'
+
+def _meta_tag(text: str, attribute: str, value: str) -> str | None:
+    for tag in re.findall(r'<meta\b[^>]*>', text, flags=re.I):
+        if re.search(rf'\b{attribute}\s*=\s*([\"\']){re.escape(value)}\1', tag, flags=re.I):
+            return tag
+    return None
+
+def _content(tag: str | None) -> str | None:
+    if not tag:
+        return None
+    match = re.search(r'\bcontent\s*=\s*([\"\'])(.*?)\1', tag, flags=re.I | re.S)
+    return html.unescape(match.group(2)) if match else None
+
+def _add_social_metadata(text: str) -> str:
+    if re.search(r'<meta\b[^>]*name\s*=\s*[\"\']robots[\"\'][^>]*content\s*=\s*[\"\'][^\"\']*noindex', text, flags=re.I):
+        return text
+    title_match = re.search(r'<title\b[^>]*>(.*?)</title>', text, flags=re.I | re.S)
+    title = html.unescape(re.sub(r'<[^>]+>', '', title_match.group(1))).strip() if title_match else ''
+    description = _content(_meta_tag(text, 'name', 'description')) or ''
+    additions = []
+    if title and not _meta_tag(text, 'property', 'og:title'):
+        additions.append(f'<meta property="og:title" content="{html.escape(title, quote=True)}">')
+    if description and not _meta_tag(text, 'property', 'og:description'):
+        additions.append(f'<meta property="og:description" content="{html.escape(description, quote=True)}">')
+    canonical = re.search(r'<link\b(?=[^>]*\brel\s*=\s*([\"\'])canonical\1)[^>]*\bhref\s*=\s*([\"\'])(.*?)\2[^>]*>', text, flags=re.I | re.S)
+    if canonical and not _meta_tag(text, 'property', 'og:url'):
+        additions.append(f'<meta property="og:url" content="{html.escape(html.unescape(canonical.group(3)), quote=True)}">')
+    if additions:
+        if title_match:
+            text = text[:title_match.end()] + ''.join(additions) + text[title_match.end():]
+        elif re.search(r'</head>', text, flags=re.I):
+            text = re.sub(r'</head>', ''.join(additions) + '</head>', text, count=1, flags=re.I)
+    return text
+
+def configure_site(root: Path, origin: str, *, enable_indexing: bool = False, confirm_public_indexing: bool = False) -> list[str]:
+    origin = validate_origin(origin)
+    if enable_indexing and not confirm_public_indexing:
+        raise ValueError('Enabling indexing requires the explicit --confirm-public-indexing flag.')
+    changed = []
+    for path in root.rglob('*'):
+        if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
+            continue
+        relative = path.relative_to(root)
+        if any(part in SKIP_DIRS for part in relative.parts) or relative.name.endswith('.example'):
+            continue
+        try:
+            original = path.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            continue
+        updated = original.replace('https://example.com', origin).replace('http://example.com', origin)
+        if path.suffix.lower() == '.html':
+            updated = _add_social_metadata(updated)
+        if updated != original:
+            path.write_text(updated, encoding='utf-8')
+            changed.append(relative.as_posix())
+    robots = root / 'robots.txt'
+    if enable_indexing and robots.exists():
+        content = robots.read_text(encoding='utf-8')
+        content = re.sub(r'(?im)^\s*Disallow:\s*/\s*$', 'Allow: /', content)
+        sitemap_line = f'Sitemap: {origin}/sitemap.xml'
+        if sitemap_line not in content:
+            content = content.rstrip() + '\n' + sitemap_line + '\n'
+        robots.write_text(content, encoding='utf-8')
+        changed.append('robots.txt')
+    return sorted(set(changed))
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--origin', required=True, help='Actual production HTTPS origin, e.g. https://your-domain.tld')
+    parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1], help=argparse.SUPPRESS)
+    parser.add_argument('--enable-indexing', action='store_true', help='Change robots.txt from disallow-all to allow-all and add sitemap')
+    parser.add_argument('--confirm-public-indexing', action='store_true', help='Required together with --enable-indexing')
+    args = parser.parse_args()
+    try:
+        changed = configure_site(args.root.resolve(), args.origin, enable_indexing=args.enable_indexing, confirm_public_indexing=args.confirm_public_indexing)
+    except ValueError as error:
+        parser.error(str(error))
+    print(f'Updated {len(changed)} files for {validate_origin(args.origin)}')
+    for item in changed:
+        print('- ' + item)
+    if not args.enable_indexing:
+        print('Search indexing remains blocked in robots.txt.')
+    return 0
+
+if __name__ == '__main__':
+    raise SystemExit(main())
