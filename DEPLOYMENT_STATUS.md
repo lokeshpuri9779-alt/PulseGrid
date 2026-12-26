@@ -116,3 +116,9 @@ Artifact SHA-256: `b1f09768e37d7bbce13915ff9c17f514fa9e49ba8ab860edab584e943c8c9
 ### Run 71 PDF CDN integrity
 
 The six PDF tool pages in the recovery candidate now use the version-pinned cdnjs pdf-lib 1.17.1 UMD file with SHA-256 SRI and `crossorigin="anonymous"`. CSP was narrowed to the required CDN host, and the static checker now requires SRI for every external script. Hash source: cdnjs/cdnjs versioned asset, Git blob `edb12c72cdaa11b608eb5967cf1531892b7f3b31`. Browser-level CDN/SRI acceptance remains unverified because Chromium could not complete in this environment.
+
+### Run 71 candidate v13 — external script integrity
+
+Candidate v13 passes 56/56 local tests and the expanded static checker. All six PDF tools now use the version-pinned cdnjs pdf-lib 1.17.1 UMD asset with SHA-256 SRI and anonymous CORS. CSP is restricted to the required CDN host for scripts, and the static checker rejects any external script without SRI. ZIP integrity passes.
+
+Candidate v13 SHA-256: `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`. Browser-level SRI acceptance remains unverified due to the Chromium runtime limitation.
