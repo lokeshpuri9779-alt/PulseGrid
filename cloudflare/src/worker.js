@@ -281,6 +281,13 @@ function healthPayload(snapshot, now = Date.now()) {
   const timestampInvalid = !Number.isFinite(generated) || generated > now + 60_000;
   const age = timestampInvalid ? null : Math.max(0, Math.floor((now - generated) / 1000));
   const staleSources = Array.isArray(snapshot?.stale_sources) ? [...snapshot.stale_sources] : [...SOURCES];
+  for (const source of SOURCES) {
+    const sourceTimestamp = Date.parse(snapshot?.source_updated_at?.[source] || '');
+    const failures = Number(snapshot?.source_health?.[source]?.failures || 0);
+    const sourceStale = !Number.isFinite(sourceTimestamp) || sourceTimestamp > now + 60_000 ||
+      now - sourceTimestamp > SOURCE_MAX_AGE_MS || failures > 0;
+    if (sourceStale && !staleSources.includes(source)) staleSources.push(source);
+  }
   if (timestampInvalid) {
     for (const source of SOURCES) if (!staleSources.includes(source)) staleSources.push(source);
   }
