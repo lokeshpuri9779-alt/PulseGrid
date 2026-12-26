@@ -316,3 +316,38 @@ test('future source timestamps remain stale even when a retry is deferred', asyn
     assert.equal(payload.source_updated_at['Hacker News'], future);
   } finally { global.fetch = original; }
 });
+
+
+test('Hacker News rejects malformed metrics and future-dated items', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [
+      { objectID: 'bad-points', title: 'Bad points', points: 'NaN', num_comments: 2, created_at_i: Math.floor(Date.now() / 1000), url: 'https://news.ycombinator.com/item?id=bad-points' },
+      { objectID: 'future-story', title: 'Future story', points: 5, num_comments: 1, created_at_i: Math.floor(Date.now() / 1000) + 3600, url: 'https://news.ycombinator.com/item?id=future-story' },
+    ] })
+    : Response.json({ items: [{ id: 707, full_name: 'owner/project', description: 'Valid project', stargazers_count: 5, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('Hacker News'));
+    assert.equal(payload.source_updated_at['Hacker News'], undefined);
+    assert.ok(payload.items.every(item => item.source !== 'Hacker News'));
+  } finally { global.fetch = original; }
+});
+
+test('GitHub rejects invalid star metrics and future-dated repositories', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb();
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'valid-hn', title: 'Valid HN story', points: 2, num_comments: 1, created_at_i: Math.floor(Date.now() / 1000), url: 'https://news.ycombinator.com/item?id=valid-hn' }] })
+    : Response.json({ items: [
+      { id: 808, full_name: 'owner/bad-stars', description: 'Bad stars', stargazers_count: 'NaN', created_at: new Date().toISOString(), html_url: 'https://github.com/owner/bad-stars' },
+      { id: 809, full_name: 'owner/future', description: 'Future date', stargazers_count: 5, created_at: new Date(Date.now() + 3600_000).toISOString(), html_url: 'https://github.com/owner/future' },
+    ] });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('GitHub'));
+    assert.equal(payload.source_updated_at.GitHub, undefined);
+    assert.ok(payload.items.every(item => item.source !== 'GitHub'));
+  } finally { global.fetch = original; }
+});
