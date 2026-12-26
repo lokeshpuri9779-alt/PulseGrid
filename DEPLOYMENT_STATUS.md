@@ -178,3 +178,9 @@ Candidate v18 passes 74 Node plus 10 Python tests (84 total), static site checks
 Candidate v19 adds three Worker regression tests: redirect responses are rejected, unsafe Hacker News/GitHub item URLs are replaced with safe HTTPS fallbacks, and empty provider result sets are treated as failed/stale refreshes rather than fresh data.
 
 Candidate v19 passes 77 Node plus 10 Python tests (87 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP/performance checks and ZIP integrity. SHA-256: `5a83bfdd39d6f0646f68f1d8d4fdbe7420b7c40821a7ee228f9b08f334029ecc`. All provider responses are mocked in tests; no live Worker, D1 or Cron validation is claimed.
+
+### Run 77 candidate v20 — service-worker cache revision
+
+Candidate v20 increments the cache namespace to `pulsegrid-static-v76-2`, forcing the updated telemetry/listings assets to be re-precached on the next service-worker installation. A new regression test checks the exact cache key.
+
+Candidate v20 passes 78 Node plus 10 Python tests (88 total), the 99-page/76-tool static checker, syntax/JSON/SRI/CSP/performance checks and ZIP integrity. SHA-256: `0ee43c6eec7a8dcfb1a098476347e64ee101079f1e9d8da06629338838f69d8b`. Browser lifecycle, live Worker and Cloudflare checks remain outstanding.
