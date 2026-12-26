@@ -123,3 +123,7 @@ The local admin dashboard now degrades safely if its telemetry module is unavail
 ### Run 85 — clock-skew handling
 
 The Worker no longer treats future-dated snapshots as fresh. A snapshot more than 60 seconds ahead is reported unavailable with both sources stale; future source timestamps also remain stale during retry backoff. Two mocked tests cover both cases. Candidate v26 passes 104 Node and 12 Python checks; real Cloudflare clock behavior remains unverified.
+
+### Run 86 — dashboard privacy boundary
+
+The local usage dashboard is explicitly not a password-protected administrator login. It remains noindex/nofollow and uses a no-store response policy. The static checker and Python privacy suite enforce these constraints. Candidate v27 passes 104 Node and 13 Python tests; no live browser security validation has been completed.
