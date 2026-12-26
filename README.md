@@ -93,3 +93,9 @@ Candidate v15 passes 53 Node tests and 6 Python tests (59 total), the 99-page/76
 Candidate v16 supersedes v14. The endpoint configurator and release gate now reject private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 ranges. It passes 56/56 local tests, the full static checker and ZIP integrity.
 
 SHA-256: `6f4c7ef2311c811dc551ab764d20b44847dc8ebb3992f530718b13ed1db39daf`.
+
+### Candidate v17 — stronger accessibility checks
+
+Candidate v17 supersedes v16. The static checker now enforces exactly one H1 per page, sequential heading levels, accessible names for links, form controls and buttons, image alt attributes, duplicate-ID/attribute detection, and external-script SRI/CSP policy. The 99-page/76-tool candidate passes with no findings. All 56 tests pass.
+
+SHA-256: `bd495118143a80041010b4d9afe6614b7d0b66cb0f26b2933a267228df66b2a5`.
