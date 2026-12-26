@@ -122,3 +122,8 @@ Run 70 CPU-risk reduction: the candidate Worker now rejects upstream JSON bodies
 The latest handoff candidate is v13 (223 files, 99 HTML pages, 76 tools; SHA-256 `5382dc6628425413b93f09cd6b4deac564ae529b52772216da349b53a06f6362`). It includes the latest 256 KiB Worker response cap, configuration/preflight guards, trend provenance tests, and PDF CDN SRI. The six PDF tools use the exact pinned cdnjs pdf-lib 1.17.1 UMD asset with SHA-256 integrity and anonymous CORS. The expanded checker enforces SRI for external scripts.
 
 Candidate v13 passes 53 Node tests and 3 Python tests, plus the 99-page/76-tool static checker. Production and browser release remain blocked by missing full source synchronization, real domain/Cloudflare configuration, and inability to complete Chromium smoke testing in this environment.
+
+
+## Run 86 — current frontend handoff package
+
+The two source archives were rematerialized and their original ZIP SHA-256 hashes and CRC integrity were rechecked. A local frontend handoff package was created from the 76-tool static archive plus the current `main` versions of `admin.html` and `sw.js`. It contains 99 HTML pages and 76 tools. All local HTML references, CSS `url()` references, JavaScript/MJS syntax, JSON/web-manifest files and 15 service-worker CORE paths passed checks. ZIP CRC passed. SHA-256: `44f5acbb885aaf9b3edfb076cf1a27b517f7c468ba9a87299affa87313a5c245`. It still contains 231 `example.com` occurrences across HTML. Backend source is intentionally excluded: the older v10 Worker is incompatible with the current frontend contract, and the contract-aligned Worker remains separately maintained in `main`. The handoff is not yet committed as 200+ separate source files and is not deployed.
