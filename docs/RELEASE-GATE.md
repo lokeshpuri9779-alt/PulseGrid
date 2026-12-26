@@ -80,3 +80,8 @@ The candidate rejects implausibly future snapshot timestamps and marks future so
 ### Run 79 — local test runner and local dashboard script
 
 A single shell entrypoint now runs the checked-in Node and Python regression suites without CI or network access. The README no longer repeats test suites in its manual command list. The local privacy dashboard now has a dedicated script for consent toggle, local summary display, clearing local analytics and aggregate JSON export. Verify `sh scripts/test-all.sh`, dashboard browser behavior and static asset integration from a full local checkout before treating these additions as validated. This is not a production deployment approval.
+
+
+### Run 80 — dashboard test coverage
+
+The privacy dashboard now has seven mocked DOM regression cases, including a markup-injection regression check for user-entered search text. `scripts/test-all.sh` includes the new suite. Run the complete suite from a local checkout before relying on these tests; repository API inspection is not test execution. The dashboard remains a local-device control, not an authenticated admin panel.
