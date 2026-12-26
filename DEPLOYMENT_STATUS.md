@@ -224,3 +224,8 @@ Removed free-form `message` values from the telemetry allowlist, changed aggrega
 Listing validators now reject reserved example domains and their subdomains in addition to HTTP, credentials, IP literals and local/reserved suffixes.
 
 Main now contains 93 Node tests and 3 Python configuration tests. Candidate v23 passes 93/93 Node tests, 10/10 Python checks, the static checker and ZIP integrity. SHA-256: `d46e70df0d82bc35e14852b349a97bbdf4f61dc05b2ed5c5f7272f77fb6f7d6b`.
+
+
+## Run 81 — static-checker and regression-accounting fixes
+
+Fixed a missing Python `gzip` import in `scripts/check_site.py`, which otherwise would raise `NameError` when the HTML/asset compression budget was evaluated. Audited the checked-in test declarations and corrected README counts to 100 Node.js cases plus 3 Python unittest methods (103 total). Also corrected the dashboard export test to inspect the generated anchor element rather than the export button. These are source-level corrections only; the full test runner and static checker have not been executed against this repository head. Production remains blocked by missing frontend source and live configuration.
