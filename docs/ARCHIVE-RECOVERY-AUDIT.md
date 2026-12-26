@@ -108,9 +108,9 @@ The corrected package also passed the 99-page/76-tool static checker, all packag
 
 ## Run 69: service worker, release gate and candidate v3
 
-The service-worker cache-first path was hardened against unhandled background fetch rejections and cache-write errors. Six mocked service-worker regression tests pass. The checked-in test inventory is now 20 calculator tests, 10 Worker tests, and 6 service-worker tests; the local candidate archive has its own 8-case Worker harness, so its Worker count is not interchangeable with the checked-in suite.
+The service-worker cache-first path was hardened against unhandled background fetch rejections and cache-write errors. Six mocked service-worker regression tests pass. The checked-in test inventory is now 20 calculator tests, 10 Worker tests, and 6 service-worker tests; the local candidate archive has its own 10-case Worker harness, so its Worker count is not interchangeable with the checked-in suite.
 
-Candidate v3 contains 218 files, 99 HTML pages and 76 tools. Static link validation, all packaged JavaScript/MJS syntax checks, 20 calculator tests, 8 candidate Worker tests, 6 service-worker tests, JSON parsing and ZIP integrity checks passed. Its SHA-256 is `c545cc000be4212aa4d26fcfda64195ac882c4146e7a9ba526a40cadb85936b7`. Chromium/Playwright navigation was blocked by this runtime; no browser test pass is claimed.
+Candidate v3 contains 218 files, 99 HTML pages and 76 tools. Static link validation, all packaged JavaScript/MJS syntax checks, 20 calculator tests, 10 candidate Worker tests, 6 service-worker tests, JSON parsing and ZIP integrity checks passed. Its SHA-256 is `c545cc000be4212aa4d26fcfda64195ac882c4146e7a9ba526a40cadb85936b7`. Chromium/Playwright navigation was blocked by this runtime; no browser test pass is claimed.
 
 The release preflight intentionally fails: the real production origin and Worker URL are unset, the Cloudflare runtime config is still a template, and 97 publishable files contain `example.com` placeholders. The full site remains a local candidate, not synchronized to GitHub `main`.
 
