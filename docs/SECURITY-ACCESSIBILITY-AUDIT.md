@@ -123,3 +123,7 @@ The PDF engine is now lazy-loaded only after the user initiates a PDF action. Th
 ### Run 75 — static performance budgets
 
 The local candidate now enforces a 40 KB maximum HTML page, 50 KB maximum JS asset, 50 KB maximum CSS asset and 200 KB summed-gzip budget for HTML plus assets. Measured baseline: 149,644 bytes across 99 HTML pages and 98 asset files; largest page 15,156 bytes, largest JS 16,523 bytes, largest CSS 11,930 bytes. Four Python tests cover these limits. No browser/device/Core Web Vitals pass is implied.
+
+### Run 76 — upstream source trust
+
+The Worker regression suite now verifies redirect rejection, HTTPS fallback for unsafe upstream item URLs and stale handling when a provider returns no usable items. These checks complement bounded fetch size, timeout, source-specific freshness and retry backoff. They remain mocked tests, not live provider validation.
