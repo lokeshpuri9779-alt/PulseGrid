@@ -46,10 +46,7 @@ class PageAudit(HTMLParser):
             if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
                 self.issues.append("external script missing SRI or crossorigin=anonymous")
             if "pdf-lib" in a.get("src", ""):
-                expected_url = "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
-                expected_integrity = "sha256-D5pcrQeUHwgmWGyU4InYm5GMRuXBfPLVo8b2ZuO8aU8="
-                if a.get("src") != expected_url or a.get("integrity") != expected_integrity:
-                    self.issues.append("pdf-lib CDN URL/version/SRI does not match the audited asset")
+                self.issues.append("pdf-lib must be loaded on user action through the audited lazy loader")
         if tag == "a" and a.get("target") == "_blank":
             rel = set(a.get("rel", "").lower().split())
             if not {"noopener", "noreferrer"}.issubset(rel):
@@ -157,4 +154,4 @@ if (ROOT / "sw.js").exists():
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, lazy PDF loader SRI, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, lazy PDF loader SRI and no eager PDF download, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
