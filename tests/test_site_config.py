@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.configure_site import configure_site, validate_origin
+from scripts.configure_site import configure_site, validate_origin, validate_worker_url
 
 class SiteConfigurationTests(unittest.TestCase):
     def make_root(self):
@@ -13,19 +13,22 @@ class SiteConfigurationTests(unittest.TestCase):
         (root / 'index.html').write_text('<html lang="en"><head><title>PulseGrid Home</title><meta name="description" content="Home page"><link rel="canonical" href="https://example.com/"></head><body></body></html>')
         (root / 'sitemap.xml').write_text('<urlset><url><loc>https://example.com/</loc></url></urlset>')
         (root / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+        (root / 'assets').mkdir()
+        (root / 'assets' / 'runtime-config.js').write_text("window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '';\n")
         (root / 'docs').mkdir()
         (root / 'docs' / 'notes.md').write_text('Do not rewrite https://example.com in audit notes')
         return tmp, root
 
-    def test_replaces_public_origin_and_adds_missing_social_tags(self):
+    def test_replaces_public_origin_adds_social_tags_and_worker_url(self):
         tmp, root = self.make_root()
         with tmp:
-            changed = configure_site(root, 'https://pulsegrid-preview.com')
+            changed = configure_site(root, 'https://pulsegrid-preview.com', worker_url='https://trends.pulsegrid-preview.com/api/trends')
             page = (root / 'index.html').read_text()
             self.assertIn('https://pulsegrid-preview.com/', page)
             self.assertIn('property="og:title"', page)
             self.assertIn('property="og:description"', page)
             self.assertIn('property="og:url"', page)
+            self.assertIn('https://trends.pulsegrid-preview.com/api/trends', (root / 'assets' / 'runtime-config.js').read_text())
             self.assertIn('Disallow: /', (root / 'robots.txt').read_text())
             self.assertIn('https://example.com', (root / 'docs' / 'notes.md').read_text())
             self.assertIn('index.html', changed)
@@ -45,6 +48,9 @@ class SiteConfigurationTests(unittest.TestCase):
         for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):
                 validate_origin(origin)
+        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x']:
+            with self.subTest(worker_url=url), self.assertRaises(ValueError):
+                validate_worker_url(url)
 
 if __name__ == '__main__':
     unittest.main()
