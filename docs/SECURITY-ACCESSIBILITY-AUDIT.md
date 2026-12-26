@@ -44,3 +44,11 @@ A local `scripts/configure_site.py` helper now validates an HTTPS origin and opt
 The 99-page candidate has 96 public canonical URLs and 96 unique sitemap locations; the two sets match exactly. The remaining three pages are the admin, offline, and 404 pages, each marked noindex and intentionally excluded from canonical indexing. The sitemap and canonical host still use the recovery placeholder and must be configured with the actual domain before release.
 
 The release preflight now has seven regression cases, including rejection of reserved domains, dummy D1 UUIDs, Worker URL mismatches, extra Cron schedules, and GitHub Actions workflows. A configured temporary fixture passes the guard; the real repository correctly remains blocked.
+
+## Run 71 — expanded HTML audit and candidate corrections
+
+The 99-page recovered candidate was re-audited using a structural HTML parser that correctly recognizes controls nested inside their labels. All form controls are associated with labels or ARIA names; buttons have accessible names; images have alt attributes; and external target-blank links include both `noopener` and `noreferrer`.
+
+The expanded parser found 16 duplicate `aria-live="polite"` attributes across 16 result containers, plus missing meta descriptions on the 404 and offline pages. Those issues were fixed in the local candidate. The enhanced `scripts/check_site.py` now checks duplicate attributes and IDs, form labels, button names, image alt text, external link protections, titles, viewport tags, descriptions and local links. It passes against the corrected 99-page/76-tool candidate.
+
+The release preflight and its tests were synchronized to the current checked-in revision. Six PDF pages still load pinned `pdf-lib@1.17.1` from jsDelivr without SRI. Browser-level keyboard, screen-reader, focus, contrast and responsive testing remains outstanding.
