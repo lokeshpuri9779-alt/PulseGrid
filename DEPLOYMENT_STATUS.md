@@ -375,3 +375,8 @@ Fetched the latest committed Worker, Worker tests, release-preflight script/test
 ## Run 101 — provider-specific refresh cadence
 
 Added provider-aware polling cadence: Hacker News refreshes on the one-minute schedule, while GitHub repository search is limited to once every five minutes to reduce rate-limit pressure. A failed GitHub refresh bypasses the normal five-minute wait and follows its bounded exponential retry schedule, preserving failure recovery. The snapshot publishes the per-source interval metadata. Added two regressions for normal throttling and retry bypass. Current test inventory: 120 Node cases across ten suites plus 3 Python cases (123 total); Worker has 25 and release-preflight has 17. Source review only; no test suite execution is claimed.
+
+
+## Run 102 — robots indexing release gate
+
+Release preflight now enforces `robots.txt` policy. By default, the file must declare `User-agent: *` and `Disallow: /`; an accidental indexing-enabled robots file blocks release. Indexing is allowed only when `PULSEGRID_ENABLE_INDEXING=1`, `Allow: /` is present, `Disallow: /` is absent, and the sitemap URL exactly matches the configured production origin. Test fixtures now use explicit noindex robots content, and regressions cover default blocking and explicit opt-in. The runner resets the indexing flag to off unless a test explicitly enables it. Inventory remains 120 Node plus 3 Python declarations (123 total). No current test execution is claimed.
