@@ -13,6 +13,14 @@ Production release is blocked until every gate below is evidenced against the sa
 
 ## Required preflight
 
+First configure the real domain and Worker endpoint locally after they are known:
+
+```sh
+python scripts/configure_site.py --origin https://your-domain.tld --worker-url https://your-worker.workers.dev/api/trends
+```
+
+This keeps search indexing blocked. Enabling indexing requires the additional explicit flags `--enable-indexing --confirm-public-indexing` and should only happen after the public SEO/security review.
+
 Run:
 
 ```sh
