@@ -20,7 +20,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
   for (const file of files) {
     const target = path.join(root, file);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.writeFileSync(target, file.endsWith('.json') ? '{}' : 'fixture');
+    fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\\nDisallow: /\\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
@@ -121,6 +121,26 @@ test('release preflight blocks a missing service-worker precache dependency', ()
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /service-worker precache file missing: \/assets\/discovery-core\.mjs/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks indexing unless explicitly enabled', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\\nAllow: /\\nSitemap: ' + origin + '/sitemap.xml\\n');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /robots.txt must keep indexing disabled/);
+  } finally { clean(root); }
+});
+
+test('release preflight permits indexing only with explicit flag and canonical sitemap', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'robots.txt'), 'User-agent: *\\nAllow: /\\nSitemap: ' + origin + '/sitemap.xml\\n');
+    const result = run(root, { PULSEGRID_ENABLE_INDEXING: '1' });
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
   } finally { clean(root); }
 });
 
