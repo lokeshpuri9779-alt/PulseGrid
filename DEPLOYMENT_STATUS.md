@@ -140,3 +140,9 @@ Candidate v15 passes 53 Node tests plus 6 Python tests (59 total), the 99-page/7
 The release preflight now rejects private, loopback, link-local, carrier-grade NAT, documentation, benchmarking, multicast and reserved IPv4 ranges for both site and Worker endpoints. The Python configurator applies IP address classification and rejects multicast/reserved/unspecified IP literals. This is configuration validation only; it does not resolve hostnames or verify DNS ownership.
 
 Candidate v16 passes 56/56 local tests, the expanded 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `6f4c7ef2311c811dc551ab764d20b44847dc8ebb3992f530718b13ed1db39daf`.
+
+### Run 71 candidate v17 — accessibility structure gate
+
+The static HTML checker now also enforces one H1 per page, no skipped heading levels, and accessible names for all links, including text, image-alt, ARIA-label and title cases. It continues to check labeled controls, button names, image alt attributes, duplicate IDs/attributes, local dependencies, tool index, sitemap, service-worker precache and external-script SRI/CSP.
+
+Candidate v17 passes 56/56 local tests, the expanded static checker across 99 HTML pages/76 tools, syntax checks and ZIP integrity. SHA-256: `bd495118143a80041010b4d9afe6614b7d0b66cb0f26b2933a267228df66b2a5`.
