@@ -32,6 +32,8 @@ class SiteConfigurationTests(unittest.TestCase):
             self.assertIn('Disallow: /', (root / 'robots.txt').read_text())
             self.assertIn('https://example.com', (root / 'docs' / 'notes.md').read_text())
             self.assertIn('index.html', changed)
+            second = configure_site(root, 'https://pulsegrid-preview.com', worker_url='https://trends.pulsegrid-preview.com/api/trends')
+            self.assertEqual(second, [])
 
     def test_indexing_requires_confirmation(self):
         tmp, root = self.make_root()
@@ -48,7 +50,7 @@ class SiteConfigurationTests(unittest.TestCase):
         for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):
                 validate_origin(origin)
-        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x']:
+        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x', 'https://worker.test/api/trends', 'https://worker.example:99999/api/trends']:
             with self.subTest(worker_url=url), self.assertRaises(ValueError):
                 validate_worker_url(url)
 
