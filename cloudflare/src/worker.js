@@ -143,7 +143,7 @@ function safeGitHubUrl(value, fallback, fullName) {
     const url = new URL(safe);
     return url.hostname === 'github.com' && (!url.port || url.port === '443') &&
       url.pathname === `/${fullName}` && !url.search && !url.hash
-      ? fallback : fallback;
+      ? url.href : fallback;
   } catch {
     return fallback;
   }
