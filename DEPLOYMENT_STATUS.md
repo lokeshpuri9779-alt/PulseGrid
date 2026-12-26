@@ -286,3 +286,8 @@ A source-to-package comparison found that the recovered ZIP's six PDF pages stil
 The privacy suite now checks that the local dashboard is explicitly described as not password-protected, remains noindex/nofollow and receives Cache-Control: no-store. The static checker enforces the no-store response policy as well as the robots restriction.
 
 Candidate v27 passes 104/104 Node tests and 13/13 Python checks, static site audit and ZIP integrity. SHA-256: `737c631a678f7068243cec5bf16a7d73480bf083944c10bf8daaf97e18c564a6`.
+
+
+## Run 89 — frontend recovery handoff finalized
+
+Updated the package's `RECOVERY-NOTES.md` with the PDF dependency reconciliation and exact validation scope. Repacked the handoff and rechecked ZIP integrity. Final artifact: `PulseGrid-frontend-recovery-final.zip`, SHA-256 `f097c81fa8a737f2a319bcbd61978c569411b27cb440094c0e055b0c00eac3ea`. The artifact contains the 76-tool frontend, hardened dashboard and service worker, and the current lazy PDF loader with its five passing regression cases. It is frontend-only: the current Worker/D1 source remains separate in `main`, production origin is unconfirmed, Worker runtime URL is blank, and `example.com` placeholders remain. No deployment.
