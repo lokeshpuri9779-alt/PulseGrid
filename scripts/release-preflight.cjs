@@ -23,7 +23,10 @@ if (fs.existsSync(swPath)) {
     const precachePaths = [...manifest.matchAll(/['"]([^'"]+)['"]/g)].map(match => match[1]);
     for (const target of precachePaths) {
       const relative = target.startsWith('/') ? target.slice(1) : target;
-      if (target !== '/' && !fs.existsSync(path.join(root, relative))) {
+      const resolved = path.resolve(root, relative);
+      if (target !== '/' && !resolved.startsWith(root + path.sep)) {
+        blockers.push('service-worker precache path escapes release root: ' + target);
+      } else if (target !== '/' && !fs.existsSync(resolved)) {
         blockers.push('service-worker precache file missing: ' + target);
       }
     }
