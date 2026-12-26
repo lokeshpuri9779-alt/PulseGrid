@@ -53,10 +53,10 @@ class SiteConfigurationTests(unittest.TestCase):
             self.assertNotIn('Disallow: /', robots)
 
     def test_rejects_non_https_and_reserved_origins(self):
-        for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path', 'https://127.0.0.1', 'https://192.168.1.20', 'https://[::1]']:
+        for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path', 'https://127.0.0.1', 'https://192.168.1.20', 'https://169.254.1.1', 'https://172.16.1.1', 'https://100.64.0.1', 'https://224.0.0.1', 'https://[::1]']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):
                 validate_origin(origin)
-        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x', 'https://worker.test/api/trends', 'https://worker-preview.com:99999/api/trends', 'https://10.0.0.8/api/trends']:
+        for url in ['http://worker.example/api/trends', 'https://worker.example/', 'https://worker.example/api/trends?token=x', 'https://worker.test/api/trends', 'https://worker-preview.com:99999/api/trends', 'https://10.0.0.8/api/trends', 'https://169.254.1.1/api/trends']:
             with self.subTest(worker_url=url), self.assertRaises(ValueError):
                 validate_worker_url(url)
 
