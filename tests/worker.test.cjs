@@ -223,3 +223,34 @@ test('empty upstream result sets are treated as failed refreshes', async () => {
     assert.equal(payload.source_updated_at.GitHub, undefined);
   } finally { global.fetch = original; }
 });
+
+
+test('health rejects snapshot timestamps more than one minute in the future', async () => {
+  const w = await worker(), DB = makeDb();
+  DB.state.payload = JSON.stringify({
+    generated_at: new Date(Date.now() + 120_000).toISOString(),
+    stale_sources: [], source_updated_at: {}, source_health: {},
+  });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(data.ok, false);
+  assert.equal(data.age_seconds, 'unavailable');
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
+});
+
+test('future source timestamps remain stale even when a retry is deferred', async () => {
+  const w = await worker(), original = global.fetch, DB = makeDb(), future = new Date(Date.now() + 120_000).toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: new Date().toISOString(), items: [],
+    source_updated_at: { 'Hacker News': future, GitHub: new Date().toISOString() },
+    source_health: { 'Hacker News': { failures: 0, next_attempt_at: new Date(Date.now() + 300_000).toISOString(), last_success_at: future } },
+    stale_sources: [],
+  });
+  global.fetch = upstreamFetch();
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(payload.stale_sources.includes('Hacker News'));
+    assert.equal(payload.source_updated_at['Hacker News'], future);
+  } finally { global.fetch = original; }
+});
