@@ -10,6 +10,7 @@ TZ=America/New_York node --test \
   tests/worker.test.cjs \
   tests/discovery-core.test.cjs \
   tests/listings-core.test.cjs \
+  tests/listings-ui.test.cjs \
   tests/telemetry.test.cjs \
   tests/pdf-tools.test.cjs \
   tests/trend-visibility.test.cjs \
