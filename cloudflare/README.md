@@ -41,8 +41,8 @@ The configured `* * * * *` expression is a documented every-minute Cron Trigger.
 Design implications:
 
 - Keep this project to one Cron Trigger and one D1 database.
-- A one-minute schedule represents 1,440 scheduled runs/day before visitor traffic; budget conservatively against account quotas and inspect actual usage in Cloudflare analytics.
-- Keep Worker CPU under the 10 ms Free-plan ceiling. Network waiting does not count as CPU, but parsing, filtering, serialization and D1 work do.
+- A one-minute schedule represents 1,440 scheduled runs/day before visitor traffic; budget conservatively against account quotas and inspect actual usage in Cloudflare analytics. Cron changes can take up to 15 minutes to propagate, and scheduled invocations may be missed during propagation; schedules execute in UTC.
+- Keep Worker CPU under the 10 ms Free-plan ceiling. Network waiting does not count as CPU, but parsing, filtering, serialization and D1 work do. The candidate Worker now caps each upstream JSON response at 256 KiB to bound parse work; profile actual scheduled CPU in Cloudflare before treating this as verified.
 - Keep each invocation below 50 subrequests, including redirects and service calls.
 - Keep D1 queries indexed and batched; avoid broad table scans and per-item query loops.
 - Add retention/cleanup for old snapshots so the 500 MB database ceiling is not approached.
