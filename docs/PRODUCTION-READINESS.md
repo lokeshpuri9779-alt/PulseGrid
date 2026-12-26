@@ -67,5 +67,5 @@ As inspected on 2026-12-27, the tracked `assets/page-scripts` directory contains
 
 ## Validation evidence
 
-- 2026-12-27: Ran the repository's current `tests/calculators.test.cjs` against the exact checked-in age and BMI calculator scripts using Node's built-in test runner in an isolated local workspace. Result: 14 tests passed, 0 failed. No dependencies were installed and no CI workflow was enabled.
+- 2026-12-27: Ran the repository's current `tests/calculators.test.cjs` against the exact checked-in age and BMI calculator scripts using Node's built-in test runner in an isolated local workspace. Result: 17 tests passed, 0 failed. No dependencies were installed and no CI workflow was enabled.
 - Scope is limited to the two checked-in calculator scripts and their VM-based regression harness. This does not validate the missing website pages, browser integration, Worker, D1, deployment, SEO, accessibility, or production security.
