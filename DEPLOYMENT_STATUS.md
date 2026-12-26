@@ -43,3 +43,7 @@ The latest local candidate package (v3) contains 217 files, 99 HTML pages and 76
 ### Service-worker regression suite
 
 Added `tests/service-worker.test.cjs` with five mocked checks: admin/feed/API/cross-origin bypass, non-GET bypass, offline navigation fallback, safe old-cache cleanup, and precache allowlist. The suite passes 5/5 locally against the recovered service worker. This does not replace browser lifecycle/cache testing.
+
+### Run 68 v4 handoff update
+
+Candidate v4 contains 219 files and all three regression suites. Latest local validation: 20/20 calculator tests, 10/10 Worker tests, 5/5 service-worker tests, 99-page/76-tool static checker passed, syntax checks passed, and ZIP CRC passed. Release preflight continues to correctly block the placeholder domain, robots disallow-all, blank Worker endpoint and missing configured Wrangler file. GitHub `main` still lacks the complete static frontend.
