@@ -115,3 +115,7 @@ The Run 68 note about six PDF pages lacking SRI is historical and superseded by 
 ## Run 71 candidate v14 security status
 
 The earlier Run 68 SRI warning is resolved in the recovery candidate: six PDF pages use pinned pdf-lib 1.17.1 from cdnjs with a SHA-256 integrity attribute and anonymous CORS. CSP allows that CDN host, and the static checker pins the exact URL/hash and checks CSP alignment. Candidate v14 passes 56/56 local tests. Browser-level SRI acceptance is still unverified; production release remains blocked for the separate full-source, domain and Cloudflare reasons.
+
+### Run 84 dashboard and release-contract validation
+
+The local admin dashboard now degrades safely if its telemetry module is unavailable. Regression coverage verifies consent controls, search-string escaping, event rendering, local clearing and aggregate export. Service-worker precache requirements and single every-minute Cron cardinality have dedicated tests. Candidate v25 passes 102 Node and 12 Python tests. Live browser and Cloudflare behavior remain unverified.
