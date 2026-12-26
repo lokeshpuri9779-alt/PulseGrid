@@ -12,8 +12,8 @@ const workerUrl = 'https://trends.pulsegrid-preview.com/api/trends';
 function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '* * * * *', runtimeUrl = workerUrl } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pulsegrid-preflight-'));
   const files = [
-    'index.html', 'tools.html', '404.html', 'offline.html', 'assets/styles.css',
-    'assets/app.js', 'assets/tool-runtime.js', 'data/tools.json', 'sitemap.xml',
+    'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/styles.css',
+    'assets/app.js', 'assets/tool-runtime.js', 'assets/discovery-core.mjs', 'data/tools.json', 'sitemap.xml',
     'robots.txt', '_headers', 'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql',
     'cloudflare/wrangler.toml',
   ];
@@ -22,6 +22,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.mkdirSync(path.dirname(target), { recursive: true });
     fs.writeFileSync(target, file.endsWith('.json') ? '{}' : 'fixture');
   }
+  fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -48,6 +49,16 @@ test('release preflight passes only with complete matching production configurat
     const result = run(root);
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks a missing service-worker precache dependency', () => {
+  const root = fixture();
+  try {
+    fs.unlinkSync(path.join(root, 'assets/discovery-core.mjs'));
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /service-worker precache file missing: \/assets\/discovery-core\.mjs/);
   } finally { clean(root); }
 });
 
