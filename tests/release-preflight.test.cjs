@@ -6,8 +6,8 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const script = path.join(__dirname, '..', 'scripts', 'release-preflight.cjs');
-const origin = 'https://pulsegrid.test';
-const workerUrl = 'https://trends.pulsegrid.test/api/trends';
+const origin = 'https://pulsegrid-preview.com';
+const workerUrl = 'https://trends.pulsegrid-preview.com/api/trends';
 
 function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '* * * * *', runtimeUrl = workerUrl } = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pulsegrid-preflight-'));
@@ -61,7 +61,7 @@ test('release preflight blocks missing production origin', () => {
 });
 
 test('release preflight blocks a Worker URL that differs from frontend runtime config', () => {
-  const root = fixture({ runtimeUrl: 'https://old.pulsegrid.test/api/trends' });
+  const root = fixture({ runtimeUrl: 'https://old.pulsegrid-preview.com/api/trends' });
   try {
     const result = run(root);
     assert.equal(result.status, 1);
@@ -84,6 +84,15 @@ test('release preflight blocks multiple or non-minute Cron schedules', () => {
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /exactly one every-minute Cron Trigger/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks reserved test domains', () => {
+  const root = fixture();
+  try {
+    const result = run(root, { PULSEGRID_SITE_ORIGIN: 'https://pulsegrid.test' });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /PULSEGRID_SITE_ORIGIN/);
   } finally { clean(root); }
 });
 
