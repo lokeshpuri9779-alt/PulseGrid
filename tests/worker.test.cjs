@@ -200,7 +200,7 @@ test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', asy
   const w = await worker(), original = global.fetch, DB = makeDb();
   global.fetch = async url => String(url).includes('hn.algolia.com')
     ? Response.json({ hits: [{ objectID: 'unsafe', title: 'HN story', points: 1, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'javascript:alert(1)' }] })
-    : Response.json({ items: [{ id: 303, full_name: 'owner/safe-project', description: 'Project', stargazers_count: 2, created_at: new Date().toISOString(), html_url: 'http://unsafe.example/project' }] });
+    : Response.json({ items: [{ id: 303, full_name: 'owner/safe-project', description: 'Project', stargazers_count: 2, created_at: new Date().toISOString(), html_url: 'https://attacker.example@github.com/owner/safe-project' }] });
   try {
     await scheduled(w, envFor(DB));
     const payload = JSON.parse(DB.state.payload);
