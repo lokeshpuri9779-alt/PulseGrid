@@ -280,12 +280,12 @@ test('health treats malformed provider failure counters as stale', async () => {
   DB.state.payload = JSON.stringify({
     generated_at: fresh, stale_sources: [],
     source_updated_at: { 'Hacker News': fresh, GitHub: fresh },
-    source_health: { 'Hacker News': { failures: 'unknown' }, GitHub: { failures: 0 } },
+    source_health: { 'Hacker News': { failures: 'unknown' }, GitHub: { failures: null } },
   });
   const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
   const data = await response.json();
   assert.equal(data.ok, false);
-  assert.deepEqual(data.stale_sources, ['Hacker News']);
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
 });
 
 test('health rejects snapshot timestamps more than one minute in the future', async () => {
