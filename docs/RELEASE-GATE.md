@@ -95,3 +95,8 @@ The static checker now imports the `gzip` module it uses for the aggregate compr
 ### Run 82 — service-worker precache contract
 
 A new regression case asserts that the service-worker core cache manifest includes the full first-party runtime dependency set. This verifies the declared cache contract, not that all files exist in the current checkout or that installation works in a browser. The current `main` tree still lacks most frontend assets; run the full static checker and browser lifecycle tests after source synchronization.
+
+
+### Run 83 — Cron cardinality regression
+
+The preflight test suite now separately checks that a non-minute schedule and multiple Cron triggers are rejected. This matches the release gate's requirement for exactly one every-minute trigger. Tests were added but not executed against the repository checkout. Production configuration and live Cron verification remain outstanding.
