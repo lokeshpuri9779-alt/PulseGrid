@@ -208,3 +208,8 @@ The preflight gate now verifies that the configured Worker origin is explicitly 
 ### Run 100 — style-src requirement
 
 The release gate now requires a self-only `style-src` directive and rejects `unsafe-inline` or wildcard sources. The recovered candidate has migrated legacy inline style attributes and JavaScript style writes to CSS classes.
+
+
+### Run 104 — repeated wildcard robots groups and safe configuration
+
+The release preflight evaluates all wildcard-agent groups together. The configuration helper preserves named-agent rules and converts only wildcard `Disallow: /` directives; it refuses to broaden path-specific wildcard restrictions automatically. It adds a wildcard allow group only when needed and keeps the production sitemap exact. Added three regressions across the Node and Python suites. Inventory: 129 Node plus 5 Python declarations (134 total). Current revision has not been test-executed.
