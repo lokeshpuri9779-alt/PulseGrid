@@ -127,7 +127,8 @@ function isPrivateIp(host) {
 function isReservedHostname(value) {
   const host = String(value || '').toLowerCase();
   const reservedDomains = ['example.com', 'example.net', 'example.org'];
-  return reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
+  return isPrivateIp(host) ||
+    reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
     ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
 }
 function validHttps(value, originOnly = false) {
