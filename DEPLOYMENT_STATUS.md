@@ -17,6 +17,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 141 — require canonical HTTPS endpoints
+
+- The release gate now requires the configured site origin to equal its canonical `URL.origin` and the Worker endpoint to equal its canonical `URL.href`. This rejects trailing slashes on the origin, explicit default ports, and non-canonical host casing that can cause origin/CORS mismatches.
+- Added a regression for trailing-slash and explicit-port site origins plus an explicit-port Worker URL.
+- The release-preflight suite now declares 43 cases; repository inventory declares 200 total (189 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 140 — detect bare reserved host labels
 
 - Extended reserved-host detection to catch bare `localhost`, `test`, `invalid`, `example` and `local` hostnames, as well as their subdomains.
