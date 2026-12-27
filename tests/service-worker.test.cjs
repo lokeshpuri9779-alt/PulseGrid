@@ -4,13 +4,13 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../sw.js', `file://${__filename}`), 'utf8');
 function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null } = {}) {
- const listeners = {}, deleted = [], stored = [], opened = [];
+ const listeners = {}, deleted = [], stored = [], opened = [], entries = new Map();
  const cache = {
-  async addAll(paths){stored.push(...paths)},
-  async put(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);stored.push(pathname)},
+  async addAll(paths){for(const pathname of paths){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,new Response('precache '+pathname))}},
+  async put(request,response){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);stored.push(pathname);entries.set(pathname,response.clone())},
   async keys(){return stored.map(path=>new Request('https://pulsegrid.example'+path))},
-  async delete(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);return index>=0},
-  async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(pathname==='/offline.html')return cachedOffline;return cachedAsset}
+  async delete(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);entries.delete(pathname);return index>=0},
+  async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(entries.has(pathname))return entries.get(pathname).clone();if(pathname==='/offline.html')return cachedOffline;if(cachedAsset&&pathname.startsWith('/assets/')){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,cachedAsset.clone());return cachedAsset.clone()}return undefined}
  };
  const caches = { async open(name){opened.push(name);return cache}, async keys(){return ['pulsegrid-static-old','unrelated-cache','pulsegrid-other']}, async delete(key){deleted.push(key);return true}, async match(request){return cache.match(request)} };
  const self = { location:{origin:'https://pulsegrid.example'}, clients:{async claim(){}}, async skipWaiting(){}, addEventListener(name,fn){listeners[name]=fn} };
