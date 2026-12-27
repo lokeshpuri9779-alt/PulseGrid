@@ -233,3 +233,8 @@ Corrected two over-escaped regular expressions in `scripts/check_site.py` that w
 ### Run 106 — CSP directive tokenization
 
 Corrected over-escaped regular expressions in release preflight for `img-src`, `style-src` and `script-src`, including the whitespace tokenization of each directive. Valid CSP source lists are now parsed as actual tokens instead of treating the directives as absent. The existing complete-configuration positive fixture and negative CSP fixtures provide regression coverage. Source-level parser checks passed; full Node/Python suites remain unexecuted. Inventory: 134 Node + 9 Python declarations (143 total).
+
+
+### Run 107 — require the admin dashboard
+
+The static checker and release preflight now require both `admin.html` and `assets/admin.js`. Added a release-preflight regression that deletes each file in turn and expects a blocker. This prevents accidental omission of the privacy dashboard in an otherwise complete frontend package. Inventory: 135 Node plus 9 Python declarations (144 total); full test execution remains outstanding.
