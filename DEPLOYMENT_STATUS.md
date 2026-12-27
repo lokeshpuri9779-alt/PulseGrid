@@ -17,6 +17,14 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 123 — validate static asset MIME types
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-11`.
+- Known static extensions now require an appropriate response MIME type before caching: JavaScript/MJS, CSS, JSON, web manifests, SVG/raster images and common font formats. Charset parameters are normalized before comparison; HTML fallbacks and missing MIME types remain rejected for static assets.
+- Added three regression cases for incorrect JavaScript MIME, incorrect CSS MIME, and valid JavaScript MIME with a charset.
+- The service-worker suite now declares 32 cases; repository inventory declares 183 total (172 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. MIME behavior still needs browser validation against the actual hosting headers.
+
 ## Run 122 — close cache-policy eviction gaps
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-10`.
