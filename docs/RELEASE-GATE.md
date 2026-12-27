@@ -243,3 +243,8 @@ The static checker and release preflight now require both `admin.html` and `asse
 ### Run 108 — exact CSP allowlists
 
 Release preflight now enforces complete source allowlists for `connect-src`, `img-src`, `style-src` and `script-src`, not just the presence of required sources. Unexpected host entries are rejected even when the required Worker, QR rendering service or pinned PDF script is also present. Four regression cases cover extra connect, image, style and script hosts. Current inventory: 139 Node plus 9 Python declarations (148 total); runtime suite execution remains outstanding.
+
+
+### Run 109 — canonical CORS origin validation
+
+The Worker now requires both the configured allowed origin and request `Origin` header to be canonical serialized HTTPS origins. Credentials, paths, query strings, fragments and non-canonical configured origins are rejected rather than normalized to an allowed origin. Three mocked regression cases cover these inputs. Inventory: 142 Node and 9 Python declarations (151 total); no full-suite pass is claimed.
