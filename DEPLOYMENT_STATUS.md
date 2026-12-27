@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 120 — bypass sensitive and partial requests
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-8`.
+- Requests carrying an `Authorization` header or a `Range` header now bypass service-worker interception. This avoids placing authenticated responses into the shared runtime cache and avoids serving a full cached representation for a partial-content request.
+- Added two mocked regression cases. The service-worker suite now declares 25 cases; repository inventory declares 176 total (165 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. Real browser request and range semantics remain unverified.
+
 ## Run 119 — evict stale entries after cache-policy changes
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-7`.
