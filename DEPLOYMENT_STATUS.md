@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 153 — restrict upstream trend-link ports
+
+- `safeHttpsUrl` now rejects HTTPS links with non-default ports, in addition to rejecting non-HTTPS schemes and embedded credentials. Unsafe Hacker News links fall back to the canonical item URL.
+- Extended the existing upstream URL regression with a non-default-port Hacker News link. Test counts are unchanged; tests have not been executed against this GitHub revision.
+
 ## Run 152 — cover duplicate top-level Worker keys
 
 - Extended the duplicate-key regression to include a repeated top-level Worker `name`, in addition to D1 ID, allowed origin, and Cron assignments.
