@@ -242,15 +242,15 @@ if __name__ == '__main__':
 
     wildcard_groups = [group for group in groups if '*' in group['agents']]
     wildcard_rules = [rule for group in wildcard_groups for rule in group['rules']]
+    has_allow_all = any(name == 'allow' and value == '/' for _, name, value in wildcard_rules)
     for index, name, value in wildcard_rules:
         if name == 'disallow':
             if value != '/':
                 raise ValueError('Cannot enable indexing while the wildcard robots group contains path-specific Disallow rules.')
             prefix, separator, comment = lines[index].partition('#')
             lines[index] = re.sub(r'^(\s*)Disallow', r'\1Allow', prefix, count=1, flags=re.I) + (separator + comment if separator else '')
+            has_allow_all = True
 
-    wildcard_rules = [rule for group in wildcard_groups for rule in group['rules']]
-    has_allow_all = any(name == 'allow' and value == '/' for _, name, value in wildcard_rules)
     if not has_allow_all:
         lines.extend(['', 'User-agent: *', 'Allow: /'])
 
