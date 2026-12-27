@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 147 — test duplicate vars and D1 tables
+
+- Added regression coverage for duplicate active `[vars]` and `[[d1_databases]]` tables, complementing the existing duplicate-`[triggers]` case.
+- The release-preflight suite now declares 48 cases; repository inventory declares 205 total (194 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 146 — assert every commented Wrangler blocker
 
 - Expanded the commented-configuration regression to assert all missing active values are reported: Worker name, entrypoint, compatibility date, vars table/origin, D1 table/binding/name/ID, and triggers table/Cron.
