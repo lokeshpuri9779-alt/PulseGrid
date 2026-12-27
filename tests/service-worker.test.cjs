@@ -42,12 +42,17 @@ test('static asset refresh registers its lifetime promise synchronously and serv
 
 test('runtime cache prunes oldest entries when the bounded cache limit is exceeded',async()=>{
  const h=harness({fetchImpl:async()=>new Response('asset')});
+ let install;
+ h.listeners.install({waitUntil(p){install=p}});
+ await install;
  for(let i=0;i<125;i++){
   const response=dispatchFetch(h,'https://pulsegrid.example/assets/generated-'+i+'.js');
   await response;
   await Promise.all(h.background);
  }
  assert.equal(h.stored.length,120);
+ assert.ok(h.stored.includes('/offline.html'),'core offline fallback must remain cached');
+ assert.ok(h.stored.includes('/assets/styles.css'),'core stylesheet must remain cached');
  assert.ok(!h.stored.includes('/assets/generated-0.js'));
  assert.ok(h.stored.includes('/assets/generated-124.js'));
 });
