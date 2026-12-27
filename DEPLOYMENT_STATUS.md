@@ -17,6 +17,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 125 — improve Cache Storage test fidelity
+
+- Updated the mocked Cache Storage harness to track actual request-path entries and cloned response bodies. Cache reads now return only seeded or previously stored entries rather than returning one generic cached response for every URL.
+- Precache writes, runtime writes, deletes, key enumeration and offline-page fallback now share the same mock state. This makes cache-first and eviction assertions more representative while remaining a Node mock, not a browser integration test.
+- Test declarations remain 36 service-worker cases and 187 total. Tests have not been executed against this GitHub revision.
+
 ## Run 124 — MIME allowlist regression coverage
 
 - Added four mocked cases covering valid CSS with charset, JSON data, web-manifest MIME, and rejection of a known static asset with no content type.
