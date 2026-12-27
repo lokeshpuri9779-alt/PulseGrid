@@ -50,6 +50,11 @@ if (fs.existsSync(swPath)) {
         blockers.push('service-worker precache file missing: ' + target);
       } else if (target !== '/') {
         try {
+          const stat = fs.lstatSync(resolved);
+          if (stat.isSymbolicLink() || !stat.isFile()) {
+            blockers.push('service-worker precache target must be a regular file: ' + target);
+            continue;
+          }
           const real = fs.realpathSync(resolved);
           if (!real.startsWith(rootReal + path.sep)) {
             blockers.push('service-worker precache target resolves outside release root: ' + target);
