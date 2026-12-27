@@ -151,3 +151,7 @@ Dashboard search and unmatched-search labels are created as DOM text nodes rathe
 ### Run 88 WCAG color contrast tests
 
 The candidate stylesheet now uses WCAG AA-safe text accents in the light theme and higher-contrast button gradient stops. Three automated Python tests calculate contrast ratios for both themes and the primary buttons. These are static color-token checks, not a substitute for a full browser-based accessibility audit.
+
+### Run 99 image host restriction
+
+The candidate CSP now allows images only from self, data/blob URLs and the QR rendering host. No other external image URLs were found in the recovered HTML/CSS scan. The QR generator sends the entered content to that third-party service; the existing privacy notice discloses this.
