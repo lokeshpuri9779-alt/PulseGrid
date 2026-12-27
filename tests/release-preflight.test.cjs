@@ -370,3 +370,25 @@ test('release preflight blocks broad or inline script sources', () => {
     assert.match(result.stderr, /script-src must not allow broad HTTPS hosts, wildcards or inline scripts/);
   } finally { clean(root); }
 });
+
+
+test('release preflight rejects executable inline scripts in HTML', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html><script>alert(1)</script>');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /HTML contains executable inline script: index.html/);
+  } finally { clean(root); }
+});
+
+test('release preflight permits JSON-LD structured data without permitting inline JavaScript', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'),
+      '<!doctype html><script type="application/ld+json">{"@context":"https://schema.org"}</script>');
+    const result = run(root);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
+  } finally { clean(root); }
+});
