@@ -493,8 +493,10 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 
 - `scripts/check_site.py` now rejects inline script elements unless they are explicitly typed as `application/ld+json`; external scripts remain subject to the existing SRI/CORS checks.
 - `tests/test_inline_style_policy.py` adds two regression cases: enforcement presence in the checker and a scan of HTML pages for inline executable scripts.
-- README inventory updated from 151 to 153 declared cases (including six Python inline-style/security-policy cases).
+- README inventory updated to 155 declared cases: 144 Node and 11 Python, including two release-gate inline-script cases and six inline-style/security-policy Python cases.
 - Commits: `f250cf93af58c0ea347e41815ad8313e18de48a7`, `eb868c2a8c6a67a5915b202ca9a913fbe6532e37`, and `4e4c21f7a0ed9c7f420f7a4f6889042b67f506c2`.
-- The new tests have not been executed against the current GitHub checkout. No test-pass claim is made.
+- The new static-checker, release-gate, and Python regression tests have not been executed against the current GitHub checkout. No test-pass claim is made.
 - The recovered full frontend archive is not available in the active execution workspace during this run, so its previous local ZIP checksum and contents could not be independently reverified here. This does not imply that the prior artifact was changed.
 - Full frontend synchronization, production origin/Worker configuration, and live Cloudflare/browser validation remain unresolved. CI stays disabled; no deployment or paid service was enabled.
+
+- The release preflight now independently scans HTML script tags and rejects inline executable scripts, while allowing JSON-LD data blocks. Its two new tests cover both rejection and the JSON-LD exception.
