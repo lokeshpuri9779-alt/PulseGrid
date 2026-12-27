@@ -221,3 +221,31 @@ test('valid JavaScript MIME types are cached despite charset parameters',async()
  await Promise.all(h.background);
  assert.ok(h.stored.includes('/assets/valid.mjs'));
 });
+
+test('CSS assets with the correct MIME type and charset are cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('body{}',{headers:{'content-type':'text/css; charset=utf-8'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/valid.css');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/assets/valid.css'));
+});
+
+test('JSON data assets with application/json are cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('{}',{headers:{'content-type':'application/json'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/data/tools.json');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/data/tools.json'));
+});
+
+test('web manifest assets with the manifest MIME type are cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('{}',{headers:{'content-type':'application/manifest+json'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/manifest.webmanifest');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/manifest.webmanifest'));
+});
+
+test('known static assets with no content type are not cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('unknown bytes')});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/unknown.css');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/unknown.css'));
+});
