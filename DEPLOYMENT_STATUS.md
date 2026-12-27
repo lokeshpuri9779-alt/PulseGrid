@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 145 — correct duplicate-table fixture newline handling
+
+- Corrected the duplicate-Wrangler-table regression fixture so it appends actual TOML lines rather than literal backslash-n characters.
+- Test counts are unchanged. Syntax was checked; tests have not been executed against this GitHub revision.
+
 ## Run 144 — reject duplicate Wrangler tables
 
 - The release gate now requires exactly one active `[vars]` table and exactly one active `[triggers]` table, in addition to the single D1 array-of-tables section.
