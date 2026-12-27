@@ -182,6 +182,50 @@ test('release preflight requires the admin dashboard and its script', () => {
   } finally { clean(root); }
 });
 
+test('release preflight rejects unlisted connect-src hosts even with the Worker origin present', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'),
+      "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com https://evil.example;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /connect-src must contain only/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects unlisted image hosts', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'),
+      "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com https://evil.example; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /img-src must contain only/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects unlisted style sources', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'),
+      "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self' https://evil.example; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /style-src must contain only/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects unlisted script sources', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'),
+      "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js https://evil.example; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /script-src must contain only/);
+  } finally { clean(root); }
+});
+
 test('release preflight blocks missing production origin', () => {
   const root = fixture();
   try {
