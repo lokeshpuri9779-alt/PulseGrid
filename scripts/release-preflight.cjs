@@ -124,13 +124,17 @@ function isPrivateIp(host) {
     (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113) || a >= 224;
 }
 
+function isReservedHostname(value) {
+  const host = String(value || '').toLowerCase();
+  const reservedDomains = ['example.com', 'example.net', 'example.org'];
+  return reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
+    ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
+}
 function validHttps(value, originOnly = false) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
-    const reservedDomains = ['example.com', 'example.net', 'example.org'];
-    const reserved = reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
-      ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
+    const reserved = isReservedHostname(host);
     return url.protocol === 'https:' && !reserved && host.includes('.') && !isPrivateIp(host) && !url.username && !url.password &&
       !url.search && !url.hash && (!originOnly || (url.pathname === '/' && !url.port));
   } catch {
@@ -203,7 +207,7 @@ if (fs.existsSync(wranglerPath)) {
   if (workflows.length) blockers.push('GitHub Actions workflows exist; CI/scheduled automation is disabled by project policy');
 }
 
-const scanExtensions = new Set(['.html', '.xml', '.json', '.webmanifest', '.js', '.mjs', '.css', '.txt', '.toml']);
+const scanExtensions = new Set(['.html', '.xml', '.json', '.webmanifest', '.svg', '.js', '.mjs', '.css', '.txt', '.toml']);
 const ignoredDirs = new Set(['.git', 'node_modules', '.wrangler']);
 const placeholders = [];
 function walk(dir) {
@@ -231,7 +235,10 @@ function walk(dir) {
         }
       }
     }
-    if (/https?:\/\/(?:[a-z0-9-]+\.)*example\.(?:com|net|org)(?=[:/\s]|$)|YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/i.test(text)) {
+    const containsReservedDomain = [...text.matchAll(/https?:\/\/[^\s"'<>]+/gi)].some(([candidate]) => {
+      try { return isReservedHostname(new URL(candidate).hostname); } catch { return false; }
+    });
+    if (containsReservedDomain || /YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/.test(text)) {
       placeholders.push(rel);
     }
   }
