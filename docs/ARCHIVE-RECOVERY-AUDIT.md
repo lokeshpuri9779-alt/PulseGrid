@@ -222,3 +222,8 @@ Hardened both release validation and site configuration against multiple `User-a
 ## Run 105 — full suite inventory and safe configuration ordering
 
 Reconciled the suite inventory across all checked-in files: 134 Node test declarations in eleven files and 7 Python test declarations in two files (141 total). Robots indexing policy validation now occurs before any site file mutation. The new code and regressions remain unexecuted on this revision.
+
+
+## Run 104 — repeatable static archive audit
+
+Revalidated the recovered frontend package: 99 HTML pages, 96 canonical URLs matching 96 sitemap locations, 76 unique tool records, 15 resolvable service-worker CORE entries, no missing local HTML references, no duplicate IDs, no missing image alt attributes, no missing H1s, no unnamed anchors, and no external script tags missing SRI/CORS. All 96 JavaScript/module files passed `node --check`; PDF loader regression suite passed 5/5. Canonical URLs still contain `example.com` placeholders and the trend API endpoint is blank. A refreshed handoff archive was created locally as `PulseGrid-frontend-recovery-run104.zip` (SHA-256 `dafc8b74d42029b1e51fa45ef21fe26df18686ea1a562150b7a016816958ea0c`). It remains a separate recovery artifact and is not synchronized to GitHub `main`.
