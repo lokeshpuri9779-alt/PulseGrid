@@ -413,3 +413,24 @@ test('release preflight recognizes a genuine external script src attribute', () 
     assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
   } finally { clean(root); }
 });
+
+
+test('release preflight rejects empty script src attributes as external-script exemptions', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html><script src="">alert(1)</script>');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /HTML contains executable inline script: index.html/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects whitespace-only script src attributes', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html><script src="   ">alert(1)</script>');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /HTML contains executable inline script: index.html/);
+  } finally { clean(root); }
+});
