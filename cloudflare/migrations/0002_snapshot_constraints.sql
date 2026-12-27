@@ -1,14 +1,21 @@
-CREATE TABLE trend_snapshot_constrained (
-  id INTEGER PRIMARY KEY CHECK (id = 1),
-  payload TEXT NOT NULL CHECK (json_valid(payload) AND json_type(payload) = 'object'),
-  generated_at TEXT NOT NULL CHECK (length(generated_at) > 0),
-  source_errors TEXT NOT NULL DEFAULT '[]'
-    CHECK (json_valid(source_errors) AND json_type(source_errors) = 'array')
-);
+CREATE TRIGGER IF NOT EXISTS trend_snapshot_validate_insert
+BEFORE INSERT ON trend_snapshot
+WHEN NOT json_valid(NEW.payload)
+  OR json_type(NEW.payload) <> 'object'
+  OR length(NEW.generated_at) = 0
+  OR NOT json_valid(NEW.source_errors)
+  OR json_type(NEW.source_errors) <> 'array'
+BEGIN
+  SELECT RAISE(ABORT, 'invalid trend_snapshot row');
+END;
 
-INSERT INTO trend_snapshot_constrained (id, payload, generated_at, source_errors)
-SELECT id, payload, generated_at, source_errors
-FROM trend_snapshot;
-
-DROP TABLE trend_snapshot;
-ALTER TABLE trend_snapshot_constrained RENAME TO trend_snapshot;
+CREATE TRIGGER IF NOT EXISTS trend_snapshot_validate_update
+BEFORE UPDATE ON trend_snapshot
+WHEN NOT json_valid(NEW.payload)
+  OR json_type(NEW.payload) <> 'object'
+  OR length(NEW.generated_at) = 0
+  OR NOT json_valid(NEW.source_errors)
+  OR json_type(NEW.source_errors) <> 'array'
+BEGIN
+  SELECT RAISE(ABORT, 'invalid trend_snapshot row');
+END;
