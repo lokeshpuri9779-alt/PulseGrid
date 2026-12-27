@@ -234,3 +234,9 @@ SHA-256: `44dd1a8b13e3610028035e8d28b777d67c2d82bfbf45ca244768e56b2d88e4f4`.
 Candidate v36 supersedes v35. It passes 122/122 Node tests and 20/20 Python checks. The health endpoint exposes source-specific refresh intervals, and the homepage now displays each source's last-success age and expected cadence alongside healthy/degraded status. Four UI tests cover healthy, degraded, unconfigured and unreachable states.
 
 SHA-256: `160b9af8f8955302dff0299b91a249dd887d97ddf237b1ae112b00ded7d11389`.
+
+### Candidate v37 — unknown source-age handling
+
+Candidate v37 supersedes v36. It passes 123/123 Node tests and 20/20 Python checks. The homepage now labels missing or excessively future-dated source timestamps as `age unknown`, avoiding misleading zero-age or malformed text, while retaining fallback cadence labels.
+
+SHA-256: `3f5c44c7304d07033621937f44ce0080914b5785d0971cfe08712c031770da0a`.
