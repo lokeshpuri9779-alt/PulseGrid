@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 117 — stricter cache-control handling
+
+- Bumped the cache namespace to `pulsegrid-static-v76-5`.
+- The service worker now declines to persist responses marked `private`, `no-cache`, or `must-revalidate`, in addition to `no-store` and `Vary: *`. This prevents account-specific responses from entering the shared origin cache and avoids serving responses that require revalidation through the cache-first path.
+- Added three mocked regression cases; the service-worker suite now declares 18 cases and the repository inventory declares 169 total (158 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. Browser Cache Storage semantics and live response behavior remain unverified.
+
 ## Run 116 — service-worker cache policy
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-4`.
