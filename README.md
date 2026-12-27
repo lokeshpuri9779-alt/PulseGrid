@@ -246,3 +246,9 @@ SHA-256: `3f5c44c7304d07033621937f44ce0080914b5785d0971cfe08712c031770da0a`.
 Candidate v38 supersedes v37. It passes 124/124 Node tests and 20/20 Python checks. The Worker now filters persisted stale-source labels to the two known providers before returning health data, preventing malformed strings or objects from leaking into the homepage status line.
 
 SHA-256: `3254edb72db93e400cb54c407b7e035557a6585c1802354e9fc0892dd2dc3397`.
+
+### Candidate v39 — restrictive Worker CSP
+
+Candidate v39 supersedes v38. It passes 126/126 Node tests and 20/20 Python checks. The release gate now requires the configured Worker origin to be explicitly allowlisted in CSP `connect-src` and rejects wildcard HTTPS or `*` sources. The current candidate header still has broad HTTPS access, so production preflight correctly remains blocked until the real Worker origin is configured.
+
+SHA-256: `8e21881e0e252ff4cd017812a2d8eb5f6ae3d908f760470bc63192421bb61295`.
