@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-14';
+const CACHE = 'pulsegrid-static-v76-15';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -71,7 +71,10 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const request=event.request;
-  if(request.method!=='GET'||request.cache==='no-store')return;
+  const requestCacheDirectives=(request.headers.get('cache-control')||'').toLowerCase().split(',').map(value=>value.trim().split('=',1)[0]);
+  const requestNoStore=request.cache==='no-store'||requestCacheDirectives.includes('no-store');
+  const requestNeedsRevalidation=request.cache==='reload'||request.cache==='no-cache'||requestCacheDirectives.includes('no-cache')||(request.headers.get('pragma')||'').toLowerCase()==='no-cache';
+  if(request.method!=='GET'||requestNoStore)return;
   if(request.headers&&(request.headers.has('authorization')||request.headers.has('range')))return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
@@ -86,7 +89,7 @@ self.addEventListener('fetch', event => {
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
-    if(request.cache==='force-cache'){
+    if(request.cache==='force-cache'&&!requestNeedsRevalidation){
       const forcePromise=caches.open(CACHE).then(async cache=>{
         const cached=await cache.match(request);
         if(cached)return cached;
@@ -97,7 +100,7 @@ self.addEventListener('fetch', event => {
       event.respondWith(forcePromise);
       return;
     }
-    if(request.cache==='reload'||request.cache==='no-cache'){
+    if(requestNeedsRevalidation){
       const refreshPromise=fetch(request).then(async response=>{
         const cache=await caches.open(CACHE);
         await updateCacheEntry(cache,request,response,{request});
