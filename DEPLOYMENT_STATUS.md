@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 148 — correct duplicate-table test line breaks
+
+- Corrected the duplicate `[vars]` / `[[d1_databases]]` regression to append actual TOML lines rather than literal backslash-n text.
+- Test counts are unchanged. Syntax was checked; tests have not been executed against this GitHub revision.
+
 ## Run 147 — test duplicate vars and D1 tables
 
 - Added regression coverage for duplicate active `[vars]` and `[[d1_databases]]` tables, complementing the existing duplicate-`[triggers]` case.
