@@ -252,3 +252,8 @@ Added exact CSP source-set enforcement in release preflight. `connect-src` is re
 ## Run 109 — CORS origin canonicalization
 
 Worker CORS now rejects credentialed, path-bearing, query-bearing, fragment-bearing or otherwise non-canonical origin values. It requires exact serialized HTTPS origins for both `ALLOWED_ORIGIN` and the request header. Three regression cases cover credentialed Origin, path-bearing Origin and invalid configured origin. Inventory: 142 Node and 9 Python declarations (151 total). Tests have not been executed on current main.
+
+
+## Run 110 — corrected archive audit
+
+A deeper check of the actual ZIP exposed 43 inline style attributes across 17 HTML pages, two JavaScript `.style` writes, and permissive legacy CSP. All were corrected in the refreshed archive: inline styles and direct style writes now use CSS classes; CSP is limited to exact pinned pdf-lib, self-only styles, self/data/blob/QR images and same-origin connections pending Worker configuration; service-worker cache namespace is `pulsegrid-static-v76-3`. The corrected archive passes: 99 HTML pages, 96 JS/MJS syntax checks, 76 unique tools, 96 canonical/sitemap matches, 15 valid precache entries, zero missing local HTML refs, zero inline styles/writes, zero duplicate IDs, zero missing H1s/alt attributes, PDF tests 5/5 and ZIP CRC. `example.com` canonical placeholders and blank Worker endpoint remain. The refreshed ZIP is still separate from GitHub `main`.
