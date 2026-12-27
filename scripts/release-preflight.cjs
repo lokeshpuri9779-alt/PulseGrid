@@ -130,6 +130,19 @@ function validHttps(value, originOnly = false) {
 }
 if (!validHttps(origin, true)) blockers.push('PULSEGRID_SITE_ORIGIN must be a real HTTPS origin (scheme + host only)');
 if (!validHttps(workerUrl) || (() => { try { return new URL(workerUrl).pathname !== '/api/trends'; } catch { return true; } })()) blockers.push('PULSEGRID_WORKER_URL must be an HTTPS endpoint ending in /api/trends');
+const headersPath = path.join(root, '_headers');
+if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
+  const headers = fs.readFileSync(headersPath, 'utf8');
+  const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] || '';
+  const connect = csp.match(/(?:^|;)\s*connect-src\s+([^;]+)/i)?.[1] || '';
+  const connectSources = connect.trim().split(/\s+/).filter(Boolean);
+  let workerOrigin = '';
+  let siteOrigin = '';
+  try { workerOrigin = new URL(workerUrl).origin; siteOrigin = new URL(origin).origin; } catch {}
+  if (!connect) blockers.push('_headers CSP must define connect-src');
+  if (connectSources.includes('https:') || connectSources.includes('*')) blockers.push('_headers connect-src must not allow every HTTPS host');
+  if (workerOrigin && workerOrigin !== siteOrigin && !connectSources.includes(workerOrigin)) blockers.push('_headers connect-src must allow the exact Worker origin');
+}
 const runtimePath = path.join(root, 'assets/runtime-config.js');
 if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
 const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
