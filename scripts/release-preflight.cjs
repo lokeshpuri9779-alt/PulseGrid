@@ -113,6 +113,7 @@ if (fs.existsSync(robotsPath)) {
 }
 
 function isPrivateIp(host) {
+  host = String(host || '').replace(/\\.+$/, '');
   if (host.includes(':') || host.startsWith('[')) return true;
   const parts = host.split('.');
   if (parts.length !== 4 || parts.some(part => !/^\d{1,3}$/.test(part) || Number(part) > 255)) return false;
@@ -125,7 +126,7 @@ function isPrivateIp(host) {
 }
 
 function isReservedHostname(value) {
-  const host = String(value || '').toLowerCase();
+  const host = String(value || '').toLowerCase().replace(/\\.+$/, '');
   const reservedDomains = ['example.com', 'example.net', 'example.org'];
   return isPrivateIp(host) ||
     reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
