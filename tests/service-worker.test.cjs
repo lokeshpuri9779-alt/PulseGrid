@@ -367,3 +367,11 @@ test('Vary Authorization responses are not persisted in the runtime cache',async
  await Promise.all(h.background);
  assert.ok(!h.stored.includes('/assets/vary-auth.js'));
 });
+
+test('Vary Cookie responses evict previously cached asset copies',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('personalized now',{headers:{'vary':'Cookie','content-type':'text/javascript'}})});
+ h.stored.push('/assets/cookie-policy-flip.js');
+ await dispatchFetch(h,'https://pulsegrid.example/assets/cookie-policy-flip.js');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/cookie-policy-flip.js'));
+});
