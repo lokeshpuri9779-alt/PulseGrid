@@ -531,3 +531,17 @@ test('release preflight requires base-uri, frame-ancestors, form-action and HTTP
     }
   } finally { clean(root); }
 });
+
+test('release preflight rejects non-canonical origins and Worker endpoints', () => {
+  const root = fixture();
+  try {
+    for (const value of ['https://pulsegrid-preview.com/', 'https://pulsegrid-preview.com:443']) {
+      const site = run(root, { PULSEGRID_SITE_ORIGIN: value });
+      assert.equal(site.status, 1, value);
+      assert.match(site.stderr, /PULSEGRID_SITE_ORIGIN/);
+    }
+    const worker = run(root, { PULSEGRID_WORKER_URL: 'https://trends.pulsegrid-preview.com:443/api/trends' });
+    assert.equal(worker.status, 1);
+    assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
+  } finally { clean(root); }
+});
