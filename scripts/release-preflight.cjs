@@ -203,7 +203,7 @@ if (fs.existsSync(wranglerPath)) {
   if (workflows.length) blockers.push('GitHub Actions workflows exist; CI/scheduled automation is disabled by project policy');
 }
 
-const scanExtensions = new Set(['.html', '.xml', '.json', '.js', '.mjs', '.css', '.txt', '.toml']);
+const scanExtensions = new Set(['.html', '.xml', '.json', '.webmanifest', '.js', '.mjs', '.css', '.txt', '.toml']);
 const ignoredDirs = new Set(['.git', 'node_modules', '.wrangler']);
 const placeholders = [];
 function walk(dir) {
@@ -218,7 +218,7 @@ function walk(dir) {
     }
     const file = path.join(dir, entry.name);
     const rel = path.relative(root, file);
-    if (!scanExtensions.has(path.extname(entry.name)) || rel.endsWith('.example')) continue;
+    if ((!scanExtensions.has(path.extname(entry.name).toLowerCase()) && entry.name !== '_headers') || rel.endsWith('.example')) continue;
     const text = fs.readFileSync(file, 'utf8');
     if (path.extname(entry.name).toLowerCase() === '.html') {
       for (const match of text.matchAll(/<script\b([^>]*)>/gi)) {
