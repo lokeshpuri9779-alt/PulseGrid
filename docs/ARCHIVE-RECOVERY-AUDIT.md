@@ -242,3 +242,8 @@ The release gate had another over-escaping defect: `img-src`, `style-src` and `s
 ## Run 107 — admin dashboard required-file gate
 
 Added `admin.html` and `assets/admin.js` to required source lists in `scripts/check_site.py` and `scripts/release-preflight.cjs`. Added regression coverage for missing dashboard HTML and missing dashboard JavaScript. Current test inventory is 135 Node and 9 Python cases (144 total). Changes are committed; current-main test execution remains outstanding.
+
+
+## Run 108 — CSP source allowlist hardening
+
+Added exact CSP source-set enforcement in release preflight. `connect-src` is restricted to self and the configured Worker origin; `img-src` to self/data/blob/the QR service; `style-src` to self; and `script-src` to self plus the pinned pdf-lib asset. Four new tests reject extra host sources for each directive. Test inventory: 139 Node and 9 Python declarations (148 total). Full current-main test execution is not claimed.
