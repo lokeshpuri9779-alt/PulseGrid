@@ -155,3 +155,10 @@ Missing or future-skewed source timestamps are now presented as unknown age, wit
 ### Run 97 — health payload sanitization
 
 The health endpoint returns only known source names in its stale-source list and independently validates timestamps and failure counters. Candidate v38 passes 124 Node and 20 Python checks. Real provider and Cloudflare validation remains pending.
+
+
+## Latest verification — Runs 104–107 (2026-12-27)
+
+The separate recovered frontend archive was revalidated: 99 HTML pages, 76 unique tool records, 96 canonical URLs matching 96 sitemap locations, 15 valid service-worker CORE entries, no missing local HTML references, all 96 JS/MJS files syntax-checked, and PDF loader tests passed 5/5. It remains a local ZIP and is not synchronized into `main`; `example.com` canonical placeholders and a blank Worker endpoint remain blockers.
+
+The checked-in static checker and release gate were hardened after finding over-escaped CSP/style regexes. `check_site.py` now correctly checks strict self-only `style-src` and JavaScript inline-style writes. Release preflight now correctly tokenizes `img-src`, `style-src`, and `script-src`, and both static checker and release preflight require `admin.html` plus `assets/admin.js`. Regression inventory is 135 Node and 9 Python declarations (144 total). These declarations are not a test-pass claim; the full current-main suite remains unexecuted. The latest tree has 52 entries (43 files, 9 directories), one HTML entrypoint, and no GitHub Actions workflows. No production domain, Cloudflare credentials, D1 database or Cron configuration has been invented or activated.
