@@ -64,6 +64,7 @@ class SiteConfigurationTests(unittest.TestCase):
             robots = (root / 'robots.txt').read_text()
             self.assertIn('User-agent: ExampleBot\nDisallow: /\n', robots)
             self.assertIn('User-agent: *\nAllow: /\n', robots)
+            self.assertEqual(robots.count('User-agent: *'), 1)
             self.assertNotIn('User-agent: *\nDisallow: /\n', robots)
             self.assertIn('Sitemap: https://pulsegrid-preview.com/sitemap.xml', robots)
 
