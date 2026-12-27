@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 118 — explicit request cache modes
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-6`.
+- Requests with `cache: "no-store"` now bypass the runtime cache and are not persisted. Requests with `cache: "reload"` or `cache: "no-cache"` bypass cached content, fetch from the network, and refresh the cache only when the response passes the existing cache policy.
+- Added three mocked regression cases for these request modes. The service-worker suite now declares 21 cases; repository inventory declares 172 total (161 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. The mock harness does not replace real browser Request/CacheStorage lifecycle testing.
+
 ## Run 117 — stricter cache-control handling
 
 - Bumped the cache namespace to `pulsegrid-static-v76-5`.
