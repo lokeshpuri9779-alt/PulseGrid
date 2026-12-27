@@ -447,3 +447,8 @@ The release gate now aggregates every `User-agent: *` group before evaluating in
 ## Run 105 — complete test inventory and pre-mutation validation
 
 Corrected the test inventory to include all eleven Node test files, including `listings-ui.test.cjs`, and both Python files, including `test_inline_style_policy.py`. The complete declaration inventory is 134 Node cases plus 7 Python cases (141 total). The site configuration helper now validates the requested robots policy before writing any site files, so a rejected indexing configuration cannot leave the site partially rewritten. Current changes remain unexecuted; syntax/runtime tests are still required.
+
+
+## Run 104 — recovered frontend archive revalidation
+
+Re-extracted the current recovery ZIP and repeated the static audit against the actual package. Confirmed 99 HTML pages; 96 canonical URLs exactly match 96 sitemap locations; all 96 JavaScript/module files pass `node --check`; all 15 service-worker CORE entries resolve (including `/` to `index.html`); 76 tool records have unique slugs; no missing local HTML references; no duplicate IDs, missing image alt text, missing H1s, unnamed anchors, or external script tags missing SRI/CORS. The five PDF-loader regression tests passed 5/5. The 96 `example.com` canonical placeholders remain an intentional production blocker, and the trend API endpoint remains blank. Generated a refreshed local handoff ZIP `PulseGrid-frontend-recovery-run104.zip` with SHA-256 `dafc8b74d42029b1e51fa45ef21fe26df18686ea1a562150b7a016816958ea0c`; it is not synchronized into GitHub `main`. Browser, accessibility, live Worker/D1/Cron and deployment checks remain outstanding.
