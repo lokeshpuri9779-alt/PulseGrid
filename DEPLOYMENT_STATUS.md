@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 150 — repair unique-key parser and test fixtures
+
+- Repaired the unique-key TOML helper after a malformed source insertion and corrected the duplicate-key fixtures to write actual newline-separated TOML assignments.
+- The affected script and test file are syntax-checked after this correction. Test counts are unchanged; the suite has not been executed.
+
 ## Run 149 — reject duplicate Wrangler keys
 
 - Added a unique-key reader for top-level Worker metadata and active `[vars]`, D1, and `[triggers]` values. Duplicate assignments no longer pass by matching only the first occurrence.
