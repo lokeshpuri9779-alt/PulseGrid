@@ -17,6 +17,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 135 — restrictive baseline Content Security Policy
+
+- The release gate now requires `default-src 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, and `upgrade-insecure-requests`, in addition to the existing exact script/style/image/connect source allowlists.
+- Updated the release-preflight fixture to represent the stricter baseline and added regressions for wildcard `default-src` and missing `object-src 'none'`.
+- The release-preflight suite now declares 41 cases; repository inventory declares 198 total (187 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 134 — unified reserved-host scanning
 
 - Centralized reserved-host detection so URL configuration validation and site-file placeholder scanning share the same rules: example.com/.net/.org and subdomains, plus reserved `.example`, `.invalid`, `.test`, `.localhost` and `.local` names.
