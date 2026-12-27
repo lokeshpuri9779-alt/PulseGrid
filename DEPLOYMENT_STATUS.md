@@ -7,9 +7,10 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - The connected Library contains a 76-tool static frontend ZIP and an older 74-tool v10 ZIP. Both pass ZIP integrity checks, but they are not a matched release. See `docs/ARCHIVE-RECOVERY-AUDIT.md`.
 - The 76-tool frontend's missing local dashboard route and service-worker file have been reconstructed in `main`, but the referenced frontend assets still need to be imported before either can work as a complete site. The dashboard is a local-device privacy control, not a protected administrator console.
 - A locally assembled recovery candidate passed its static checker: 99 HTML pages, 76 tools, local links valid. JavaScript syntax, JSON/manifest parsing, unique tool-index and CSS local-asset checks also passed. The package still has production-domain placeholders and an unset Worker URL.
-- The Worker candidate has 10 passing mocked tests, but live Cloudflare, D1, Cron and provider behavior are unverified.
+- A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 29 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub reports only the `main` branch, no Releases, and zero Actions artifacts in the latest recovery check. The separate historical four-part PULSEFALL archive remains unreassembled.
+- The current repository inventory declares 206 tests (195 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
