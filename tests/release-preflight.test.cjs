@@ -445,3 +445,15 @@ test('release preflight rejects whitespace-only script src attributes', () => {
     assert.match(result.stderr, /HTML contains executable inline script: index.html/);
   } finally { clean(root); }
 });
+
+test('release preflight blocks reserved example-domain subdomains for site and Worker URLs', () => {
+  const root = fixture();
+  try {
+    const site = run(root, { PULSEGRID_SITE_ORIGIN: 'https://preview.example.com' });
+    assert.equal(site.status, 1);
+    assert.match(site.stderr, /PULSEGRID_SITE_ORIGIN/);
+    const worker = run(root, { PULSEGRID_WORKER_URL: 'https://trends.example.net/api/trends' });
+    assert.equal(worker.status, 1);
+    assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
+  } finally { clean(root); }
+});
