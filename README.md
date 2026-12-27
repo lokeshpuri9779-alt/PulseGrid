@@ -258,3 +258,9 @@ SHA-256: `8e21881e0e252ff4cd017812a2d8eb5f6ae3d908f760470bc63192421bb61295`.
 Candidate v40 supersedes v39. It passes 128/128 Node tests and 21/21 Python checks. The image CSP is now limited to same-origin, data/blob URLs and the one external image host required by the QR generator, `api.qrserver.com`. Arbitrary HTTPS images are no longer allowed. The release gate tests this allowlist.
 
 SHA-256: `69727f2f1b3c6cb17a8cf3e972aa8722516d0f9f3053529a51c98c0ab1526c6f`.
+
+### Candidate v42 — strict style CSP
+
+Candidate v42 supersedes v40. It passes 129/129 Node tests and 24/24 Python checks. All 43 legacy inline style attributes and both JavaScript style-property writes have been migrated to first-party CSS classes. CSP `style-src` is now self-only, with no `unsafe-inline`. Static checker, Python tests and release preflight enforce the policy.
+
+SHA-256: `949cd2dc2892c8e12473fcfd90467ba7f17bb5c4e24f95902262409e6cd10321`.
