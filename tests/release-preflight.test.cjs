@@ -23,6 +23,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\nDisallow: /\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
+  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -236,5 +237,25 @@ test('release preflight blocks private and reserved IPv4 site and Worker endpoin
       assert.equal(worker.status, 1, ip);
       assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
     }
+  } finally { clean(root); }
+});
+
+test('release preflight blocks wildcard HTTPS connect-src', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https:;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /connect-src must not allow every HTTPS host/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires the exact Worker origin in connect-src', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https://other.example;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /connect-src must allow the exact Worker origin/);
   } finally { clean(root); }
 });
