@@ -23,7 +23,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\nDisallow: /\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
-  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -287,5 +287,16 @@ test('release preflight blocks unsafe-inline style sources', () => {
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /style-src must not allow inline styles or wildcards/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks broad or inline script sources', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com 'unsafe-inline'; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /script-src must allow self and the exact pinned pdf-lib asset/);
+    assert.match(result.stderr, /script-src must not allow broad HTTPS hosts, wildcards or inline scripts/);
   } finally { clean(root); }
 });
