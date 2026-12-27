@@ -602,7 +602,7 @@ test('release preflight rejects duplicate active Wrangler triggers tables', () =
   const root = fixture();
   try {
     const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
-    fs.appendFileSync(wranglerPath, '\\n[triggers]\\ncrons = ["* * * * *"]\\n');
+    fs.appendFileSync(wranglerPath, '\n[triggers]\ncrons = ["* * * * *"]\n');
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /must declare exactly one active \[triggers\] section/);
