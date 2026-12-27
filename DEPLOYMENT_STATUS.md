@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 132 — verify reserved-domain placeholder scan
+
+- Extended the reserved-domain regression to verify not only the site-origin and Worker URL validators, but also placeholder scanning of HTML content containing a subdomain of `example.com`.
+- No test-count change. Tests have not been executed against this GitHub revision.
+
 ## Run 131 — reject reserved example-domain subdomains
 
 - Tightened release URL validation to reject `example.com`, `example.net`, `example.org` and all their subdomains, not just the apex domains.
