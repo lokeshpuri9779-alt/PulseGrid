@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 128 — exact precache key protection
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-14`.
+- Cache pruning previously protected any URL whose pathname matched a core path, including arbitrarily many query-string variants. It now protects only exact canonical precache URLs; versioned variants count toward the 120-entry runtime cap and can be pruned.
+- Updated the test Cache Storage mock to preserve query strings and added a regression that creates 106 stylesheet variants, verifies the exact core stylesheet remains protected, and confirms the oldest variant is pruned.
+- The service-worker suite now declares 41 cases; repository inventory declares 192 total (181 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 127 — honor force-cache requests
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-13`.
