@@ -510,3 +510,12 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - README inventory updated to 157 declarations: 146 Node and 11 Python; release-preflight suite now declares 34 cases.
 - Commits: `70d347d53442ccdb71cbb97e6555b59bbb5c1e35`, `75bb8753e99821308e0235793598f415f5cc58ec`, and `713ce9af34903f4ed890d00eef2cf702673fc44f`.
 - The new tests have not been executed; remote file verification is not a substitute for running them.
+
+
+## Run 112 — non-empty external script source requirement
+
+- Release preflight no longer treats empty or whitespace-only `src` attributes as an external-script exemption.
+- Added two regression cases for `src=""` and whitespace-only `src` values; both must be rejected when paired with inline executable content.
+- README inventory updated to 159 declared cases: 148 Node and 11 Python; release-preflight suite now declares 36 cases.
+- Commits: `a53b43a348e3c0fd26ce95658d2a5f3886b7c148`, `214b411b17e25ddf74cf00ae5f71f41152e59506`, and `b930a30d7f8b8a870813385b768ce1084c9dbac1`.
+- Tests have not been executed against a fresh checkout; only remote source and inventory consistency were verified.
