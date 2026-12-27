@@ -18,6 +18,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 156 — honor request cache-control headers
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-15`.
+- Requests with `Cache-Control: no-store` now bypass service-worker interception. Requests with `Cache-Control: no-cache` or `Pragma: no-cache` bypass cached content and use the network refresh path, just like the corresponding Fetch `Request.cache` modes.
+- Added three regression cases for request header behavior. The service-worker suite now declares 45 cases; repository inventory declares 209 total (198 Node + 11 Python).
+- Tests have not been executed against this GitHub revision.
+
 ## Run 155 — correct local-host matching expressions
 
 - Corrected the hostname normalization and IPv4-literal regular expressions in the new upstream-link filter so trailing dots and dotted IPv4 addresses are recognized as intended.
