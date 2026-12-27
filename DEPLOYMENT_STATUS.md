@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 164 — verify D1 upsert compatibility
+
+- Exercised the migration triggers with the Worker’s `INSERT ... ON CONFLICT(id) DO UPDATE` write pattern in local SQLite. Both an initial valid insert and a subsequent valid upsert succeeded; invalid insert/update payloads remained rejected.
+- This is a local SQLite compatibility check only, not a Cloudflare D1 integration test.
+
 ## Run 163 — cover insecure CORS configuration
 
 - Confirmed the Worker already requires HTTPS for both configured and supplied CORS origins. Added a missing regression proving that a matching HTTP `Origin` and HTTP `ALLOWED_ORIGIN` are still rejected.
