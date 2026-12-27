@@ -212,3 +212,8 @@ Added a robots policy check to release preflight: noindex by default, with expli
 ## Run 103 — robots group scoping
 
 The release gate now parses robots.txt groups and validates only directives attached to `User-agent: *`. Added regression coverage preventing a separate crawler's `Disallow: /` from satisfying the default noindex gate. Indexing opt-in is also scoped to the wildcard group. Current test inventory: 121 Node and 3 Python cases (124 total). Source syntax parsed; tests not executed.
+
+
+## Run 104 — robots group consistency
+
+Hardened both release validation and site configuration against multiple `User-agent: *` groups. Release preflight combines all wildcard rules; configuration changes only wildcard directives, preserves named crawler restrictions, and refuses path-specific wildcard disallows instead of silently broadening them. Added one Node and two Python regression declarations. Test inventory is 129 Node and 5 Python (134 total). Tests have not been executed on this revision.
