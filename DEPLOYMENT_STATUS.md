@@ -9,7 +9,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A locally assembled recovery candidate passed its static checker: 99 HTML pages, 76 tools, local links valid. JavaScript syntax, JSON/manifest parsing, unique tool-index and CSS local-asset checks also passed. The package still has production-domain placeholders and an unset Worker URL.
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 30 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
-- GitHub reports only the `main` branch, no Releases, and zero Actions artifacts in the latest recovery check. The separate historical four-part PULSEFALL archive remains unreassembled.
+- GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
 - The current repository inventory declares 214 tests (203 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 ## Release gate
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
+
+## Run 166 — refresh GitHub branch and status observations
+
+- Rechecked repository branches: only `main` is returned. The latest deployment-status commit has no combined CI status entries.
+- This is consistent with CI remaining disabled; no workflow was run or enabled.
 
 ## Run 165 — refresh repository test count
 
