@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 155 — correct local-host matching expressions
+
+- Corrected the hostname normalization and IPv4-literal regular expressions in the new upstream-link filter so trailing dots and dotted IPv4 addresses are recognized as intended.
+- Test counts are unchanged. The Worker module and its test file are syntax-checked; tests have not been executed.
+
 ## Run 154 — reject local and reserved trend-link hosts
 
 - Upstream Hacker News links now reject IP-literal hosts and reserved/local hostnames, in addition to non-HTTPS schemes, credentials, and non-default ports. Unsafe links use the canonical Hacker News item URL.
