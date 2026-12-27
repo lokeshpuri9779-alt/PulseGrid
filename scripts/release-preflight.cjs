@@ -152,6 +152,13 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   if (!styles) blockers.push('_headers CSP must define style-src');
   if (styleSources.includes("'unsafe-inline'") || styleSources.includes('*')) blockers.push('_headers style-src must not allow inline styles or wildcards');
   if (!styleSources.includes("'self'")) blockers.push('_headers style-src must allow same-origin stylesheets');
+  const scripts = csp.match(/(?:^|;)\\s*script-src\\s+([^;]+)/i)?.[1] || '';
+  const scriptSources = scripts.trim().split(/\\s+/).filter(Boolean);
+  const pdfScript = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
+  if (!scripts) blockers.push('_headers CSP must define script-src');
+  if (!scriptSources.includes("'self'") || !scriptSources.includes(pdfScript)) blockers.push('_headers script-src must allow self and the exact pinned pdf-lib asset');
+  if (scriptSources.includes('https:') || scriptSources.includes('*') || scriptSources.includes("'unsafe-inline'") ||
+      scriptSources.includes('https://cdnjs.cloudflare.com')) blockers.push('_headers script-src must not allow broad HTTPS hosts, wildcards or inline scripts');
 }
 const runtimePath = path.join(root, 'assets/runtime-config.js');
 if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
