@@ -120,7 +120,7 @@ if (ROOT / "_headers").exists():
         errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
     if "/admin.html" not in headers or "cache-control: no-store" not in headers.lower():
         errors.append("admin dashboard must use a no-store response policy")
-    if not re.search(r"style-src\\s+'self'(?:\\s*;)", headers) or "unsafe-inline" in headers.lower():
+    if not re.search(r"style-src\s+'self'(?:\s*;)", headers) or "unsafe-inline" in headers.lower():
         errors.append("CSP style-src must be self-only without unsafe-inline")
 pdf_core_path = ROOT / "assets/pdf-tool-core.js"
 if not pdf_core_path.exists():
@@ -192,7 +192,7 @@ scripts = [p for p in asset_files if p.suffix.lower() in {".js", ".mjs"}]
 styles = [p for p in asset_files if p.suffix.lower() == ".css"]
 for script in scripts:
     source = script.read_text(encoding="utf-8")
-    if re.search(r"\\.style(?:\\.[A-Za-z0-9_]+|\\[[\\\"'][^\\\"']+[\\\"']\\])\\s*=", source):
+    if re.search(r"\.style(?:\.[A-Za-z0-9_]+|\[[^\]]+\])\s*=", source):
         errors.append(f"JavaScript inline style write violates strict style-src CSP: {script.relative_to(ROOT)}")
 if scripts and max(p.stat().st_size for p in scripts) > 50_000:
     errors.append("JavaScript/MJS asset exceeds 50 KB budget")
