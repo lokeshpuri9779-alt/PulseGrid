@@ -392,3 +392,24 @@ test('release preflight permits JSON-LD structured data without permitting inlin
     assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
   } finally { clean(root); }
 });
+
+
+test('release preflight does not mistake data-src for a real script src attribute', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html><script data-src="/assets/app.js">alert(1)</script>');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /HTML contains executable inline script: index.html/);
+  } finally { clean(root); }
+});
+
+test('release preflight recognizes a genuine external script src attribute', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'index.html'), '<!doctype html><script src="/assets/app.js"></script>');
+    const result = run(root);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
+  } finally { clean(root); }
+});
