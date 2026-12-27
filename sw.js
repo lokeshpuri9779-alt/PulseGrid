@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-9';
+const CACHE = 'pulsegrid-static-v76-10';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -21,6 +21,13 @@ function isCacheableResponse(response, { navigation = false } = {}) {
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
   if (navigation) return contentType.includes('text/html');
   return !contentType.includes('text/html');
+}
+async function updateCacheEntry(cache, request, response, options = {}) {
+  if (isCacheableResponse(response, options)) {
+    try { await putBounded(cache, request, response.clone()); } catch {}
+  } else if (hasUnsafeCachePolicy(response)) {
+    try { await cache.delete(request); } catch {}
+  }
 }
 
 async function putBounded(cache, request, response) {
@@ -48,7 +55,7 @@ self.addEventListener('fetch', event => {
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
-      try{const response=await fetch(request);if(isCacheableResponse(response,{navigation:true})&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}return response}
+      try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true})}return response}
       catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
     })());return;
   }
@@ -56,9 +63,7 @@ self.addEventListener('fetch', event => {
     if(request.cache==='reload'||request.cache==='no-cache'){
       const refreshPromise=fetch(request).then(async response=>{
         const cache=await caches.open(CACHE);
-        if(isCacheableResponse(response)){try{await putBounded(cache,request,response.clone())}catch{}}
-        else if(hasUnsafeCachePolicy(response)){try{await cache.delete(request)}catch{}}
-        else if(hasUnsafeCachePolicy(response)){try{await cache.delete(request)}catch{}}
+        await updateCacheEntry(cache,request,response);
         return response;
       });
       event.waitUntil(refreshPromise.then(()=>undefined,()=>undefined));
@@ -71,7 +76,7 @@ self.addEventListener('fetch', event => {
       const cache=await cachePromise;
       try{
         const response=await fetch(request);
-        if(isCacheableResponse(response)){try{await putBounded(cache,request,response.clone())}catch{}}
+        await updateCacheEntry(cache,request,response);
         return response;
       }catch{return null}
     });
