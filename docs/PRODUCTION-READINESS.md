@@ -151,3 +151,7 @@ The homepage now shows per-source last-success age and refresh cadence: Hacker N
 ### Run 96 — source-age fallback presentation
 
 Missing or future-skewed source timestamps are now presented as unknown age, with safe per-source cadence fallbacks. Candidate v37 passes 123 Node and 20 Python tests. This remains mocked UI coverage, not real-browser verification.
+
+### Run 97 — health payload sanitization
+
+The health endpoint returns only known source names in its stale-source list and independently validates timestamps and failure counters. Candidate v38 passes 124 Node and 20 Python checks. Real provider and Cloudflare validation remains pending.
