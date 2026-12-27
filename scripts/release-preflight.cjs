@@ -83,17 +83,20 @@ if (fs.existsSync(robotsPath)) {
     const directive = line.match(/^(Disallow|Allow):\s*(.*)$/i);
     if (directive && current) current.rules.push({ name: directive[1].toLowerCase(), value: directive[2].trim() });
   }
-  const wildcard = groups.find(group => group.agents.includes('*'));
-  const hasDisallowAll = Boolean(wildcard?.rules.some(rule => rule.name === 'disallow' && rule.value === '/'));
-  const hasAnyAllow = Boolean(wildcard?.rules.some(rule => rule.name === 'allow'));
-  const hasAllowAll = Boolean(wildcard?.rules.some(rule => rule.name === 'allow' && rule.value === '/'));
-  const hasAnyDisallow = Boolean(wildcard?.rules.some(rule => rule.name === 'disallow'));
+  // Repeated wildcard groups must be evaluated together; otherwise a later
+  // group could weaken the policy while the first group still appears safe.
+  const wildcardGroups = groups.filter(group => group.agents.includes('*'));
+  const wildcardRules = wildcardGroups.flatMap(group => group.rules);
+  const hasDisallowAll = wildcardRules.some(rule => rule.name === 'disallow' && rule.value === '/');
+  const hasAnyAllow = wildcardRules.some(rule => rule.name === 'allow');
+  const hasAllowAll = wildcardRules.some(rule => rule.name === 'allow' && rule.value === '/');
+  const hasAnyDisallow = wildcardRules.some(rule => rule.name === 'disallow');
   const indexingEnabled = process.env.PULSEGRID_ENABLE_INDEXING === '1';
   const sitemapLine = 'Sitemap: ' + origin + '/sitemap.xml';
   const hasCanonicalSitemap = robots.split(/\r?\n/).some(rawLine =>
     rawLine.split('#', 1)[0].trim() === sitemapLine
   );
-  if (!wildcard) blockers.push('robots.txt must declare User-agent: *');
+  if (!wildcardGroups.length) blockers.push('robots.txt must declare User-agent: *');
   if (indexingEnabled) {
     if (!hasAllowAll || hasAnyDisallow) blockers.push('indexing requires wildcard-group Allow: / and no wildcard-group Disallow rules');
     if (!origin || !hasCanonicalSitemap) blockers.push('indexing requires the production-origin sitemap URL in robots.txt');
