@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 154 — reject local and reserved trend-link hosts
+
+- Upstream Hacker News links now reject IP-literal hosts and reserved/local hostnames, in addition to non-HTTPS schemes, credentials, and non-default ports. Unsafe links use the canonical Hacker News item URL.
+- Extended the existing URL regression with a loopback IP link. Test counts are unchanged; tests have not been executed against this GitHub revision.
+
 ## Run 153 — restrict upstream trend-link ports
 
 - `safeHttpsUrl` now rejects HTTPS links with non-default ports, in addition to rejecting non-HTTPS schemes and embedded credentials. Unsafe Hacker News links fall back to the canonical item URL.
