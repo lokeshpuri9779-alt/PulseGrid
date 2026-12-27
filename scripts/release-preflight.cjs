@@ -245,7 +245,11 @@ function getTomlSection(source, header) {
   return active ? lines.join('\n') : '';
 }
 function getUniqueTomlString(section, key) {
-  const matches = [...section.matchAll(new RegExp('^\\s*' + key + '\\s*=\\s*"([^"]*)"\\s*
+  const pattern = new RegExp('^\\s*' + key + '\\s*=\\s*"([^"]*)"\\s*$', 'gim');
+  const matches = [...section.matchAll(pattern)];
+  return matches.length === 1 ? matches[0][1] : '';
+}
+const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
 if (fs.existsSync(wranglerPath)) {
   const wrangler = fs.readFileSync(wranglerPath, 'utf8');
   const activeWrangler = stripTomlComments(wrangler);
