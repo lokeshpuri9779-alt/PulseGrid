@@ -11,7 +11,7 @@ function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = n
  vm.runInNewContext(source,{self,caches,fetch:fetchImpl,URL,Promise,Set,Response,Request},{filename:'sw.js'});
  return {listeners,deleted,stored,opened,caches};
 }
-function dispatchFetch(h,url,{method='GET',mode='cors'}={}){let responsePromise;h.listeners.fetch({request:{url,method,mode},respondWith(promise){responsePromise=promise}});return responsePromise}
+function dispatchFetch(h,url,{method='GET',mode='cors'}={}){let responsePromise;h.background=[];h.listeners.fetch({request:{url,method,mode},waitUntil(promise){h.background.push(promise)},respondWith(promise){responsePromise=promise}});return responsePromise}
 test('service worker never intercepts admin, feeds, API, or cross-origin requests',()=>{const h=harness();for(const url of ['https://pulsegrid.example/admin.html','https://pulsegrid.example/data/trends.json','https://pulsegrid.example/data/deals.json','https://pulsegrid.example/data/opportunities.json','https://pulsegrid.example/api/trends','https://third-party.example/library.js'])assert.equal(dispatchFetch(h,url),undefined,url)});
 test('service worker does not intercept non-GET requests',()=>{const h=harness();assert.equal(dispatchFetch(h,'https://pulsegrid.example/tools/bmi.html',{method:'POST'}),undefined)});
 test('offline navigation falls back to the cached offline page',async()=>{const h=harness({fetchImpl:async()=>{throw Error('offline')}});const r=await dispatchFetch(h,'https://pulsegrid.example/tools/bmi.html',{mode:'navigate'});assert.equal(await r.text(),'offline')});
@@ -20,3 +20,16 @@ test('install precaches only declared core resources',async()=>{const h=harness(
 test('cached static assets remain available when the network is offline',async()=>{const cached=new Response('cached stylesheet');const h=harness({fetchImpl:async()=>{throw Error('offline')},cachedAsset:cached});const r=await dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');assert.equal(await r.text(),'cached stylesheet')});
 test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-2'])});
 test('precache manifest includes the complete first-party app runtime contract',()=>{const match=/const CORE = \[([\s\S]*?)\]/.exec(source);assert.ok(match,'CORE manifest must exist');const paths=[...match[1].matchAll(/'([^']+)'/g)].map(x=>x[1]);for(const required of ['/','/offline.html','/tools.html','/assets/styles.css','/assets/app.js','/assets/tool-runtime.js','/assets/trend-visibility.mjs','/assets/discovery-core.mjs','/assets/listings.js','/assets/listings-core.mjs','/assets/runtime-config.js','/assets/telemetry.js','/data/tools.json','/manifest.webmanifest'])assert.ok(paths.includes(required),required);});
+
+test('static asset refresh registers its lifetime promise synchronously and serves cache first',async()=>{
+ const cached=new Response('cached asset');
+ let fetched=0;
+ const h=harness({cachedAsset:cached,fetchImpl:async()=>{fetched++;return new Response('fresh asset')}});
+ const responsePromise=dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');
+ assert.equal(h.background.length,1,'waitUntil must be registered during fetch dispatch');
+ const response=await responsePromise;
+ assert.equal(await response.text(),'cached asset');
+ await Promise.all(h.background);
+ assert.equal(fetched,1);
+ assert.ok(h.stored.includes('/assets/styles.css'));
+});
