@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 119 — evict stale entries after cache-policy changes
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-7`.
+- When a fresh network response carries `no-store`, `no-cache`, `private`, `must-revalidate`, or `Vary: *`, the service worker now removes any older cached copy for that request rather than leaving a stale entry available for later offline use.
+- Added two mocked regression cases for policy changes from previously cacheable to `no-store` and `Vary: *`. The suite now declares 23 service-worker cases; the repository inventory declares 174 total (163 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. Browser storage behavior remains unverified.
+
 ## Run 118 — explicit request cache modes
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-6`.
