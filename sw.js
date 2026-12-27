@@ -12,9 +12,11 @@ const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json
 async function putBounded(cache, request, response) {
   await cache.put(request, response);
   const keys = await cache.keys();
+  const protectedKeys = new Set(CORE);
+  const runtimeKeys = keys.filter(key => !protectedKeys.has(new URL(key.url).pathname));
   const excess = keys.length - MAX_CACHE_ENTRIES;
   if (excess > 0) {
-    await Promise.all(keys.slice(0, excess).map(key => cache.delete(key)));
+    await Promise.all(runtimeKeys.slice(0, excess).map(key => cache.delete(key)));
   }
 }
 
