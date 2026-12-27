@@ -141,6 +141,9 @@ def configure_site(root: Path, origin: str, *, worker_url: str | None = None, en
         runtime_updated = re.sub(pattern, replacement, current_runtime, count=1)
     if enable_indexing and not confirm_public_indexing:
         raise ValueError('Enabling indexing requires the explicit --confirm-public-indexing flag.')
+    robots = root / 'robots.txt'
+    current_robots = robots.read_text(encoding='utf-8') if robots.exists() else ''
+    updated_robots = _enable_robots_indexing(current_robots, origin) if enable_indexing else None
     changed = []
     for path in root.rglob('*'):
         if not path.is_file() or path.suffix.lower() not in TEXT_SUFFIXES:
@@ -161,14 +164,8 @@ def configure_site(root: Path, origin: str, *, worker_url: str | None = None, en
     if runtime_config and runtime_updated is not None and runtime_updated != current_runtime:
         runtime_config.write_text(runtime_updated, encoding='utf-8')
         changed.append('assets/runtime-config.js')
-    robots = root / 'robots.txt'
-    if enable_indexing and robots.exists():
-        content = robots.read_text(encoding='utf-8')
-        content = re.sub(r'(?im)^\s*Disallow:\s*/\s*$', 'Allow: /', content)
-        sitemap_line = f'Sitemap: {origin}/sitemap.xml'
-        if sitemap_line not in content:
-            content = content.rstrip() + '\n' + sitemap_line + '\n'
-        robots.write_text(content, encoding='utf-8')
+    if updated_robots is not None and updated_robots != current_robots:
+        robots.write_text(updated_robots, encoding='utf-8')
         changed.append('robots.txt')
     return sorted(set(changed))
 
