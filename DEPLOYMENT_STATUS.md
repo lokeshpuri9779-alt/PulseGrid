@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 130 — require regular-file precache targets
+
+- Hardened `scripts/release-preflight.cjs`: every service-worker precache target other than the root URL must now be a regular file, not a directory or symlink.
+- Added a regression case proving that a directory cannot satisfy a precache dependency.
+- The release-preflight suite now declares 37 cases; repository inventory declares 194 total (183 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. CI remains disabled.
+
 ## Run 129 — forced-reload eviction regression
 
 - Added a regression case proving that a forced reload removes an older cached response when the fresh response changes to `Cache-Control: no-store`.
