@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 126 — honor only-if-cached requests
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-12`.
+- Requests using `cache: "only-if-cached"` now consult Cache Storage only. A hit is returned directly; a miss returns HTTP 504 without triggering a network fetch. API, cross-origin and explicitly excluded routes remain outside this handling.
+- Added two regression cases for cache hit and miss behavior. The service-worker suite now declares 38 cases; repository inventory declares 189 total (178 Node + 11 Python).
+- Tests have not been executed against this GitHub revision.
+
 ## Run 125 — improve Cache Storage test fidelity
 
 - Updated the mocked Cache Storage harness to track actual request-path entries and cloned response bodies. Cache reads now return only seeded or previously stored entries rather than returning one generic cached response for every URL.
