@@ -17,6 +17,14 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 122 — close cache-policy eviction gaps
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-10`.
+- Review found that unsafe response policies evicted prior entries only in the forced reload path; the normal cache-first refresh path did not evict them, and navigation did not evict them either. Consolidated storage/eviction into one helper and applied it to navigation, forced reload and normal asset refresh.
+- Removed a duplicated unsafe-policy branch in the forced reload path.
+- Added three regression cases for `no-store` / `private` policy changes on normal asset refresh and `no-store` navigation. The service-worker suite now declares 29 cases; repository inventory declares 180 total (169 Node + 11 Python).
+- Tests have not been executed against this GitHub revision.
+
 ## Run 121 — global no-store request bypass
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-9`.
