@@ -125,6 +125,17 @@ test('release preflight blocks a missing service-worker precache dependency', ()
   } finally { clean(root); }
 });
 
+test('release preflight blocks a directory used as a service-worker precache target', () => {
+  const root = fixture();
+  try {
+    fs.mkdirSync(path.join(root, 'assets', 'directory-target'));
+    fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/directory-target'];\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /service-worker precache target must be a regular file: \/assets\/directory-target/);
+  } finally { clean(root); }
+});
+
 test('release preflight blocks indexing unless explicitly enabled', () => {
   const root = fixture();
   try {
