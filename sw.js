@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-13';
+const CACHE = 'pulsegrid-static-v76-14';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -55,8 +55,8 @@ async function updateCacheEntry(cache, request, response, options = {}) {
 async function putBounded(cache, request, response) {
   await cache.put(request, response);
   const keys = await cache.keys();
-  const protectedKeys = new Set(CORE);
-  const runtimeKeys = keys.filter(key => !protectedKeys.has(new URL(key.url).pathname));
+  const protectedKeys = new Set(CORE.map(path => new URL(path, self.location.origin).href));
+  const runtimeKeys = keys.filter(key => !protectedKeys.has(new URL(key.url).href));
   const excess = keys.length - MAX_CACHE_ENTRIES;
   if (excess > 0) {
     await Promise.all(runtimeKeys.slice(0, excess).map(key => cache.delete(key)));
