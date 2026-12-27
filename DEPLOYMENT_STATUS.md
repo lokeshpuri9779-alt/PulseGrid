@@ -18,6 +18,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 157 — honor zero max-age directives
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-16`.
+- Response `Cache-Control: max-age=0` is now treated as requiring revalidation: such responses are not persisted and replace no prior cached entry. Request `Cache-Control: max-age=0` forces a network refresh instead of serving a stale Cache Storage entry.
+- Added three regression cases for response storage, stale-entry eviction, and request revalidation. The service-worker suite now declares 48 cases; repository inventory declares 212 total (201 Node + 11 Python).
+- Tests have not been executed against this GitHub revision.
+
 ## Run 156 — honor request cache-control headers
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-15`.
