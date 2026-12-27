@@ -466,8 +466,12 @@ test('release preflight scans web manifests for reserved-domain placeholders', (
   const root = fixture();
   try {
     fs.writeFileSync(path.join(root, 'manifest.webmanifest'), '{"start_url":"https://preview.example.com/"}');
-    const result = run(root);
-    assert.equal(result.status, 1);
-    assert.match(result.stderr, /Production placeholders remain in: manifest\.webmanifest/);
+    const exampleDomain = run(root);
+    assert.equal(exampleDomain.status, 1);
+    assert.match(exampleDomain.stderr, /Production placeholders remain in: manifest\.webmanifest/);
+    fs.writeFileSync(path.join(root, 'manifest.webmanifest'), '{"start_url":"https://pulsegrid.test/"}');
+    const reservedTld = run(root);
+    assert.equal(reservedTld.status, 1);
+    assert.match(reservedTld.stderr, /Production placeholders remain in: manifest\.webmanifest/);
   } finally { clean(root); }
 });
