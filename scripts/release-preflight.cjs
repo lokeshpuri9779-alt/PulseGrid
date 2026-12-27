@@ -215,10 +215,10 @@ function walk(dir) {
     if (!scanExtensions.has(path.extname(entry.name)) || rel.endsWith('.example')) continue;
     const text = fs.readFileSync(file, 'utf8');
     if (path.extname(entry.name).toLowerCase() === '.html') {
-      for (const match of text.matchAll(/<script\\b([^>]*)>/gi)) {
+      for (const match of text.matchAll(/<script\b([^>]*)>/gi)) {
         const attrs = match[1];
-        const hasSource = /\\bsrc\\s*=/.test(attrs);
-        const type = attrs.match(/\\btype\\s*=\\s*['"]([^'"]+)['"]/i)?.[1]?.trim().toLowerCase() || '';
+        const hasSource = /\bsrc\s*=/.test(attrs);
+        const type = attrs.match(/\btype\s*=\s*['"]([^'"]+)['"]/i)?.[1]?.trim().toLowerCase() || '';
         if (!hasSource && type !== 'application/ld+json') {
           blockers.push('HTML contains executable inline script: ' + rel);
         }
