@@ -555,10 +555,16 @@ test('release preflight ignores commented-out Wrangler configuration', () => {
     fs.writeFileSync(wranglerPath, original.split(/\r?\n/).map(line => '# ' + line).join('\n'));
     const result = run(root);
     assert.equal(result.status, 1);
+    assert.match(result.stderr, /must define a valid Worker name/);
+    assert.match(result.stderr, /main must be src\/worker\.js/);
+    assert.match(result.stderr, /valid YYYY-MM-DD compatibility_date/);
     assert.match(result.stderr, /ALLOWED_ORIGIN does not match/);
+    assert.match(result.stderr, /must declare exactly one active \[vars\] section/);
     assert.match(result.stderr, /must declare exactly one active \[\[d1_databases\]\] section/);
     assert.match(result.stderr, /must bind the D1 database as DB/);
+    assert.match(result.stderr, /must define a valid D1 database_name/);
     assert.match(result.stderr, /must contain a nonzero UUID-shaped D1 database ID/);
+    assert.match(result.stderr, /must declare exactly one active \[triggers\] section/);
     assert.match(result.stderr, /must contain exactly one every-minute Cron Trigger/);
   } finally { clean(root); }
 });
