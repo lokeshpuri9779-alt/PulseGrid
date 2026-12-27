@@ -23,7 +23,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\nDisallow: /\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
-  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -243,7 +243,7 @@ test('release preflight blocks private and reserved IPv4 site and Worker endpoin
 test('release preflight blocks wildcard HTTPS connect-src', () => {
   const root = fixture();
   try {
-    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https:;\\n");
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https:;\\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /connect-src must not allow every HTTPS host/);
@@ -253,9 +253,29 @@ test('release preflight blocks wildcard HTTPS connect-src', () => {
 test('release preflight requires the exact Worker origin in connect-src', () => {
   const root = fixture();
   try {
-    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; connect-src 'self' https://other.example;\\n");
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://other.example;\\n");
     const result = run(root);
     assert.equal(result.status, 1);
     assert.match(result.stderr, /connect-src must allow the exact Worker origin/);
+  } finally { clean(root); }
+});
+
+test('release preflight blocks wildcard HTTPS image sources', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /img-src must not allow every HTTPS host/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires the QR service to be explicitly allowlisted', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /img-src must allow the QR rendering service explicitly/);
   } finally { clean(root); }
 });
