@@ -401,3 +401,17 @@ test('failed GitHub source retries bypass the normal five-minute refresh interva
     assert.ok(!payload.stale_sources.includes('GitHub'));
   } finally { global.fetch = originalFetch; }
 });
+
+
+test('health response discards unknown stale-source labels', async () => {
+  const w = await worker(), DB = makeDb(), fresh = new Date().toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: fresh, stale_sources: ['<script>alert(1)</script>', { source: 'unknown' }],
+    source_updated_at: { 'Hacker News': fresh, GitHub: fresh },
+    source_health: { 'Hacker News': { failures: 0 }, GitHub: { failures: 0 } },
+  });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(data.ok, true);
+  assert.deepEqual(data.stale_sources, []);
+});
