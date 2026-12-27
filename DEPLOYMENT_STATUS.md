@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 161 — local SQLite migration smoke check
+
+- Exercised the new trigger migration against a local SQLite runtime: a valid singleton object/array snapshot was accepted; invalid JSON, non-object payloads, non-array source errors, and empty timestamps were rejected.
+- This is a local SQLite smoke check, not a Cloudflare D1 integration test. No D1 database was provisioned or modified.
+
 ## Run 160 — make D1 validation migration non-destructive
 
 - Reworked `0002_snapshot_constraints.sql` to add idempotent BEFORE INSERT and BEFORE UPDATE triggers instead of rebuilding the table. The triggers enforce JSON object payloads, JSON array source errors, and non-empty timestamps without copying or dropping existing data.
