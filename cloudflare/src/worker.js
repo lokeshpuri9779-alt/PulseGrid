@@ -110,8 +110,8 @@ async function fetchJson(url, headers = {}) {
 }
 
 function isUnsafeLinkHostname(value) {
-  const host = String(value || '').toLowerCase().replace(/\\.+$/, '');
-  if (host.startsWith('[') || /^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host)) return true;
+  const host = String(value || '').toLowerCase().replace(/\.+$/, '');
+  if (host.startsWith('[') || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host)) return true;
   return ['localhost', 'local', 'test', 'invalid', 'example'].some(label =>
     host === label || host.endsWith('.' + label)) ||
     ['example.com', 'example.net', 'example.org'].some(domain =>
