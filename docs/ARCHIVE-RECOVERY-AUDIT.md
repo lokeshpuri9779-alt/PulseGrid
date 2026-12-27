@@ -247,3 +247,8 @@ Added `admin.html` and `assets/admin.js` to required source lists in `scripts/ch
 ## Run 108 — CSP source allowlist hardening
 
 Added exact CSP source-set enforcement in release preflight. `connect-src` is restricted to self and the configured Worker origin; `img-src` to self/data/blob/the QR service; `style-src` to self; and `script-src` to self plus the pinned pdf-lib asset. Four new tests reject extra host sources for each directive. Test inventory: 139 Node and 9 Python declarations (148 total). Full current-main test execution is not claimed.
+
+
+## Run 109 — CORS origin canonicalization
+
+Worker CORS now rejects credentialed, path-bearing, query-bearing, fragment-bearing or otherwise non-canonical origin values. It requires exact serialized HTTPS origins for both `ALLOWED_ORIGIN` and the request header. Three regression cases cover credentialed Origin, path-bearing Origin and invalid configured origin. Inventory: 142 Node and 9 Python declarations (151 total). Tests have not been executed on current main.
