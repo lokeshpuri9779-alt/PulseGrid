@@ -147,3 +147,7 @@ Per-source health now requires an explicit bounded integer failure counter. Miss
 ### Run 95 — source freshness UI
 
 The homepage now shows per-source last-success age and refresh cadence: Hacker News every minute, GitHub every five minutes. Healthy, degraded, unconfigured and unreachable states have UI regression tests. Candidate v36 passes 122 Node and 20 Python tests; real-browser layout and live Worker display still require validation.
+
+### Run 96 — source-age fallback presentation
+
+Missing or future-skewed source timestamps are now presented as unknown age, with safe per-source cadence fallbacks. Candidate v37 passes 123 Node and 20 Python tests. This remains mocked UI coverage, not real-browser verification.
