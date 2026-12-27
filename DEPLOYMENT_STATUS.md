@@ -542,3 +542,13 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 
 
 - Run 114 follow-up hardening: pruning now excludes the declared `CORE` app-shell paths, so runtime cache pressure cannot evict the offline page or other precached essentials. The bounded-cache regression now seeds the core cache and asserts that the offline fallback and primary stylesheet survive pruning. Commits: `b495bfb415bd4cca10f5bf9d4bdab66768d8ab4c` and `48b57b8ae012b360754eba526fd507c5012d9dce`.
+
+
+## Run 115 — service-worker cache response integrity
+
+- Cache writes now require HTTP 200, a same-origin basic response, and no redirect. Navigation documents are cached only when served as `text/html`; static asset routes reject `text/html` responses to prevent an SPA/error fallback from being cached as JavaScript, CSS or data.
+- Bumped the cache namespace to `pulsegrid-static-v76-3` so clients install the revised cache policy rather than retaining the previous worker's cache.
+- Added regressions proving HTML fallbacks and non-200 asset responses are not written to the runtime cache.
+- Service-worker tests now declare 12 cases. README inventory updated to 163 declared cases: 152 Node and 11 Python.
+- Commits: `77d3d212fd515c726ca917672f27be1dea999f11`, `1f9c2acc9fc7e7ab78dbacf25c86168010c0d9c4`, and `818af38c7afaae4a3cd561a87877ae86244c256a`.
+- These tests have not been executed. MIME behavior, real Cache API semantics and offline browser behavior still require validation in supported browsers. No deployment performed.
