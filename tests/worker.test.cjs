@@ -461,7 +461,7 @@ test('D1 migration constrains singleton snapshot and JSON payload types', () => 
   assert.match(migration, /json_type\(NEW\.payload\) <> 'object'/);
   assert.match(migration, /json_valid\(NEW\.source_errors\)/);
   assert.match(migration, /json_type\(NEW\.source_errors\) <> 'array'/);
-  assert.match(migration, /length\(NEW\.generated_at\) = 0/);
+  assert.match(migration, /length\(trim\(NEW\.generated_at\)\) = 0/);
 });
 
 test('CORS rejects non-HTTPS configured origins even when Origin matches', async () => {
