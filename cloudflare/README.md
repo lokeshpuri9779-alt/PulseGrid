@@ -26,7 +26,7 @@ These tests use mocked upstream responses and an in-memory D1 substitute. They d
 ## Configuration outline — not executed
 
 1. Create a D1 database named `pulsegrid-trends` and set its ID in a local copy of `wrangler.toml.example`.
-2. Apply the migrations in order: `migrations/0001_trends.sql`, then `migrations/0002_snapshot_constraints.sql`. The second migration rebuilds the singleton table with JSON-type and non-empty timestamp checks; it fails rather than silently discarding an invalid existing snapshot.
+2. Apply the migrations in order: `migrations/0001_trends.sql`, then `migrations/0002_snapshot_constraints.sql`. The second migration adds idempotent insert/update triggers that enforce JSON object/array and non-empty timestamp invariants without rebuilding or discarding the existing table.
 3. Set `ALLOWED_ORIGIN` to the exact production HTTPS origin (scheme and hostname; no path).
 4. Optionally set `GITHUB_TOKEN` with `wrangler secret put GITHUB_TOKEN`; never place the token in source or plain-text vars.
 5. Configure the `* * * * *` Cron Trigger only after the static frontend and Worker contract are assembled and audited.
