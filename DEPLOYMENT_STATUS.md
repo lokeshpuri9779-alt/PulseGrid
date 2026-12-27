@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 138 — normalize fully qualified hostnames
+
+- Reserved-host and private-IP checks now strip trailing DNS root dots before classification. This closes a bypass where a reserved host such as `example.com.` could evade hostname suffix matching.
+- Added a web-manifest regression for a trailing-dot reserved hostname. Test counts are unchanged; tests have not been executed against this GitHub revision.
+
 ## Run 137 — detect protocol-relative placeholder URLs
 
 - Expanded site-file URL scanning to recognize protocol-relative URLs such as `//preview.example.net/`, in addition to explicit HTTP and HTTPS URLs.
