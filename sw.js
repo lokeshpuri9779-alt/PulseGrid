@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-7';
+const CACHE = 'pulsegrid-static-v76-8';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -43,6 +43,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request=event.request;
   if(request.method!=='GET')return;
+  if(request.headers&&(request.headers.has('authorization')||request.headers.has('range')))return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
