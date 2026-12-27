@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 163 — cover insecure CORS configuration
+
+- Confirmed the Worker already requires HTTPS for both configured and supplied CORS origins. Added a missing regression proving that a matching HTTP `Origin` and HTTP `ALLOWED_ORIGIN` are still rejected.
+- The Worker suite now declares 31 cases; repository inventory declares 214 total (203 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 162 — refresh deployment test inventory
 
 - Updated the deployment-status overview to reflect the latest checked-in Worker suite count (30) and repository inventory (213 total: 202 Node + 11 Python).
