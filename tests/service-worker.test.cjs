@@ -5,7 +5,13 @@ const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../sw.js', `file://${__filename}`), 'utf8');
 function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null } = {}) {
  const listeners = {}, deleted = [], stored = [], opened = [];
- const cache = { async addAll(paths){stored.push(...paths)}, async put(request){stored.push(new URL(request.url).pathname)}, async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(pathname==='/offline.html')return cachedOffline;return cachedAsset} };
+ const cache = {
+  async addAll(paths){stored.push(...paths)},
+  async put(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);stored.push(pathname)},
+  async keys(){return stored.map(path=>new Request('https://pulsegrid.example'+path))},
+  async delete(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);return index>=0},
+  async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(pathname==='/offline.html')return cachedOffline;return cachedAsset}
+ };
  const caches = { async open(name){opened.push(name);return cache}, async keys(){return ['pulsegrid-static-old','unrelated-cache','pulsegrid-other']}, async delete(key){deleted.push(key);return true}, async match(request){return cache.match(request)} };
  const self = { location:{origin:'https://pulsegrid.example'}, clients:{async claim(){}}, async skipWaiting(){}, addEventListener(name,fn){listeners[name]=fn} };
  vm.runInNewContext(source,{self,caches,fetch:fetchImpl,URL,Promise,Set,Response,Request},{filename:'sw.js'});
@@ -32,4 +38,16 @@ test('static asset refresh registers its lifetime promise synchronously and serv
  await Promise.all(h.background);
  assert.equal(fetched,1);
  assert.ok(h.stored.includes('/assets/styles.css'));
+});
+
+test('runtime cache prunes oldest entries when the bounded cache limit is exceeded',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('asset')});
+ for(let i=0;i<125;i++){
+  const response=dispatchFetch(h,'https://pulsegrid.example/assets/generated-'+i+'.js');
+  await response;
+  await Promise.all(h.background);
+ }
+ assert.equal(h.stored.length,120);
+ assert.ok(!h.stored.includes('/assets/generated-0.js'));
+ assert.ok(h.stored.includes('/assets/generated-124.js'));
 });
