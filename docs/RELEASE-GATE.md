@@ -238,3 +238,8 @@ Corrected over-escaped regular expressions in release preflight for `img-src`, `
 ### Run 107 — require the admin dashboard
 
 The static checker and release preflight now require both `admin.html` and `assets/admin.js`. Added a release-preflight regression that deletes each file in turn and expects a blocker. This prevents accidental omission of the privacy dashboard in an otherwise complete frontend package. Inventory: 135 Node plus 9 Python declarations (144 total); full test execution remains outstanding.
+
+
+### Run 108 — exact CSP allowlists
+
+Release preflight now enforces complete source allowlists for `connect-src`, `img-src`, `style-src` and `script-src`, not just the presence of required sources. Unexpected host entries are rejected even when the required Worker, QR rendering service or pinned PDF script is also present. Four regression cases cover extra connect, image, style and script hosts. Current inventory: 139 Node plus 9 Python declarations (148 total); runtime suite execution remains outstanding.
