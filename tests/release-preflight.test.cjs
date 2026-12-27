@@ -614,3 +614,22 @@ test('release preflight rejects duplicate active Wrangler triggers tables', () =
     assert.match(result.stderr, /must declare exactly one active \[triggers\] section/);
   } finally { clean(root); }
 });
+
+test('release preflight rejects duplicate active vars and D1 tables', () => {
+  const root = fixture();
+  const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+  try {
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    const cases = [
+      ['\\n[vars]\\nALLOWED_ORIGIN = "' + origin + '"\\n', /exactly one active \\[vars\\] section/],
+      ['\\n[[d1_databases]]\\nbinding = "DB"\\ndatabase_name = "duplicate"\\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"\\n',
+        /exactly one active \\[\\[d1_databases\\]\\] section/],
+    ];
+    for (const [append, expected] of cases) {
+      fs.writeFileSync(wranglerPath, original + append);
+      const result = run(root);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, expected);
+    }
+  } finally { clean(root); }
+});
