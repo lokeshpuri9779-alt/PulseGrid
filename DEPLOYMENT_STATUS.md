@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 142 — validate active Wrangler configuration
+
+- Replaced whole-file regex checks with comment-aware parsing of the active `[vars]`, `[[d1_databases]]`, and `[triggers]` sections.
+- The release gate now requires exactly one active D1 database section, an active `binding = "DB"`, a nonzero UUID-shaped database ID, the exact active `ALLOWED_ORIGIN`, and exactly one active every-minute Cron Trigger. Commented-out examples can no longer satisfy these checks.
+- Added a regression that comments out every valid Wrangler line and verifies that each configuration requirement blocks release.
+- The release-preflight suite now declares 44 cases; repository inventory declares 201 total (190 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 141 — require canonical HTTPS endpoints
 
 - The release gate now requires the configured site origin to equal its canonical `URL.origin` and the Worker endpoint to equal its canonical `URL.href`. This rejects trailing slashes on the origin, explicit default ports, and non-canonical host casing that can cause origin/CORS mismatches.
