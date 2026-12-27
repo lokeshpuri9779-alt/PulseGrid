@@ -213,3 +213,8 @@ The release gate now requires a self-only `style-src` directive and rejects `uns
 ### Run 104 — repeated wildcard robots groups and safe configuration
 
 The release preflight evaluates all wildcard-agent groups together. The configuration helper preserves named-agent rules and converts only wildcard `Disallow: /` directives; it refuses to broaden path-specific wildcard restrictions automatically. It adds a wildcard allow group only when needed and keeps the production sitemap exact. Added three regressions across the Node and Python suites. Inventory: 129 Node plus 5 Python declarations (134 total). Current revision has not been test-executed.
+
+
+### Run 105 — inventory reconciliation and atomic policy validation
+
+The test inventory now includes all eleven Node test files and both Python test files: 134 Node declarations and 7 Python declarations (141 total). The site configuration helper computes and validates the indexing robots policy before mutating the origin, metadata, or runtime configuration files, avoiding partial configuration on a robots-policy rejection. No test execution is claimed for this revision.
