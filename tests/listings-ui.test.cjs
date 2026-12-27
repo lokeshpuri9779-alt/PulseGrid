@@ -49,3 +49,10 @@ test('homepage falls back safely when the health endpoint is unreachable', async
   const h = await harness({ failHealth: true });
   assert.match(h.nodes.get('sourceHealth').textContent, /Live source unreachable · fallback active/);
 });
+
+
+test('homepage marks missing or future source timestamps as unknown', async () => {
+  const h = await harness({ health: { ok: false, age_seconds: 'unavailable', stale_sources: ['Hacker News', 'GitHub'], source_updated_at: { 'Hacker News': new Date(Date.now() + 120_000).toISOString() } } });
+  assert.match(h.nodes.get('sourceHealth').textContent, /Hacker News: age unknown · refresh every 60s/);
+  assert.match(h.nodes.get('sourceHealth').textContent, /GitHub: age unknown · refresh every 300s/);
+});
