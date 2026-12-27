@@ -23,7 +23,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\nDisallow: /\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
-  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -473,5 +473,25 @@ test('release preflight scans web manifests for reserved-domain placeholders', (
     const reservedTld = run(root);
     assert.equal(reservedTld.status, 1);
     assert.match(reservedTld.stderr, /Production placeholders remain in: manifest\.webmanifest/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects a wildcard default-src policy', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src *; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /default-src must contain only 'self'/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires object-src none to disable embedded plugins', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /object-src must contain only 'none'/);
   } finally { clean(root); }
 });
