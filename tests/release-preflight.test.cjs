@@ -661,3 +661,18 @@ test('release preflight rejects duplicate active Wrangler configuration keys', (
     }
   } finally { clean(root); }
 });
+
+test('release preflight accepts valid Wrangler values with inline comments', () => {
+  const root = fixture();
+  try {
+    const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    const commented = original
+      .replace('name = "pulsegrid-trends"', 'name = "pulsegrid-trends" # worker')
+      .replace('ALLOWED_ORIGIN = "' + origin + '"', 'ALLOWED_ORIGIN = "' + origin + '" # public origin')
+      .replace('crons = ["* * * * *"]', 'crons = ["* * * * *"] # every minute');
+    fs.writeFileSync(wranglerPath, commented);
+    const result = run(root);
+    assert.equal(result.status, 0, result.stderr);
+  } finally { clean(root); }
+});
