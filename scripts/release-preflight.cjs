@@ -262,6 +262,8 @@ if (fs.existsSync(wranglerPath)) {
     blockers.push('cloudflare/wrangler.toml must define a valid YYYY-MM-DD compatibility_date');
   }
 
+  const varsHeaders = [...activeWrangler.matchAll(/^\s*\[vars\]\s*$/gm)];
+  if (varsHeaders.length !== 1) blockers.push('cloudflare/wrangler.toml must declare exactly one active [vars] section');
   const varsSection = getTomlSection(activeWrangler, '[vars]');
   const allowedOrigin = varsSection.match(/^\s*ALLOWED_ORIGIN\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
   if (!origin || allowedOrigin !== origin) blockers.push('cloudflare/wrangler.toml ALLOWED_ORIGIN does not match PULSEGRID_SITE_ORIGIN');
@@ -276,6 +278,8 @@ if (fs.existsSync(wranglerPath)) {
   const databaseId = d1Section.match(/^\s*database_id\s*=\s*"([^"]+)"\s*$/im)?.[1] || '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain a nonzero UUID-shaped D1 database ID');
 
+  const triggersHeaders = [...activeWrangler.matchAll(/^\s*\[triggers\]\s*$/gm)];
+  if (triggersHeaders.length !== 1) blockers.push('cloudflare/wrangler.toml must declare exactly one active [triggers] section');
   const triggersSection = getTomlSection(activeWrangler, '[triggers]');
   const cronBlock = triggersSection.match(/^\s*crons\s*=\s*\[([^\]]*)\]\s*$/im)?.[1] || '';
   const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
