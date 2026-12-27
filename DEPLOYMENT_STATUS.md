@@ -17,6 +17,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 133 — scan web manifests and hosting headers
+
+- Expanded the release placeholder scan to include `.webmanifest` files and the extensionless Cloudflare `_headers` file. This closes a gap where reserved-domain placeholders in the web app manifest or hosting headers could escape the scan.
+- Added a regression case for a reserved-domain `start_url` in `manifest.webmanifest`.
+- The release-preflight suite now declares 39 cases; repository inventory declares 196 total (185 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 132 — verify reserved-domain placeholder scan
 
 - Extended the reserved-domain regression to verify not only the site-origin and Worker URL validators, but also placeholder scanning of HTML content containing a subdomain of `example.com`.
