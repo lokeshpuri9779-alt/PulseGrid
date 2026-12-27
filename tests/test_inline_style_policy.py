@@ -22,6 +22,22 @@ class InlineStylePolicyTests(unittest.TestCase):
         self.assertIsNotNone(js_pattern.search("element.style.color = 'red'"))
         self.assertIsNotNone(js_pattern.search('element.style["color"] = "red"'))
 
+    def test_static_checker_rejects_executable_inline_scripts(self):
+        checker = (ROOT / "scripts" / "check_site.py").read_text(encoding="utf-8")
+        self.assertIn("executable inline script violates strict script-src CSP", checker)
+        self.assertIn('script_type != "application/ld+json"', checker)
+
+    def test_html_pages_only_use_external_or_jsonld_scripts(self):
+        script_tag = re.compile(r"<script\\b([^>]*)>", re.I)
+        for page in ROOT.rglob("*.html"):
+            source = page.read_text(encoding="utf-8")
+            for match in script_tag.finditer(source):
+                attrs = match.group(1)
+                has_src = re.search(r"\\bsrc\\s*=", attrs, re.I)
+                script_type = re.search(r"\\btype\\s*=\\s*['\\\"]([^'\\\"]+)", attrs, re.I)
+                is_jsonld = bool(script_type and script_type.group(1).lower() == "application/ld+json")
+                self.assertTrue(has_src or is_jsonld, f"{page}: executable inline script")
+
     def test_javascript_uses_classes_instead_of_inline_style_writes(self):
         pattern = re.compile(r"\.style(?:\.[A-Za-z0-9_]+|\[[^\]]+\])\s*=")
         for script in (ROOT / "assets").rglob("*"):
