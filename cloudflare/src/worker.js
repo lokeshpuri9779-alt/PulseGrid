@@ -109,10 +109,20 @@ async function fetchJson(url, headers = {}) {
   }
 }
 
+function isUnsafeLinkHostname(value) {
+  const host = String(value || '').toLowerCase().replace(/\\.+$/, '');
+  if (host.startsWith('[') || /^\\d{1,3}(?:\\.\\d{1,3}){3}$/.test(host)) return true;
+  return ['localhost', 'local', 'test', 'invalid', 'example'].some(label =>
+    host === label || host.endsWith('.' + label)) ||
+    ['example.com', 'example.net', 'example.org'].some(domain =>
+      host === domain || host.endsWith('.' + domain));
+}
+
 function safeHttpsUrl(value, fallback) {
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' && url.hostname && !url.username && !url.password && !url.port
+    return url.protocol === 'https:' && url.hostname && !isUnsafeLinkHostname(url.hostname) &&
+      !url.username && !url.password && !url.port
       ? url.href : fallback;
   } catch {
     return fallback;
