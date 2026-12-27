@@ -217,7 +217,8 @@ function walk(dir) {
     if (path.extname(entry.name).toLowerCase() === '.html') {
       for (const match of text.matchAll(/<script\b([^>]*)>/gi)) {
         const attrs = match[1];
-        const hasSource = /(?:^|\s)src\s*=/i.test(attrs);
+        const sourceMatch = attrs.match(/(?:^|\s)src\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+        const hasSource = Boolean(sourceMatch && (sourceMatch[1] || sourceMatch[2] || sourceMatch[3] || '').trim());
         const type = attrs.match(/(?:^|\s)type\s*=\s*['"]([^'"]+)['"]/i)?.[1]?.trim().toLowerCase() || '';
         if (!hasSource && type !== 'application/ld+json') {
           blockers.push('HTML contains executable inline script: ' + rel);
