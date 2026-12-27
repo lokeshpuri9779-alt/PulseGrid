@@ -49,7 +49,11 @@ class PageAudit(HTMLParser):
         if tag == "a": self.anchor_stack.append([a, ""])
         if tag == "img" and "alt" not in a: self.issues.append("img missing alt attribute")
         if tag == "img" and not ("width" in a and "height" in a): self.issues.append("img missing explicit width/height")
-        if tag == "script" and a.get("type", "").lower() == "application/ld+json": self.jsonld_buffer = []
+        if tag == "script":
+            script_type = a.get("type", "").strip().lower()
+            if not a.get("src") and script_type != "application/ld+json":
+                self.issues.append("executable inline script violates strict script-src CSP")
+            if script_type == "application/ld+json": self.jsonld_buffer = []
         if tag == "img" and self.anchor_stack: self.anchor_stack[-1][1] += a.get("alt", "")
         if tag == "script" and a.get("src", "").startswith(("https://", "http://")):
             if not a.get("integrity") or a.get("crossorigin", "").lower() != "anonymous":
