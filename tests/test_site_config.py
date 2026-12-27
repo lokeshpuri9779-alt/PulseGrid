@@ -72,9 +72,11 @@ class SiteConfigurationTests(unittest.TestCase):
         tmp, root = self.make_root()
         with tmp:
             (root / 'robots.txt').write_text('User-agent: *\nDisallow: /private\n')
+            original_index = (root / 'index.html').read_text()
             with self.assertRaisesRegex(ValueError, 'path-specific Disallow'):
                 configure_site(root, 'https://pulsegrid-preview.com',
                                enable_indexing=True, confirm_public_indexing=True)
+            self.assertEqual((root / 'index.html').read_text(), original_index)
 
     def test_rejects_non_https_and_reserved_origins(self):
         for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path', 'https://127.0.0.1', 'https://192.168.1.20', 'https://169.254.1.1', 'https://172.16.1.1', 'https://100.64.0.1', 'https://224.0.0.1', 'https://[::1]']:
