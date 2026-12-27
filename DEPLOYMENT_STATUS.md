@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 151 — remove duplicated release-gate code
+
+- Removed a duplicated legacy Wrangler-validation block and the stray tail left by the unique-key helper edit. The intended comment-aware, unique-key parser remains as the single active configuration-validation path.
+- This was a source-integrity correction. Syntax is rechecked after the cleanup; test counts are unchanged and tests remain unexecuted.
+
 ## Run 150 — repair unique-key parser and test fixtures
 
 - Repaired the unique-key TOML helper after a malformed source insertion and corrected the duplicate-key fixtures to write actual newline-separated TOML assignments.
