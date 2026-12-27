@@ -26,11 +26,18 @@ self.addEventListener('fetch', event => {
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
-    event.respondWith((async()=>{
-      const cache=await caches.open(CACHE),cached=await cache.match(request);
-      const network=fetch(request).then(async response=>{if(response.ok&&response.type==='basic'){try{await cache.put(request,response.clone())}catch{}}return response}).catch(()=>null);
-      if(cached){if(typeof event.waitUntil==='function')event.waitUntil(network);else void network;return cached}
-      return (await network)||new Response('Offline',{status:503,statusText:'Offline'});
-    })());
+    const cachePromise=caches.open(CACHE);
+    const cachedPromise=cachePromise.then(cache=>cache.match(request));
+    const networkPromise=cachedPromise.then(async()=>{
+      const cache=await cachePromise;
+      try{
+        const response=await fetch(request);
+        if(response.ok&&response.type==='basic'){try{await cache.put(request,response.clone())}catch{}}
+        return response;
+      }catch{return null}
+    });
+    // Register background work synchronously while the fetch event is active.
+    event.waitUntil(networkPromise.then(()=>undefined));
+    event.respondWith(cachedPromise.then(cached=>cached||networkPromise).then(response=>response||new Response('Offline',{status:503,statusText:'Offline'})));
   }
 });
