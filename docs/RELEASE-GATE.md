@@ -218,3 +218,8 @@ The release preflight evaluates all wildcard-agent groups together. The configur
 ### Run 105 — inventory reconciliation and atomic policy validation
 
 The test inventory now includes all eleven Node test files and both Python test files: 134 Node declarations and 7 Python declarations (141 total). The site configuration helper computes and validates the indexing robots policy before mutating the origin, metadata, or runtime configuration files, avoiding partial configuration on a robots-policy rejection. No test execution is claimed for this revision.
+
+
+### Run 104 — frontend archive validation evidence
+
+The recovered archive has been re-extracted and checked: 99 HTML pages; 96 canonical URLs exactly match 96 sitemap locations; 76 unique tool records; 15 valid service-worker CORE entries; zero missing local HTML references; zero duplicate IDs; zero missing image alt attributes; zero missing H1 headings; zero unnamed anchors; zero external script tags missing SRI/CORS. All 96 JavaScript/module files pass Node syntax checks, and the five PDF-loader regression tests pass. These are static archive checks only; they do not establish browser, assistive-tech, Core Web Vitals, Worker, D1, Cron or production readiness. `example.com` placeholders and the blank trend API endpoint remain release blockers.
