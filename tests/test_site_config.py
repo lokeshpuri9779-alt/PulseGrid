@@ -52,6 +52,29 @@ class SiteConfigurationTests(unittest.TestCase):
             self.assertIn('Sitemap: https://pulsegrid-preview.com/sitemap.xml', robots)
             self.assertNotIn('Disallow: /', robots)
 
+    def test_indexing_changes_only_wildcard_robots_group(self):
+        tmp, root = self.make_root()
+        with tmp:
+            (root / 'robots.txt').write_text(
+                'User-agent: ExampleBot\nDisallow: /\n'
+                'User-agent: *\nDisallow: /\n'
+            )
+            configure_site(root, 'https://pulsegrid-preview.com',
+                           enable_indexing=True, confirm_public_indexing=True)
+            robots = (root / 'robots.txt').read_text()
+            self.assertIn('User-agent: ExampleBot\nDisallow: /\n', robots)
+            self.assertIn('User-agent: *\nAllow: /\n', robots)
+            self.assertNotIn('User-agent: *\nDisallow: /\n', robots)
+            self.assertIn('Sitemap: https://pulsegrid-preview.com/sitemap.xml', robots)
+
+    def test_indexing_refuses_wildcard_path_specific_disallow(self):
+        tmp, root = self.make_root()
+        with tmp:
+            (root / 'robots.txt').write_text('User-agent: *\nDisallow: /private\n')
+            with self.assertRaisesRegex(ValueError, 'path-specific Disallow'):
+                configure_site(root, 'https://pulsegrid-preview.com',
+                               enable_indexing=True, confirm_public_indexing=True)
+
     def test_rejects_non_https_and_reserved_origins(self):
         for origin in ['http://pulsegrid-preview.com', 'https://example.com', 'https://host.test/path', 'https://127.0.0.1', 'https://192.168.1.20', 'https://169.254.1.1', 'https://172.16.1.1', 'https://100.64.0.1', 'https://224.0.0.1', 'https://[::1]']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):
