@@ -17,6 +17,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 134 — unified reserved-host scanning
+
+- Centralized reserved-host detection so URL configuration validation and site-file placeholder scanning share the same rules: example.com/.net/.org and subdomains, plus reserved `.example`, `.invalid`, `.test`, `.localhost` and `.local` names.
+- Placeholder scanning now parses URLs rather than matching only a few domain spellings. SVG files were added to the scanned site-file types.
+- Extended the web-manifest regression to cover both an example.com subdomain and the reserved `.test` domain. Test counts are unchanged; tests have not been executed against this GitHub revision.
+
 ## Run 133 — scan web manifests and hosting headers
 
 - Expanded the release placeholder scan to include `.webmanifest` files and the extensionless Cloudflare `_headers` file. This closes a gap where reserved-domain placeholders in the web app manifest or hosting headers could escape the scan.
