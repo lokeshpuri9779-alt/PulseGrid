@@ -228,3 +228,8 @@ The recovered archive has been re-extracted and checked: 99 HTML pages; 96 canon
 ### Run 105 — static checker regex integrity
 
 Corrected two over-escaped regular expressions in `scripts/check_site.py` that weakened enforcement of strict self-only `style-src` and JavaScript inline-style-write detection. Added two Python regression tests covering checker-source escaping and representative CSP, property-write and bracket-write patterns. Current declaration inventory: 134 Node and 9 Python cases (143 total). The current full test suite remains unexecuted; no test-pass claim is made.
+
+
+### Run 106 — CSP directive tokenization
+
+Corrected over-escaped regular expressions in release preflight for `img-src`, `style-src` and `script-src`, including the whitespace tokenization of each directive. Valid CSP source lists are now parsed as actual tokens instead of treating the directives as absent. The existing complete-configuration positive fixture and negative CSP fixtures provide regression coverage. Source-level parser checks passed; full Node/Python suites remain unexecuted. Inventory: 134 Node + 9 Python declarations (143 total).
