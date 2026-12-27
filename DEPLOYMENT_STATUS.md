@@ -529,3 +529,13 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Service-worker tests now declare 9 cases. README inventory updated to 160 declared cases: 149 Node and 11 Python.
 - Commits: `0fdd0394a78e9276aadd2b578f8c17c530922b95`, `e451fb41c9fd60d32e191f71cb69a4e99dd140e1`, and `4264e89fcba007ef5c6f9c7b1a97d38038c36643`.
 - No test execution or real-browser lifecycle verification is claimed. CI remains disabled; no deployment performed.
+
+
+## Run 114 — bounded service-worker cache growth
+
+- Added a 120-entry ceiling for runtime-cached same-origin static assets and HTML navigation responses. Oldest cache keys are pruned after a successful cache write.
+- Applied the same bounded writer to both the navigation cache path and the static asset refresh path; precache installation remains a separate atomic core-resource step.
+- Added a regression that exercises 125 distinct runtime assets and verifies the cache is pruned to 120 entries, with the newest item retained.
+- Service-worker tests now declare 10 cases. README inventory updated to 161 declared cases: 150 Node and 11 Python.
+- Commits: `52ac1b87a333ef94d72966c0e4620e2c5e9323f5`, `f47951f72f6053f4e6ff52327c8268f37831da0f`, `75a69e47eceeb6100b0936f0c6f32983eff735b2`, and `054b36e01e58d02208e94ceebe179a834fb3c826`.
+- Tests have not been executed. The cache bound is a count limit, not a byte quota; actual browser storage eviction and quota behavior still require browser testing. No deployment performed.
