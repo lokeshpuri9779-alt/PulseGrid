@@ -633,3 +633,28 @@ test('release preflight rejects duplicate active vars and D1 tables', () => {
     }
   } finally { clean(root); }
 });
+
+test('release preflight rejects duplicate active Wrangler configuration keys', () => {
+  const root = fixture();
+  const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+  try {
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    const cases = [
+      [original.replace('database_id = "12345678-1234-1234-1234-123456789abc"',
+        'database_id = "12345678-1234-1234-1234-123456789abc"\\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"'),
+        /must contain a nonzero UUID-shaped D1 database ID/],
+      [original.replace('ALLOWED_ORIGIN = "' + origin + '"',
+        'ALLOWED_ORIGIN = "' + origin + '"\\nALLOWED_ORIGIN = "' + origin + '"'),
+        /ALLOWED_ORIGIN does not match/],
+      [original.replace('crons = ["* * * * *"]',
+        'crons = ["* * * * *"]\\ncrons = ["* * * * *"]'),
+        /must contain exactly one every-minute Cron Trigger/],
+    ];
+    for (const [configuration, expected] of cases) {
+      fs.writeFileSync(wranglerPath, configuration);
+      const result = run(root);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, expected);
+    }
+  } finally { clean(root); }
+});
