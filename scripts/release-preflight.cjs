@@ -130,7 +130,7 @@ function isReservedHostname(value) {
   const reservedDomains = ['example.com', 'example.net', 'example.org'];
   return isPrivateIp(host) ||
     reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
-    ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
+    ['example', 'invalid', 'test', 'localhost', 'local'].some(label => host === label || host.endsWith('.' + label));
 }
 function validHttps(value, originOnly = false) {
   try {
