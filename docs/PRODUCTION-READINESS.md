@@ -172,3 +172,8 @@ Release preflight now validates exact allowed source sets for all four CSP direc
 ## Run 109 — Worker CORS canonical-origin check (2026-12-27)
 
 Worker CORS now rejects URL values that normalize to the configured origin but are not serialized HTTPS origins themselves. The configured value must be exactly an HTTPS origin; incoming Origin values cannot contain credentials, paths, query strings or fragments. Three mocked tests cover credentialed, path-bearing and non-canonical configured origins. Inventory is 142 Node + 9 Python declarations (151 total), including 29 Worker tests. Full test execution and live Cloudflare CORS verification remain outstanding.
+
+
+## Run 110 — recovered archive style/CSP correction (2026-12-27)
+
+The Run 104 package's earlier static summary was too optimistic: direct inspection found 43 inline style attributes across 17 HTML pages, two JS inline style writes and broad CSP sources. The corrected Run 110 ZIP migrates all of them to first-party CSS classes and exact CSP source sets, and bumps the service-worker cache namespace to `pulsegrid-static-v76-3`. Static validation now confirms 99 HTML pages, 96 JS/MJS syntax checks, 76 unique tools, 96 canonical/sitemap matches, 15 valid CORE entries, no missing local HTML references, no inline style attributes/writes, no duplicate IDs, no missing H1s or image alt attributes, PDF tests 5/5 and ZIP CRC. This remains a separate local frontend artifact. Production canonical placeholders, blank Worker endpoint, and live Cloudflare/D1/Cron configuration still block release.
