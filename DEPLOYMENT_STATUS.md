@@ -539,3 +539,6 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Service-worker tests now declare 10 cases. README inventory updated to 161 declared cases: 150 Node and 11 Python.
 - Commits: `52ac1b87a333ef94d72966c0e4620e2c5e9323f5`, `f47951f72f6053f4e6ff52327c8268f37831da0f`, `75a69e47eceeb6100b0936f0c6f32983eff735b2`, and `054b36e01e58d02208e94ceebe179a834fb3c826`.
 - Tests have not been executed. The cache bound is a count limit, not a byte quota; actual browser storage eviction and quota behavior still require browser testing. No deployment performed.
+
+
+- Run 114 follow-up hardening: pruning now excludes the declared `CORE` app-shell paths, so runtime cache pressure cannot evict the offline page or other precached essentials. The bounded-cache regression now seeds the core cache and asserts that the offline fallback and primary stylesheet survive pruning. Commits: `b495bfb415bd4cca10f5bf9d4bdab66768d8ab4c` and `48b57b8ae012b360754eba526fd507c5012d9dce`.
