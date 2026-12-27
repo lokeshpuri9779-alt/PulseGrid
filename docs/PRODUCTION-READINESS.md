@@ -167,3 +167,8 @@ The checked-in static checker and release gate were hardened after finding over-
 ## Run 108 — exact CSP policy enforcement (2026-12-27)
 
 Release preflight now validates exact allowed source sets for all four CSP directives. Extra `connect-src`, `img-src`, `style-src` or `script-src` hosts are blocked even if the required legitimate source remains present. Four regressions cover these bypass cases. Inventory is 139 Node + 9 Python declarations (148 total), with 30 release-preflight cases. The complete current-main suite has not been executed; this is committed source-level hardening only.
+
+
+## Run 109 — Worker CORS canonical-origin check (2026-12-27)
+
+Worker CORS now rejects URL values that normalize to the configured origin but are not serialized HTTPS origins themselves. The configured value must be exactly an HTTPS origin; incoming Origin values cannot contain credentials, paths, query strings or fragments. Three mocked tests cover credentialed, path-bearing and non-canonical configured origins. Inventory is 142 Node + 9 Python declarations (151 total), including 29 Worker tests. Full test execution and live Cloudflare CORS verification remain outstanding.
