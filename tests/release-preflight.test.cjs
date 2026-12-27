@@ -14,7 +14,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
   const files = [
     'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/styles.css',
     'assets/app.js', 'assets/admin.js', 'assets/tool-runtime.js', 'assets/discovery-core.mjs', 'data/tools.json', 'admin.html', 'sitemap.xml',
-    'robots.txt', '_headers', 'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql',
+    'robots.txt', '_headers', 'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql', 'cloudflare/migrations/0002_snapshot_constraints.sql',
     'cloudflare/wrangler.toml',
   ];
   for (const file of files) {
