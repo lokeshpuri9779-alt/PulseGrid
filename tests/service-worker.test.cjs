@@ -299,3 +299,12 @@ test('cache pruning treats versioned core URLs as runtime entries',async()=>{
  assert.ok(!h.stored.includes('/assets/styles.css?v=0'),'old query variants are pruned');
  assert.ok(h.stored.includes('/assets/styles.css?v=105'),'the newest query variant remains cached');
 });
+
+test('forced reload evicts an older cache entry when the response is no-store',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('private reload',{headers:{'cache-control':'no-store','content-type':'text/javascript'}})});
+ h.stored.push('/assets/reload-policy.js');
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/reload-policy.js',{cache:'reload'});
+ assert.equal(await response.text(),'private reload');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/reload-policy.js'));
+});
