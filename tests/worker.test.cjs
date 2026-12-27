@@ -469,3 +469,12 @@ test('CORS rejects non-HTTPS configured origins even when Origin matches', async
   assert.equal(response.status, 403);
   assert.equal(response.headers.get('access-control-allow-origin'), null);
 });
+
+test('CORS rejects an Origin with an explicit default HTTPS port', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/health', {
+    headers: { Origin: 'https://pulsegrid.example:443' },
+  }), envFor(makeDb()));
+  assert.equal(response.status, 403);
+  assert.equal(response.headers.get('access-control-allow-origin'), null);
+});
