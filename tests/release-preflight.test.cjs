@@ -485,6 +485,10 @@ test('release preflight scans web manifests for reserved-domain placeholders', (
     const trailingDot = run(root);
     assert.equal(trailingDot.status, 1);
     assert.match(trailingDot.stderr, /Production placeholders remain in: manifest\.webmanifest/);
+    fs.writeFileSync(path.join(root, 'manifest.webmanifest'), '{"start_url":"https://localhost/"}');
+    const localhost = run(root);
+    assert.equal(localhost.status, 1);
+    assert.match(localhost.stderr, /Production placeholders remain in: manifest\.webmanifest/);
   } finally { clean(root); }
 });
 
