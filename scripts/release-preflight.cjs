@@ -138,7 +138,8 @@ function validHttps(value, originOnly = false) {
     const host = url.hostname.toLowerCase();
     const reserved = isReservedHostname(host);
     return url.protocol === 'https:' && !reserved && host.includes('.') && !isPrivateIp(host) && !url.username && !url.password &&
-      !url.search && !url.hash && (!originOnly || (url.pathname === '/' && !url.port));
+      !url.search && !url.hash &&
+      (originOnly ? (url.pathname === '/' && !url.port && value === url.origin) : value === url.href);
   } catch {
     return false;
   }
