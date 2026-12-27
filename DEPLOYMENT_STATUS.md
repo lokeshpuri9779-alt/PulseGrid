@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 143 — validate required Worker and D1 metadata
+
+- The release gate now validates active top-level Wrangler `name`, exact `main = "src/worker.js"`, and a real calendar `compatibility_date`.
+- The active D1 section must now include a valid `database_name` as well as the `DB` binding and nonzero UUID-shaped database ID.
+- Updated the test fixture to represent a complete Worker configuration and added two regression cases covering missing/invalid Worker metadata and missing D1 database name.
+- The release-preflight suite now declares 46 cases; repository inventory declares 203 total (192 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 142 — validate active Wrangler configuration
 
 - Replaced whole-file regex checks with comment-aware parsing of the active `[vars]`, `[[d1_databases]]`, and `[triggers]` sections.
