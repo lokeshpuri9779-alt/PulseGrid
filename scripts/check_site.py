@@ -35,6 +35,7 @@ class PageAudit(HTMLParser):
         counts = Counter(k for k, _ in attrs)
         self.issues.extend(f"duplicate attribute {tag}[{k}]" for k,n in counts.items() if n > 1)
         a = dict(attrs)
+        if 'style' in a: self.issues.append('inline style attribute violates strict style-src CSP')
         if "id" in a: self.ids[a["id"]] += 1
         if tag in ("h1", "h2", "h3", "h4", "h5", "h6"): self.heading_levels.append(int(tag[1]))
         if tag == "main" and a.get("id") == "main-content": self.main_targets += 1
@@ -119,6 +120,8 @@ if (ROOT / "_headers").exists():
         errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
     if "/admin.html" not in headers or "cache-control: no-store" not in headers.lower():
         errors.append("admin dashboard must use a no-store response policy")
+    if not re.search(r"style-src\\s+'self'(?:\\s*;)", headers) or "unsafe-inline" in headers.lower():
+        errors.append("CSP style-src must be self-only without unsafe-inline")
 pdf_core_path = ROOT / "assets/pdf-tool-core.js"
 if not pdf_core_path.exists():
     errors.append("missing PDF lazy-loader: assets/pdf-tool-core.js")
@@ -187,6 +190,10 @@ if html_files:
 asset_files = [p for p in (ROOT / "assets").rglob("*") if p.is_file()] if (ROOT / "assets").exists() else []
 scripts = [p for p in asset_files if p.suffix.lower() in {".js", ".mjs"}]
 styles = [p for p in asset_files if p.suffix.lower() == ".css"]
+for script in scripts:
+    source = script.read_text(encoding="utf-8")
+    if re.search(r"\\.style(?:\\.[A-Za-z0-9_]+|\\[[\\\"'][^\\\"']+[\\\"']\\])\\s*=", source):
+        errors.append(f"JavaScript inline style write violates strict style-src CSP: {script.relative_to(ROOT)}")
 if scripts and max(p.stat().st_size for p in scripts) > 50_000:
     errors.append("JavaScript/MJS asset exceeds 50 KB budget")
 if styles and max(p.stat().st_size for p in styles) > 50_000:
@@ -198,4 +205,4 @@ if html_files and asset_files:
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     sys.exit(1)
-print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, lazy PDF loader SRI and no eager PDF download, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
+print(f"OK: {len(html_files)} HTML files, {tool_count} tools, tool index, sitemap, service-worker precache, external script SRI, lazy PDF loader SRI and no eager PDF download, strict style CSP, CSP CDN allowlist, heading hierarchy, link names, local links, metadata, duplicate attributes/IDs, and basic accessibility checks passed")
