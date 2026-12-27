@@ -13,7 +13,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pulsegrid-preflight-'));
   const files = [
     'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png', 'assets/styles.css',
-    'assets/app.js', 'assets/tool-runtime.js', 'assets/discovery-core.mjs', 'data/tools.json', 'sitemap.xml',
+    'assets/app.js', 'assets/admin.js', 'assets/tool-runtime.js', 'assets/discovery-core.mjs', 'data/tools.json', 'admin.html', 'sitemap.xml',
     'robots.txt', '_headers', 'cloudflare/src/worker.js', 'cloudflare/migrations/0001_trends.sql',
     'cloudflare/wrangler.toml',
   ];
@@ -164,6 +164,21 @@ test('release preflight permits indexing only with explicit flag and canonical s
     const result = run(root, { PULSEGRID_ENABLE_INDEXING: '1' });
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /RELEASE PREFLIGHT PASSED/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires the admin dashboard and its script', () => {
+  const root = fixture();
+  try {
+    fs.unlinkSync(path.join(root, 'admin.html'));
+    const missingPage = run(root);
+    assert.equal(missingPage.status, 1);
+    assert.match(missingPage.stderr, /missing required release file: admin.html/);
+    fs.writeFileSync(path.join(root, 'admin.html'), 'fixture');
+    fs.unlinkSync(path.join(root, 'assets', 'admin.js'));
+    const missingScript = run(root);
+    assert.equal(missingScript.status, 1);
+    assert.match(missingScript.stderr, /missing required release file: assets\\/admin\\.js/);
   } finally { clean(root); }
 });
 
