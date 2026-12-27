@@ -467,3 +467,8 @@ Found and corrected a second set of over-escaped regexes in `scripts/release-pre
 ## Run 107 — admin dashboard release completeness
 
 Added `admin.html` and `assets/admin.js` to both the static site checker's required files and the release preflight's required source list. This prevents a release candidate from silently omitting the local privacy dashboard or its implementation. Updated the release-preflight fixture and added a regression that independently removes the page and script and confirms both omissions block the gate. Current inventory: 135 Node and 9 Python declarations (144 total); release-preflight has 26 cases. Source review only; tests have not been executed against a local checkout of current `main`.
+
+
+## Run 108 — exact CSP source allowlists
+
+Tightened release preflight to enforce exact source sets rather than merely requiring selected safe entries. `connect-src` must contain only `'self'` and the exact Worker origin when cross-origin; `img-src` only `'self'`, `data:`, `blob:` and `https://api.qrserver.com`; `style-src` only `'self'`; and `script-src` only `'self'` plus the exact pinned pdf-lib 1.17.1 asset. Added four regressions proving that an extra unlisted host is rejected for each directive, even when the required legitimate sources are also present. Inventory: 139 Node and 9 Python declarations (148 total); release-preflight has 30 cases. The complete suite has not been executed on current `main`.
