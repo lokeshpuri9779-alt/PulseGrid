@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 171 — extend unsafe trend-link regression cases
+
+- Extended the existing Hacker News URL regression to verify canonical fallbacks for bare `localhost` and reserved example-domain subdomains, in addition to loopback IPs and non-default ports.
+- Test counts are unchanged. Tests have not been executed against this GitHub revision.
+
 ## Run 170 — refresh repository test count
 
 - Updated the deployment-status overview to 216 declared tests (205 Node + 11 Python), reflecting the new CORS port regression.
