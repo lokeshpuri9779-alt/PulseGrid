@@ -500,3 +500,13 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Full frontend synchronization, production origin/Worker configuration, and live Cloudflare/browser validation remain unresolved. CI stays disabled; no deployment or paid service was enabled.
 
 - The release preflight now independently scans HTML script tags and rejects inline executable scripts, while allowing JSON-LD data blocks. Its two new tests cover both rejection and the JSON-LD exception.
+
+
+## Run 111 — exact HTML script attribute matching
+
+- Release preflight now requires an actual whitespace-delimited `src` attribute; `data-src` and similar attribute names no longer satisfy the external-script exception.
+- The JSON-LD exception likewise requires an actual `type` attribute.
+- Added two release-preflight regressions: reject inline JavaScript paired with `data-src`, and accept a genuine `src` attribute.
+- README inventory updated to 157 declarations: 146 Node and 11 Python; release-preflight suite now declares 34 cases.
+- Commits: `70d347d53442ccdb71cbb97e6555b59bbb5c1e35`, `75bb8753e99821308e0235793598f415f5cc58ec`, and `713ce9af34903f4ed890d00eef2cf702673fc44f`.
+- The new tests have not been executed; remote file verification is not a substitute for running them.
