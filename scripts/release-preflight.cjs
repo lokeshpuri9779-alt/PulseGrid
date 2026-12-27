@@ -252,8 +252,8 @@ function walk(dir) {
         }
       }
     }
-    const containsReservedDomain = [...text.matchAll(/https?:\/\/[^\s"'<>]+/gi)].some(([candidate]) => {
-      try { return isReservedHostname(new URL(candidate).hostname); } catch { return false; }
+    const containsReservedDomain = [...text.matchAll(/(?:https?:)?\/\/[^\s"'<>]+/gi)].some(([candidate]) => {
+      try { return isReservedHostname(new URL(candidate, 'https://placeholder.invalid').hostname); } catch { return false; }
     });
     if (containsReservedDomain || /YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/.test(text)) {
       placeholders.push(rel);
