@@ -217,3 +217,8 @@ The release gate now parses robots.txt groups and validates only directives atta
 ## Run 104 — robots group consistency
 
 Hardened both release validation and site configuration against multiple `User-agent: *` groups. Release preflight combines all wildcard rules; configuration changes only wildcard directives, preserves named crawler restrictions, and refuses path-specific wildcard disallows instead of silently broadening them. Added one Node and two Python regression declarations. Test inventory is 129 Node and 5 Python (134 total). Tests have not been executed on this revision.
+
+
+## Run 105 — full suite inventory and safe configuration ordering
+
+Reconciled the suite inventory across all checked-in files: 134 Node test declarations in eleven files and 7 Python test declarations in two files (141 total). Robots indexing policy validation now occurs before any site file mutation. The new code and regressions remain unexecuted on this revision.
