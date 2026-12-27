@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 175 — verify trimmed timestamp enforcement
+
+- Re-ran the local SQLite smoke check against the updated trigger definition. Valid object/array snapshots were accepted; malformed JSON, wrong JSON types, empty timestamps, and whitespace-only timestamps were rejected.
+- This remains a local SQLite check, not a Cloudflare D1 integration test.
+
 ## Run 174 — align timestamp constraint assertion
 
 - Corrected the Worker migration regression to assert the new `trim(generated_at)` check rather than the previous empty-string-only expression.
