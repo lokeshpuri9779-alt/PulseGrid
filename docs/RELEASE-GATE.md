@@ -200,3 +200,7 @@ The release gate now requires a wildcard-agent `Disallow: /` policy by default. 
 ### Run 103 — robots group-aware policy
 
 Robots directives are now parsed by user-agent group. A `Disallow: /` belonging only to a named crawler no longer satisfies the wildcard-agent noindex requirement. Conversely, explicit indexing requires wildcard-group `Allow: /`, no wildcard-group `Disallow` directives, and the exact configured sitemap URL. Added a group-scope regression. Inventory is 121 Node plus 3 Python cases (124 total); no runtime test pass is claimed.
+
+### Run 98 — CSP Worker-origin requirement
+
+The preflight gate now verifies that the configured Worker origin is explicitly present in the CSP `connect-src` directive. Generic `https:` and `*` are rejected. Until the real Worker origin is configured in both the runtime endpoint and CSP, release remains blocked.
