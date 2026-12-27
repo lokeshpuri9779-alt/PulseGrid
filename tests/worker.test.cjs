@@ -114,6 +114,32 @@ test('allowed browser origin receives exact CORS response', async () => {
   assert.equal(response.headers.get('access-control-allow-origin'), 'https://pulsegrid.example');
 });
 
+test('CORS rejects credentialed Origin values', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/health', {
+    headers: { Origin: 'https://attacker@pulsegrid.example' },
+  }), envFor(makeDb()));
+  assert.equal(response.status, 403);
+  assert.equal(response.headers.get('access-control-allow-origin'), null);
+});
+
+test('CORS rejects Origin values containing paths', async () => {
+  const w = await worker();
+  const response = await w.fetch(new Request('https://worker.example/api/health', {
+    headers: { Origin: 'https://pulsegrid.example/attacker' },
+  }), envFor(makeDb()));
+  assert.equal(response.status, 403);
+});
+
+test('CORS rejects non-canonical configured origins', async () => {
+  const w = await worker();
+  const env = { ...envFor(makeDb()), ALLOWED_ORIGIN: 'https://pulsegrid.example/path' };
+  const response = await w.fetch(new Request('https://worker.example/api/health', {
+    headers: { Origin: 'https://pulsegrid.example' },
+  }), env);
+  assert.equal(response.status, 403);
+});
+
 test('non-GET methods are rejected', async () => {
   const w = await worker();
   const response = await w.fetch(new Request('https://worker.example/api/trends', { method: 'POST' }), envFor(makeDb()));
