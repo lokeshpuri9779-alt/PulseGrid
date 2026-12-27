@@ -235,6 +235,7 @@ test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', asy
     ? Response.json({ hits: [
       { objectID: 'unsafe', title: 'HN story', points: 1, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'https://attacker.example@news.ycombinator.com/item?id=unsafe' },
       { objectID: 'port', title: 'Port HN story', points: 2, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'https://news.ycombinator.com:8443/item?id=port' },
+      { objectID: 'local', title: 'Local HN story', points: 3, num_comments: 0, created_at_i: Math.floor(Date.now() / 1000), url: 'https://127.0.0.1/item?id=local' },
     ] })
     : Response.json({ items: [{ id: 303, full_name: 'owner/safe-project', description: 'Project', stargazers_count: 2, created_at: new Date().toISOString(), html_url: 'https://github.com.attacker.example/owner/safe-project' }] });
   try {
@@ -243,6 +244,7 @@ test('invalid upstream item URLs are replaced with trusted HTTPS fallbacks', asy
     assert.ok(payload.items.every(item => item.url.startsWith('https://')));
     assert.ok(payload.items.some(item => item.url === 'https://news.ycombinator.com/item?id=unsafe'));
     assert.ok(payload.items.some(item => item.id === 'hn-port' && item.url === 'https://news.ycombinator.com/item?id=port'));
+    assert.ok(payload.items.some(item => item.id === 'hn-local' && item.url === 'https://news.ycombinator.com/item?id=local'));
     assert.ok(payload.items.some(item => item.url === 'https://github.com/owner/safe-project'));
   } finally { global.fetch = original; }
 });
