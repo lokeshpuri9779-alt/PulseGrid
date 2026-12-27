@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-15';
+const CACHE = 'pulsegrid-static-v76-16';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -14,7 +14,12 @@ function hasUnsafeCachePolicy(response) {
   const cacheControl = (response.headers.get('cache-control') || '').toLowerCase();
   const directives = cacheControl.split(',').map(directive => directive.split('=', 1)[0].trim());
   const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim());
-  return directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) || vary.includes('*');
+  const zeroMaxAge = cacheControl.split(',').some(value => {
+    const [name, amount] = value.trim().split('=', 2);
+    return name.trim() === 'max-age' && Number(String(amount || '').replace(/"/g, '').trim()) === 0;
+  });
+  return directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) ||
+    zeroMaxAge || vary.includes('*');
 }
 function isCacheableResponse(response, { navigation = false, request } = {}) {
   if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected || hasUnsafeCachePolicy(response)) return false;
@@ -71,9 +76,15 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const request=event.request;
-  const requestCacheDirectives=(request.headers.get('cache-control')||'').toLowerCase().split(',').map(value=>value.trim().split('=',1)[0]);
-  const requestNoStore=request.cache==='no-store'||requestCacheDirectives.includes('no-store');
-  const requestNeedsRevalidation=request.cache==='reload'||request.cache==='no-cache'||requestCacheDirectives.includes('no-cache')||(request.headers.get('pragma')||'').toLowerCase()==='no-cache';
+  const requestCacheDirectives=(request.headers.get('cache-control')||'').toLowerCase().split(',').map(value=>value.trim());
+  const requestHasDirective=name=>requestCacheDirectives.some(value=>value.split('=',1)[0].trim()===name);
+  const requestZeroMaxAge=requestCacheDirectives.some(value=>{
+    const [name,amount]=value.split('=',2);
+    return name.trim()==='max-age'&&Number(String(amount||'').replace(/"/g,'').trim())===0;
+  });
+  const pragmaDirectives=(request.headers.get('pragma')||'').toLowerCase().split(',').map(value=>value.trim());
+  const requestNoStore=request.cache==='no-store'||requestHasDirective('no-store');
+  const requestNeedsRevalidation=request.cache==='reload'||request.cache==='no-cache'||requestHasDirective('no-cache')||requestZeroMaxAge||pragmaDirectives.includes('no-cache');
   if(request.method!=='GET'||requestNoStore)return;
   if(request.headers&&(request.headers.has('authorization')||request.headers.has('range')))return;
   const url=new URL(request.url);
