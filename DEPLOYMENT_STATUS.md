@@ -472,3 +472,8 @@ Added `admin.html` and `assets/admin.js` to both the static site checker's requi
 ## Run 108 — exact CSP source allowlists
 
 Tightened release preflight to enforce exact source sets rather than merely requiring selected safe entries. `connect-src` must contain only `'self'` and the exact Worker origin when cross-origin; `img-src` only `'self'`, `data:`, `blob:` and `https://api.qrserver.com`; `style-src` only `'self'`; and `script-src` only `'self'` plus the exact pinned pdf-lib 1.17.1 asset. Added four regressions proving that an extra unlisted host is rejected for each directive, even when the required legitimate sources are also present. Inventory: 139 Node and 9 Python declarations (148 total); release-preflight has 30 cases. The complete suite has not been executed on current `main`.
+
+
+## Run 109 — canonical Worker CORS origins
+
+Hardened Worker CORS parsing to accept only canonical serialized HTTPS origins. The configured `ALLOWED_ORIGIN` must be exactly an HTTPS origin with no path or trailing slash, and the incoming `Origin` must be the exact serialized HTTPS origin with no userinfo, path, query or fragment. This prevents URL-parser normalization from turning a credentialed value such as `https://attacker@pulsegrid.example` into an allowed origin. Added three mocked regressions for credentialed Origin values, path-bearing Origin values, and non-canonical configured origins. Inventory: 142 Node + 9 Python declarations (151 total); Worker suite has 29 cases. Full current-main suite remains unexecuted.
