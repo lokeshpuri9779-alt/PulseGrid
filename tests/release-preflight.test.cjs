@@ -507,3 +507,23 @@ test('release preflight requires object-src none to disable embedded plugins', (
     assert.match(result.stderr, /object-src must contain only 'none'/);
   } finally { clean(root); }
 });
+
+test('release preflight requires base-uri, frame-ancestors, form-action and HTTPS upgrades', () => {
+  const root = fixture();
+  const headersPath = path.join(root, '_headers');
+  const original = fs.readFileSync(headersPath, 'utf8');
+  const cases = [
+    ["base-uri 'self';", /base-uri must contain only 'self'/],
+    ["frame-ancestors 'none';", /frame-ancestors must contain only 'none'/],
+    ["form-action 'self';", /form-action must contain only 'self'/],
+    ['upgrade-insecure-requests;', /must include upgrade-insecure-requests/],
+  ];
+  try {
+    for (const [directive, expected] of cases) {
+      fs.writeFileSync(headersPath, original.replace(directive, ''));
+      const result = run(root);
+      assert.equal(result.status, 1, directive);
+      assert.match(result.stderr, expected);
+    }
+  } finally { clean(root); }
+});
