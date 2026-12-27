@@ -10,7 +10,7 @@ const required = [
   'assets/styles.css', 'assets/app.js', 'assets/admin.js', 'assets/tool-runtime.js',
   'assets/runtime-config.js', 'data/tools.json', 'sitemap.xml',
   'robots.txt', '_headers', 'cloudflare/src/worker.js',
-  'cloudflare/migrations/0001_trends.sql', 'cloudflare/wrangler.toml',
+  'cloudflare/migrations/0001_trends.sql', 'cloudflare/migrations/0002_snapshot_constraints.sql', 'cloudflare/wrangler.toml',
 ];
 const blockers = [];
 for (const file of required) {
