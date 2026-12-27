@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 136 — reject private IPs in site-file URLs
+
+- Extended the shared reserved-host predicate to treat private, loopback, link-local, documentation and other blocked IP ranges as placeholders when they appear in scanned site-file URLs, not only when used as the configured site or Worker endpoint.
+- Extended the manifest regression to cover a private IPv4 address. Test counts are unchanged; tests have not been executed against this GitHub revision.
+
 ## Run 135 — restrictive baseline Content Security Policy
 
 - The release gate now requires `default-src 'self'`, `base-uri 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'self'`, and `upgrade-insecure-requests`, in addition to the existing exact script/style/image/connect source allowlists.
