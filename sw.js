@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-10';
+const CACHE = 'pulsegrid-static-v76-11';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -16,11 +16,33 @@ function hasUnsafeCachePolicy(response) {
   const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim());
   return directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) || vary.includes('*');
 }
-function isCacheableResponse(response, { navigation = false } = {}) {
+function isCacheableResponse(response, { navigation = false, request } = {}) {
   if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected || hasUnsafeCachePolicy(response)) return false;
-  const contentType = (response.headers.get('content-type') || '').toLowerCase();
-  if (navigation) return contentType.includes('text/html');
-  return !contentType.includes('text/html');
+  const contentType = (response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+  if (navigation) return contentType === 'text/html';
+  if (!contentType || contentType === 'text/html') return false;
+  if (!request) return true;
+  const pathname = new URL(request.url).pathname.toLowerCase();
+  const extension = pathname.slice(pathname.lastIndexOf('.') + 1);
+  const allowed = {
+    css: ['text/css'],
+    js: ['application/javascript', 'text/javascript', 'application/ecmascript', 'text/ecmascript'],
+    mjs: ['application/javascript', 'text/javascript', 'application/ecmascript', 'text/ecmascript'],
+    json: ['application/json'],
+    webmanifest: ['application/manifest+json', 'application/json'],
+    svg: ['image/svg+xml'],
+    png: ['image/png'],
+    jpg: ['image/jpeg'],
+    jpeg: ['image/jpeg'],
+    gif: ['image/gif'],
+    webp: ['image/webp'],
+    ico: ['image/x-icon', 'image/vnd.microsoft.icon'],
+    woff: ['font/woff', 'application/font-woff'],
+    woff2: ['font/woff2'],
+    ttf: ['font/ttf', 'application/x-font-ttf'],
+    otf: ['font/otf', 'application/x-font-opentype'],
+  }[extension];
+  return !allowed || allowed.includes(contentType);
 }
 async function updateCacheEntry(cache, request, response, options = {}) {
   if (isCacheableResponse(response, options)) {
@@ -55,7 +77,7 @@ self.addEventListener('fetch', event => {
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
-      try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true})}return response}
+      try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true,request})}return response}
       catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
     })());return;
   }
@@ -63,7 +85,7 @@ self.addEventListener('fetch', event => {
     if(request.cache==='reload'||request.cache==='no-cache'){
       const refreshPromise=fetch(request).then(async response=>{
         const cache=await caches.open(CACHE);
-        await updateCacheEntry(cache,request,response);
+        await updateCacheEntry(cache,request,response,{request});
         return response;
       });
       event.waitUntil(refreshPromise.then(()=>undefined,()=>undefined));
