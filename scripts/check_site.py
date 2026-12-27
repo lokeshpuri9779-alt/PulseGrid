@@ -116,7 +116,7 @@ if (ROOT / "data/trends.json").exists():
 
 if (ROOT / "_headers").exists():
     headers = (ROOT / "_headers").read_text(encoding="utf-8")
-    if "script-src" not in headers or "https://cdnjs.cloudflare.com" not in headers:
+    if "script-src" not in headers or "https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" not in headers:
         errors.append("CSP script-src does not allow the audited pdf-lib CDN host")
     if "/admin.html" not in headers or "cache-control: no-store" not in headers.lower():
         errors.append("admin dashboard must use a no-store response policy")
