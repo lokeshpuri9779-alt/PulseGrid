@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-12';
+const CACHE = 'pulsegrid-static-v76-13';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -86,6 +86,17 @@ self.addEventListener('fetch', event => {
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
+    if(request.cache==='force-cache'){
+      const forcePromise=caches.open(CACHE).then(async cache=>{
+        const cached=await cache.match(request);
+        if(cached)return cached;
+        const response=await fetch(request);
+        await updateCacheEntry(cache,request,response,{request});
+        return response;
+      }).catch(()=>new Response('Offline',{status:503,statusText:'Offline'}));
+      event.respondWith(forcePromise);
+      return;
+    }
     if(request.cache==='reload'||request.cache==='no-cache'){
       const refreshPromise=fetch(request).then(async response=>{
         const cache=await caches.open(CACHE);
