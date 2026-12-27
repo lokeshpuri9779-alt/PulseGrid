@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 167 — verify inline-comment parsing
+
+- Added a positive release-preflight regression proving that valid Worker name, origin, and Cron values remain readable when followed by TOML inline comments.
+- The release-preflight suite now declares 50 cases; repository inventory declares 215 total (204 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 166 — refresh GitHub branch and status observations
 
 - Rechecked repository branches: only `main` is returned. The latest deployment-status commit has no combined CI status entries.
