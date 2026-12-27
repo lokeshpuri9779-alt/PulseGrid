@@ -18,6 +18,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 158 — constrain D1 snapshot JSON
+
+- Hardened the initial D1 migration: the singleton row remains constrained to ID 1; `payload` must be valid JSON object data; `source_errors` must be a valid JSON array; and `generated_at` cannot be empty.
+- Added a Worker-suite regression that checks these migration constraints.
+- The Worker suite now declares 30 cases; repository inventory declares 213 total (202 Node + 11 Python). Tests have not been executed against this GitHub revision. No D1 database was created or modified.
+
 ## Run 157 — honor zero max-age directives
 
 - Bumped the service-worker cache namespace to `pulsegrid-static-v76-16`.
