@@ -249,6 +249,18 @@ if (fs.existsSync(wranglerPath)) {
   const wrangler = fs.readFileSync(wranglerPath, 'utf8');
   const activeWrangler = stripTomlComments(wrangler);
   if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_-]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
+  const rootToml = activeWrangler.split(/^\s*\[/m, 1)[0];
+  const workerName = rootToml.match(/^\s*name\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(workerName)) blockers.push('cloudflare/wrangler.toml must define a valid Worker name');
+  const workerMain = rootToml.match(/^\s*main\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+  if (workerMain !== 'src/worker.js') blockers.push('cloudflare/wrangler.toml main must be src/worker.js');
+  const compatibilityDate = rootToml.match(/^\s*compatibility_date\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+  const parsedCompatibilityDate = new Date(compatibilityDate + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(compatibilityDate) ||
+      Number.isNaN(parsedCompatibilityDate.getTime()) ||
+      parsedCompatibilityDate.toISOString().slice(0, 10) !== compatibilityDate) {
+    blockers.push('cloudflare/wrangler.toml must define a valid YYYY-MM-DD compatibility_date');
+  }
 
   const varsSection = getTomlSection(activeWrangler, '[vars]');
   const allowedOrigin = varsSection.match(/^\s*ALLOWED_ORIGIN\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
@@ -259,6 +271,8 @@ if (fs.existsSync(wranglerPath)) {
   const d1Section = getTomlSection(activeWrangler, '[[d1_databases]]');
   const binding = d1Section.match(/^\s*binding\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
   if (binding !== 'DB') blockers.push('cloudflare/wrangler.toml must bind the D1 database as DB');
+  const databaseName = d1Section.match(/^\s*database_name\s*=\s*"([^"]+)"\s*$/im)?.[1] || '';
+  if (!/^[a-zA-Z0-9_-]{1,63}$/.test(databaseName)) blockers.push('cloudflare/wrangler.toml must define a valid D1 database_name');
   const databaseId = d1Section.match(/^\s*database_id\s*=\s*"([^"]+)"\s*$/im)?.[1] || '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain a nonzero UUID-shaped D1 database ID');
 
