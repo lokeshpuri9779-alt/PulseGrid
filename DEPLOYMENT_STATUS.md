@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 169 — test canonical CORS Origin ports
+
+- Added a Worker regression proving that an Origin serialized with an explicit default HTTPS port (`:443`) is rejected as non-canonical.
+- The Worker suite now declares 32 cases; repository inventory declares 216 total (205 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 168 — refresh repository inventory after preflight test
 
 - Updated the deployment-status overview to 215 declared tests (204 Node + 11 Python), reflecting the new inline-comment regression.
