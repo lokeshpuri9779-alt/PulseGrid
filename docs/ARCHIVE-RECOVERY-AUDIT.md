@@ -232,3 +232,8 @@ Revalidated the recovered frontend package: 99 HTML pages, 96 canonical URLs mat
 ## Run 105 — checker policy enforcement
 
 The repository's static checker had over-escaped regexes for CSP style policy and JavaScript `.style` writes. Both are corrected to match actual source syntax, and two Python tests cover the intended patterns and guard against reintroducing double escaping. Inventory: 134 Node and 9 Python test declarations (143 total). Full repository tests remain unexecuted on this revision.
+
+
+## Run 106 — CSP parser correctness
+
+The release gate had another over-escaping defect: `img-src`, `style-src` and `script-src` regexes and source-list splitting searched for literal backslash-s sequences. Corrected all nine occurrences to use whitespace matching, restoring actual CSP directive parsing and the intended image/style/script source allowlists. Existing positive and negative release-preflight fixtures cover these directives. Full test execution remains outstanding; inventory is 143 declarations (134 Node, 9 Python).
