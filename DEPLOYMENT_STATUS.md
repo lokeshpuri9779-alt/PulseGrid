@@ -457,3 +457,8 @@ Re-extracted the current recovery ZIP and repeated the static audit against the 
 ## Run 105 — static checker regex correction
 
 Fixed two over-escaped regexes in `scripts/check_site.py`. The strict `style-src 'self'` policy check now matches actual whitespace and semicolon syntax, and the JavaScript inline-style-write check now recognizes both `.style.property =` and `.style[...]=` assignments. Added two Python regressions: one verifies the checker source uses single-escaped regex syntax, and one exercises representative CSP/property/bracket patterns. The checked-in inventory is now 134 Node declarations plus 9 Python declarations (143 total). Changes are source-reviewed; the complete repository suite has not been executed on this revision.
+
+
+## Run 106 — release-preflight CSP parser fix
+
+Found and corrected a second set of over-escaped regexes in `scripts/release-preflight.cjs`. The `img-src`, `style-src`, and `script-src` directives now parse actual CSP syntax, and their source lists split on whitespace correctly. Previously, those expressions searched for literal `\\s` text, causing valid directives to be treated as missing and undermining the intended source allowlist checks. The existing positive release-preflight fixture exercises the valid full CSP configuration; negative fixtures cover broad HTTPS, missing QR host, unsafe-inline styles and broad/inline scripts. The full repository tests have not been executed on this revision. Test declaration inventory remains 134 Node plus 9 Python (143 total).
