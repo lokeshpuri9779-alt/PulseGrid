@@ -640,6 +640,9 @@ test('release preflight rejects duplicate active Wrangler configuration keys', (
   try {
     const original = fs.readFileSync(wranglerPath, 'utf8');
     const cases = [
+      [original.replace('name = "pulsegrid-trends"',
+        'name = "pulsegrid-trends"\\nname = "pulsegrid-shadow"'),
+        /must define a valid Worker name/],
       [original.replace('database_id = "12345678-1234-1234-1234-123456789abc"',
         'database_id = "12345678-1234-1234-1234-123456789abc"\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"'),
         /must contain a nonzero UUID-shaped D1 database ID/],
