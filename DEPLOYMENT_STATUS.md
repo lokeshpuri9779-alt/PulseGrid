@@ -442,3 +442,8 @@ Main now has 129 Node regression cases and 5 Python configuration/policy cases. 
 ## Run 104 — wildcard robots policy consistency
 
 The release gate now aggregates every `User-agent: *` group before evaluating indexing policy, preventing a later wildcard group from weakening an earlier one. The site configuration helper now changes only wildcard-group `Disallow: /` rules, preserves named crawler rules, refuses to enable indexing when wildcard path-specific `Disallow` rules exist, and avoids creating a duplicate wildcard group when converting the default policy. Added one release-preflight regression and two Python configuration regressions. Inventory is 129 Node declarations across ten suites plus 5 Python declarations (134 total): 26 Worker and 25 release-preflight cases. These changes have not been runtime-tested on this revision.
+
+
+## Run 105 — complete test inventory and pre-mutation validation
+
+Corrected the test inventory to include all eleven Node test files, including `listings-ui.test.cjs`, and both Python files, including `test_inline_style_policy.py`. The complete declaration inventory is 134 Node cases plus 7 Python cases (141 total). The site configuration helper now validates the requested robots policy before writing any site files, so a rejected indexing configuration cannot leave the site partially rewritten. Current changes remain unexecuted; syntax/runtime tests are still required.
