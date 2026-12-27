@@ -31,7 +31,7 @@ self.addEventListener('fetch', event => {
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
-      try{const response=await fetch(request);if(response.ok&&response.type==='basic'&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await cache.put(request,response.clone())}return response}
+      try{const response=await fetch(request);if(response.ok&&response.type==='basic'&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}return response}
       catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
     })());return;
   }
