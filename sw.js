@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-11';
+const CACHE = 'pulsegrid-static-v76-12';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -75,6 +75,10 @@ self.addEventListener('fetch', event => {
   if(request.headers&&(request.headers.has('authorization')||request.headers.has('range')))return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
+  if(request.cache==='only-if-cached'){
+    event.respondWith(caches.match(request).then(cached=>cached||new Response('',{status:504,statusText:'Gateway Timeout'})));
+    return;
+  }
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
       try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true,request})}return response}
