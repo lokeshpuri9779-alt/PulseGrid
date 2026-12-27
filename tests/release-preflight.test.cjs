@@ -28,7 +28,8 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
   fs.writeFileSync(path.join(root, 'cloudflare/wrangler.toml'), [
-    '[[d1_databases]]', 'binding = "DB"', `database_id = "${databaseId}"`,
+    'name = "pulsegrid-trends"', 'main = "src/worker.js"', 'compatibility_date = "2026-12-26"',
+    '[[d1_databases]]', 'binding = "DB"', 'database_name = "pulsegrid-trends"', `database_id = "${databaseId}"`,
     '[vars]', `ALLOWED_ORIGIN = "${origin}"`, '[triggers]', `crons = ["${cron}"]`, '',
   ].join('\n'));
   return root;
@@ -559,5 +560,40 @@ test('release preflight ignores commented-out Wrangler configuration', () => {
     assert.match(result.stderr, /must bind the D1 database as DB/);
     assert.match(result.stderr, /must contain a nonzero UUID-shaped D1 database ID/);
     assert.match(result.stderr, /must contain exactly one every-minute Cron Trigger/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires a Worker name, entrypoint and valid compatibility date', () => {
+  const root = fixture();
+  const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+  try {
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    const cases = [
+      ['name = "pulsegrid-trends"', /must define a valid Worker name/],
+      ['main = "src/worker.js"', /main must be src\/worker\.js/],
+      ['compatibility_date = "2026-12-26"', /must define a valid YYYY-MM-DD compatibility_date/],
+    ];
+    for (const [line, expected] of cases) {
+      fs.writeFileSync(wranglerPath, original.replace(line, ''));
+      const result = run(root);
+      assert.equal(result.status, 1, line);
+      assert.match(result.stderr, expected);
+    }
+    fs.writeFileSync(wranglerPath, original.replace('2026-12-26', '2026-02-30'));
+    const invalidDate = run(root);
+    assert.equal(invalidDate.status, 1);
+    assert.match(invalidDate.stderr, /valid YYYY-MM-DD compatibility_date/);
+  } finally { clean(root); }
+});
+
+test('release preflight requires an active D1 database_name', () => {
+  const root = fixture();
+  try {
+    const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    fs.writeFileSync(wranglerPath, original.replace('database_name = "pulsegrid-trends"\n', ''));
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /must define a valid D1 database_name/);
   } finally { clean(root); }
 });
