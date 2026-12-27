@@ -128,7 +128,8 @@ function validHttps(value, originOnly = false) {
   try {
     const url = new URL(value);
     const host = url.hostname.toLowerCase();
-    const reserved = host === 'example.com' || host === 'example.net' || host === 'example.org' ||
+    const reservedDomains = ['example.com', 'example.net', 'example.org'];
+    const reserved = reservedDomains.some(domain => host === domain || host.endsWith('.' + domain)) ||
       ['.example', '.invalid', '.test', '.localhost', '.local'].some(suffix => host.endsWith(suffix));
     return url.protocol === 'https:' && !reserved && host.includes('.') && !isPrivateIp(host) && !url.username && !url.password &&
       !url.search && !url.hash && (!originOnly || (url.pathname === '/' && !url.port));
@@ -230,7 +231,7 @@ function walk(dir) {
         }
       }
     }
-    if (/https?:\/\/example\.com|YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/.test(text)) {
+    if (/https?:\/\/(?:[a-z0-9-]+\.)*example\.(?:com|net|org)(?=[:/\s]|$)|YOUR_[A-Z0-9_-]+|REPLACE_ME|ACCOUNT_ID|DATABASE_ID/i.test(text)) {
       placeholders.push(rel);
     }
   }
