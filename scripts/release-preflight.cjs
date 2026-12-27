@@ -6,8 +6,8 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const rootReal = fs.realpathSync(root);
 const required = [
-  'index.html', 'tools.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png',
-  'assets/styles.css', 'assets/app.js', 'assets/tool-runtime.js',
+  'index.html', 'tools.html', 'admin.html', '404.html', 'offline.html', 'sw.js', 'manifest.webmanifest', 'assets/icon-192.png',
+  'assets/styles.css', 'assets/app.js', 'assets/admin.js', 'assets/tool-runtime.js',
   'assets/runtime-config.js', 'data/tools.json', 'sitemap.xml',
   'robots.txt', '_headers', 'cloudflare/src/worker.js',
   'cloudflare/migrations/0001_trends.sql', 'cloudflare/wrangler.toml',
