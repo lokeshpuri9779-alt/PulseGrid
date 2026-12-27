@@ -487,3 +487,14 @@ Re-audited the actual recovered ZIP and found legacy inline styles missed by the
 ## Run 108 — refreshed recovery archive and strict inline-style CSP
 
 Re-audited the actual Run 104 ZIP and found it had regressed behind the repository's Run 100 security record: 43 HTML inline style attributes and two JavaScript style-property writes remained, while `_headers` still allowed `style-src 'unsafe-inline'`. The refreshed local Run 108 archive migrates all 43 HTML styles to CSS classes, replaces both JS writes with class operations, removes `unsafe-inline`, and restricts external script/image/connect sources to the pinned pdf-lib asset and QR service. Added a three-case archive policy suite. The local package passes 8/8 tests (5 PDF loader + 3 CSP/style policy), 96/96 JS/MJS syntax checks, 99-page local-reference/structure audit, 76 unique tool records, 15 valid service-worker precache paths, and ZIP integrity. All 96 canonical URLs remain `example.com`; robots remains disallow-all and Worker endpoint blank. Archive SHA-256: `68100817a8c1543f1bebe2e90f7637f62fdff831009c97c10bc043e54141fd70`. This is a local recovery ZIP only; it is not imported into `main`, deployed, or browser-validated. The repository's 144 test declarations remain unexecuted on current `main`.
+
+
+## Run 110 — inline-script policy hardening
+
+- `scripts/check_site.py` now rejects inline script elements unless they are explicitly typed as `application/ld+json`; external scripts remain subject to the existing SRI/CORS checks.
+- `tests/test_inline_style_policy.py` adds two regression cases: enforcement presence in the checker and a scan of HTML pages for inline executable scripts.
+- README inventory updated from 151 to 153 declared cases (including six Python inline-style/security-policy cases).
+- Commits: `f250cf93af58c0ea347e41815ad8313e18de48a7`, `eb868c2a8c6a67a5915b202ca9a913fbe6532e37`, and `4e4c21f7a0ed9c7f420f7a4f6889042b67f506c2`.
+- The new tests have not been executed against the current GitHub checkout. No test-pass claim is made.
+- The recovered full frontend archive is not available in the active execution workspace during this run, so its previous local ZIP checksum and contents could not be independently reverified here. This does not imply that the prior artifact was changed.
+- Full frontend synchronization, production origin/Worker configuration, and live Cloudflare/browser validation remain unresolved. CI stays disabled; no deployment or paid service was enabled.
