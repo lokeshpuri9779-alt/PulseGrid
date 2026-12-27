@@ -25,7 +25,7 @@ test('offline navigation falls back to the cached offline page',async()=>{const 
 test('activation deletes only old PulseGrid static caches',async()=>{const h=harness();let p;h.listeners.activate({waitUntil(x){p=x}});await p;assert.deepEqual(h.deleted,['pulsegrid-static-old'])});
 test('install precaches only declared core resources',async()=>{const h=harness();let p;h.listeners.install({waitUntil(x){p=x}});await p;assert.ok(h.stored.includes('/offline.html'));assert.ok(h.stored.includes('/assets/styles.css'));assert.ok(!h.stored.includes('/admin.html'));assert.ok(!h.stored.includes('/data/trends.json'))});
 test('cached static assets remain available when the network is offline',async()=>{const cached=new Response('cached stylesheet');const h=harness({fetchImpl:async()=>{throw Error('offline')},cachedAsset:cached});const r=await dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');assert.equal(await r.text(),'cached stylesheet')});
-test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-3'])});
+test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-4'])});
 test('precache manifest includes the complete first-party app runtime contract',()=>{const match=/const CORE = \[([\s\S]*?)\]/.exec(source);assert.ok(match,'CORE manifest must exist');const paths=[...match[1].matchAll(/'([^']+)'/g)].map(x=>x[1]);for(const required of ['/','/offline.html','/tools.html','/assets/styles.css','/assets/app.js','/assets/tool-runtime.js','/assets/trend-visibility.mjs','/assets/discovery-core.mjs','/assets/listings.js','/assets/listings-core.mjs','/assets/runtime-config.js','/assets/telemetry.js','/data/tools.json','/manifest.webmanifest'])assert.ok(paths.includes(required),required);});
 
 test('static asset refresh registers its lifetime promise synchronously and serves cache first',async()=>{
@@ -71,4 +71,26 @@ test('non-200 static responses are never stored in the runtime cache',async()=>{
  assert.equal(response.status,404);
  await Promise.all(h.background);
  assert.ok(!h.stored.includes('/assets/missing.js'));
+});
+
+test('no-store static responses are never written to Cache Storage',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('private asset',{headers:{'cache-control':'public, no-store','content-type':'text/javascript'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/private.js');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/private.js'));
+});
+
+test('Vary star responses are never written to Cache Storage',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('varying asset',{headers:{'vary':'Accept-Encoding, *','content-type':'text/javascript'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/varying.js');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/varying.js'));
+});
+
+test('partial content responses are never written to Cache Storage',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('partial',{status:206,headers:{'content-type':'text/javascript'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/partial.js');
+ assert.equal(response.status,206);
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/partial.js'));
 });
