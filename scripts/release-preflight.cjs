@@ -209,18 +209,65 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
 }
 const runtimePath = path.join(root, 'assets/runtime-config.js');
 if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
+function stripTomlComments(source) {
+  return source.split(/\r?\n/).map(line => {
+    let quote = '';
+    let escaped = false;
+    for (let index = 0; index < line.length; index++) {
+      const character = line[index];
+      if (quote === '"') {
+        if (escaped) escaped = false;
+        else if (character === '\\') escaped = true;
+        else if (character === '"') quote = '';
+      } else if (quote === "'") {
+        if (character === "'") quote = '';
+      } else if (character === '"' || character === "'") {
+        quote = character;
+      } else if (character === '#') {
+        return line.slice(0, index);
+      }
+    }
+    return line;
+  }).join('\n');
+}
+function getTomlSection(source, header) {
+  let active = false;
+  const lines = [];
+  for (const line of source.split(/\r?\n/)) {
+    const match = line.match(/^\s*(\[\[[^\]]+\]\]|\[[^\]]+\])\s*$/);
+    if (match) {
+      if (active) break;
+      active = match[1] === header;
+      continue;
+    }
+    if (active) lines.push(line);
+  }
+  return active ? lines.join('\n') : '';
+}
 const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
 if (fs.existsSync(wranglerPath)) {
   const wrangler = fs.readFileSync(wranglerPath, 'utf8');
-  if (origin && !wrangler.includes('ALLOWED_ORIGIN = "' + origin + '"')) blockers.push('cloudflare/wrangler.toml ALLOWED_ORIGIN does not match PULSEGRID_SITE_ORIGIN');
+  const activeWrangler = stripTomlComments(wrangler);
   if (/REPLACE_WITH_D1_DATABASE_ID|YOUR-PRODUCTION-DOMAIN|YOUR_[A-Z0-9_-]+/.test(wrangler)) blockers.push('cloudflare/wrangler.toml still contains configuration placeholders');
-  if (!/binding\s*=\s*"DB"/.test(wrangler)) blockers.push('cloudflare/wrangler.toml must bind the D1 database as DB');
-  const databaseId = wrangler.match(/database_id\s*=\s*"([^"]+)"/i)?.[1] || '';
+
+  const varsSection = getTomlSection(activeWrangler, '[vars]');
+  const allowedOrigin = varsSection.match(/^\s*ALLOWED_ORIGIN\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+  if (!origin || allowedOrigin !== origin) blockers.push('cloudflare/wrangler.toml ALLOWED_ORIGIN does not match PULSEGRID_SITE_ORIGIN');
+
+  const d1Sections = [...activeWrangler.matchAll(/^\s*\[\[d1_databases\]\]\s*$/gm)];
+  if (d1Sections.length !== 1) blockers.push('cloudflare/wrangler.toml must declare exactly one active [[d1_databases]] section');
+  const d1Section = getTomlSection(activeWrangler, '[[d1_databases]]');
+  const binding = d1Section.match(/^\s*binding\s*=\s*"([^"]+)"\s*$/m)?.[1] || '';
+  if (binding !== 'DB') blockers.push('cloudflare/wrangler.toml must bind the D1 database as DB');
+  const databaseId = d1Section.match(/^\s*database_id\s*=\s*"([^"]+)"\s*$/im)?.[1] || '';
   if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(databaseId) || /^0{8}-0{4}-0{4}-0{4}-0{12}$/i.test(databaseId)) blockers.push('cloudflare/wrangler.toml must contain a nonzero UUID-shaped D1 database ID');
-  const cronBlock = wrangler.match(/crons\s*=\s*\[([^\]]*)\]/i)?.[1] || '';
+
+  const triggersSection = getTomlSection(activeWrangler, '[triggers]');
+  const cronBlock = triggersSection.match(/^\s*crons\s*=\s*\[([^\]]*)\]\s*$/im)?.[1] || '';
   const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
   if (crons.length !== 1 || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
-}if (fs.existsSync(path.join(root, '.github/workflows'))) {
+}
+if (fs.existsSync(path.join(root, '.github/workflows'))) {
   const workflows = fs.readdirSync(path.join(root, '.github/workflows'))
     .filter(file => /\.(ya?ml)$/i.test(file));
   if (workflows.length) blockers.push('GitHub Actions workflows exist; CI/scheduled automation is disabled by project policy');
