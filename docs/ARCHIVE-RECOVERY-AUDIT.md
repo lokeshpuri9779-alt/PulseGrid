@@ -227,3 +227,8 @@ Reconciled the suite inventory across all checked-in files: 134 Node test declar
 ## Run 104 — repeatable static archive audit
 
 Revalidated the recovered frontend package: 99 HTML pages, 96 canonical URLs matching 96 sitemap locations, 76 unique tool records, 15 resolvable service-worker CORE entries, no missing local HTML references, no duplicate IDs, no missing image alt attributes, no missing H1s, no unnamed anchors, and no external script tags missing SRI/CORS. All 96 JavaScript/module files passed `node --check`; PDF loader regression suite passed 5/5. Canonical URLs still contain `example.com` placeholders and the trend API endpoint is blank. A refreshed handoff archive was created locally as `PulseGrid-frontend-recovery-run104.zip` (SHA-256 `dafc8b74d42029b1e51fa45ef21fe26df18686ea1a562150b7a016816958ea0c`). It remains a separate recovery artifact and is not synchronized to GitHub `main`.
+
+
+## Run 105 — checker policy enforcement
+
+The repository's static checker had over-escaped regexes for CSP style policy and JavaScript `.style` writes. Both are corrected to match actual source syntax, and two Python tests cover the intended patterns and guard against reintroducing double escaping. Inventory: 134 Node and 9 Python test declarations (143 total). Full repository tests remain unexecuted on this revision.
