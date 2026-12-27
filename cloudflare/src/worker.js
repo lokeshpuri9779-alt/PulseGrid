@@ -27,15 +27,20 @@ function jsonResponse(data, status = 200, cors = {}) {
 function corsFor(request, env) {
   const origin = request.headers.get('Origin');
   if (!origin) return {};
-  let allowed;
-  let supplied;
+  let allowedUrl;
+  let suppliedUrl;
   try {
-    allowed = new URL(env.ALLOWED_ORIGIN || '').origin;
-    supplied = new URL(origin).origin;
+    allowedUrl = new URL(env.ALLOWED_ORIGIN || '');
+    suppliedUrl = new URL(origin);
   } catch {
     return null;
   }
-  if (!allowed || supplied !== allowed) return null;
+  // Origin headers are serialized origins, not arbitrary URLs. Reject userinfo,
+  // paths, query strings, fragments and non-canonical configured origins.
+  if (allowedUrl.protocol !== 'https:' || allowedUrl.origin !== env.ALLOWED_ORIGIN ||
+      suppliedUrl.protocol !== 'https:' || suppliedUrl.origin !== origin ||
+      suppliedUrl.origin !== allowedUrl.origin) return null;
+  const allowed = allowedUrl.origin;
   return {
     'access-control-allow-origin': allowed,
     'access-control-allow-methods': 'GET, OPTIONS',
