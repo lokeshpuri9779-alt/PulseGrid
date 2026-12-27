@@ -17,6 +17,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 139 — cover the full baseline CSP contract
+
+- Added a regression that independently removes `base-uri 'self'`, `frame-ancestors 'none'`, `form-action 'self'`, and `upgrade-insecure-requests` and verifies that each omission blocks release.
+- The release-preflight suite now declares 42 cases; repository inventory declares 199 total (188 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 138 — normalize fully qualified hostnames
 
 - Reserved-host and private-IP checks now strip trailing DNS root dots before classification. This closes a bypass where a reserved host such as `example.com.` could evade hostname suffix matching.
