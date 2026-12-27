@@ -7,7 +7,17 @@ const CORE = [
   '/assets/listings.js', '/assets/listings-core.mjs', '/assets/runtime-config.js',
   '/assets/telemetry.js', '/data/tools.json', '/manifest.webmanifest', '/assets/icon-192.png'
 ];
+const MAX_CACHE_ENTRIES = 120;
 const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json','/data/opportunities.json']);
+async function putBounded(cache, request, response) {
+  await cache.put(request, response);
+  const keys = await cache.keys();
+  const excess = keys.length - MAX_CACHE_ENTRIES;
+  if (excess > 0) {
+    await Promise.all(keys.slice(0, excess).map(key => cache.delete(key)));
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -32,7 +42,7 @@ self.addEventListener('fetch', event => {
       const cache=await cachePromise;
       try{
         const response=await fetch(request);
-        if(response.ok&&response.type==='basic'){try{await cache.put(request,response.clone())}catch{}}
+        if(response.ok&&response.type==='basic'){try{await putBounded(cache,request,response.clone())}catch{}}
         return response;
       }catch{return null}
     });
