@@ -332,7 +332,7 @@ Added a provider-specific URL guard for GitHub trend records: only the exact `gi
 
 ## Run 95 — strict GitHub repository identity validation
 
-The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 126 Node cases across eleven suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
+The trend Worker now validates upstream GitHub `full_name` as exactly one owner/repository pair before emitting an item. Owner and repository components are constrained to conservative GitHub-compatible characters; malformed identities are discarded and a source with no valid records is marked failed/stale. The GitHub link validator also requires the exact canonical repository path, exact `github.com` host, HTTPS, no userinfo, no non-default port, and no query/fragment; invalid links fall back to the canonical URL derived from the validated identity. Added a regression for a traversal-like malformed identity. Recounted test declarations: 128 Node cases across eleven suites plus 3 Python cases (114 total); Worker now has 18 cases. Source review only; the current checkout has not been executed locally.
 
 
 ## Run 96 — GitHub URL canonical-path regression
@@ -348,7 +348,7 @@ Fixed a false-healthy condition: `/api/health` previously trusted the snapshot's
 
 The Worker now validates GitHub `full_name` as exactly one owner/repository pair with conservative character rules and no traversal-like `..` segments. GitHub URLs must match the exact `github.com` host and canonical repository path, use HTTPS, have no credentials, non-default port, query or fragment. Invalid links fall back to the canonical URL derived from the validated identity; malformed identities are discarded. Added two regressions for path/port mismatch and malformed names.
 
-Main now has 126 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
+Main now has 128 Node regression cases and 3 Python configuration cases. Candidate v32 passes 112/112 Node tests and 20/20 Python checks, the 99-page/76-tool checker, syntax checks and ZIP integrity. SHA-256: `e810011803432697b4f4130e95fe7b775e29944e293802769feb67f0af4cf6ff`.
 
 
 ## Run 98 — fail-closed health metadata
@@ -425,3 +425,9 @@ Main now has 124 Node regression cases and 3 Python configuration cases. Candida
 The release preflight now requires `connect-src` to allow the exact configured Worker origin and rejects broad `https:` or `*` sources. Added two regressions for wildcard rejection and missing exact-origin allowlisting. The recovered `_headers` still uses broad HTTPS because the production Worker origin is not known; this remains a release blocker, not a setting to guess.
 
 Main now has 126 Node regression cases and 3 Python configuration cases. Candidate v39 passes 126/126 Node tests, 20/20 Python checks, static site audit, syntax checks and ZIP integrity. SHA-256: `8e21881e0e252ff4cd017812a2d8eb5f6ae3d908f760470bc63192421bb61295`.
+
+### Run 99 — narrow image CSP
+
+The recovered candidate's `img-src` now permits only same-origin, data/blob URLs and `https://api.qrserver.com`, the sole external image host used by the QR generator. Arbitrary HTTPS image sources are removed. Added a privacy regression for the exact image allowlist; the release gate also rejects broad image CSP.
+
+Main now has 128 Node regression cases and 3 Python configuration cases. Candidate v40 passes 128/128 Node tests and 21/21 Python checks, static site audit, syntax checks and ZIP integrity. SHA-256: `69727f2f1b3c6cb17a8cf3e972aa8722516d0f9f3053529a51c98c0ab1526c6f`. Worker `connect-src` remains broad until the real Worker origin is configured.
