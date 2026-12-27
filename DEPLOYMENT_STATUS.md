@@ -1,6 +1,6 @@
 # PulseGrid deployment status
 
-**Current status (2026-12-27): blocked — the complete static production source is not yet in the repository.**
+**Current status (2026-12-28): blocked — the complete static production source is not yet in the repository.**
 
 The current `main` branch contains a candidate trend Worker, D1 schema and Wrangler template, Worker documentation and tests, two calculator scripts, the standalone trend-visibility gate and hidden seed feed, and `admin.html`/`sw.js` entrypoint scaffolding. Their frontend dependencies are not yet present on `main`; the 76-tool frontend's production HTML pages, full CSS bundle, sitemap, manifest, data files and full page-script set have not been imported. Do not deploy `main` as the production site.
 
@@ -16,6 +16,14 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 ## Release gate
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
+
+## Run 116 — service-worker cache policy
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-4`.
+- Static and navigation responses now respect an explicit `Cache-Control: no-store` directive and reject `Vary: *` before writing to Cache Storage. This avoids persisting responses whose origin policy or representation semantics make storage unsafe.
+- Added three mocked regression cases for `no-store`, `Vary: *`, and HTTP 206 partial responses. The service-worker suite now declares 15 cases; the repository inventory declares 166 total tests (155 Node + 11 Python).
+- Tests have not been executed against this GitHub revision. These are source-level changes and declared regression coverage, not a browser lifecycle or Cache Storage integration pass.
+- CI remains disabled. No deployment, Cloudflare changes, paid services, or production configuration was performed.
 
 ## Run 68 validation update
 
