@@ -446,7 +446,7 @@ test('release preflight rejects whitespace-only script src attributes', () => {
   } finally { clean(root); }
 });
 
-test('release preflight blocks reserved example-domain subdomains for site and Worker URLs', () => {
+test('release preflight blocks reserved example-domain subdomains in config and site files', () => {
   const root = fixture();
   try {
     const site = run(root, { PULSEGRID_SITE_ORIGIN: 'https://preview.example.com' });
@@ -455,5 +455,9 @@ test('release preflight blocks reserved example-domain subdomains for site and W
     const worker = run(root, { PULSEGRID_WORKER_URL: 'https://trends.example.net/api/trends' });
     assert.equal(worker.status, 1);
     assert.match(worker.stderr, /PULSEGRID_WORKER_URL/);
+    fs.writeFileSync(path.join(root, 'index.html'), '<a href="https://preview.example.com">Preview</a>');
+    const filePlaceholder = run(root);
+    assert.equal(filePlaceholder.status, 1);
+    assert.match(filePlaceholder.stderr, /Production placeholders remain in: index.html/);
   } finally { clean(root); }
 });
