@@ -147,6 +147,11 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   if (!images) blockers.push('_headers CSP must define img-src');
   if (imageSources.includes('https:') || imageSources.includes('*')) blockers.push('_headers img-src must not allow every HTTPS host');
   if (!imageSources.includes('https://api.qrserver.com')) blockers.push('_headers img-src must allow the QR rendering service explicitly');
+  const styles = csp.match(/(?:^|;)\\s*style-src\\s+([^;]+)/i)?.[1] || '';
+  const styleSources = styles.trim().split(/\\s+/).filter(Boolean);
+  if (!styles) blockers.push('_headers CSP must define style-src');
+  if (styleSources.includes("'unsafe-inline'") || styleSources.includes('*')) blockers.push('_headers style-src must not allow inline styles or wildcards');
+  if (!styleSources.includes("'self'")) blockers.push('_headers style-src must allow same-origin stylesheets');
 }
 const runtimePath = path.join(root, 'assets/runtime-config.js');
 if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
