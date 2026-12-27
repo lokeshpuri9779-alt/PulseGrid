@@ -16,8 +16,8 @@ class InlineStylePolicyTests(unittest.TestCase):
         self.assertIn('re.search(r"\\.style', checker)
 
     def test_policy_regexes_match_real_csp_and_javascript_patterns(self):
-        csp_pattern = re.compile(r"style-src\\s+'self'(?:\\s*;)")
-        js_pattern = re.compile(r"\\.style(?:\\.[A-Za-z0-9_]+|\\[[^\\]]+\\])\\s*=")
+        csp_pattern = re.compile(r"style-src\s+'self'(?:\s*;)")
+        js_pattern = re.compile(r"\.style(?:\.[A-Za-z0-9_]+|\[[^\]]+\])\s*=")
         self.assertIsNotNone(csp_pattern.search("style-src 'self';"))
         self.assertIsNotNone(js_pattern.search("element.style.color = 'red'"))
         self.assertIsNotNone(js_pattern.search('element.style["color"] = "red"'))
