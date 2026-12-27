@@ -147,6 +147,22 @@ const headersPath = path.join(root, '_headers');
 if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   const headers = fs.readFileSync(headersPath, 'utf8');
   const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] || '';
+  const requiredPolicies = [
+    ['default-src', "'self'"],
+    ['base-uri', "'self'"],
+    ['object-src', "'none'"],
+    ['frame-ancestors', "'none'"],
+    ['form-action', "'self'"],
+  ];
+  for (const [directive, expected] of requiredPolicies) {
+    const value = csp.match(new RegExp('(?:^|;)\\s*' + directive + '\\s+([^;]+)', 'i'))?.[1]?.trim().split(/\\s+/) || [];
+    if (value.length !== 1 || value[0] !== expected) {
+      blockers.push('_headers CSP ' + directive + ' must contain only ' + expected);
+    }
+  }
+  if (!/(?:^|;)\\s*upgrade-insecure-requests(?:\\s*;|\\s*$)/i.test(csp)) {
+    blockers.push('_headers CSP must include upgrade-insecure-requests');
+  }
   const connect = csp.match(/(?:^|;)\s*connect-src\s+([^;]+)/i)?.[1] || '';
   const connectSources = connect.trim().split(/\s+/).filter(Boolean);
   let workerOrigin = '';
