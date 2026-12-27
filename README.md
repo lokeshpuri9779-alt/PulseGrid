@@ -252,3 +252,9 @@ SHA-256: `3254edb72db93e400cb54c407b7e035557a6585c1802354e9fc0892dd2dc3397`.
 Candidate v39 supersedes v38. It passes 126/126 Node tests and 20/20 Python checks. The release gate now requires the configured Worker origin to be explicitly allowlisted in CSP `connect-src` and rejects wildcard HTTPS or `*` sources. The current candidate header still has broad HTTPS access, so production preflight correctly remains blocked until the real Worker origin is configured.
 
 SHA-256: `8e21881e0e252ff4cd017812a2d8eb5f6ae3d908f760470bc63192421bb61295`.
+
+### Candidate v40 — narrow image CSP
+
+Candidate v40 supersedes v39. It passes 128/128 Node tests and 21/21 Python checks. The image CSP is now limited to same-origin, data/blob URLs and the one external image host required by the QR generator, `api.qrserver.com`. Arbitrary HTTPS images are no longer allowed. The release gate tests this allowlist.
+
+SHA-256: `69727f2f1b3c6cb17a8cf3e972aa8722516d0f9f3053529a51c98c0ab1526c6f`.
