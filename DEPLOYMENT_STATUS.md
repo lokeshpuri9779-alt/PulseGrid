@@ -18,6 +18,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 159 — preserve migration history and add D1 constraints
+
+- Restored `0001_trends.sql` to its original schema and moved the JSON object/array and non-empty timestamp constraints into a new append-only `0002_snapshot_constraints.sql` migration.
+- The new migration creates a constrained replacement table, copies the existing singleton row, then swaps tables. Invalid existing data causes the migration to fail rather than being silently discarded.
+- Updated release-preflight required files and fixtures, Worker schema tests, and Cloudflare migration instructions to require both migrations in order.
+- Test counts are unchanged (30 Worker, 49 release-preflight; 213 total). Tests have not been executed; no D1 database was created or modified.
+
 ## Run 158 — constrain D1 snapshot JSON
 
 - Hardened the initial D1 migration: the singleton row remains constrained to ID 1; `payload` must be valid JSON object data; `source_errors` must be a valid JSON array; and `generated_at` cannot be empty.
