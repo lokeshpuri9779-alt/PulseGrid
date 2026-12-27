@@ -178,7 +178,7 @@ test('release preflight requires the admin dashboard and its script', () => {
     fs.unlinkSync(path.join(root, 'assets', 'admin.js'));
     const missingScript = run(root);
     assert.equal(missingScript.status, 1);
-    assert.match(missingScript.stderr, /missing required release file: assets\\/admin\\.js/);
+    assert.ok(missingScript.stderr.includes('missing required release file: assets/admin.js'));
   } finally { clean(root); }
 });
 
