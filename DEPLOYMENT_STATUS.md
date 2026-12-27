@@ -18,6 +18,11 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 174 — align timestamp constraint assertion
+
+- Corrected the Worker migration regression to assert the new `trim(generated_at)` check rather than the previous empty-string-only expression.
+- Test counts are unchanged; syntax is checked, but the suite has not been executed.
+
 ## Run 173 — reject whitespace-only D1 timestamps
 
 - Tightened both D1 validation triggers to reject timestamps that are empty or contain only whitespace, using `length(trim(NEW.generated_at)) = 0`.
