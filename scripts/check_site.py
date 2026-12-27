@@ -7,8 +7,8 @@ import gzip, json, re, sys
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
-required = ["index.html", "tools.html", "assets/styles.css", "assets/app.js",
-            "assets/tool-runtime.js", "data/tools.json", "manifest.webmanifest",
+required = ["index.html", "tools.html", "admin.html", "assets/styles.css", "assets/app.js",
+            "assets/admin.js", "assets/tool-runtime.js", "data/tools.json", "manifest.webmanifest",
             "sitemap.xml", "robots.txt", "_headers"]
 for rel in required:
     if not (ROOT / rel).exists():
