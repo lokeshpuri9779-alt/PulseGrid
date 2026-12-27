@@ -519,3 +519,13 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - README inventory updated to 159 declared cases: 148 Node and 11 Python; release-preflight suite now declares 36 cases.
 - Commits: `a53b43a348e3c0fd26ce95658d2a5f3886b7c148`, `214b411b17e25ddf74cf00ae5f71f41152e59506`, and `b930a30d7f8b8a870813385b768ce1084c9dbac1`.
 - Tests have not been executed against a fresh checkout; only remote source and inventory consistency were verified.
+
+
+## Run 113 — service-worker refresh lifetime
+
+- Static asset refresh now registers its background promise with `event.waitUntil()` synchronously during fetch-event dispatch, rather than after asynchronous cache lookup. This avoids relying on a potentially expired event-extension window.
+- Cached assets remain cache-first for the current response while the network refresh updates the versioned cache; a cache miss waits for the same network request, and an offline miss returns a bounded 503 response.
+- Added a regression asserting synchronous lifetime registration, cache-first response behavior and successful background refresh.
+- Service-worker tests now declare 9 cases. README inventory updated to 160 declared cases: 149 Node and 11 Python.
+- Commits: `0fdd0394a78e9276aadd2b578f8c17c530922b95`, `e451fb41c9fd60d32e191f71cb69a4e99dd140e1`, and `4264e89fcba007ef5c6f9c7b1a97d38038c36643`.
+- No test execution or real-browser lifecycle verification is claimed. CI remains disabled; no deployment performed.
