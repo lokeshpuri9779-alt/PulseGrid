@@ -621,8 +621,8 @@ test('release preflight rejects duplicate active vars and D1 tables', () => {
   try {
     const original = fs.readFileSync(wranglerPath, 'utf8');
     const cases = [
-      ['\\n[vars]\\nALLOWED_ORIGIN = "' + origin + '"\\n', /exactly one active \\[vars\\] section/],
-      ['\\n[[d1_databases]]\\nbinding = "DB"\\ndatabase_name = "duplicate"\\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"\\n',
+      ['\n[vars]\nALLOWED_ORIGIN = "' + origin + '"\n', /exactly one active \\[vars\\] section/],
+      ['\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "duplicate"\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"\n',
         /exactly one active \\[\\[d1_databases\\]\\] section/],
     ];
     for (const [append, expected] of cases) {
