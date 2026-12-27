@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-16';
+const CACHE = 'pulsegrid-static-v76-17';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -13,13 +13,13 @@ function hasUnsafeCachePolicy(response) {
   if (!response) return false;
   const cacheControl = (response.headers.get('cache-control') || '').toLowerCase();
   const directives = cacheControl.split(',').map(directive => directive.split('=', 1)[0].trim());
-  const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim());
+  const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim().toLowerCase());
   const zeroMaxAge = cacheControl.split(',').some(value => {
     const [name, amount] = value.trim().split('=', 2);
     return name.trim() === 'max-age' && Number(String(amount || '').replace(/"/g, '').trim()) === 0;
   });
   return directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) ||
-    zeroMaxAge || vary.includes('*');
+    zeroMaxAge || vary.includes('*') || vary.includes('cookie') || vary.includes('authorization');
 }
 function isCacheableResponse(response, { navigation = false, request } = {}) {
   if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected || hasUnsafeCachePolicy(response)) return false;
