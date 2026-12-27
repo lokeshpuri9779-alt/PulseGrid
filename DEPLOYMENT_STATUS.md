@@ -437,3 +437,8 @@ Main now has 128 Node regression cases and 3 Python configuration cases. Candida
 Migrated 43 inline style attributes (eight unique declarations) to first-party CSS utility classes. Replaced two JavaScript style-property writes with CSS classes. The recovered CSP now uses `style-src 'self'` without `unsafe-inline`. The static checker and Python suite reject inline HTML styles and JavaScript style writes; release preflight rejects unsafe-inline style sources. The GitHub dashboard scaffold also no longer has inline styles.
 
 Main now has 129 Node regression cases and 5 Python configuration/policy cases. Candidate v42 passes 129/129 Node tests and 24/24 Python checks, the 99-page/76-tool static checker, syntax checks and ZIP integrity. SHA-256: `949cd2dc2892c8e12473fcfd90467ba7f17bb5c4e24f95902262409e6cd10321`.
+
+
+## Run 104 — wildcard robots policy consistency
+
+The release gate now aggregates every `User-agent: *` group before evaluating indexing policy, preventing a later wildcard group from weakening an earlier one. The site configuration helper now changes only wildcard-group `Disallow: /` rules, preserves named crawler rules, refuses to enable indexing when wildcard path-specific `Disallow` rules exist, and avoids creating a duplicate wildcard group when converting the default policy. Added one release-preflight regression and two Python configuration regressions. Inventory is 129 Node declarations across ten suites plus 5 Python declarations (134 total): 26 Worker and 25 release-preflight cases. These changes have not been runtime-tested on this revision.
