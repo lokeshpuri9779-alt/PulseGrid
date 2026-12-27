@@ -447,3 +447,11 @@ test('health response discards unknown stale-source labels', async () => {
   assert.equal(data.ok, true);
   assert.deepEqual(data.stale_sources, []);
 });
+
+test('D1 migration constrains singleton snapshot and JSON payload types', () => {
+  const migration = fs.readFileSync(new URL('../cloudflare/migrations/0001_trends.sql', `file://${__filename}`), 'utf8');
+  assert.match(migration, /id INTEGER PRIMARY KEY CHECK \(id = 1\)/);
+  assert.match(migration, /json_valid\(payload\) AND json_type\(payload\) = 'object'/);
+  assert.match(migration, /json_valid\(source_errors\) AND json_type\(source_errors\) = 'array'/);
+  assert.match(migration, /length\(generated_at\) > 0/);
+});
