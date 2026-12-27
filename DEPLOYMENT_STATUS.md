@@ -17,6 +17,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 131 — reject reserved example-domain subdomains
+
+- Tightened release URL validation to reject `example.com`, `example.net`, `example.org` and all their subdomains, not just the apex domains.
+- Expanded placeholder scanning to detect those reserved domains when embedded in site files, regardless of hostname case.
+- Added a regression case for reserved site-origin and Worker subdomains.
+- The release-preflight suite now declares 38 cases; repository inventory declares 195 total (184 Node + 11 Python). Tests have not been executed against this GitHub revision.
+
 ## Run 130 — require regular-file precache targets
 
 - Hardened `scripts/release-preflight.cjs`: every service-worker precache target other than the root URL must now be a regular file, not a directory or symlink.
