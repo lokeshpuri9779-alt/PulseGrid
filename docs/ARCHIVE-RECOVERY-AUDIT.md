@@ -237,3 +237,8 @@ The repository's static checker had over-escaped regexes for CSP style policy an
 ## Run 106 — CSP parser correctness
 
 The release gate had another over-escaping defect: `img-src`, `style-src` and `script-src` regexes and source-list splitting searched for literal backslash-s sequences. Corrected all nine occurrences to use whitespace matching, restoring actual CSP directive parsing and the intended image/style/script source allowlists. Existing positive and negative release-preflight fixtures cover these directives. Full test execution remains outstanding; inventory is 143 declarations (134 Node, 9 Python).
+
+
+## Run 107 — admin dashboard required-file gate
+
+Added `admin.html` and `assets/admin.js` to required source lists in `scripts/check_site.py` and `scripts/release-preflight.cjs`. Added regression coverage for missing dashboard HTML and missing dashboard JavaScript. Current test inventory is 135 Node and 9 Python cases (144 total). Changes are committed; current-main test execution remains outstanding.
