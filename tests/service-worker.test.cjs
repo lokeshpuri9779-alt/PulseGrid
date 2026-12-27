@@ -375,3 +375,9 @@ test('Vary Cookie responses evict previously cached asset copies',async()=>{
  await Promise.all(h.background);
  assert.ok(!h.stored.includes('/assets/cookie-policy-flip.js'));
 });
+
+test('navigation requests with Cache-Control no-store bypass service-worker interception',()=>{
+ const h=harness();
+ assert.equal(dispatchFetch(h,'https://pulsegrid.example/article.html',{mode:'navigate',headers:{'cache-control':'no-store'}}),undefined);
+ assert.deepEqual(h.opened,[]);
+});
