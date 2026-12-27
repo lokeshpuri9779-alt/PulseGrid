@@ -293,18 +293,18 @@ function healthPayload(snapshot, now = Date.now()) {
   const generated = Date.parse(snapshot?.generated_at || '');
   const timestampInvalid = !Number.isFinite(generated) || generated > now + 60_000;
   const age = timestampInvalid ? null : Math.max(0, Math.floor((now - generated) / 1000));
-  const staleSources = Array.isArray(snapshot?.stale_sources) ? [...snapshot.stale_sources] : [...SOURCES];
+  const staleSet = new Set(Array.isArray(snapshot?.stale_sources)
+    ? snapshot.stale_sources.filter(source => SOURCES.includes(source)) : SOURCES);
   for (const source of SOURCES) {
     const sourceTimestamp = Date.parse(snapshot?.source_updated_at?.[source] || '');
     const failures = snapshot?.source_health?.[source]?.failures;
     const invalidFailures = !Number.isInteger(failures) || failures < 0 || failures > 16;
     const sourceStale = !Number.isFinite(sourceTimestamp) || sourceTimestamp > now + 60_000 ||
       now - sourceTimestamp > SOURCE_MAX_AGE_MS || invalidFailures || failures > 0;
-    if (sourceStale && !staleSources.includes(source)) staleSources.push(source);
+    if (sourceStale) staleSet.add(source);
   }
-  if (timestampInvalid) {
-    for (const source of SOURCES) if (!staleSources.includes(source)) staleSources.push(source);
-  }
+  if (timestampInvalid) for (const source of SOURCES) staleSet.add(source);
+  const staleSources = SOURCES.filter(source => staleSet.has(source));
   return {
     ok: Boolean(snapshot && age !== null && age <= SNAPSHOT_MAX_AGE_MS / 1000 && staleSources.length === 0),
     generated_at: snapshot?.generated_at || null,
