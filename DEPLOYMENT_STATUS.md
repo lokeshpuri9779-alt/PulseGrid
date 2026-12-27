@@ -452,3 +452,8 @@ Corrected the test inventory to include all eleven Node test files, including `l
 ## Run 104 — recovered frontend archive revalidation
 
 Re-extracted the current recovery ZIP and repeated the static audit against the actual package. Confirmed 99 HTML pages; 96 canonical URLs exactly match 96 sitemap locations; all 96 JavaScript/module files pass `node --check`; all 15 service-worker CORE entries resolve (including `/` to `index.html`); 76 tool records have unique slugs; no missing local HTML references; no duplicate IDs, missing image alt text, missing H1s, unnamed anchors, or external script tags missing SRI/CORS. The five PDF-loader regression tests passed 5/5. The 96 `example.com` canonical placeholders remain an intentional production blocker, and the trend API endpoint remains blank. Generated a refreshed local handoff ZIP `PulseGrid-frontend-recovery-run104.zip` with SHA-256 `dafc8b74d42029b1e51fa45ef21fe26df18686ea1a562150b7a016816958ea0c`; it is not synchronized into GitHub `main`. Browser, accessibility, live Worker/D1/Cron and deployment checks remain outstanding.
+
+
+## Run 105 — static checker regex correction
+
+Fixed two over-escaped regexes in `scripts/check_site.py`. The strict `style-src 'self'` policy check now matches actual whitespace and semicolon syntax, and the JavaScript inline-style-write check now recognizes both `.style.property =` and `.style[...]=` assignments. Added two Python regressions: one verifies the checker source uses single-escaped regex syntax, and one exercises representative CSP/property/bracket patterns. The checked-in inventory is now 134 Node declarations plus 9 Python declarations (143 total). Changes are source-reviewed; the complete repository suite has not been executed on this revision.
