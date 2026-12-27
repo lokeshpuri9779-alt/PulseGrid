@@ -270,3 +270,8 @@ SHA-256: `949cd2dc2892c8e12473fcfd90467ba7f17bb5c4e24f95902262409e6cd10321`.
 Candidate v43 supersedes v42. It passes 130/130 Node tests and 24/24 Python checks. CSP `script-src` now permits only self and the exact version-pinned pdf-lib UMD asset, rather than the whole cdnjs host. Release preflight rejects broad HTTPS hosts, wildcards and inline scripts.
 
 SHA-256: `85f784c4ad2a1e721ac58d2eb7c04d8868af8a6f93c5893fd135e52cd20fb0a5`.
+
+
+### Latest recovered frontend archive audit (Run 104)
+
+The separate recovery package has 99 HTML pages, 76 unique tool records, 96 canonical URLs matching 96 sitemap locations, 15 resolvable service-worker CORE entries, no missing local HTML references, and no missing alt text or duplicate IDs. All 96 JS/MJS files pass syntax checks; the five PDF loader tests pass. It remains a separate handoff ZIP, not synchronized into this repository. Its `example.com` canonical placeholders and blank trend API endpoint are unresolved production blockers.
