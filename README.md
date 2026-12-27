@@ -264,3 +264,9 @@ SHA-256: `69727f2f1b3c6cb17a8cf3e972aa8722516d0f9f3053529a51c98c0ab1526c6f`.
 Candidate v42 supersedes v40. It passes 129/129 Node tests and 24/24 Python checks. All 43 legacy inline style attributes and both JavaScript style-property writes have been migrated to first-party CSS classes. CSP `style-src` is now self-only, with no `unsafe-inline`. Static checker, Python tests and release preflight enforce the policy.
 
 SHA-256: `949cd2dc2892c8e12473fcfd90467ba7f17bb5c4e24f95902262409e6cd10321`.
+
+### Candidate v43 — exact script CSP
+
+Candidate v43 supersedes v42. It passes 130/130 Node tests and 24/24 Python checks. CSP `script-src` now permits only self and the exact version-pinned pdf-lib UMD asset, rather than the whole cdnjs host. Release preflight rejects broad HTTPS hosts, wildcards and inline scripts.
+
+SHA-256: `85f784c4ad2a1e721ac58d2eb7c04d8868af8a6f93c5893fd135e52cd20fb0a5`.
