@@ -280,3 +280,8 @@ The separate recovery package has 99 HTML pages, 76 unique tool records, 96 cano
 ### Recovered frontend archive — Run 110
 
 The refreshed local recovery ZIP now removes all 43 inline style attributes and both JavaScript `.style` writes, applies a strict CSP allowlist, and advances the service-worker cache namespace to `pulsegrid-static-v76-3`. It validates 99 HTML pages, 76 unique tool records, 96 canonical URLs matching 96 sitemap locations, 15 valid precache entries, zero missing local HTML references, all 96 JS/MJS syntax checks, and PDF loader tests 5/5. The ZIP remains separate from `main`; `example.com` canonical placeholders, a blank Worker endpoint and missing live Cloudflare configuration remain blockers.
+
+
+### Run 108 recovery package security correction
+
+The refreshed local recovery ZIP removes 43 HTML inline style attributes and two JavaScript inline-style writes, removes `unsafe-inline` from `style-src`, and restricts external resource origins to the pinned PDF library asset and QR service. Its local package suite passes 8/8 tests and all 96 JS/MJS files pass syntax checks. This refreshed ZIP is separate from `main`; the full frontend remains unsynchronized and production domain/Worker configuration remain unset. See `docs/ARCHIVE-RECOVERY-AUDIT.md` Run 108.
