@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-6';
+const CACHE = 'pulsegrid-static-v76-7';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -9,12 +9,15 @@ const CORE = [
 ];
 const MAX_CACHE_ENTRIES = 120;
 const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json','/data/opportunities.json']);
-function isCacheableResponse(response, { navigation = false } = {}) {
-  if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected) return false;
+function hasUnsafeCachePolicy(response) {
+  if (!response) return false;
   const cacheControl = (response.headers.get('cache-control') || '').toLowerCase();
   const directives = cacheControl.split(',').map(directive => directive.split('=', 1)[0].trim());
   const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim());
-  if (directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) || vary.includes('*')) return false;
+  return directives.some(directive => ['no-store', 'no-cache', 'private', 'must-revalidate'].includes(directive)) || vary.includes('*');
+}
+function isCacheableResponse(response, { navigation = false } = {}) {
+  if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected || hasUnsafeCachePolicy(response)) return false;
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
   if (navigation) return contentType.includes('text/html');
   return !contentType.includes('text/html');
@@ -55,7 +58,10 @@ self.addEventListener('fetch', event => {
     }
     if(request.cache==='reload'||request.cache==='no-cache'){
       const refreshPromise=fetch(request).then(async response=>{
-        if(isCacheableResponse(response)){try{const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}catch{}}
+        const cache=await caches.open(CACHE);
+        if(isCacheableResponse(response)){try{await putBounded(cache,request,response.clone())}catch{}}
+        else if(hasUnsafeCachePolicy(response)){try{await cache.delete(request)}catch{}}
+        else if(hasUnsafeCachePolicy(response)){try{await cache.delete(request)}catch{}}
         return response;
       });
       event.waitUntil(refreshPromise.then(()=>undefined,()=>undefined));
