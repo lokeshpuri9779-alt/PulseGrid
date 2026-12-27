@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-8';
+const CACHE = 'pulsegrid-static-v76-9';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -42,7 +42,7 @@ self.addEventListener('activate', event => {
 });
 self.addEventListener('fetch', event => {
   const request=event.request;
-  if(request.method!=='GET')return;
+  if(request.method!=='GET'||request.cache==='no-store')return;
   if(request.headers&&(request.headers.has('authorization')||request.headers.has('range')))return;
   const url=new URL(request.url);
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
@@ -53,10 +53,6 @@ self.addEventListener('fetch', event => {
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
-    if(request.cache==='no-store'){
-      event.respondWith(fetch(request));
-      return;
-    }
     if(request.cache==='reload'||request.cache==='no-cache'){
       const refreshPromise=fetch(request).then(async response=>{
         const cache=await caches.open(CACHE);
