@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-5';
+const CACHE = 'pulsegrid-static-v76-6';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -49,6 +49,19 @@ self.addEventListener('fetch', event => {
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
+    if(request.cache==='no-store'){
+      event.respondWith(fetch(request));
+      return;
+    }
+    if(request.cache==='reload'||request.cache==='no-cache'){
+      const refreshPromise=fetch(request).then(async response=>{
+        if(isCacheableResponse(response)){try{const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}catch{}}
+        return response;
+      });
+      event.waitUntil(refreshPromise.then(()=>undefined,()=>undefined));
+      event.respondWith(refreshPromise);
+      return;
+    }
     const cachePromise=caches.open(CACHE);
     const cachedPromise=cachePromise.then(cache=>cache.match(request));
     const networkPromise=cachedPromise.then(async()=>{
