@@ -145,16 +145,27 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   if (!connect) blockers.push('_headers CSP must define connect-src');
   if (connectSources.includes('https:') || connectSources.includes('*')) blockers.push('_headers connect-src must not allow every HTTPS host');
   if (workerOrigin && workerOrigin !== siteOrigin && !connectSources.includes(workerOrigin)) blockers.push('_headers connect-src must allow the exact Worker origin');
+  const expectedConnect = new Set(["'self'", ...(workerOrigin && workerOrigin !== siteOrigin ? [workerOrigin] : [])]);
+  if (connectSources.length !== expectedConnect.size || connectSources.some(source => !expectedConnect.has(source))) {
+    blockers.push('_headers connect-src must contain only self and the exact Worker origin when cross-origin');
+  }
   const images = csp.match(/(?:^|;)\s*img-src\s+([^;]+)/i)?.[1] || '';
   const imageSources = images.trim().split(/\s+/).filter(Boolean);
   if (!images) blockers.push('_headers CSP must define img-src');
   if (imageSources.includes('https:') || imageSources.includes('*')) blockers.push('_headers img-src must not allow every HTTPS host');
   if (!imageSources.includes('https://api.qrserver.com')) blockers.push('_headers img-src must allow the QR rendering service explicitly');
+  const expectedImages = new Set(["'self'", 'data:', 'blob:', 'https://api.qrserver.com']);
+  if (imageSources.length !== expectedImages.size || imageSources.some(source => !expectedImages.has(source))) {
+    blockers.push('_headers img-src must contain only self, data, blob and the QR rendering service');
+  }
   const styles = csp.match(/(?:^|;)\s*style-src\s+([^;]+)/i)?.[1] || '';
   const styleSources = styles.trim().split(/\s+/).filter(Boolean);
   if (!styles) blockers.push('_headers CSP must define style-src');
   if (styleSources.includes("'unsafe-inline'") || styleSources.includes('*')) blockers.push('_headers style-src must not allow inline styles or wildcards');
   if (!styleSources.includes("'self'")) blockers.push('_headers style-src must allow same-origin stylesheets');
+  if (styleSources.length !== 1 || styleSources[0] !== "'self'") {
+    blockers.push("_headers style-src must contain only 'self'");
+  }
   const scripts = csp.match(/(?:^|;)\s*script-src\s+([^;]+)/i)?.[1] || '';
   const scriptSources = scripts.trim().split(/\s+/).filter(Boolean);
   const pdfScript = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';
@@ -162,6 +173,10 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   if (!scriptSources.includes("'self'") || !scriptSources.includes(pdfScript)) blockers.push('_headers script-src must allow self and the exact pinned pdf-lib asset');
   if (scriptSources.includes('https:') || scriptSources.includes('*') || scriptSources.includes("'unsafe-inline'") ||
       scriptSources.includes('https://cdnjs.cloudflare.com')) blockers.push('_headers script-src must not allow broad HTTPS hosts, wildcards or inline scripts');
+  const expectedScripts = new Set(["'self'", pdfScript]);
+  if (scriptSources.length !== expectedScripts.size || scriptSources.some(source => !expectedScripts.has(source))) {
+    blockers.push('_headers script-src must contain only self and the exact pinned pdf-lib asset');
+  }
 }
 const runtimePath = path.join(root, 'assets/runtime-config.js');
 if (fs.existsSync(runtimePath) && workerUrl && !fs.readFileSync(runtimePath, 'utf8').includes(workerUrl)) blockers.push('assets/runtime-config.js does not contain PULSEGRID_WORKER_URL');
