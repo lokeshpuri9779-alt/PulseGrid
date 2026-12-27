@@ -146,6 +146,17 @@ test('release preflight does not accept another crawler group Disallow as wildca
   } finally { clean(root); }
 });
 
+test('release preflight evaluates every repeated wildcard robots group', () => {
+  const root = fixture();
+  try {
+    fs.writeFileSync(path.join(root, 'robots.txt'),
+      'User-agent: *\nDisallow: /\nUser-agent: ExampleBot\nDisallow: /private\nUser-agent: *\nAllow: /private\n');
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /wildcard-group Disallow/);
+  } finally { clean(root); }
+});
+
 test('release preflight permits indexing only with explicit flag and canonical sitemap', () => {
   const root = fixture();
   try {
