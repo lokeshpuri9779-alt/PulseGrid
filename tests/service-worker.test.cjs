@@ -5,18 +5,19 @@ const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../sw.js', `file://${__filename}`), 'utf8');
 function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null } = {}) {
  const listeners = {}, deleted = [], stored = [], opened = [], entries = new Map();
+ const cacheKey = request => {const url=new URL(typeof request==='string'?request:request.url,'https://pulsegrid.example');return url.pathname+url.search};
  const cache = {
   async addAll(paths){for(const pathname of paths){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,new Response('precache '+pathname))}},
-  async put(request,response){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);stored.push(pathname);entries.set(pathname,response.clone())},
+  async put(request,response){const pathname=cacheKey(request);const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);stored.push(pathname);entries.set(pathname,response.clone())},
   async keys(){return stored.map(path=>new Request('https://pulsegrid.example'+path))},
-  async delete(request){const pathname=new URL(request.url).pathname;const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);entries.delete(pathname);return index>=0},
-  async match(request){const pathname=typeof request==='string'?request:new URL(request.url).pathname;if(entries.has(pathname))return entries.get(pathname).clone();if(pathname==='/offline.html')return cachedOffline;if(cachedAsset&&pathname.startsWith('/assets/')){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,cachedAsset.clone());return cachedAsset.clone()}return undefined}
+  async delete(request){const pathname=cacheKey(request);const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);entries.delete(pathname);return index>=0},
+  async match(request){const pathname=cacheKey(request);const url=new URL(typeof request==='string'?request:request.url,'https://pulsegrid.example');if(entries.has(pathname))return entries.get(pathname).clone();if(url.pathname==='/offline.html')return cachedOffline;if(cachedAsset&&url.pathname.startsWith('/assets/')){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,cachedAsset.clone());return cachedAsset.clone()}return undefined}
  };
  const caches = { async open(name){opened.push(name);return cache}, async keys(){return ['pulsegrid-static-old','unrelated-cache','pulsegrid-other']}, async delete(key){deleted.push(key);return true}, async match(request){return cache.match(request)} };
  const self = { location:{origin:'https://pulsegrid.example'}, clients:{async claim(){}}, async skipWaiting(){}, addEventListener(name,fn){listeners[name]=fn} };
  const wrappedFetch=async(...args)=>{const response=await fetchImpl(...args);if(response&&response.type==='default')Object.defineProperty(response,'type',{value:'basic'});return response};
  vm.runInNewContext(source,{self,caches,fetch:wrappedFetch,URL,Promise,Set,Response,Request},{filename:'sw.js'});
- return {listeners,deleted,stored,opened,caches};
+ return {listeners,deleted,stored,opened,caches,cache};
 }
 function dispatchFetch(h,url,{method='GET',mode='cors',cache='default',headers={}}={}){let responsePromise;h.background=[];h.listeners.fetch({request:{url,method,mode,cache,headers:new Headers(headers)},waitUntil(promise){h.background.push(promise)},respondWith(promise){responsePromise=promise}});return responsePromise}
 test('service worker never intercepts admin, feeds, API, or cross-origin requests',()=>{const h=harness();for(const url of ['https://pulsegrid.example/admin.html','https://pulsegrid.example/data/trends.json','https://pulsegrid.example/data/deals.json','https://pulsegrid.example/data/opportunities.json','https://pulsegrid.example/api/trends','https://third-party.example/library.js'])assert.equal(dispatchFetch(h,url),undefined,url)});
@@ -25,7 +26,7 @@ test('offline navigation falls back to the cached offline page',async()=>{const 
 test('activation deletes only old PulseGrid static caches',async()=>{const h=harness();let p;h.listeners.activate({waitUntil(x){p=x}});await p;assert.deepEqual(h.deleted,['pulsegrid-static-old'])});
 test('install precaches only declared core resources',async()=>{const h=harness();let p;h.listeners.install({waitUntil(x){p=x}});await p;assert.ok(h.stored.includes('/offline.html'));assert.ok(h.stored.includes('/assets/styles.css'));assert.ok(!h.stored.includes('/admin.html'));assert.ok(!h.stored.includes('/data/trends.json'))});
 test('cached static assets remain available when the network is offline',async()=>{const cached=new Response('cached stylesheet');const h=harness({fetchImpl:async()=>{throw Error('offline')},cachedAsset:cached});const r=await dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');assert.equal(await r.text(),'cached stylesheet')});
-test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-13'])});
+test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-14'])});
 test('precache manifest includes the complete first-party app runtime contract',()=>{const match=/const CORE = \[([\s\S]*?)\]/.exec(source);assert.ok(match,'CORE manifest must exist');const paths=[...match[1].matchAll(/'([^']+)'/g)].map(x=>x[1]);for(const required of ['/','/offline.html','/tools.html','/assets/styles.css','/assets/app.js','/assets/tool-runtime.js','/assets/trend-visibility.mjs','/assets/discovery-core.mjs','/assets/listings.js','/assets/listings-core.mjs','/assets/runtime-config.js','/assets/telemetry.js','/data/tools.json','/manifest.webmanifest'])assert.ok(paths.includes(required),required);});
 
 test('static asset refresh registers its lifetime promise synchronously and serves cache first',async()=>{
@@ -281,4 +282,20 @@ test('force-cache requests fetch and cache on a miss',async()=>{
  assert.equal(await response.text(),'network');
  assert.equal(fetched,1);
  assert.ok(h.stored.includes('/assets/force-miss.js'));
+});
+
+test('cache pruning treats versioned core URLs as runtime entries',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('body{}',{headers:{'content-type':'text/css'}})});
+ let install;
+ h.listeners.install({waitUntil(p){install=p}});
+ await install;
+ for(let i=0;i<106;i++){
+  const response=await dispatchFetch(h,'https://pulsegrid.example/assets/styles.css?v='+i);
+  await response;
+  await Promise.all(h.background);
+ }
+ assert.equal(h.stored.length,120);
+ assert.ok(h.stored.includes('/assets/styles.css'),'the exact core stylesheet URL remains protected');
+ assert.ok(!h.stored.includes('/assets/styles.css?v=0'),'old query variants are pruned');
+ assert.ok(h.stored.includes('/assets/styles.css?v=105'),'the newest query variant remains cached');
 });
