@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-3';
+const CACHE = 'pulsegrid-static-v76-4';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -11,6 +11,9 @@ const MAX_CACHE_ENTRIES = 120;
 const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json','/data/opportunities.json']);
 function isCacheableResponse(response, { navigation = false } = {}) {
   if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected) return false;
+  const cacheControl = (response.headers.get('cache-control') || '').toLowerCase();
+  const vary = (response.headers.get('vary') || '').trim();
+  if (cacheControl.split(',').some(directive => directive.trim() === 'no-store') || vary === '*') return false;
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
   if (navigation) return contentType.includes('text/html');
   return !contentType.includes('text/html');
