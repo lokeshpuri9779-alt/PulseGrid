@@ -18,6 +18,12 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 
 Do not deploy, enable indexing, configure production DNS, create production databases, or enable scheduled refreshes until the full static source is synchronized with the candidate Worker, production origin is confirmed, and end-to-end checks pass. Keep the zero-cost-first constraint; do not enable paid services without explicit approval.
 
+## Run 160 — make D1 validation migration non-destructive
+
+- Reworked `0002_snapshot_constraints.sql` to add idempotent BEFORE INSERT and BEFORE UPDATE triggers instead of rebuilding the table. The triggers enforce JSON object payloads, JSON array source errors, and non-empty timestamps without copying or dropping existing data.
+- Updated the Worker migration regression and Cloudflare instructions to reflect the trigger-based migration.
+- Test counts are unchanged (30 Worker, 49 release-preflight; 213 total). Tests have not been executed against this GitHub revision; no D1 database was created or modified.
+
 ## Run 159 — preserve migration history and add D1 constraints
 
 - Restored `0001_trends.sql` to its original schema and moved the JSON object/array and non-empty timestamp constraints into a new append-only `0002_snapshot_constraints.sql` migration.
