@@ -204,3 +204,7 @@ Robots directives are now parsed by user-agent group. A `Disallow: /` belonging 
 ### Run 98 — CSP Worker-origin requirement
 
 The preflight gate now verifies that the configured Worker origin is explicitly present in the CSP `connect-src` directive. Generic `https:` and `*` are rejected. Until the real Worker origin is configured in both the runtime endpoint and CSP, release remains blocked.
+
+### Run 100 — style-src requirement
+
+The release gate now requires a self-only `style-src` directive and rejects `unsafe-inline` or wildcard sources. The recovered candidate has migrated legacy inline style attributes and JavaScript style writes to CSS classes.
