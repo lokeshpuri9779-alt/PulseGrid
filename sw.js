@@ -12,8 +12,8 @@ const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json
 function isCacheableResponse(response, { navigation = false } = {}) {
   if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected) return false;
   const cacheControl = (response.headers.get('cache-control') || '').toLowerCase();
-  const vary = (response.headers.get('vary') || '').trim();
-  if (cacheControl.split(',').some(directive => directive.trim() === 'no-store') || vary === '*') return false;
+  const vary = (response.headers.get('vary') || '').split(',').map(name => name.trim());
+  if (cacheControl.split(',').some(directive => directive.trim() === 'no-store') || vary.includes('*')) return false;
   const contentType = (response.headers.get('content-type') || '').toLowerCase();
   if (navigation) return contentType.includes('text/html');
   return !contentType.includes('text/html');
