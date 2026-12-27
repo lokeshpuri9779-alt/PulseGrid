@@ -462,3 +462,8 @@ Fixed two over-escaped regexes in `scripts/check_site.py`. The strict `style-src
 ## Run 106 — release-preflight CSP parser fix
 
 Found and corrected a second set of over-escaped regexes in `scripts/release-preflight.cjs`. The `img-src`, `style-src`, and `script-src` directives now parse actual CSP syntax, and their source lists split on whitespace correctly. Previously, those expressions searched for literal `\\s` text, causing valid directives to be treated as missing and undermining the intended source allowlist checks. The existing positive release-preflight fixture exercises the valid full CSP configuration; negative fixtures cover broad HTTPS, missing QR host, unsafe-inline styles and broad/inline scripts. The full repository tests have not been executed on this revision. Test declaration inventory remains 134 Node plus 9 Python (143 total).
+
+
+## Run 107 — admin dashboard release completeness
+
+Added `admin.html` and `assets/admin.js` to both the static site checker's required files and the release preflight's required source list. This prevents a release candidate from silently omitting the local privacy dashboard or its implementation. Updated the release-preflight fixture and added a regression that independently removes the page and script and confirms both omissions block the gate. Current inventory: 135 Node and 9 Python declarations (144 total); release-preflight has 26 cases. Source review only; tests have not been executed against a local checkout of current `main`.
