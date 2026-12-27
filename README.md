@@ -240,3 +240,9 @@ SHA-256: `160b9af8f8955302dff0299b91a249dd887d97ddf237b1ae112b00ded7d11389`.
 Candidate v37 supersedes v36. It passes 123/123 Node tests and 20/20 Python checks. The homepage now labels missing or excessively future-dated source timestamps as `age unknown`, avoiding misleading zero-age or malformed text, while retaining fallback cadence labels.
 
 SHA-256: `3f5c44c7304d07033621937f44ce0080914b5785d0971cfe08712c031770da0a`.
+
+### Candidate v38 — health label allowlist
+
+Candidate v38 supersedes v37. It passes 124/124 Node tests and 20/20 Python checks. The Worker now filters persisted stale-source labels to the two known providers before returning health data, preventing malformed strings or objects from leaking into the homepage status line.
+
+SHA-256: `3254edb72db93e400cb54c407b7e035557a6585c1802354e9fc0892dd2dc3397`.
