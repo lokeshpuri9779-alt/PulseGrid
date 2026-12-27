@@ -116,12 +116,12 @@ test('must-revalidate responses are not stored for cache-first reuse',async()=>{
  assert.ok(!h.stored.includes('/assets/must-revalidate.js'));
 });
 
-test('request cache no-store bypasses the service-worker runtime cache',async()=>{
+test('request cache no-store bypasses the service-worker runtime cache',()=>{
  let fetched=0;
  const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>{fetched++;return new Response('network')}});
- const response=await dispatchFetch(h,'https://pulsegrid.example/assets/no-store.js',{cache:'no-store'});
- assert.equal(await response.text(),'network');
- assert.equal(fetched,1);
+ const response=dispatchFetch(h,'https://pulsegrid.example/assets/no-store.js',{cache:'no-store'});
+ assert.equal(response,undefined);
+ assert.equal(fetched,0,'the browser owns the network request when the worker does not intercept it');
  assert.equal(h.background.length,0);
  assert.ok(!h.stored.includes('/assets/no-store.js'));
 });
