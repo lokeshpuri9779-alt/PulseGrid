@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-2';
+const CACHE = 'pulsegrid-static-v76-3';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -9,6 +9,13 @@ const CORE = [
 ];
 const MAX_CACHE_ENTRIES = 120;
 const NEVER_CACHE = new Set(['/admin.html','/data/trends.json','/data/deals.json','/data/opportunities.json']);
+function isCacheableResponse(response, { navigation = false } = {}) {
+  if (!response || response.status !== 200 || response.type !== 'basic' || response.redirected) return false;
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  if (navigation) return contentType.includes('text/html');
+  return !contentType.includes('text/html');
+}
+
 async function putBounded(cache, request, response) {
   await cache.put(request, response);
   const keys = await cache.keys();
@@ -33,7 +40,7 @@ self.addEventListener('fetch', event => {
   if(url.origin!==self.location.origin||url.pathname.startsWith('/api/')||NEVER_CACHE.has(url.pathname))return;
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
-      try{const response=await fetch(request);if(response.ok&&response.type==='basic'&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}return response}
+      try{const response=await fetch(request);if(isCacheableResponse(response,{navigation:true})&&!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await putBounded(cache,request,response.clone())}return response}
       catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
     })());return;
   }
@@ -44,7 +51,7 @@ self.addEventListener('fetch', event => {
       const cache=await cachePromise;
       try{
         const response=await fetch(request);
-        if(response.ok&&response.type==='basic'){try{await putBounded(cache,request,response.clone())}catch{}}
+        if(isCacheableResponse(response)){try{await putBounded(cache,request,response.clone())}catch{}}
         return response;
       }catch{return null}
     });
