@@ -6,23 +6,24 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 Twelve tools run locally in the visitor's browser:
 
-1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)\n2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
-2. Percentage calculator (percentage of, ratio, percentage change)
-3. BMI calculator
-4. GST calculator
-5. EMI calculator
-6. Word counter
-7. Age calculator
-8. Discount calculator
-9. Tip splitter
-10. Unit converter (length, weight, temperature)
-11. Compound interest estimator (monthly compounding and recurring deposits)
+1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
+2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
+3. Percentage calculator (percentage of, ratio, percentage change)
+4. BMI calculator
+5. GST calculator
+6. EMI calculator
+7. Word counter
+8. Age calculator
+9. Discount calculator
+10. Tip splitter
+11. Unit converter (length, weight, temperature)
+12. Compound interest estimator (monthly compounding and recurring deposits)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
 ## Dedicated calculator pages
 
-All twelve tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), and [average](average-calculator.html), and [date difference](date-difference-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All twelve tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
