@@ -98,6 +98,10 @@ async function fetchJson(url, headers = {}) {
       },
     });
     if (!response.ok) throw new Error(`Upstream HTTP ${response.status}`);
+    const contentType = (response.headers.get('content-type') || '').split(';', 1)[0].trim().toLowerCase();
+    if (contentType !== 'application/json' && !contentType.endsWith('+json')) {
+      throw new Error('Upstream returned a non-JSON content type');
+    }
     const text = await readBoundedText(response);
     try {
       return JSON.parse(text);
