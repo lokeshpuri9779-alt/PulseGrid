@@ -30,6 +30,8 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
+- [How to calculate GPA and CGPA with credits](how-to-calculate-gpa-cgpa.html)
+
 - [CGPA to percentage](cgpa-percentage-converter.html)
 - [CGPA conversion guide](cgpa-to-percentage-guide.html)
 - [Time duration](time-duration-calculator.html)
@@ -242,3 +244,8 @@ The word counter reports words, characters including whitespace, characters excl
 ## Age calculator search coverage
 
 The age calculator supports exact calendar age in years, months and days, age on a selected past or future date, elapsed days lived and a next-birthday countdown. The calculation uses local calendar dates converted to UTC day values to avoid time-of-day and daylight-saving errors. February 29 birthdays are treated as February 28 in non-leap years.
+
+
+## GPA and CGPA search guide
+
+The student guide explains credit-weighted semester GPA and cumulative CGPA, includes worked examples with unequal course and semester credits, and clarifies why a simple average can differ. It also explains that grade-point scales and policies for failed or repeated courses vary by institution. The guide links directly to the calculator and is included in the XML sitemap.
