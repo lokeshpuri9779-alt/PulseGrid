@@ -111,3 +111,11 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Audited local page anchors: no missing in-page anchor targets were found across the homepage, privacy page and ten calculator pages.
 - Refreshed the homepage sitemap `lastmod`; all 12 sitemap URLs now carry the same source-refresh date.
 - Internal links were checked against the repository's known page inventory. This is a source audit, not an HTTP status or browser crawl.
+
+
+## Input validation and source syntax pass
+
+- Age calculator now sets the date input maximum to the user's local current date and marks the field required; its calculation still rejects invalid and future dates.
+- EMI tenure field now exposes the existing 1–1,200 month validation as an HTML maximum.
+- Re-fetched all 12 HTML pages from GitHub. All embedded JSON-LD blocks parsed as JSON, and all ten calculator scripts passed JavaScript syntax compilation.
+- Existing 11-case Node regression suite remains available at `tests/standalone-calculators.test.cjs`. It has not been executed in this environment; source syntax validation is not a substitute for running the suite or testing in a browser.
