@@ -10,7 +10,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 32 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 220 tests (209 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 223 tests (212 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -913,3 +913,12 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Service-worker tests now declare 12 cases. README inventory updated to 163 declared cases: 152 Node and 11 Python.
 - Commits: `77d3d212fd515c726ca917672f27be1dea999f11`, `1f9c2acc9fc7e7ab78dbacf25c86168010c0d9c4`, and `818af38c7afaae4a3cd561a87877ae86244c256a`.
 - These tests have not been executed. MIME behavior, real Cache API semantics and offline browser behavior still require validation in supported browsers. No deployment performed.
+
+
+## Run 178 — fail closed on unknown static asset MIME types
+
+- Bumped the service-worker cache namespace to `pulsegrid-static-v76-18` so runtime entries from the previous permissive MIME policy are discarded on activation.
+- Changed runtime caching to require an explicit extension-to-MIME match. Unknown extensions are no longer cached by default.
+- Added explicit MIME allowlists for EOT, AVIF, BMP, PDF, MP4, WebM, WebAssembly, XML, plain text, CSV, MP3 and Ogg assets.
+- Added three regression cases: unknown extension rejection, valid AVIF caching and valid WebAssembly caching.
+- The service-worker suite now declares 55 cases; repository inventory declares 223 total (212 Node + 11 Python). Tests have not been executed against this GitHub revision.
