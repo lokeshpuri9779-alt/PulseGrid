@@ -58,6 +58,33 @@ function loadPage(file, values = {}) {
   return { elements, click: () => elements.get('calculate').click() };
 }
 
+test('area converter: one hectare equals 10,000 square metres', () => {
+  const app = loadPage('area-converter.html', { from: 'ha', to: 'm2', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 ha = 10,000 m²');
+});
+
+test('area converter: one acre converts to square feet', () => {
+  const app = loadPage('area-converter.html', { from: 'acre', to: 'ft2', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 ac = 43,560 ft²');
+});
+
+test('area converter: converts square kilometres to hectares', () => {
+  const app = loadPage('area-converter.html', { from: 'km2', to: 'ha', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 km² = 100 ha');
+});
+
+test('area converter: rejects negative and overflowing areas', () => {
+  const app = loadPage('area-converter.html', { from: 'm2', to: 'mm2', value: -1 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /zero or greater/);
+  app.elements.get('value').value = '1e308';
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('volume converter: one litre equals 1,000 millilitres', () => {
   const app = loadPage('volume-converter.html', { from: 'l', to: 'ml', value: 1 });
   app.click();
