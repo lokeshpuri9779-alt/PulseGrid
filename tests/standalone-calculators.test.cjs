@@ -431,3 +431,7 @@ test('GPA calculator: grading scale and course values are bounded and validated'
   assert.match(gpaPage, /points<0\|\|points>max/);
   assert.match(gpaPage, /max<=0\|\|max>100/);
 });
+
+test('GPA calculator: initial rows initialize removable row controls', () => {
+  assert.match(gpaPage, /updateRemoveButtons\\(courses\\);updateRemoveButtons\\(semesters\\)/);
+});
