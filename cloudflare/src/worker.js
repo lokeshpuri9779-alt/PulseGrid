@@ -220,33 +220,59 @@ async function fetchGitHub(env, now = Date.now()) {
   return items;
 }
 
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
 async function readSnapshot(env) {
   const row = await env.DB.prepare('SELECT payload FROM trend_snapshot WHERE id = 1').first();
   if (!row?.payload) return null;
   try {
     const value = JSON.parse(row.payload);
-    return value && typeof value === 'object' ? value : null;
+    return isRecord(value) ? value : null;
   } catch {
     return null;
   }
 }
 
 function sourceState(previous, source) {
-  const old = previous?.source_health?.[source] || {};
+  const health = isRecord(previous?.source_health) ? previous.source_health : {};
+  const timestamps = isRecord(previous?.source_updated_at) ? previous.source_updated_at : {};
+  const old = isRecord(health[source]) ? health[source] : {};
   return {
     failures: Number.isInteger(old.failures) && old.failures > 0 ? Math.min(old.failures, 16) : 0,
     next_attempt_at: typeof old.next_attempt_at === 'string' ? old.next_attempt_at : null,
-    last_success_at: typeof previous?.source_updated_at?.[source] === 'string'
-      ? previous.source_updated_at[source] : null,
+    last_success_at: typeof timestamps[source] === 'string' ? timestamps[source] : null,
   };
+}
+
+function validStoredTrend(item) {
+  if (!isRecord(item) || item.type !== 'trend' || !SOURCES.includes(item.source) ||
+      typeof item.id !== 'string' || !item.id.trim() || item.id.length > 120 ||
+      typeof item.title !== 'string' || !item.title.trim() || item.title.length > 180 ||
+      typeof item.desc !== 'string' || item.desc.length > 240 ||
+      typeof item.velocity !== 'string' || item.velocity.length > 100 ||
+      typeof item.trend_score !== 'number' || !Number.isFinite(item.trend_score) ||
+      item.trend_score < 0 || item.trend_score > 1e12 ||
+      typeof item.url !== 'string' || safeHttpsUrl(item.url, '') !== item.url) return false;
+  if (item.source === 'GitHub') {
+    try {
+      const url = new URL(item.url);
+      return url.hostname === 'github.com' && url.pathname.split('/').filter(Boolean).length === 2;
+    } catch {
+      return false;
+    }
+  }
+  return true;
 }
 
 async function refreshAndStore(env, now = Date.now()) {
   const previous = await readSnapshot(env);
-  const updatedAt = { ...(previous?.source_updated_at || {}) };
+  const previousTimestamps = isRecord(previous?.source_updated_at) ? previous.source_updated_at : {};
+  const updatedAt = { ...previousTimestamps };
   const health = {};
   const errors = [];
-  let items = Array.isArray(previous?.items) ? [...previous.items] : [];
+  let items = Array.isArray(previous?.items) ? previous.items.filter(validStoredTrend) : [];
 
   for (const source of SOURCES) {
     const state = sourceState(previous, source);
@@ -281,8 +307,8 @@ async function refreshAndStore(env, now = Date.now()) {
   }
 
   const seen = new Set();
-  items = items.filter(item => item?.id && item?.title && !seen.has(item.id) && seen.add(item.id))
-    .sort((a, b) => Number(b.trend_score || 0) - Number(a.trend_score || 0))
+  items = items.filter(item => !seen.has(item.id) && seen.add(item.id))
+    .sort((a, b) => b.trend_score - a.trend_score)
     .slice(0, 18);
 
   const staleSources = SOURCES.filter(source => {
