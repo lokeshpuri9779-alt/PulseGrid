@@ -106,3 +106,8 @@ The homepage calculator dialog isolates background page content while open, lock
 ## Unit converter input boundaries
 
 Negative values are rejected for length and weight conversions because those quantities cannot be negative in this tool's supported use cases. Negative Celsius/Fahrenheit temperatures remain valid. Two regression cases cover both behaviors; run the Node.js suite with `node --test tests/standalone-calculators.test.cjs`.
+
+
+## Unit converter numeric range
+
+Length, weight and temperature conversions now check that the calculated result remains finite before formatting it. Values that overflow the supported JavaScript numeric range produce a clear validation message instead of displaying Infinity. A regression case covers an extreme kilometre-to-metre conversion.
