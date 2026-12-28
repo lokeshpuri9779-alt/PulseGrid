@@ -6,7 +6,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 Ten tools run locally in the visitor's browser:
 
-1. Percentage calculator
+1. Percentage calculator (percentage of, ratio, percentage change)
 2. BMI calculator
 3. GST calculator
 4. EMI calculator
@@ -15,7 +15,7 @@ Ten tools run locally in the visitor's browser:
 7. Discount calculator
 8. Tip splitter
 9. Unit converter (length, weight, temperature)
-10. Compound interest estimator
+10. Compound interest estimator (monthly compounding and recurring deposits)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
