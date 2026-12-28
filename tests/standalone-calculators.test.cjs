@@ -184,9 +184,9 @@ test('volume converter: converts cubic metres to cubic feet', () => {
 });
 
 test('volume converter: displays very small converted volumes without rounding to zero', () => {
-  const app = loadPage('volume-converter.html', { from: 'l', to: 'm3', value: '1e-6' });
+  const app = loadPage('volume-converter.html', { from: 'l', to: 'm3', value: '1e-7' });
   app.click();
-  assert.equal(app.elements.get('result').textContent, '1.00000000e-6 L = 1.00000000e-9 m³');
+  assert.equal(app.elements.get('result').textContent, '1.00000000e-7 L = 1.00000000e-10 m³');
 });
 
 test('volume converter: rejects negative and overflowing quantities', () => {
