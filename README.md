@@ -83,7 +83,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 44 cases covering representative calculations across all eighteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 49 cases covering representative calculations across all eighteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
