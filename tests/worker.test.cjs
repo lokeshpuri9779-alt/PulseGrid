@@ -540,6 +540,24 @@ test('upstream JSON parsing requires a JSON media type and accepts vendor JSON',
 });
 
 
+test('malformed upstream JSON fails only the affected source refresh', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? new Response('{"hits":[', { status: 200, headers: { 'content-type': 'application/json' } })
+    : Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'GitHub project', stargazers_count: 20, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(!payload.items.some(item => item.id === 'hn-101'));
+    assert.ok(payload.items.some(item => item.id === 'gh-202'));
+    assert.equal(payload.source_health['Hacker News'].failures, 1);
+    assert.equal(payload.source_health.GitHub.failures, 0);
+    assert.match(payload.source_errors.join(' '), /invalid JSON/i);
+  } finally { global.fetch = original; }
+});
+
 test('Hacker News links to private-use DNS suffixes are replaced with trusted fallbacks', async () => {
   const w = await worker();
   const original = global.fetch;
