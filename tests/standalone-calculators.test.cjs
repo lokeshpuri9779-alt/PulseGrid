@@ -364,3 +364,38 @@ test('time duration: treats equal times as zero duration', () => {
   app.click();
   assert.match(app.elements.get('result').textContent, /Net duration: 0h 00m/);
 });
+
+
+test('CGPA converter: converts CGPA using the default illustrative factor', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 8, factor: 9.5 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '8 CGPA × 9.5 = 76% (using the selected factor).');
+});
+
+test('CGPA converter: converts percentage back to CGPA', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'percentage', value: 76, factor: 9.5 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '76% ÷ 9.5 = 8 CGPA (using the selected factor).');
+});
+
+test('CGPA converter: accepts an institution-specific custom factor', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 8, factor: 10 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '8 CGPA × 10 = 80% (using the selected factor).');
+});
+
+test('CGPA converter: rejects CGPA and percentage outside their ranges', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 10.1, factor: 9.5 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /CGPA must be between 0 and 10/);
+  app.elements.get('mode').value = 'percentage';
+  app.elements.get('value').value = 101;
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Percentage must be between 0 and 100/);
+});
+
+test('CGPA converter: rejects invalid conversion factors', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 8, factor: 0 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /conversion factor greater than 0/);
+});
