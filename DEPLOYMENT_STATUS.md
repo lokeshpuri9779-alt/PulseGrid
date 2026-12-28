@@ -1124,3 +1124,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added two release-preflight regressions for a duplicate Worker name with a numeric value and a Cron array containing a number.
 - Release-preflight suite now declares 53 cases; repository inventory declares 253 cases (236 Node.js + 17 Python).
 - Source and test declarations were committed on main; tests have not been executed. No Wrangler deployment, Cloudflare configuration or Cron validation was performed.
+
+
+## Run 201 — reject unknown persisted stale-source names
+
+- Health evaluation now treats a stale_sources array containing any unknown provider as corrupt metadata and marks all known providers stale. Previously, filtering unknown names could turn a malformed non-empty array into an empty set and allow otherwise-fresh timestamps to appear healthy.
+- Added a regression with stale=false, fresh provider timestamps and counters, and an unrecognized provider in stale_sources.
+- Worker suite now declares 44 cases; repository inventory declares 254 cases (237 Node.js + 17 Python).
+- Source and test declarations were committed on main; the regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
