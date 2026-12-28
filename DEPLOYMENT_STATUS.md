@@ -1060,5 +1060,5 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 
 - Navigation, forced-cache, revalidation, and cache-first requests now preserve successful network responses when CacheStorage cannot be opened. Cache writes and refreshes remain best-effort; genuine network failures still use cached/offline fallbacks.
 - Added four service-worker regressions for CacheStorage-open failures across those request paths.
-- Service-worker suite now declares 65 cases; repository inventory declares 242 cases (231 Node.js + 11 Python).
+- Service-worker suite now declares 65 cases; repository inventory declares 241 cases (230 Node.js + 11 Python).
 - These are source-level changes and mocked regression declarations. Tests have not been executed; browser CacheStorage quota and lifecycle behavior remain unverified.
