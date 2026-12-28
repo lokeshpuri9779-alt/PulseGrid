@@ -63,3 +63,8 @@ The tests use Node's built-in test runner and a lightweight DOM mock; they do no
 ## Accessibility
 
 The shared stylesheet includes visible keyboard focus, reduced-motion support and larger touch targets. Standalone calculator pages label their navigation landmarks for assistive technology. Real-device and screen-reader verification is still required.
+
+
+## Search metadata
+
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all ten calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
