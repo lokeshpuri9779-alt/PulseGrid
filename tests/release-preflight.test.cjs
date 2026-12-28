@@ -676,3 +676,26 @@ test('release preflight accepts valid Wrangler values with inline comments', () 
     assert.equal(result.status, 0, result.stderr);
   } finally { clean(root); }
 });
+
+
+test('release preflight rejects duplicate CSP directives instead of auditing only the first', () => {
+  const root = fixture();
+  const headersPath = path.join(root, '_headers');
+  const original = fs.readFileSync(headersPath, 'utf8');
+  try {
+    const cases = [
+      [original.replace("script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js;",
+        "script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; script-src https:;"),
+        /CSP contains duplicate script-src directives/],
+      [original.replace("connect-src 'self' https://trends.pulsegrid-preview.com;",
+        "connect-src 'self' https://trends.pulsegrid-preview.com; connect-src https:;"),
+        /CSP contains duplicate connect-src directives/],
+    ];
+    for (const [policy, expected] of cases) {
+      fs.writeFileSync(headersPath, policy);
+      const result = run(root);
+      assert.equal(result.status, 1);
+      assert.match(result.stderr, expected);
+    }
+  } finally { clean(root); }
+});
