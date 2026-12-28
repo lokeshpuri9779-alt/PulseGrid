@@ -118,7 +118,7 @@ test('unit converter: one kilometre equals 1,000 metres', () => {
   app.elements.get('from').value = 'km';
   app.elements.get('to').value = 'm';
   app.click();
-  assert.equal(app.elements.get('result').textContent, '1000 m');
+  assert.equal(app.elements.get('result').textContent, '1,000 m');
 });
 
 test('compound interest: ₹1,000 plus ₹100 monthly at zero rate gives ₹2,200', () => {
