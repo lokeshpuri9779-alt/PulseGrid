@@ -8,7 +8,7 @@ PulseGrid contains **16 browser-based calculators** with 16 dedicated pages, hos
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
-- Latest source commit at this checkpoint: `1e81ed2a7cfb09fe47cb1547d4fba0d85982165f`
+- Latest calculator and regression-source checkpoint: `1e81ed2a7cfb09fe47cb1547d4fba0d85982165f`
 
 ## Calculator inventory
 
@@ -56,9 +56,17 @@ Every calculator has a homepage modal and standalone HTML page. All 16 standalon
 
 ## Deployment
 
-- The GitHub Pages build and deploy workflow completed successfully for commit `c0cc2c7023f5142a65fa5dd8cc49927748dce901`.
-- Later source refinements (test harness, homepage metadata and conversion display precision) are committed after that deployment and are being published by GitHub Pages. Confirm the latest run below before considering those final refinements live.
-- Latest deployment run for the current source: https://github.com/lokeshpuri9779-alt/PulseGrid/actions
+- GitHub Pages build and deployment completed successfully for the latest release snapshot and documentation commit `6f5ecbc82488cfbc8bc9f96a19695743d3bcff2b`.
+- Successful workflow run: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52270167304
+- The Pages build, artifact upload and deploy jobs all completed successfully.
+- The website's public URL is https://lokeshpuri9779-alt.github.io/PulseGrid/. A web-reader request could not independently retrieve the page, so confirm availability from a normal browser/network if needed.
+
+## Regression execution detail
+
+- The test file defines 40 Node test cases.
+- All 40 scenarios were separately reproduced against the current page scripts using an in-memory V8 mock-DOM harness: 51 assertions passed.
+- The Node command `node --test tests/standalone-calculators.test.cjs` has not been run because this environment cannot resolve GitHub for cloning and the repository files are not mounted locally.
+- Real browser, mobile, keyboard and clipboard QA remains outstanding.
 
 ## Remaining release checks
 
