@@ -134,3 +134,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Uses the browser Clipboard API after an explicit user click and announces success or a useful fallback message in an `aria-live` status region.
 - Controls use the shared 44px touch-target styling and remain keyboard focusable.
 - Re-fetched all ten pages and verified copy controls, live status regions, clipboard handlers and JavaScript syntax. Clipboard behavior still needs a real HTTPS browser interaction test.
+
+
+## Custom not-found page
+
+- Added `404.html` for GitHub Pages with PulseGrid branding, shared styling, a skip link, a clear return-home action and direct links to popular calculators.
+- The page is marked `noindex,follow` so the not-found response is not intended to appear as a normal search result.
+- Source re-fetch confirmed the page structure, navigation links and shared stylesheet reference. Live 404 routing still requires a browser check after Pages publishes the commit.
