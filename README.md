@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Average and conversion search coverage
+
+The average calculator targets average-of-numbers, mean, median, mode, range and summary-statistic searches. The volume, area, fuel-economy and speed pages target common conversion pairs including litres/gallons, acres/hectares, km/L/MPG and km/h/mph. US and imperial units remain distinguished where their conversion factors differ.
+
+
 ## Date and work-hours search coverage
 
 The date-difference page covers days between dates, calendar years/months/days, weeks, weekdays and business days, with UTC calendar arithmetic for leap-year handling. The work-hours page covers elapsed hours, overnight shifts, unpaid break deductions and decimal-hour output for timesheet estimates.
