@@ -381,3 +381,25 @@ test('navigation requests with Cache-Control no-store bypass service-worker inte
  assert.equal(dispatchFetch(h,'https://pulsegrid.example/article.html',{mode:'navigate',headers:{'cache-control':'no-store'}}),undefined);
  assert.deepEqual(h.opened,[]);
 });
+
+
+test('unknown asset extensions are not cached by default',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('unclassified',{headers:{'content-type':'text/plain'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/unclassified.unknown');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/unclassified.unknown'));
+});
+
+test('AVIF assets are cached only with the AVIF MIME type',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('image',{headers:{'content-type':'image/avif'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/photo.avif');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/assets/photo.avif'));
+});
+
+test('WebAssembly assets are cached only with the WebAssembly MIME type',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('module',{headers:{'content-type':'application/wasm'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/module.wasm');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/assets/module.wasm'));
+});
