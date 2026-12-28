@@ -349,7 +349,8 @@ function healthPayload(snapshot, now = Date.now()) {
     ? snapshot.stale_sources.filter(source => SOURCES.includes(source)) : SOURCES);
   // The explicit stale flag is a fail-closed signal. If stored metadata contradicts
   // it by omitting every source, do not report a healthy snapshot.
-  if (snapshot?.stale === true && staleSet.size === 0) {
+  if ((Object.hasOwn(snapshot || {}, 'stale') && typeof snapshot.stale !== 'boolean') ||
+      (snapshot?.stale === true && staleSet.size === 0)) {
     for (const source of SOURCES) staleSet.add(source);
   }
   for (const source of SOURCES) {
