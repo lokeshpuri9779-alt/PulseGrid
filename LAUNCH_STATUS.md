@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Average and converter traffic updates
+
+Average, volume, area, fuel-economy and speed page titles/descriptions now target common calculator and conversion queries. Homepage search terms include average/mean/median/mode, litres-to-gallons, acres-to-hectares, km/L-to-MPG and km/h-to-mph variants. US and imperial gallon/MPG distinctions remain explicit.
+
 ## Date and work-hours traffic updates
 
 Date-difference metadata and content target days-between-dates, calendar duration, weeks and business-day searches. Time-duration metadata and content target work-hours, time-card, overnight-shift, break-deduction and decimal-hour searches. Homepage search terms include these query variants.
