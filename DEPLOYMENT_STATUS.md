@@ -10,7 +10,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 34 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 228 tests (217 Node + 11 Python): 20 calculator, 34 Worker, 5 PDF loader, 7 trend-visibility, 57 service-worker, 50 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 228 tests (217 Node + 11 Python): 20 calculator, 35 Worker, 5 PDF loader, 7 trend-visibility, 57 service-worker, 50 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -959,7 +959,7 @@ This archive is older than the previously audited Run 110 recovery candidate and
 
 ## Run 182 — deployment inventory reconciled
 
-- Reconciled the current deployment inventory with the checked-in README and test files: 227 declared cases (216 Node.js + 11 Python), including 34 Worker and 57 service-worker cases.
+- Reconciled the current deployment inventory with the checked-in README and test files: 228 declared cases (217 Node.js + 11 Python), including 35 Worker and 57 service-worker cases.
 - Corrected stale Worker-suite counts in the deployment status and identified the Run 177 totals as historical rather than current.
 - Reviewed the current Worker read/health path, source refresh cadence, source-specific retry behavior, CORS preflight, and D1 trigger migration. No new live-provider or Cloudflare claims are made; test suites remain unexecuted against this revision.
 - The production gate remains blocked because the complete frontend source is not synchronized to `main` and production Cloudflare values remain unverified.
@@ -972,3 +972,8 @@ This archive is older than the previously audited Run 110 recovery candidate and
 - Added a mocked regression that rejects an HN response served as `text/html` while accepting GitHub vendor JSON.
 - Worker suite now declares 35 cases; total inventory is 228 (217 Node + 11 Python).
 - Syntax checks are source-only; no live provider request or current-main runtime test was performed.
+
+
+## Run 183 — test inventory reconciled against actual test declarations
+
+A direct scan of the 11 checked-in Node test files and two Python policy/configuration test files found 217 Node.js declarations and 11 Python declarations, for 228 total. The Worker suite contains 35 `test()` declarations (not 34); the service-worker suite contains 57. README and deployment status now reflect these source-level counts. These are declared test cases, not test execution results.
