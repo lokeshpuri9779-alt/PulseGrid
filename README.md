@@ -13,7 +13,7 @@ Seventeen tools run locally in the visitor's browser:
 5. GST calculator (CGST, SGST and IGST breakdown)
 6. EMI calculator
 7. Word counter
-8. Age calculator
+8. Age calculator (exact age, age on a selected date, days lived and next birthday countdown)
 9. Discount calculator
 10. Tip splitter
 11. Unit converter (length, weight, temperature)
@@ -192,3 +192,8 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 ## Percentage calculator search coverage
 
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
+
+
+## Age calculator search coverage
+
+The age calculator supports exact calendar age in years, months and days, age on a selected past or future date, elapsed days lived and a next-birthday countdown. The calculation uses local calendar dates converted to UTC day values to avoid time-of-day and daylight-saving errors. February 29 birthdays are treated as February 28 in non-leap years.
