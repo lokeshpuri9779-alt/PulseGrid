@@ -10,7 +10,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 34 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 232 tests (221 Node + 11 Python): 20 calculator, 39 Worker, 5 PDF loader, 7 trend-visibility, 57 service-worker, 50 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 234 tests (223 Node + 11 Python): 20 calculator, 39 Worker, 5 PDF loader, 7 trend-visibility, 59 service-worker, 50 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -1014,3 +1014,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Cached trend rows are retained only when their required fields, source identity, score, HTTPS URL and GitHub repository URL shape are valid. Invalid rows are discarded before deduplication and sorting.
 - Added two Worker regressions for array-root recovery and malformed metadata/cached rows. The Worker suite now declares 39 cases; repository inventory declares 232 cases (221 Node.js + 11 Python).
 - Changes and declaration counts were committed on `main`; runtime tests were not executed in this environment. No live Cloudflare, D1 or Cron validation was performed.
+
+
+## Run 187 — evict definitively invalid cached responses
+
+- The service worker now removes an older cached copy when a refresh returns 404/410 or a successful same-origin response that fails the cacheability contract (for example, a JavaScript URL returning HTML/plain text).
+- Transient server errors and network failures continue to preserve previously cached content for offline resilience.
+- Added two service-worker regressions. The service-worker suite now declares 59 cases; repository inventory declares 234 cases (223 Node.js + 11 Python).
+- Source and inventory changes were committed on `main`; runtime tests were not executed. No browser lifecycle or production cache behavior was validated.
