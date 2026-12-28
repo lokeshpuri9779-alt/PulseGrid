@@ -53,7 +53,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite covers representative calculations across all eleven standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite covers representative calculations across all twelve standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -69,12 +69,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all eleven calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all twelve calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 13 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 14 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
@@ -118,4 +118,8 @@ Length, weight and temperature conversions now check that the calculated result 
 ## Average calculator
 
 Added a local-only average calculator for mean, median, mode, range, sum, minimum and maximum. It accepts up to 1,000 finite numbers separated by commas, whitespace, semicolons or new lines. The standalone page and homepage calculator use no external library or API.
-\n\n## Date difference calculator\n\nAdded a local-only date difference calculator for calendar years, months and days, total elapsed days, weeks and weekdays. Business days count Monday through Friday, exclude the start date, include the end date, and do not remove public holidays. Date inputs are validated as calendar dates and use UTC date arithmetic to avoid time-zone and daylight-saving shifts. Four regression cases cover leap-day spans, month-end clamping, weekday counting and reversed ranges.\n
+
+
+## Date difference calculator
+
+Added a local-only date difference calculator for calendar years, months and days, total elapsed days, weeks and weekdays. Business days count Monday through Friday, exclude the start date, include the end date, and do not remove public holidays. Date inputs are validated as calendar dates and use UTC date arithmetic to avoid time-zone and daylight-saving shifts. Four regression cases cover leap-day spans, month-end clamping, weekday counting and reversed ranges.
