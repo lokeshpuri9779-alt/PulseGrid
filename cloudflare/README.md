@@ -19,7 +19,7 @@ From the repository root:
 node --input-type=module --check < cloudflare/src/worker.js
 node --test tests/worker.test.cjs
 node --test tests/service-worker.test.cjs
-python -m unittest tests.test_d1_migrations
+python -m unittest discover -s tests -p 'test_d1_migrations.py'
 ```
 
 Worker tests use mocked upstream responses and an in-memory D1 substitute. The migration test executes the SQL against local SQLite/JSON1, not Cloudflare D1. These checks do not validate a live Cloudflare account, D1 binding, Cron Trigger, deployed CORS, or provider availability.
