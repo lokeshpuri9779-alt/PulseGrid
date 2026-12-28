@@ -10,7 +10,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 32 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 225 tests (214 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 227 tests (216 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -930,3 +930,12 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Added negative tests proving PNG and WOFF2 URLs are not cached when their response MIME types do not match the extension allowlist.
 - Service-worker suite now declares 57 cases; repository inventory declares 225 total (214 Node + 11 Python).
 - Source and test syntax are checked after commit; test execution remains unavailable in this connector-only workflow.
+
+
+## Run 180 — strict upstream trend field types
+
+- Hacker News items now require primitive IDs, string titles and numeric points/comment/timestamp fields; object-shaped titles and coercible string/boolean metrics are rejected rather than silently converted.
+- GitHub items now require positive safe-integer repository IDs and numeric star counts; boolean/string coercion is rejected.
+- Added two mocked regressions for malformed HN title data and boolean GitHub star counts. Invalid records make their source refresh fail and remain marked stale instead of appearing fresh.
+- Worker suite now declares 34 cases; total inventory is 227 (216 Node + 11 Python).
+- No runtime test execution or live upstream validation is claimed.
