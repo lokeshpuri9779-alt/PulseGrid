@@ -53,9 +53,17 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
+## Traffic and monetization priorities
+
+- Homepage title, description and primary heading explicitly target the broad "free online calculators" search intent.
+- Google Search Console and Bing Webmaster Tools setup remains an owner-verification task; submit the XML sitemap after verification.
+- Search-performance reporting is not the same as full visitor analytics. No analytics or advertising code is installed, and no ad revenue is being claimed.
+- Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
+- Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
+
 ## Deployment
 
-GitHub Pages workflow is the source of deployment status. Latest checked run before this documentation update: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52271527192
+GitHub Pages workflow is the source of deployment status. Latest checked run before this documentation update: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52271747841
 
 Do not treat a queued or in-progress workflow as a successful deployment. Verify its final conclusion before describing the newest commit as live.
 
