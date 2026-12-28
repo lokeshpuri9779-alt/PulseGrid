@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Eighteen tools run locally in the visitor's browser:
+Nineteen tools run locally in the visitor's browser:
 
 1. CGPA to percentage converter (editable institution-specific factor)
 2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
@@ -23,7 +23,7 @@ Eighteen tools run locally in the visitor's browser:
 15. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
 16. Speed converter (km/h, mph, m/s, knots and ft/s)
 17. Compound interest estimator (monthly compounding and recurring deposits)
-18. Time duration calculator (overnight shifts and unpaid breaks)
+18. Time duration calculator (overnight shifts and unpaid breaks)\n19. GPA and CGPA calculator (credit-weighted semester GPA and cumulative CGPA)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
@@ -33,7 +33,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 - [CGPA conversion guide](cgpa-to-percentage-guide.html)
 - [Time duration](time-duration-calculator.html)
 
-All eighteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
+All nineteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
 - [Date difference](date-difference-calculator.html)
 - [Average](average-calculator.html)
