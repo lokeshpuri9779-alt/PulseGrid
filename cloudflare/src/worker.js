@@ -347,6 +347,11 @@ function healthPayload(snapshot, now = Date.now()) {
   const age = timestampInvalid ? null : Math.max(0, Math.floor((now - generated) / 1000));
   const staleSet = new Set(Array.isArray(snapshot?.stale_sources)
     ? snapshot.stale_sources.filter(source => SOURCES.includes(source)) : SOURCES);
+  // The explicit stale flag is a fail-closed signal. If stored metadata contradicts
+  // it by omitting every source, do not report a healthy snapshot.
+  if (snapshot?.stale === true && staleSet.size === 0) {
+    for (const source of SOURCES) staleSet.add(source);
+  }
   for (const source of SOURCES) {
     const sourceTimestamp = Date.parse(snapshot?.source_updated_at?.[source] || '');
     const failures = snapshot?.source_health?.[source]?.failures;
