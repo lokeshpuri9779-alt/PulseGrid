@@ -332,3 +332,35 @@ test('compound interest: ₹1,000 plus ₹100 monthly at zero rate gives ₹2,20
   app.click();
   assert.match(app.elements.get('result').textContent, /Estimated future value: ₹2,200\.00/);
 });
+
+test('time duration: calculates a daytime shift and deducts break', () => {
+  const app = loadPage('time-duration-calculator.html', {
+    'start-time': '09:00', 'end-time': '17:30', 'break-minutes': '30',
+  });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, 'Elapsed: 8h 30m · Break: 0h 30m · Net duration: 8h 00m · Decimal hours: 8.00');
+});
+
+test('time duration: supports overnight shifts', () => {
+  const app = loadPage('time-duration-calculator.html', {
+    'start-time': '22:00', 'end-time': '06:00', 'break-minutes': '0',
+  });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, 'Elapsed: 8h 00m · Break: 0h 00m · Net duration: 8h 00m · Decimal hours: 8.00');
+});
+
+test('time duration: rejects breaks longer than elapsed time', () => {
+  const app = loadPage('time-duration-calculator.html', {
+    'start-time': '09:00', 'end-time': '10:00', 'break-minutes': '61',
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /cannot exceed the elapsed duration/);
+});
+
+test('time duration: treats equal times as zero duration', () => {
+  const app = loadPage('time-duration-calculator.html', {
+    'start-time': '09:00', 'end-time': '09:00', 'break-minutes': '0',
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Net duration: 0h 00m/);
+});
