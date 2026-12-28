@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Date and work-hours traffic updates
+
+Date-difference metadata and content target days-between-dates, calendar duration, weeks and business-day searches. Time-duration metadata and content target work-hours, time-card, overnight-shift, break-deduction and decimal-hour searches. Homepage search terms include these query variants.
+
 ## Unit converter traffic update
 
 The unit converter page now explicitly targets common conversion searches such as cm to inches, kg to lbs and Celsius to Fahrenheit, with examples in the page content. The homepage search index includes these conversion phrases.
