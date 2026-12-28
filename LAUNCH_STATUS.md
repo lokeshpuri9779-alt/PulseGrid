@@ -36,6 +36,7 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - 17 standalone calculator pages.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
+- Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Sitemap contains 19 URLs: homepage, privacy page and 17 calculators.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
@@ -84,3 +85,7 @@ The GST page now targets CGST, SGST, IGST and reverse-GST use cases. The calcula
 ## EMI calculator search coverage update
 
 The EMI page now explicitly addresses home, car and personal loan use cases, tenure conversion from years to months, the reducing-balance formula, key EMI factors and worked examples. No lender rates, eligibility promises or financial recommendations are presented.
+
+## Percentage calculator search coverage update
+
+The standalone percentage calculator now supports seven modes: percentage of a value, part as a percentage of a whole, percentage change, percentage increase, percentage decrease, percentage difference and reverse percentage. Formula explanations, FAQs, worked examples and homepage search terms cover these intents. Percentage difference uses the average absolute input as its denominator; percentage change uses the starting value.
