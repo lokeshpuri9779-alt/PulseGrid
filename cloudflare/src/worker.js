@@ -345,11 +345,14 @@ function healthPayload(snapshot, now = Date.now()) {
   const generated = Date.parse(snapshot?.generated_at || '');
   const timestampInvalid = !Number.isFinite(generated) || generated > now + 60_000;
   const age = timestampInvalid ? null : Math.max(0, Math.floor((now - generated) / 1000));
-  const staleSet = new Set(Array.isArray(snapshot?.stale_sources)
-    ? snapshot.stale_sources.filter(source => SOURCES.includes(source)) : SOURCES);
-  // The explicit stale flag is a fail-closed signal. If stored metadata contradicts
-  // it by omitting every source, do not report a healthy snapshot.
-  if ((Object.hasOwn(snapshot || {}, 'stale') && typeof snapshot.stale !== 'boolean') ||
+  const rawStaleSources = snapshot?.stale_sources;
+  const invalidStaleSources = !Array.isArray(rawStaleSources) ||
+    rawStaleSources.some(source => !SOURCES.includes(source));
+  const staleSet = new Set(Array.isArray(rawStaleSources)
+    ? rawStaleSources.filter(source => SOURCES.includes(source)) : SOURCES);
+  // Corrupt or contradictory persisted health metadata must never look healthy.
+  if (invalidStaleSources ||
+      (Object.hasOwn(snapshot || {}, 'stale') && typeof snapshot.stale !== 'boolean') ||
       (snapshot?.stale === true && staleSet.size === 0)) {
     for (const source of SOURCES) staleSet.add(source);
   }
