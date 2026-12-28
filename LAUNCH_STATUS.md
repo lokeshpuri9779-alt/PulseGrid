@@ -54,8 +54,8 @@ PulseGrid contains **19 browser-based calculators**, each with a standalone page
 
 - All 17 modal tool IDs are unique and have matching modal definitions.
 - All 18 standalone pages are represented in the sitemap.
-- Regression file `tests/standalone-calculators.test.cjs` defines 49 test cases.
-- The recorded in-memory V8 mock-DOM pass covered all 49 scenarios with 62 assertions.
+- Regression file `tests/standalone-calculators.test.cjs` defines 53 test cases.
+- The recorded in-memory V8 mock-DOM pass covered all 49 existing scenarios with 62 assertions; four new GPA/CGPA source checks are defined but not executed.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
