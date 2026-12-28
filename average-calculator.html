@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Average Calculator — Mean, Median and Mode | PulseGrid</title>
+<meta name="description" content="Calculate mean, median, mode, range, sum, minimum and maximum from a list of numbers. Free, private average calculator.">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/average-calculator.html"><meta name="theme-color" content="#101827">
+<meta property="og:type" content="website"><meta property="og:title" content="Average Calculator | PulseGrid"><meta property="og:description" content="Find mean, median, mode and more from a list of numbers."><meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/average-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Average Calculator","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/average-calculator.html","description":"Calculate mean, median, mode, range, sum, minimum and maximum."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the mean?","acceptedAnswer":{"@type":"Answer","text":"The mean is the sum of all values divided by the number of values."}},{"@type":"Question","name":"How is the median calculated?","acceptedAnswer":{"@type":"Answer","text":"Sort the values and take the middle value, or the mean of the two middle values when there is an even number."}},{"@type":"Question","name":"Can there be more than one mode?","acceptedAnswer":{"@type":"Answer","text":"Yes. If multiple values share the highest frequency, each is a mode. If every value occurs once, there is no mode."}},{"@type":"Question","name":"Are my numbers stored?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation runs locally in your browser."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/"},{"@type":"ListItem","position":2,"name":"Average calculator","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/average-calculator.html"}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<style>.tool-page{max-width:850px;margin:auto;padding:58px 28px 90px}.tool-page h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.055em}.tool-page .lead{font-size:18px;color:var(--muted);max-width:720px}.calculator-panel{max-width:680px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:30px 0}.tool-page h2{margin-top:42px}.tool-page p,.tool-page li{color:var(--muted)}.tool-page details{border-bottom:1px solid var(--line);padding:14px 0}.tool-page summary{cursor:pointer;font-weight:700}.tool-page details p{margin-bottom:0}.tool-page .result{line-height:1.6;white-space:pre-line}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.stat{background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:12px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:18px;overflow-wrap:anywhere}@media(min-width:600px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}</style></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="./#tools">All tools</a><a href="privacy.html">Privacy</a></nav></header>
+<main id="main" class="tool-page"><div class="eyebrow">FREE ONLINE TOOL · NO SIGN-UP</div><h1>Average calculator</h1><p class="lead">Paste a list of numbers to calculate the mean, median, mode, range, sum, minimum and maximum. Separate values with commas, spaces, semicolons or new lines.</p>
+<section class="calculator-panel" aria-label="Average calculator form"><div class="eyebrow">CALCULATOR</div><label class="field" for="values">Numbers<textarea id="values" rows="5" spellcheck="false" placeholder="12, 7, 3, 9, 12, 15">12, 7, 3, 9, 12, 15</textarea></label><p id="count-hint" aria-live="polite">Enter up to 1,000 numbers.</p><button class="action" id="calculate" type="button">Calculate average</button><div class="result" id="result" aria-live="polite">Your mean will appear here.</div><div class="stats" id="stats" aria-live="polite"></div><button class="action copy-result" type="button" id="copy-result">Copy result</button><span class="copy-status" id="copy-status" aria-live="polite"></span></section>
+<h2>How the calculations work</h2><ul><li><strong>Mean:</strong> sum of all values divided by the count.</li><li><strong>Median:</strong> middle value after sorting; for an even count, the mean of the two middle values.</li><li><strong>Mode:</strong> the value or values that occur most often. There may be no mode.</li><li><strong>Range:</strong> maximum minus minimum.</li></ul>
+<h2>Frequently asked questions</h2><details><summary>What is the difference between mean and median?</summary><p>The mean uses every value and can be influenced by outliers. The median is the middle value after sorting and is less affected by extreme values.</p></details><details><summary>Can a dataset have multiple modes?</summary><p>Yes. If two or more values tie for the highest frequency and occur more than once, they are all modes.</p></details><details><summary>Is my data uploaded or saved?</summary><p>No. All calculations happen locally in your browser. Your numbers are not sent to a server.</p></details>
+<nav class="related-tools" aria-label="Related calculators"><h2>Related tools</h2><p><a href="percentage-calculator.html">Percentage calculator</a> · <a href="compound-interest-calculator.html">Compound interest</a></p></nav><p><a class="cta" href="./#tools">Explore all PulseGrid tools</a></p></main>
+<footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><a href="privacy.html">Privacy</a></footer>
+<script>
+const valuesInput=document.querySelector("#values");
+const format=n=>Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:8}):"Outside supported numeric range";
+function calculate(){
+ const raw=valuesInput.value.trim(),result=document.querySelector("#result"),stats=document.querySelector("#stats"),hint=document.querySelector("#count-hint");
+ stats.innerHTML="";
+ if(!raw){result.textContent="Enter at least one number.";hint.textContent="No values entered.";return;}
+ const tokens=raw.split(/[\\s,;]+/u).filter(Boolean);
+ if(tokens.length>1000){result.textContent="Enter no more than 1,000 numbers.";hint.textContent=tokens.length+" values detected.";return;}
+ const nums=tokens.map(Number);
+ if(nums.some(n=>!Number.isFinite(n))){result.textContent="Use valid finite numbers separated by commas, spaces, semicolons or new lines.";hint.textContent=tokens.length+" entries detected.";return;}
+ const sum=nums.reduce((a,b)=>a+b,0);
+ if(!Number.isFinite(sum)){result.textContent="The sum exceeds the supported numeric range. Use smaller values.";hint.textContent=nums.length+" valid values detected.";return;}
+ const sorted=[...nums].sort((a,b)=>a-b),n=nums.length;
+ const median=n%2?sorted[(n-1)/2]:sorted[n/2-1]/2+sorted[n/2]/2;
+ const counts=new Map();nums.forEach(v=>counts.set(v,(counts.get(v)||0)+1));
+ const highest=Math.max(...counts.values()),modes=highest>1?[...counts].filter(([,c])=>c===highest).map(([v])=>v).sort((a,b)=>a-b):[];
+ const range=sorted[n-1]-sorted[0];
+ const mean=sum/n;
+ if(!Number.isFinite(mean)||!Number.isFinite(range)){result.textContent="A calculated value exceeds the supported numeric range.";return;}
+ result.textContent="Mean: "+format(mean);
+ hint.textContent=n+" valid value"+(n===1?"":"s")+" detected.";
+ const rows=[["Median",format(median)],["Mode",modes.length?modes.map(format).join(", ")+" (×"+highest+")":"No mode"],["Count",format(n)],["Sum",format(sum)],["Minimum",format(sorted[0])],["Maximum",format(sorted[n-1])],["Range",format(range)]];
+ stats.innerHTML=rows.map(([label,value])=>'<div class="stat"><small>'+label+'</small><strong>'+value+'</strong></div>').join("");
+}
+document.querySelector("#calculate").addEventListener("click",calculate);
+valuesInput.addEventListener("input",calculate);
+document.querySelector("#copy-result").addEventListener("click",async()=>{const text=[document.querySelector("#result").textContent,...[...document.querySelectorAll("#stats .stat")].map(x=>x.innerText)].join("\n"),status=document.querySelector("#copy-status");if(!navigator.clipboard?.writeText){status.textContent="Copy is unavailable in this browser.";return;}try{await navigator.clipboard.writeText(text);status.textContent="Result copied.";}catch{status.textContent="Could not copy. Select the result text to copy it.";}});
+calculate();
+</script></body></html>
