@@ -141,3 +141,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added `404.html` for GitHub Pages with PulseGrid branding, shared styling, a skip link, a clear return-home action and direct links to popular calculators.
 - The page is marked `noindex,follow` so the not-found response is not intended to appear as a normal search result.
 - Source re-fetch confirmed the page structure, navigation links and shared stylesheet reference. Live 404 routing still requires a browser check after Pages publishes the commit.
+
+
+## Privacy page refinement
+
+- Improved the privacy page description and added a canonical URL, theme color and social-sharing metadata.
+- Added a keyboard skip link, a labelled main navigation landmark and a stable main-content target.
+- Re-fetched the page and verified the metadata and accessibility landmarks. The privacy notice still describes the current static site and GitHub Pages hosting accurately.
