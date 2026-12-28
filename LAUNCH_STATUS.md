@@ -4,7 +4,7 @@ Last updated: 2026-12-28
 
 ## Current release
 
-PulseGrid contains **17 browser-based calculators**, each with a standalone page and a homepage modal.
+PulseGrid contains **18 browser-based calculators**, each with a standalone page and a homepage modal.
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
@@ -32,13 +32,13 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 
 ## Completed implementation
 
-- 17 homepage cards, search and calculator modals.
-- 17 standalone calculator pages.
+- 18 homepage cards, search and calculator modals.
+- 18 standalone calculator pages.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 19 URLs: homepage, privacy page and 17 calculators.
+- Sitemap contains 20 URLs: homepage, privacy page and 17 calculators.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -57,7 +57,7 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
-## Traffic and monetization priorities
+- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.\n\n## Traffic and monetization priorities
 
 - Homepage title, description and primary heading explicitly target the broad "free online calculators" search intent.
 - Google Search Console and Bing Webmaster Tools setup remains an owner-verification task; submit the XML sitemap after verification.
