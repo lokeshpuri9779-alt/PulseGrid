@@ -56,8 +56,14 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Re-fetched all ten pages from GitHub and verified each contains its worked-example section, FAQPage structured data, canonical URL, and content section.
 - Examples are explanatory and do not guarantee financial, tax, health or investment outcomes.
 
+## Keyboard usability pass — Enter-to-calculate
+
+- Added Enter-key submission to the calculator controls on the percentage, BMI, GST, EMI, age, discount, tip-splitter, unit-converter and compound-interest pages.
+- The handler is limited to inputs and selects inside each calculator panel; it does not intercept Enter in the word-counter text area, where Enter must remain available for new lines.
+- Re-fetched all nine modified pages from GitHub and verified the handler is present and each document retains its expected closing structure.
+- This source-level check does not replace real browser testing on mobile and desktop.
+
 ## Latest source checkpoint
 
-- Worked-example content committed across all ten standalone pages.
-- Latest commit: f49085c32643341dc8f424e3694ba113b223f406
-- Actual browser interaction testing and owner-side Search Console verification remain outstanding.
+- Latest commit: `f84a7b4daedd04a353d4d9242893452569624545`
+- Nine standalone calculators now support both button activation and Enter-key calculation.
