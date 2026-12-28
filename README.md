@@ -17,7 +17,8 @@ Thirteen tools run locally in the visitor's browser:
 9. Discount calculator
 10. Tip splitter
 11. Unit converter (length, weight, temperature)
-12. Compound interest estimator (monthly compounding and recurring deposits)
+12. Volume converter (metric, US customary and imperial units)
+13. Compound interest estimator (monthly compounding and recurring deposits)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
