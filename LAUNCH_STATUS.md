@@ -67,3 +67,16 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 - Latest commit: `f84a7b4daedd04a353d4d9242893452569624545`
 - Nine standalone calculators now support both button activation and Enter-key calculation.
+
+
+## Regression test coverage
+
+- Added `tests/standalone-calculators.test.cjs`, a dependency-free Node.js smoke suite covering representative calculations across all ten standalone pages, including percentage edge cases, BMI, GST, zero-interest EMI, word counting, future-date rejection, discounts, bill splitting, unit conversion, and monthly compound-interest contributions.
+- The test file passed a JavaScript syntax check and was re-fetched from GitHub.
+- Run from the repository root with `node --test tests/standalone-calculators.test.cjs`.
+- The suite has not been executed in this environment because the runtime cannot clone the GitHub repository; do not treat its cases as passed until the command is run in a Node.js environment.
+- No CI workflow or build dependency was added.
+
+## Latest source checkpoint
+
+- Test-suite commit: `9775378008b2724806c9a7260f8eadee858b6fed`
