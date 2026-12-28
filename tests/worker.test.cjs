@@ -669,6 +669,8 @@ test('corrupt snapshot metadata and malformed cached trend rows are discarded sa
       null,
       { id: 'bad-score', title: 'Bad score', source: 'Hacker News', trend_score: '999', url: 'https://news.ycombinator.com/item?id=1' },
       { type: 'trend', id: 'bad-link', title: 'Bad link', desc: '', velocity: '', trend_score: 1, source: 'Hacker News', url: 'javascript:alert(1)' },
+      { type: 'trend', id: 'mismatched-github', title: 'owner/expected', desc: '', velocity: '', trend_score: 1, source: 'GitHub', url: 'https://github.com/owner/other' },
+      { type: 'trend', id: 'query-github', title: 'owner/project', desc: '', velocity: '', trend_score: 1, source: 'GitHub', url: 'https://github.com/owner/project?tab=readme' },
     ],
     source_updated_at: 'not-an-object',
     source_health: ['not', 'a', 'source map'],
