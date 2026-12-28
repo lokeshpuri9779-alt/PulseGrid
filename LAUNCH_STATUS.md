@@ -80,3 +80,17 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 ## Latest source checkpoint
 
 - Test-suite commit: `9775378008b2724806c9a7260f8eadee858b6fed`
+
+
+## Accessibility refinement — keyboard, touch and motion
+
+- Added a consistent high-visibility `:focus-visible` outline for links, buttons, form controls and FAQ summaries.
+- Increased calculator form controls and primary action targets to a 44px minimum height.
+- Added a reduced-motion media query to suppress smooth scrolling and non-essential animation/transition effects when the visitor requests reduced motion.
+- Added an accessible `Main navigation` label to the navigation landmark on all ten standalone calculator pages.
+- Re-fetched all ten pages and the shared stylesheet; confirmed all ten navigation labels and the shared focus/reduced-motion rules are present in GitHub source.
+- These are source-level checks. Screen-reader and real-device tests remain outstanding.
+
+## Latest accessibility checkpoint
+
+- Latest calculator page commit: `e3caf6929553c36db70330a7c1d87ee9592c784b`
