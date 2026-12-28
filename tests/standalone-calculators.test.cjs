@@ -399,3 +399,35 @@ test('CGPA converter: rejects invalid conversion factors', () => {
   app.click();
   assert.match(app.elements.get('result').textContent, /conversion factor greater than 0/);
 });
+
+
+const gpaPage = readFileSync(join(root, 'gpa-cgpa-calculator.html'), 'utf8');
+
+test('GPA/CGPA page: canonical URL and structured FAQ are valid', () => {
+  assert.match(gpaPage, /<link rel="canonical" href="https:\/\/lokeshpuri9779-alt\.github\.io\/PulseGrid\/gpa-cgpa-calculator\.html">/);
+  const blocks = [...gpaPage.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 2);
+  for (const block of blocks) assert.doesNotThrow(() => JSON.parse(block[1]));
+});
+
+test('GPA calculator: course inputs support editable credits and grade points', () => {
+  assert.match(gpaPage, /class="credits"/);
+  assert.match(gpaPage, /class="points"/);
+  assert.match(gpaPage, /id="scale"/);
+  assert.match(gpaPage, /id="add-course"/);
+  assert.match(gpaPage, /id="calc-gpa"/);
+});
+
+test('CGPA calculator: cumulative calculation weights semester GPA by total credits', () => {
+  assert.match(gpaPage, /class="semester-gpa"/);
+  assert.match(gpaPage, /class="semester-credits"/);
+  assert.match(gpaPage, /parseRows\(semesters,"semester-credits","semester-gpa",max\)/);
+  assert.match(gpaPage, /weighted\/totalCredits/);
+});
+
+test('GPA calculator: grading scale and course values are bounded and validated', () => {
+  assert.match(gpaPage, /max="100"/);
+  assert.match(gpaPage, /credits<=0/);
+  assert.match(gpaPage, /points<0\|\|points>max/);
+  assert.match(gpaPage, /max<=0\|\|max>100/);
+});
