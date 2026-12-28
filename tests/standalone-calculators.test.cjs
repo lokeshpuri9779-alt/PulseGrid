@@ -58,6 +58,36 @@ function loadPage(file, values = {}) {
   return { elements, click: () => elements.get('calculate').click() };
 }
 
+test('volume converter: one litre equals 1,000 millilitres', () => {
+  const app = loadPage('volume-converter.html', { from: 'l', to: 'ml', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 L = 1,000 mL');
+});
+
+test('volume converter: US and imperial gallons use distinct factors', () => {
+  const app = loadPage('volume-converter.html', { from: 'usgal', to: 'l', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 US gal = 3.78541178 L');
+  app.elements.get('from').value = 'ukgal';
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 Imp gal = 4.54609 L');
+});
+
+test('volume converter: converts cubic metres to cubic feet', () => {
+  const app = loadPage('volume-converter.html', { from: 'm3', to: 'ft3', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 m³ = 35.31466688 ft³');
+});
+
+test('volume converter: rejects negative and overflowing quantities', () => {
+  const app = loadPage('volume-converter.html', { from: 'l', to: 'ml', value: -1 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /zero or greater/);
+  app.elements.get('value').value = '1e308';
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('date difference: leap day interval counts two elapsed days', () => {
   const app = loadPage('date-difference-calculator.html', { 'start-date': '2024-02-28', 'end-date': '2024-03-01' });
   app.click();
