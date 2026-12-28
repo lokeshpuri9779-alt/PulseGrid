@@ -4,9 +4,9 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Eleven tools run locally in the visitor's browser:
+Twelve tools run locally in the visitor's browser:
 
-1. Average calculator (mean, median, mode, range, sum, minimum and maximum)
+1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)\n2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
 2. Percentage calculator (percentage of, ratio, percentage change)
 3. BMI calculator
 4. GST calculator
@@ -22,7 +22,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-All eleven tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), and [average](average-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All twelve tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), and [average](average-calculator.html), and [date difference](date-difference-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -117,3 +117,4 @@ Length, weight and temperature conversions now check that the calculated result 
 ## Average calculator
 
 Added a local-only average calculator for mean, median, mode, range, sum, minimum and maximum. It accepts up to 1,000 finite numbers separated by commas, whitespace, semicolons or new lines. The standalone page and homepage calculator use no external library or API.
+\n\n## Date difference calculator\n\nAdded a local-only date difference calculator for calendar years, months and days, total elapsed days, weeks and weekdays. Business days count Monday through Friday, exclude the start date, include the end date, and do not remove public holidays. Date inputs are validated as calendar dates and use UTC date arithmetic to avoid time-zone and daylight-saving shifts. Four regression cases cover leap-day spans, month-end clamping, weekday counting and reversed ranges.\n
