@@ -26,7 +26,7 @@ test('offline navigation falls back to the cached offline page',async()=>{const 
 test('activation deletes only old PulseGrid static caches',async()=>{const h=harness();let p;h.listeners.activate({waitUntil(x){p=x}});await p;assert.deepEqual(h.deleted,['pulsegrid-static-old'])});
 test('install precaches only declared core resources',async()=>{const h=harness();let p;h.listeners.install({waitUntil(x){p=x}});await p;assert.ok(h.stored.includes('/offline.html'));assert.ok(h.stored.includes('/assets/styles.css'));assert.ok(!h.stored.includes('/admin.html'));assert.ok(!h.stored.includes('/data/trends.json'))});
 test('cached static assets remain available when the network is offline',async()=>{const cached=new Response('cached stylesheet');const h=harness({fetchImpl:async()=>{throw Error('offline')},cachedAsset:cached});const r=await dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');assert.equal(await r.text(),'cached stylesheet')});
-test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-17'])});
+test('frontend asset revision uses a fresh versioned cache namespace',async()=>{const h=harness();let pending;h.listeners.install({waitUntil(p){pending=p}});await pending;assert.deepEqual(h.opened,['pulsegrid-static-v76-18'])});
 test('precache manifest includes the complete first-party app runtime contract',()=>{const match=/const CORE = \[([\s\S]*?)\]/.exec(source);assert.ok(match,'CORE manifest must exist');const paths=[...match[1].matchAll(/'([^']+)'/g)].map(x=>x[1]);for(const required of ['/','/offline.html','/tools.html','/assets/styles.css','/assets/app.js','/assets/tool-runtime.js','/assets/trend-visibility.mjs','/assets/discovery-core.mjs','/assets/listings.js','/assets/listings-core.mjs','/assets/runtime-config.js','/assets/telemetry.js','/data/tools.json','/manifest.webmanifest'])assert.ok(paths.includes(required),required);});
 
 test('static asset refresh registers its lifetime promise synchronously and serves cache first',async()=>{
@@ -402,4 +402,19 @@ test('WebAssembly assets are cached only with the WebAssembly MIME type',async()
  await dispatchFetch(h,'https://pulsegrid.example/assets/module.wasm');
  await Promise.all(h.background);
  assert.ok(h.stored.includes('/assets/module.wasm'));
+});
+
+
+test('image assets with a mismatched MIME type are not cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('not an image',{headers:{'content-type':'text/plain'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/photo.png');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/photo.png'));
+});
+
+test('font assets with a mismatched MIME type are not cached',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('not a font',{headers:{'content-type':'font/woff'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/site.woff2');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/site.woff2'));
 });
