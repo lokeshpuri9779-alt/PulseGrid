@@ -47,3 +47,14 @@ Inputs are processed locally in the browser. The compound-interest tool provides
 ## Scope
 
 This is a deliberately lightweight static MVP. Historical recovery archives and Worker/D1 infrastructure are not part of the live toolkit. No paid service, custom domain, database, or build step is required.
+
+
+## Regression smoke tests
+
+A dependency-free Node.js smoke suite covers representative calculations across all ten standalone pages. Run it from the repository root with:
+
+```sh
+node --test tests/standalone-calculators.test.cjs
+```
+
+The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. They are not a substitute for testing the site in real desktop and mobile browsers.
