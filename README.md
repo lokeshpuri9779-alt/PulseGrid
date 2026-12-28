@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Twelve tools run locally in the visitor's browser:
+Thirteen tools run locally in the visitor's browser:
 
 1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
 2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
@@ -23,7 +23,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-All twelve tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All thirteen tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html), and [volume](volume-converter.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -53,7 +53,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite covers representative calculations across all twelve standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite covers representative calculations across all thirteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -69,12 +69,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all twelve calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all thirteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 14 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 15 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
@@ -123,3 +123,8 @@ Added a local-only average calculator for mean, median, mode, range, sum, minimu
 ## Date difference calculator
 
 Added a local-only date difference calculator for calendar years, months and days, total elapsed days, weeks and weekdays. Business days count Monday through Friday, exclude the start date, include the end date, and do not remove public holidays. Date inputs are validated as calendar dates and use UTC date arithmetic to avoid time-zone and daylight-saving shifts. Four regression cases cover leap-day spans, month-end clamping, weekday counting and reversed ranges.
+
+
+## Volume converter
+
+Added a local-only volume converter for millilitres, litres, cubic metres, US gallons, imperial gallons, US liquid quarts and cubic feet. It uses litre-based standard conversion factors, distinguishes US and imperial gallons, rejects negative/non-finite inputs and detects overflow. Four regression cases cover metric conversion, gallon differences, cubic units and invalid numeric ranges.
