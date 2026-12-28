@@ -58,3 +58,8 @@ node --test tests/standalone-calculators.test.cjs
 ```
 
 The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. They are not a substitute for testing the site in real desktop and mobile browsers.
+
+
+## Accessibility
+
+The shared stylesheet includes visible keyboard focus, reduced-motion support and larger touch targets. Standalone calculator pages label their navigation landmarks for assistive technology. Real-device and screen-reader verification is still required.
