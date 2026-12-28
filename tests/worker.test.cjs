@@ -593,3 +593,41 @@ test('corrupt far-future retry timestamps cannot suppress a source indefinitely'
     assert.ok(payload.items.some(item => item.id === 'gh-990'));
   } finally { global.fetch = originalFetch; }
 });
+
+
+test('array-shaped D1 snapshots are rejected and rebuilt on scheduled refresh', async () => {
+  const w = await worker(), DB = makeDb(), original = global.fetch;
+  DB.state.payload = JSON.stringify([{ generated_at: new Date().toISOString(), items: [] }]);
+  global.fetch = upstreamFetch();
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.equal(payload.items.length, 2);
+    assert.deepEqual(Object.keys(payload.source_updated_at).sort(), ['GitHub', 'Hacker News'].sort());
+    assert.equal(payload.source_health.GitHub.failures, 0);
+  } finally { global.fetch = original; }
+});
+
+test('corrupt snapshot metadata and malformed cached trend rows are discarded safely', async () => {
+  const w = await worker(), DB = makeDb(), original = global.fetch;
+  const old = new Date(Date.now() - 10 * 60_000).toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: old,
+    items: [
+      null,
+      { id: 'bad-score', title: 'Bad score', source: 'Hacker News', trend_score: '999', url: 'https://news.ycombinator.com/item?id=1' },
+      { type: 'trend', id: 'bad-link', title: 'Bad link', desc: '', velocity: '', trend_score: 1, source: 'Hacker News', url: 'javascript:alert(1)' },
+    ],
+    source_updated_at: 'not-an-object',
+    source_health: ['not', 'a', 'source map'],
+  });
+  global.fetch = upstreamFetch({ failHN: true, failGitHub: true });
+  try {
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.deepEqual(payload.items, []);
+    assert.deepEqual(Object.keys(payload.source_updated_at), []);
+    assert.deepEqual(Object.keys(payload.source_health).sort(), ['GitHub', 'Hacker News'].sort());
+    assert.deepEqual(payload.stale_sources.sort(), ['GitHub', 'Hacker News'].sort());
+  } finally { global.fetch = original; }
+});
