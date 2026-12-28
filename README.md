@@ -61,12 +61,15 @@ Open `index.html` in a browser. The site is static HTML, CSS, and JavaScript; no
 
 Hosted on GitHub Pages from the `main` branch and repository root.
 
-## Search discovery
+## Search discovery and traffic measurement
 
 - XML sitemap: [sitemap.xml](sitemap.xml)
 - Crawler rules: [robots.txt](robots.txt)
-- Homepage includes canonical, social sharing, and WebApplication structured data.
-- Search engines decide independently when and whether to index the site. Sitemap submission through Google Search Console or Bing Webmaster Tools requires owner verification.
+- The homepage and all calculator pages have canonical URLs; calculator pages also include FAQ and breadcrumb structured data.
+- After verifying the site in [Google Search Console](https://search.google.com/search-console/about), submit `https://lokeshpuri9779-alt.github.io/PulseGrid/sitemap.xml` and monitor indexed pages, impressions, clicks, queries and average position.
+- Add the site to [Bing Webmaster Tools](https://www.bing.com/webmasters/about) and submit the same sitemap.
+- The current site has no analytics scripts or ad trackers. Search Console and Bing Webmaster Tools provide search-performance reporting; they do not provide a complete count of all site visits.
+- No search-engine indexing, ranking or traffic volume is guaranteed.
 
 ## Privacy
 
@@ -100,7 +103,7 @@ Each standalone calculator page includes canonical metadata, FAQ structured data
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 18 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 19 site URLs (homepage, privacy page and 17 calculators) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
@@ -110,7 +113,7 @@ The age input is capped at the current local date, and EMI tenure exposes its 1,
 
 ## Latest regression smoke check
 
-Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 41-case Node suite or testing in real browsers.
+Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 44-case Node suite or testing in real browsers.
 
 
 ## Copy results
