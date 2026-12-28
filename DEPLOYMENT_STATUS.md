@@ -1140,3 +1140,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a Worker regression with both providers carrying future retry timestamps but zero failures; both providers must refresh successfully.
 - Worker suite now declares 45 cases; repository inventory declares 255 cases (238 Node.js + 17 Python).
 - Source and test declarations were committed on main; the regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
+
+
+## Run 203 — bind cached GitHub links to repository identity
+
+- Persisted GitHub trend rows are now accepted only when the title is a valid `owner/repository` name and the HTTPS GitHub URL path exactly matches that title, with no query string or fragment. This closes a snapshot-integrity gap where a cached title could point to a different repository on the otherwise trusted GitHub hostname.
+- Extended the existing malformed-snapshot regression with mismatched repository paths and query-bearing GitHub links; both must be discarded.
+- Worker suite remains at 45 declared cases; repository inventory remains 255 cases (238 Node.js + 17 Python).
+- Source and regression declarations were committed on main; tests have not been executed. No live Worker, D1, Cron or deployment validation was performed.
