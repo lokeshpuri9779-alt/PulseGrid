@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Unit converter search coverage
+
+The unit converter supports length, weight and temperature conversions, including centimetres/inches, feet/metres, kilograms/pounds, grams/ounces and Celsius/Fahrenheit. The standalone page now includes common conversion examples for high-intent conversion queries.
+
+
 ## Compound interest and SIP-style estimator
 
 The compound-interest page estimates a starting balance plus fixed monthly contributions using monthly compounding and a constant assumed annual rate. It reports estimated future value, total contributions and illustrative growth. It is not a fund-specific SIP forecast or guaranteed return; taxes, fees and inflation are excluded. Durations are converted to whole monthly periods.
