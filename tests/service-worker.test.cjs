@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync(new URL('../sw.js', `file://${__filename}`), 'utf8');
-function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null, failCacheDelete = false, failCacheKeys = false } = {}) {
+function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = new Response('offline'), cachedAsset = null, failCacheDelete = false, failCacheKeys = false, failCacheOpen = false } = {}) {
  const listeners = {}, deleted = [], stored = [], opened = [], entries = new Map(), lifecycle = { claimed: 0 };
  const cacheKey = request => {const url=new URL(typeof request==='string'?request:request.url,'https://pulsegrid.example');return url.pathname+url.search};
  const cache = {
@@ -13,7 +13,7 @@ function harness({ fetchImpl = async () => new Response('ok'), cachedOffline = n
   async delete(request){const pathname=cacheKey(request);const index=stored.indexOf(pathname);if(index>=0)stored.splice(index,1);entries.delete(pathname);return index>=0},
   async match(request){const pathname=cacheKey(request);const url=new URL(typeof request==='string'?request:request.url,'https://pulsegrid.example');if(entries.has(pathname))return entries.get(pathname).clone();if(url.pathname==='/offline.html')return cachedOffline;if(cachedAsset&&url.pathname.startsWith('/assets/')){if(!stored.includes(pathname))stored.push(pathname);entries.set(pathname,cachedAsset.clone());return cachedAsset.clone()}return undefined}
  };
- const caches = { async open(name){opened.push(name);return cache}, async keys(){if(failCacheKeys)throw Error('cache enumeration failed');return ['pulsegrid-static-old','unrelated-cache','pulsegrid-other']}, async delete(key){deleted.push(key);if(failCacheDelete)throw Error('cache cleanup failed');return true}, async match(request){return cache.match(request)} };
+ const caches = { async open(name){opened.push(name);if(failCacheOpen)throw Error('cache open failed');return cache}, async keys(){if(failCacheKeys)throw Error('cache enumeration failed');return ['pulsegrid-static-old','unrelated-cache','pulsegrid-other']}, async delete(key){deleted.push(key);if(failCacheDelete)throw Error('cache cleanup failed');return true}, async match(request){return cache.match(request)} };
  const self = { location:{origin:'https://pulsegrid.example'}, clients:{async claim(){lifecycle.claimed++}}, async skipWaiting(){}, addEventListener(name,fn){listeners[name]=fn} };
  const wrappedFetch=async(...args)=>{const response=await fetchImpl(...args);if(response&&response.type==='default')Object.defineProperty(response,'type',{value:'basic'});return response};
  vm.runInNewContext(source,{self,caches,fetch:wrappedFetch,URL,Promise,Set,Response,Request},{filename:'sw.js'});
@@ -437,4 +437,32 @@ test('a successful response with the wrong MIME type evicts a stale cached asset
  await dispatchFetch(h,'https://pulsegrid.example/assets/retyped.js');
  await Promise.all(h.background);
  assert.ok(!h.stored.includes('/assets/retyped.js'));
+});
+
+
+test('navigation returns a successful network response when CacheStorage cannot open',async()=>{
+ const h=harness({failCacheOpen:true,fetchImpl:async()=>new Response('<html>fresh page</html>',{headers:{'content-type':'text/html'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/article.html',{mode:'navigate'});
+ assert.equal(response.status,200);
+ assert.match(await response.text(),/fresh page/);
+});
+
+test('force-cache requests fetch successfully when CacheStorage cannot open',async()=>{
+ const h=harness({failCacheOpen:true,fetchImpl:async()=>new Response('network asset',{headers:{'content-type':'text/javascript'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/force-open-failure.js',{cache:'force-cache'});
+ assert.equal(await response.text(),'network asset');
+});
+
+test('revalidation returns the network response when CacheStorage cannot open',async()=>{
+ const h=harness({failCacheOpen:true,fetchImpl:async()=>new Response('revalidated asset',{headers:{'content-type':'text/javascript'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/revalidate-open-failure.js',{cache:'reload'});
+ assert.equal(await response.text(),'revalidated asset');
+ await Promise.all(h.background);
+});
+
+test('cache-first requests still fetch from network when CacheStorage cannot open',async()=>{
+ const h=harness({failCacheOpen:true,fetchImpl:async()=>new Response('network despite cache failure',{headers:{'content-type':'text/javascript'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/cache-open-failure.js');
+ assert.equal(await response.text(),'network despite cache failure');
+ await Promise.all(h.background);
 });
