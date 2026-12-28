@@ -977,3 +977,11 @@ This archive is older than the previously audited Run 110 recovery candidate and
 ## Run 183 — test inventory reconciled against actual test declarations
 
 A direct scan of the 11 checked-in Node test files and two Python policy/configuration test files found 217 Node.js declarations and 11 Python declarations, for 228 total. The Worker suite contains 35 `test()` declarations (not 34); the service-worker suite contains 57. README and deployment status now reflect these source-level counts. These are declared test cases, not test execution results.
+
+
+## Run 183 — private-use DNS link rejection
+
+- Expanded provider-link validation to reject reserved/private-use DNS suffixes including `.internal`, `.home`, `.lan`, `.onion`, `.arpa` and `.corp`, including subdomains and trailing-dot forms.
+- Added a regression covering internal dashboard, home.arpa printer and onion-service links; all must fall back to trusted Hacker News item URLs.
+- Worker suite now declares 36 cases; total inventory is 229 (218 Node + 11 Python).
+- Syntax-only verification remains distinct from test execution; no live provider/browser validation is claimed.
