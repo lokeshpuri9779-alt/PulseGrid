@@ -34,12 +34,12 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 ## Completed implementation
 
 - 18 homepage cards, search and calculator modals.
-- 18 standalone calculator pages.
+- 18 standalone calculator pages plus a dedicated CGPA conversion guide.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 20 URLs: homepage, privacy page and 18 calculators.
+- Sitemap contains 21 URLs: homepage, privacy page, 18 calculators and the CGPA conversion guide.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
