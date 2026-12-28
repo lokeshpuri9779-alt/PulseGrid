@@ -6,3 +6,9 @@
 .action,.card button,.close{min-height:44px}
 .tool-page,.tool-page *{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Keyboard, touch and motion accessibility refinements */
+:where(input,select,textarea,button,summary,a):focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.field input,.field select,.field textarea{min-height:44px}
+.action,.card button,.close{min-height:44px}
+.tool-page,.tool-page *{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
