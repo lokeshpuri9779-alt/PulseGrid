@@ -4,7 +4,7 @@ Last updated: 2026-12-28
 
 ## Current release
 
-PulseGrid contains **18 browser-based calculators**, each with a standalone page and a homepage modal.
+PulseGrid contains **19 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA calculator opens as a dedicated page.
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
@@ -29,17 +29,17 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 15. Fuel economy converter
 16. Speed converter
 17. Compound interest estimator
-18. Time duration calculator
+18. Time duration calculator\n19. GPA and CGPA calculator
 
 ## Completed implementation
 
-- 18 homepage cards, search and calculator modals.
-- 18 standalone calculator pages plus a dedicated CGPA conversion guide.
+- 19 homepage cards with search; 18 existing modal calculators and one direct standalone GPA/CGPA calculator link.
+- 19 standalone calculator pages plus a dedicated CGPA conversion guide.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 21 URLs: homepage, privacy page, 18 calculators and the CGPA conversion guide.
+- Sitemap contains 22 URLs: homepage, privacy page, 19 calculators and the CGPA conversion guide.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -58,7 +58,7 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
-- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.\n\n## Traffic and monetization priorities
+- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.\n- GPA/CGPA calculator added for credit-weighted semester GPA and cumulative CGPA, with editable maximum grade-point scale and user-entered course grade points.\n\n## Traffic and monetization priorities
 
 - Homepage title, description and primary heading explicitly target the broad "free online calculators" search intent.
 - Google Search Console and Bing Webmaster Tools setup remains an owner-verification task; submit the XML sitemap after verification.
@@ -127,3 +127,4 @@ The standalone percentage calculator now supports seven modes: percentage of a v
 ## Age calculator search coverage update
 
 The age page now accepts a date of birth and a selected calculation date (defaulting to the current local date), and displays calendar age, elapsed days lived and the next birthday countdown. Date parsing validates calendar dates and calculations use UTC day values to avoid time-of-day and daylight-saving shifts. February 29 birthdays use February 28 in non-leap years. These are calendar estimates, not legal-age determinations.
+\n\n## GPA and CGPA traffic update\n\nA dedicated GPA/CGPA calculator now calculates weighted semester GPA from course credits and grade points, and cumulative CGPA from semester GPA weighted by represented credits. The maximum grade-point scale is editable; the tool does not impose a universal letter-grade mapping or percentage formula. Homepage search terms and the XML sitemap include the new student-intent page.\n
