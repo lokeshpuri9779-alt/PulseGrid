@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Compound interest and SIP-style traffic update
+
+The compound-interest estimator now targets lump-sum and SIP-style monthly investment searches, explains month-end contributions and monthly compounding, and reports contributions separately from illustrative growth. It explicitly avoids guaranteed-return claims and notes that taxes, fees and inflation are excluded.
+
 ## BMI calculator traffic update
 
 The BMI page now accepts both metric (kg/cm) and imperial (lb/ft/in) inputs. Homepage search terms cover both unit systems and adult BMI queries. The page retains screening-only language and does not apply adult categories to children or teenagers.
