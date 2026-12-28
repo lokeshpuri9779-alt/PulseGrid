@@ -418,3 +418,21 @@ test('font assets with a mismatched MIME type are not cached',async()=>{
  await Promise.all(h.background);
  assert.ok(!h.stored.includes('/assets/site.woff2'));
 });
+
+
+test('a definitive 404 response evicts a previously cached asset',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('missing',{status:404,headers:{'content-type':'text/plain'}})});
+ h.stored.push('/assets/removed.js');
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/removed.js');
+ assert.equal(response.status,404);
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/removed.js'));
+});
+
+test('a successful response with the wrong MIME type evicts a stale cached asset',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('not javascript',{headers:{'content-type':'text/plain'}})});
+ h.stored.push('/assets/retyped.js');
+ await dispatchFetch(h,'https://pulsegrid.example/assets/retyped.js');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/retyped.js'));
+});
