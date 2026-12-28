@@ -102,3 +102,12 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Expanded the homepage meta description to describe all ten available tools rather than only the first six.
 - Updated sitemap `lastmod` entries for all listed URLs to 2026-12-28 as the current source refresh date.
 - Source checks are not a guarantee of indexing or rich-result display. Search Console/Bing site ownership verification and live crawl checks remain outstanding.
+
+
+## Navigation and link-integrity pass
+
+- Added two context-relevant cross-links to each of the ten standalone calculator pages, with a labeled Related calculators navigation landmark.
+- Styled the related-tool section to remain readable and keyboard accessible on narrow screens.
+- Audited local page anchors: no missing in-page anchor targets were found across the homepage, privacy page and ten calculator pages.
+- Refreshed the homepage sitemap `lastmod`; all 12 sitemap URLs now carry the same source-refresh date.
+- Internal links were checked against the repository's known page inventory. This is a source audit, not an HTTP status or browser crawl.
