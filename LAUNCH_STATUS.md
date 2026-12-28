@@ -94,3 +94,11 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 ## Latest accessibility checkpoint
 
 - Latest calculator page commit: `e3caf6929553c36db70330a7c1d87ee9592c784b`
+
+
+## Search discovery refinement — structured breadcrumbs
+
+- Added Schema.org `BreadcrumbList` JSON-LD to each of the ten standalone calculator pages, linking Home to the current calculator URL.
+- Expanded the homepage meta description to describe all ten available tools rather than only the first six.
+- Updated sitemap `lastmod` entries for all listed URLs to 2026-12-28 as the current source refresh date.
+- Source checks are not a guarantee of indexing or rich-result display. Search Console/Bing site ownership verification and live crawl checks remain outstanding.
