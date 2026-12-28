@@ -150,6 +150,14 @@ const headersPath = path.join(root, '_headers');
 if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   const headers = fs.readFileSync(headersPath, 'utf8');
   const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] || '';
+  const cspDirectiveNames = csp.split(';').map(part => part.trim().split(/\s+/, 1)[0].toLowerCase()).filter(Boolean);
+  const seenCspDirectives = new Set();
+  for (const directive of cspDirectiveNames) {
+    if (seenCspDirectives.has(directive)) {
+      blockers.push('_headers CSP contains duplicate ' + directive + ' directives');
+    }
+    seenCspDirectives.add(directive);
+  }
   const requiredPolicies = [
     ['default-src', "'self'"],
     ['base-uri', "'self'"],
