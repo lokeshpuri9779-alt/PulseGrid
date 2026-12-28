@@ -22,12 +22,12 @@ document.querySelector("#calculate")?.addEventListener("click",()=>{
   let years=asOf.y-birth.y,months=asOf.m-birth.m,days=asOf.d-birthDay;
   if(days<0){months--;days+=monthDays(asOf.y,asOf.m-1);}
   if(months<0){years--;months+=12;}
-  const lived=Math.round((asOf.t-birth.t)/86400000);
+  const lived=Math.round((asOf.t-birth.t)/86400000),dayWord=n=>n===1?"day":"days";
   let nextYear=asOf.y,nextDay=Math.min(birth.d,monthDays(asOf.y,birth.m));
   let next=Date.UTC(nextYear,birth.m-1,nextDay);
   if(next<asOf.t){nextYear++;nextDay=Math.min(birth.d,monthDays(nextYear,birth.m));next=Date.UTC(nextYear,birth.m-1,nextDay);}
   const until=Math.round((next-asOf.t)/86400000),nextLabel=nextYear+"-"+pad(birth.m)+"-"+pad(nextDay);
-  out=years+" years · "+months+" months · "+days+" days\n"+lived.toLocaleString()+" days lived\nNext birthday: "+nextLabel+" ("+(until===0?"today":until+" days away")+")";
+  out=years+" years · "+months+" months · "+days+" "+dayWord(days)+"\n"+lived.toLocaleString()+" "+dayWord(lived)+" lived\nNext birthday: "+nextLabel+" ("+(until===0?"today":until+" "+dayWord(until)+" away")+")";
  }
  document.querySelector("#result").textContent=out;
 });
