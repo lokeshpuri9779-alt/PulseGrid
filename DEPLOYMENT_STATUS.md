@@ -1107,3 +1107,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - This exercises the SQL migration logic locally; it is not a Cloudflare D1 deployment test.
 - Python migration suite now declares 6 cases; repository inventory declares 249 cases (232 Node.js + 17 Python).
 - Executed the six migration test cases in an isolated local SQLite/JSON1 harness: 6/6 passed. The repository-wide test runner was not run; this does not validate Cloudflare D1 behavior.
+
+
+## Run 199 — fail closed on malformed snapshot stale flags
+
+- Health evaluation now treats a persisted stale field with a non-boolean value as corrupt metadata and marks both known providers stale. This prevents values such as the string "false" from bypassing the explicit stale-state integrity check.
+- Added a Worker regression with otherwise-fresh timestamps and health counters but a string-valued stale flag.
+- Worker suite now declares 43 cases; repository inventory declares 251 cases (234 Node.js + 17 Python).
+- Source and test declarations were committed on main; the new regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
