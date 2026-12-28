@@ -22,6 +22,7 @@ Seventeen tools run locally in the visitor's browser:
 14. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
 15. Speed converter (km/h, mph, m/s, knots and ft/s)
 16. Compound interest estimator (monthly compounding and recurring deposits)
+17. Time duration calculator (overnight shifts and unpaid breaks)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
