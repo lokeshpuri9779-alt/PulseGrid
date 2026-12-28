@@ -8,30 +8,34 @@ Public GitHub Pages URL: `https://lokeshpuri9779-alt.github.io/PulseGrid/`. The 
 
 ## Current toolkit
 
-Ten browser-side tools: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
+Ten browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
 
-Four tools now also have standalone search-oriented pages with dedicated calculator forms, explanatory formulas and FAQs:
+Each of the ten tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
 - `percentage-calculator.html`
-- `emi-calculator.html`
+- `bmi-calculator.html`
 - `gst-calculator.html`
+- `emi-calculator.html`
+- `word-counter.html`
+- `age-calculator.html`
 - `discount-calculator.html`
-
-These pages are linked from the homepage cards and included in the XML sitemap.
+- `tip-splitter.html`
+- `unit-converter.html`
+- `compound-interest-calculator.html`
 
 ## Completed
 
 - Responsive static homepage and ten browser-side tools.
-- Percentage calculator supports three modes.
-- Four dedicated calculator landing pages added with canonical URLs, FAQ structured data and distinct explanatory content.
-- Homepage cards link to their dedicated pages.
-- XML sitemap lists the homepage, privacy page and all four dedicated calculator pages.
+- Ten standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
+- FAQPage structured data on each standalone tool page.
+- All ten tool cards link to their standalone pages.
+- XML sitemap lists the homepage, privacy page and all ten tool pages.
 - Crawler rules permit indexing and point to the sitemap.
-- Local browser-only calculations; no paid APIs, database, account system, or analytics.
+- Local browser-only calculations; no paid APIs, database, account system or analytics.
 - Search filter, modal close controls, Escape handling, focus return and modal Tab focus containment.
 - Privacy notice, favicon and social metadata.
-- JavaScript syntax validation passed for the main app and all four dedicated calculator scripts.
-- Homepage tool keys match all ten JavaScript definitions.
-- Re-fetched committed source files from GitHub after changes.
+- Executable JavaScript syntax validation passed for all ten standalone page scripts and the homepage app.
+- Homepage exposes ten tool cards; all ten tool links and sitemap entries verified in committed source.
+- Files re-fetched from GitHub after changes.
 
 ## Remaining validation
 
@@ -41,4 +45,4 @@ These pages are linked from the homepage cards and included in the XML sitemap.
 
 ## Cost and architecture
 
-Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid API, database, server-side processing, or build workflow required.
+Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid API, database, server-side processing or build workflow required.
