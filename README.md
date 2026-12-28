@@ -182,3 +182,8 @@ Area, volume, fuel-economy and speed converters display very small or very large
 ## GST calculator update
 
 The GST page accepts a numeric rate, offers common rate suggestions, and calculates the CGST/SGST split for intra-state supplies or IGST for inter-state supplies. Users must select the legally applicable rate for their specific goods or service; the tool is not a rate-classification service.
+
+
+## EMI calculator search coverage
+
+The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries, explains converting loan years into monthly instalments, and includes reducing-balance formula examples. Estimates exclude lender-specific fees and charges.
