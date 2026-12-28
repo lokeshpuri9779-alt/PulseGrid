@@ -126,3 +126,11 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Executed all 11 calculator scenarios against the current GitHub page scripts using an in-memory mock DOM: 11/11 expected outputs matched.
 - The unit-converter assertion was corrected to expect the localized output `1,000 m` rather than `1000 m`.
 - The repository's Node test file is updated, but the `node --test` command itself has not been run in this environment. The in-memory checks are behavioral smoke checks, not a claim that the Node test runner passed.
+
+
+## Result-copy usability improvement
+
+- Added a Copy result button to all ten standalone calculator pages, including the live word counter.
+- Uses the browser Clipboard API after an explicit user click and announces success or a useful fallback message in an `aria-live` status region.
+- Controls use the shared 44px touch-target styling and remain keyboard focusable.
+- Re-fetched all ten pages and verified copy controls, live status regions, clipboard handlers and JavaScript syntax. Clipboard behavior still needs a real HTTPS browser interaction test.
