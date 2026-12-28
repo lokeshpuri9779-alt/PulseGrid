@@ -4,24 +4,25 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Ten tools run locally in the visitor's browser:
+Eleven tools run locally in the visitor's browser:
 
-1. Percentage calculator (percentage of, ratio, percentage change)
-2. BMI calculator
-3. GST calculator
-4. EMI calculator
-5. Word counter
-6. Age calculator
-7. Discount calculator
-8. Tip splitter
-9. Unit converter (length, weight, temperature)
-10. Compound interest estimator (monthly compounding and recurring deposits)
+1. Average calculator (mean, median, mode, range, sum, minimum and maximum)
+2. Percentage calculator (percentage of, ratio, percentage change)
+3. BMI calculator
+4. GST calculator
+5. EMI calculator
+6. Word counter
+7. Age calculator
+8. Discount calculator
+9. Tip splitter
+10. Unit converter (length, weight, temperature)
+11. Compound interest estimator (monthly compounding and recurring deposits)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
 ## Dedicated calculator pages
 
-All ten tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), and [compound interest](compound-interest-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All eleven tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), and [compound interest](compound-interest-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -111,3 +112,8 @@ Negative values are rejected for length and weight conversions because those qua
 ## Unit converter numeric range
 
 Length, weight and temperature conversions now check that the calculated result remains finite before formatting it. Values that overflow the supported JavaScript numeric range produce a clear validation message instead of displaying Infinity. A regression case covers an extreme kilometre-to-metre conversion.
+
+
+## Average calculator
+
+Added a local-only average calculator for mean, median, mode, range, sum, minimum and maximum. It accepts up to 1,000 finite numbers separated by commas, whitespace, semicolons or new lines. The standalone page and homepage calculator use no external library or API.
