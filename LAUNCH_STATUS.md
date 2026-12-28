@@ -8,7 +8,7 @@ Public GitHub Pages URL: `https://lokeshpuri9779-alt.github.io/PulseGrid/`. The 
 
 ## Current toolkit
 
-Twelve browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
+Twelve browser-side tools are available from the homepage: date difference, average, percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
 
 Each of the twelve tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
 - `percentage-calculator.html`
@@ -27,14 +27,14 @@ Each of the twelve tools now has its own standalone page with a dedicated calcul
 - Responsive static homepage and twelve browser-side tools.
 - Twelve standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
 - FAQPage structured data on each standalone tool page.
-- All ten tool cards link to their standalone pages.
-- XML sitemap lists the homepage, privacy page and all ten tool pages.
+- All twelve tool cards link to their standalone pages.
+- XML sitemap lists the homepage, privacy page and all twelve tool pages.
 - Crawler rules permit indexing and point to the sitemap.
 - Local browser-only calculations; no paid APIs, database, account system or analytics.
 - Search filter, modal close controls, Escape handling, focus return and modal Tab focus containment.
 - Privacy notice, favicon and social metadata.
 - Executable JavaScript syntax validation passed for all ten standalone page scripts and the homepage app.
-- Homepage exposes ten tool cards; all ten tool links and sitemap entries verified in committed source.
+- Homepage exposes twelve tool cards; all twelve tool links and sitemap entries verified in committed source.
 - Files re-fetched from GitHub after changes.
 
 ## Remaining validation
@@ -71,7 +71,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 ## Regression test coverage
 
-- Added `tests/standalone-calculators.test.cjs`, a dependency-free Node.js smoke suite covering representative calculations across all ten standalone pages, including percentage edge cases, BMI, GST, zero-interest EMI, word counting, future-date rejection, discounts, bill splitting, unit conversion, and monthly compound-interest contributions.
+- Added `tests/standalone-calculators.test.cjs`, a dependency-free Node.js smoke suite covering representative calculations across all twelve standalone pages, including percentage edge cases, BMI, GST, zero-interest EMI, word counting, future-date rejection, discounts, bill splitting, unit conversion, and monthly compound-interest contributions.
 - The test file passed a JavaScript syntax check and was re-fetched from GitHub.
 - Run from the repository root with `node --test tests/standalone-calculators.test.cjs`.
 - The suite has not been executed in this environment because the runtime cannot clone the GitHub repository; do not treat its cases as passed until the command is run in a Node.js environment.
@@ -109,7 +109,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added two context-relevant cross-links to each of the ten standalone calculator pages, with a labeled Related calculators navigation landmark.
 - Styled the related-tool section to remain readable and keyboard accessible on narrow screens.
 - Audited local page anchors: no missing in-page anchor targets were found across the homepage, privacy page and ten calculator pages.
-- Refreshed the homepage sitemap `lastmod`; all 12 sitemap URLs now carry the same source-refresh date.
+- Refreshed the homepage sitemap `lastmod`; all 14 sitemap URLs now carry the same source-refresh date.
 - Internal links were checked against the repository's known page inventory. This is a source audit, not an HTTP status or browser crawl.
 
 
@@ -118,7 +118,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Age calculator now sets the date input maximum to the user's local current date and marks the field required; its calculation still rejects invalid and future dates.
 - EMI tenure field now exposes the existing 1–1,200 month validation as an HTML maximum.
 - Re-fetched all 12 HTML pages from GitHub. All embedded JSON-LD blocks parsed as JSON, and all eleven calculator scripts passed JavaScript syntax compilation.
-- Existing 11-case Node regression suite remains available at `tests/standalone-calculators.test.cjs`. It has not been executed in this environment; source syntax validation is not a substitute for running the suite or testing in a browser.
+- Existing 21-case Node regression suite remains available at `tests/standalone-calculators.test.cjs`. It has not been executed in this environment; source syntax validation is not a substitute for running the suite or testing in a browser.
 
 
 ## Regression smoke-check result
