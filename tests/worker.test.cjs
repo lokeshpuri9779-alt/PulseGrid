@@ -613,6 +613,40 @@ test('corrupt far-future retry timestamps cannot suppress a source indefinitely'
 });
 
 
+test('orphaned retry timestamps do not delay sources with zero failures', async () => {
+  const w = await worker(), DB = makeDb(), original = global.fetch, now = Date.now();
+  const old = new Date(now - 10 * 60_000).toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: old,
+    items: [],
+    source_updated_at: { 'Hacker News': old, GitHub: old },
+    source_health: {
+      'Hacker News': { failures: 0, next_attempt_at: new Date(now + 45_000).toISOString() },
+      GitHub: { failures: 0, next_attempt_at: new Date(now + 45_000).toISOString() },
+    },
+  });
+  let hnCalls = 0, githubCalls = 0;
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      hnCalls++;
+      return Response.json({ hits: [{ objectID: 'orphan-retry-hn', title: 'Orphan retry HN', points: 2, num_comments: 1, created_at_i: Math.floor(now / 1000) }] });
+    }
+    githubCalls++;
+    return Response.json({ items: [{ id: 991, full_name: 'owner/orphan-retry', description: 'Orphan retry', stargazers_count: 3, created_at: new Date(now).toISOString(), html_url: 'https://github.com/owner/orphan-retry' }] });
+  };
+  try {
+    await scheduled(w, envFor(DB), now);
+    const payload = JSON.parse(DB.state.payload);
+    assert.equal(hnCalls, 1);
+    assert.equal(githubCalls, 1);
+    assert.equal(payload.source_health['Hacker News'].failures, 0);
+    assert.equal(payload.source_health.GitHub.failures, 0);
+    assert.ok(payload.items.some(item => item.id === 'hn-orphan-retry-hn'));
+    assert.ok(payload.items.some(item => item.id === 'gh-991'));
+  } finally { global.fetch = original; }
+});
+
+
 test('array-shaped D1 snapshots are rejected and rebuilt on scheduled refresh', async () => {
   const w = await worker(), DB = makeDb(), original = global.fetch;
   DB.state.payload = JSON.stringify([{ generated_at: new Date().toISOString(), items: [] }]);
