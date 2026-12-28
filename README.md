@@ -21,7 +21,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-Four calculators also have standalone pages with their own explanations and FAQs: [percentage](percentage-calculator.html), [EMI](emi-calculator.html), [GST](gst-calculator.html), and [discount](discount-calculator.html). These pages are linked from their homepage tool cards and included in the XML sitemap.
+All ten tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), and [compound interest](compound-interest-calculator.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
