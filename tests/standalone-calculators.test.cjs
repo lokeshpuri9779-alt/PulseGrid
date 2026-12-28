@@ -76,7 +76,7 @@ test('volume converter: US and imperial gallons use distinct factors', () => {
 test('volume converter: converts cubic metres to cubic feet', () => {
   const app = loadPage('volume-converter.html', { from: 'm3', to: 'ft3', value: 1 });
   app.click();
-  assert.equal(app.elements.get('result').textContent, '1 m³ = 35.31466688 ft³');
+  assert.equal(app.elements.get('result').textContent, '1 m³ = 35.31466672 ft³');
 });
 
 test('volume converter: rejects negative and overflowing quantities', () => {
