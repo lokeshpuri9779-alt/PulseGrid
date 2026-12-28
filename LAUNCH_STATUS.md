@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Discount calculator traffic update
+
+The standalone discount page now covers sale price, percent off, discount amount, savings and reverse discount/original-price calculations. Homepage search terms include these purchase-intent phrases. A 100% discount is valid for forward sale-price calculation but cannot be reversed. Taxes and delivery charges are excluded.
+
 ## Word counter traffic update
 
 The standalone Word Counter page now targets word count, character count with/without whitespace, sentence count, paragraph count, reading time and speaking time search intent. Word segmentation uses `Intl.Segmenter` where available with a Unicode-aware fallback. Reading time assumes 200 words/minute; speaking time assumes 130 words/minute. Both are estimates. The homepage search terms include these related queries. Text remains local to the visitor's browser.
