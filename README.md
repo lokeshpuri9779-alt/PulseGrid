@@ -27,7 +27,26 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-All sixteen tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html), and [volume](volume-converter.html), and [area](area-converter.html), and [fuel economy](fuel-economy-converter.html), and [speed](speed-converter.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All sixteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
+
+- [Date difference](date-difference-calculator.html)
+- [Average](average-calculator.html)
+- [Percentage](percentage-calculator.html)
+- [BMI](bmi-calculator.html)
+- [GST](gst-calculator.html)
+- [EMI](emi-calculator.html)
+- [Word counter](word-counter.html)
+- [Age](age-calculator.html)
+- [Discount](discount-calculator.html)
+- [Tip splitter](tip-splitter.html)
+- [Unit converter](unit-converter.html)
+- [Volume converter](volume-converter.html)
+- [Area converter](area-converter.html)
+- [Fuel economy](fuel-economy-converter.html)
+- [Speed converter](speed-converter.html)
+- [Compound interest](compound-interest-calculator.html)
+
+Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -57,7 +76,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite covers representative calculations across all sixteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 37 cases covering representative calculations across all sixteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -88,7 +107,7 @@ The age input is capped at the current local date, and EMI tenure exposes its 1,
 
 ## Latest regression smoke check
 
-All 11 calculator scenarios were exercised against the current page scripts with an in-memory mock DOM and matched their expected outputs. The unit-converter test now expects locale-formatted `1,000 m`. The standalone Node test command remains to be run with `node --test tests/standalone-calculators.test.cjs` in a Node.js environment.
+Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 37-case Node suite or testing in real browsers.
 
 
 ## Copy results
