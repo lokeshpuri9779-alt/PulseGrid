@@ -262,3 +262,20 @@ A deeper check of the actual ZIP exposed 43 inline style attributes across 17 HT
 ## Run 108 — recovery ZIP CSP regression corrected
 
 The Run 104 ZIP was found to be stale relative to the Run 100 security audit: it retained 43 HTML `style` attributes, two JavaScript `.style` writes and `style-src 'unsafe-inline'`. The Run 108 local handoff fixes all 45 inline-style sites, moves declarations into CSS classes, removes `unsafe-inline`, and limits external resource origins to the pinned pdf-lib CDN asset and QR service. Three new policy tests plus five PDF-loader tests pass 8/8; all 96 JS/MJS files pass syntax checks. The 99-page archive has no missing local references, 76 unique tool records, 15 valid service-worker CORE paths, and exact match between 96 canonical URLs and 96 sitemap locations. All 96 canonical URLs still use `example.com`; robots is disallow-all and Worker endpoint blank. ZIP SHA-256: `68100817a8c1543f1bebe2e90f7637f62fdff831009c97c10bc043e54141fd70`. This package remains outside GitHub `main`; no browser/live service validation or deployment is claimed.
+
+
+## Run 181 — Library archive re-audit
+
+The exact Library artifact `PulseGrid-Cloudflare-Deploy.zip` was materialized and independently re-audited. SHA-256 remains `c37b04c545e244ffd4a596666f69aece558ed85043f98941d4c451b58e3b8c15`.
+
+- 204 files, 98 HTML pages, 76 unique `data/tools.json` records.
+- 42 inline style attributes remain.
+- 96 canonical tags and 327 `example.com` occurrences across HTML/metadata/sitemap-related content.
+- One missing local target: `privacy.html` links to `/admin.html`; `assets/admin.js` exists but `admin.html` is absent.
+- The archive contains no root `sw.js`, Cloudflare Worker source, D1 migration or Wrangler configuration.
+- Its `_headers` policy still permits `style-src 'unsafe-inline'`, broad HTTPS image/connect sources and jsDelivr scripts.
+- All six external PDF library script references use jsDelivr without SRI or anonymous CORS.
+- No inline executable script tags were found; the 42 inline style attributes are the remaining inline markup policy issue.
+- The static export's trend data is a stale October 2026 placeholder and its runtime Worker endpoint is blank.
+
+The ZIP is therefore not the hardened Run 110 archive. It is retained as recovery evidence only and was not imported into `main`. The separately documented Run 110 ZIP is not currently present among the Library's ZIP files or current conversation attachments, so its bytes cannot be used for a direct repository import in this session.
