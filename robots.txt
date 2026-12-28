@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://lokeshpuri9779-alt.github.io/PulseGrid/sitemap.xml
