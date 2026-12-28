@@ -440,7 +440,7 @@ test('GPA calculator: initial rows initialize removable row controls', () => {
 const gpaGuide = readFileSync(join(root, 'how-to-calculate-gpa-cgpa.html'), 'utf8');
 test('GPA guide: canonical URL and structured data are valid', () => {
   assert.match(gpaGuide, /<link rel="canonical" href="https:\/\/lokeshpuri9779-alt\.github\.io\/PulseGrid\/how-to-calculate-gpa-cgpa\.html">/);
-  const blocks = [...gpaGuide.matchAll(/<script type="application\/ld\+json">([\\s\\S]*?)<\/script>/g)];
+  const blocks = [...gpaGuide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   assert.equal(blocks.length, 1);
   for (const block of blocks) assert.doesNotThrow(() => JSON.parse(block[1]));
 });
