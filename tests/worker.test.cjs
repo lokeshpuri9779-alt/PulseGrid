@@ -538,3 +538,27 @@ test('upstream JSON parsing requires a JSON media type and accepts vendor JSON',
     assert.equal(payload.source_health.GitHub.failures, 0);
   } finally { global.fetch = original; }
 });
+
+
+test('Hacker News links to private-use DNS suffixes are replaced with trusted fallbacks', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  const unsafe = ['https://dashboard.internal/story', 'https://printer.home.arpa/status', 'https://service.onion/page'];
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      return Response.json({ hits: unsafe.map((value, index) => ({
+        objectID: String(700 + index), title: 'Private network link', points: 1,
+        num_comments: 1, created_at_i: Math.floor(Date.now() / 1000), url: value,
+      })) });
+    }
+    return Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'GitHub project', stargazers_count: 20, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  };
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    const hnItems = payload.items.filter(item => item.source === 'Hacker News');
+    assert.equal(hnItems.length, 3);
+    assert.ok(hnItems.every(item => item.url.startsWith('https://news.ycombinator.com/item?id=')));
+  } finally { global.fetch = original; }
+});
