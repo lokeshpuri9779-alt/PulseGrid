@@ -96,3 +96,8 @@ GitHub Pages serves the custom `404.html` page for missing site paths. It links 
 
 
 The privacy page includes a canonical URL, descriptive metadata, keyboard skip navigation and labelled site navigation.
+
+
+## Homepage dialog accessibility
+
+The homepage calculator dialog isolates background page content while open, locks background scrolling, traps keyboard focus within visible dialog controls, and restores focus to the launching tool when closed. Verify these interactions with real keyboard, screen-reader and mobile-browser testing before treating them as fully validated.
