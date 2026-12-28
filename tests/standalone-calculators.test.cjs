@@ -127,6 +127,12 @@ test('unit converter: rejects negative length values', () => {
   assert.match(app.elements.get('result').textContent, /Negative values are not valid/);
 });
 
+test('unit converter: reports values outside numeric range', () => {
+  const app = loadPage('unit-converter.html', { category: 'length', from: 'km', to: 'm', value: '1e308' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('unit converter: permits negative temperatures', () => {
   const app = loadPage('unit-converter.html', { category: 'temperature', from: 'c', to: 'f', value: -10 });
   app.click();
