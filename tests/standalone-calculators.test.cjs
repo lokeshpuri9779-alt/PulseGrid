@@ -58,6 +58,33 @@ function loadPage(file, values = {}) {
   return { elements, click: () => elements.get('calculate').click() };
 }
 
+test('speed converter: converts km/h to mph', () => {
+  const app = loadPage('speed-converter.html', { from: 'kmh', to: 'mph', value: 100 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '100 km/h = 62.13711922 mph');
+});
+
+test('speed converter: one knot equals 1.852 km/h', () => {
+  const app = loadPage('speed-converter.html', { from: 'kn', to: 'kmh', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 kn = 1.852 km/h');
+});
+
+test('speed converter: converts metres per second to feet per second', () => {
+  const app = loadPage('speed-converter.html', { from: 'ms', to: 'fts', value: 1 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1 m/s = 3.2808399 ft/s');
+});
+
+test('speed converter: supports signed velocity and rejects non-finite values', () => {
+  const app = loadPage('speed-converter.html', { from: 'kmh', to: 'mph', value: -10 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '-10 km/h = -6.21371192 mph');
+  app.elements.get('value').value = '1e308';
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('fuel economy: converts 15 km/L to L/100 km', () => {
   const app = loadPage('fuel-economy-converter.html', { from: 'kmpl', to: 'l100', value: 15 });
   app.click();
