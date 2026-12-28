@@ -156,3 +156,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Page scrolling is locked while the modal is open and restored on close.
 - The modal's Tab and Shift+Tab cycle now includes all visible focusable elements, and Escape closes the dialog while restoring focus to its trigger.
 - The updated homepage application script was re-fetched from GitHub and passed JavaScript syntax compilation. Real screen-reader and browser testing remains outstanding.
+
+
+## Unit converter boundary validation
+
+- Both the homepage modal and standalone unit converter reject negative length and weight values while preserving negative temperature conversions.
+- Added two regression cases: negative length rejection and −10 °C to 14 °F conversion.
+- Updated homepage and standalone scripts plus test source were re-fetched; JavaScript syntax checks passed. The full Node.js test runner and browser interaction have not been executed in this environment.
