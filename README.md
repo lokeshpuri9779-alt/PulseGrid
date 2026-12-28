@@ -23,7 +23,8 @@ Nineteen tools run locally in the visitor's browser:
 15. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
 16. Speed converter (km/h, mph, m/s, knots and ft/s)
 17. Compound interest estimator (monthly compounding and recurring deposits)
-18. Time duration calculator (overnight shifts and unpaid breaks)\n19. GPA and CGPA calculator (credit-weighted semester GPA and cumulative CGPA)
+18. Time duration calculator (overnight shifts and unpaid breaks)
+19. GPA and CGPA calculator (credit-weighted semester GPA and cumulative CGPA)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
@@ -32,6 +33,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 - [CGPA to percentage](cgpa-percentage-converter.html)
 - [CGPA conversion guide](cgpa-to-percentage-guide.html)
 - [Time duration](time-duration-calculator.html)
+- [GPA and CGPA](gpa-cgpa-calculator.html)
 
 All nineteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
@@ -51,8 +53,6 @@ All nineteen tools have standalone pages with dedicated calculator forms, explan
 - [Fuel economy](fuel-economy-converter.html)
 - [Speed converter](speed-converter.html)
 - [Compound interest](compound-interest-calculator.html)
-
-- [CGPA to percentage](cgpa-percentage-converter.html)
 
 Each is linked from its homepage tool card and included in the XML sitemap.
 
