@@ -13,15 +13,20 @@ class MockElement {
     this.id = id;
     this.value = value;
     this.textContent = '';
+    this._innerHTML = '';
     this.listeners = {};
     this.options = [];
   }
-  addEventListener(type, callback) {
-    (this.listeners[type] ||= []).push(callback);
+  get innerHTML() {
+    return this._innerHTML;
   }
   set innerHTML(html) {
-    this.options = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
-    this.value = this.options[0] || '';
+    this._innerHTML = String(html);
+    this.options = [...this._innerHTML.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+    if (this.options.length && !this.value) this.value = this.options[0];
+  }
+  addEventListener(type, callback) {
+    (this.listeners[type] ||= []).push(callback);
   }
   click() {
     for (const callback of this.listeners.click || []) callback();
