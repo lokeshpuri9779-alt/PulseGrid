@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE = 'pulsegrid-static-v76-17';
+const CACHE = 'pulsegrid-static-v76-18';
 const CORE = [
   '/', '/offline.html', '/tools.html', '/assets/styles.css', '/assets/app.js',
   '/assets/tool-runtime.js', '/assets/trend-visibility.mjs', '/assets/discovery-core.mjs',
@@ -46,8 +46,20 @@ function isCacheableResponse(response, { navigation = false, request } = {}) {
     woff2: ['font/woff2'],
     ttf: ['font/ttf', 'application/x-font-ttf'],
     otf: ['font/otf', 'application/x-font-opentype'],
+    eot: ['application/vnd.ms-fontobject'],
+    avif: ['image/avif'],
+    bmp: ['image/bmp'],
+    pdf: ['application/pdf'],
+    mp4: ['video/mp4'],
+    webm: ['video/webm'],
+    wasm: ['application/wasm'],
+    xml: ['application/xml', 'text/xml'],
+    txt: ['text/plain'],
+    csv: ['text/csv', 'application/csv'],
+    mp3: ['audio/mpeg'],
+    ogg: ['audio/ogg', 'video/ogg'],
   }[extension];
-  return !allowed || allowed.includes(contentType);
+  return Boolean(allowed && allowed.includes(contentType));
 }
 async function updateCacheEntry(cache, request, response, options = {}) {
   if (isCacheableResponse(response, options)) {
