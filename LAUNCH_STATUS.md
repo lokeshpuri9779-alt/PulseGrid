@@ -163,3 +163,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Both the homepage modal and standalone unit converter reject negative length and weight values while preserving negative temperature conversions.
 - Added two regression cases: negative length rejection and −10 °C to 14 °F conversion.
 - Updated homepage and standalone scripts plus test source were re-fetched; JavaScript syntax checks passed. The full Node.js test runner and browser interaction have not been executed in this environment.
+
+
+## Unit converter overflow guard
+
+- Added finite-result checks to the standalone unit converter and homepage calculator so extreme values that overflow JavaScript numeric range display a clear error instead of Infinity.
+- Added a regression case using an extreme kilometre-to-metre input.
+- Updated source and test files were re-fetched and passed JavaScript syntax compilation. The Node.js test runner and real browser testing have not been run here.
