@@ -114,8 +114,8 @@ self.addEventListener('fetch', event => {
   }
   if(request.mode==='navigate'||url.pathname.endsWith('.html')){
     event.respondWith((async()=>{
-      try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true,request})}return response}
-      catch{const cached=await caches.match(request);return cached||caches.match('/offline.html')}
+      try{const response=await fetch(request);if(!NEVER_CACHE.has(url.pathname)){try{const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{navigation:true,request})}catch{}}return response}
+      catch{try{const cached=await caches.match(request);return cached||await caches.match('/offline.html')||new Response('Offline',{status:503,statusText:'Offline'})}catch{return new Response('Offline',{status:503,statusText:'Offline'})}}
     })());return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
