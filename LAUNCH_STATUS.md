@@ -119,3 +119,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - EMI tenure field now exposes the existing 1–1,200 month validation as an HTML maximum.
 - Re-fetched all 12 HTML pages from GitHub. All embedded JSON-LD blocks parsed as JSON, and all ten calculator scripts passed JavaScript syntax compilation.
 - Existing 11-case Node regression suite remains available at `tests/standalone-calculators.test.cjs`. It has not been executed in this environment; source syntax validation is not a substitute for running the suite or testing in a browser.
+
+
+## Regression smoke-check result
+
+- Executed all 11 calculator scenarios against the current GitHub page scripts using an in-memory mock DOM: 11/11 expected outputs matched.
+- The unit-converter assertion was corrected to expect the localized output `1,000 m` rather than `1000 m`.
+- The repository's Node test file is updated, but the `node --test` command itself has not been run in this environment. The in-memory checks are behavioral smoke checks, not a claim that the Node test runner passed.
