@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Tip calculator search coverage
+
+The tip and bill splitter accepts a bill, tip percentage, optional sales-tax percentage and group size. Users choose whether the tip is calculated on the pre-tax bill or the bill including tax. It reports tax, tip, total and equal per-person share. Tax and tip are user-entered estimates; local rules and customary tip bases vary.
+
+
 ## Discount calculator search coverage
 
 The discount calculator supports both forward pricing (original price, percentage off, savings and sale price) and reverse pricing (discounted price plus percentage off to estimate the original price). Reverse calculation rejects a 100% discount because the original price cannot be recovered from a zero sale price. Additional taxes, delivery fees and retailer-specific conditions are not included.
