@@ -435,3 +435,17 @@ test('GPA calculator: grading scale and course values are bounded and validated'
 test('GPA calculator: initial rows initialize removable row controls', () => {
   assert.match(gpaPage, /updateRemoveButtons\\(courses\\);updateRemoveButtons\\(semesters\\)/);
 });
+
+
+const gpaGuide = readFileSync(join(root, 'how-to-calculate-gpa-cgpa.html'), 'utf8');
+test('GPA guide: canonical URL and structured data are valid', () => {
+  assert.match(gpaGuide, /<link rel="canonical" href="https:\/\/lokeshpuri9779-alt\.github\.io\/PulseGrid\/how-to-calculate-gpa-cgpa\.html">/);
+  const blocks = [...gpaGuide.matchAll(/<script type="application\/ld\+json">([\\s\\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  for (const block of blocks) assert.doesNotThrow(() => JSON.parse(block[1]));
+});
+test('GPA guide: explains credit-weighted formulas and links calculator', () => {
+  assert.match(gpaGuide, /Semester GPA = Σ \(course credits × course grade points\)/);
+  assert.match(gpaGuide, /Cumulative CGPA = Σ \(semester GPA × semester credits\)/);
+  assert.match(gpaGuide, /href="gpa-cgpa-calculator\.html"/);
+});
