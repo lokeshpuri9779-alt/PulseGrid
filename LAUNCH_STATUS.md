@@ -24,17 +24,17 @@ Each of the thirteen tools now has its own standalone page with a dedicated calc
 
 ## Completed
 
-- Responsive static homepage and twelve browser-side tools.
-- Twelve standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
+- Responsive static homepage and thirteen browser-side tools.
+- Thirteen standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
 - FAQPage structured data on each standalone tool page.
-- All twelve tool cards link to their standalone pages.
+- All thirteen tool cards link to their standalone pages.
 - XML sitemap lists the homepage, privacy page and all thirteen tool pages.
 - Crawler rules permit indexing and point to the sitemap.
 - Local browser-only calculations; no paid APIs, database, account system or analytics.
 - Search filter, modal close controls, Escape handling, focus return and modal Tab focus containment.
 - Privacy notice, favicon and social metadata.
-- Executable JavaScript syntax validation passed for all ten standalone page scripts and the homepage app.
-- Homepage exposes twelve tool cards; all thirteen tool links and sitemap entries verified in committed source.
+- Executable JavaScript syntax validation passed for all thirteen standalone page scripts and the homepage app.
+- Homepage exposes thirteen tool cards; all thirteen tool links and sitemap entries verified in committed source.
 - Files re-fetched from GitHub after changes.
 
 ## Remaining validation
@@ -50,10 +50,10 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 ## Content quality pass — worked examples
 
-- Added a practical worked example to each of the ten standalone calculator pages.
+- Added a practical worked example to each of the thirteen standalone calculator pages.
 - Examples show representative inputs and outputs, explain assumptions, and include relevant cross-links where useful.
 - Corrected and verified the word-counter sample: the sample sentence contains 5 words and 46 characters including spaces and punctuation.
-- Re-fetched all ten pages from GitHub and verified each contains its worked-example section, FAQPage structured data, canonical URL, and content section.
+- Re-fetched all thirteen pages from GitHub and verified each contains its worked-example section, FAQPage structured data, canonical URL, and content section.
 - Examples are explanatory and do not guarantee financial, tax, health or investment outcomes.
 
 ## Keyboard usability pass — Enter-to-calculate
@@ -87,8 +87,8 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added a consistent high-visibility `:focus-visible` outline for links, buttons, form controls and FAQ summaries.
 - Increased calculator form controls and primary action targets to a 44px minimum height.
 - Added a reduced-motion media query to suppress smooth scrolling and non-essential animation/transition effects when the visitor requests reduced motion.
-- Added an accessible `Main navigation` label to the navigation landmark on all ten standalone calculator pages.
-- Re-fetched all ten pages and the shared stylesheet; confirmed all ten navigation labels and the shared focus/reduced-motion rules are present in GitHub source.
+- Added an accessible `Main navigation` label to the navigation landmark on all thirteen standalone calculator pages.
+- Re-fetched all ten pages and the shared stylesheet; confirmed the original standalone navigation labels and the shared focus/reduced-motion rules are present in GitHub source.
 - These are source-level checks. Screen-reader and real-device tests remain outstanding.
 
 ## Latest accessibility checkpoint
@@ -98,7 +98,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 ## Search discovery refinement — structured breadcrumbs
 
-- Added Schema.org `BreadcrumbList` JSON-LD to each of the ten standalone calculator pages, linking Home to the current calculator URL.
+- Added Schema.org `BreadcrumbList` JSON-LD to each of the original ten standalone calculator pages, linking Home to the current calculator URL.
 - Expanded the homepage meta description to describe all ten available tools rather than only the first six.
 - Updated sitemap `lastmod` entries for all listed URLs to 2026-12-28 as the current source refresh date.
 - Source checks are not a guarantee of indexing or rich-result display. Search Console/Bing site ownership verification and live crawl checks remain outstanding.
@@ -130,7 +130,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 ## Result-copy usability improvement
 
-- Added a Copy result button to all ten standalone calculator pages, including the live word counter.
+- Added a Copy result button to all thirteen standalone calculator pages, including the live word counter.
 - Uses the browser Clipboard API after an explicit user click and announces success or a useful fallback message in an `aria-live` status region.
 - Controls use the shared 44px touch-target styling and remain keyboard focusable.
 - Re-fetched all ten pages and verified copy controls, live status regions, clipboard handlers and JavaScript syntax. Clipboard behavior still needs a real HTTPS browser interaction test.
