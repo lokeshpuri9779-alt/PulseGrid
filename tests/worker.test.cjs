@@ -645,3 +645,28 @@ test('health fails closed when the snapshot stale flag contradicts an empty stal
  assert.equal(data.ok,false);
  assert.deepEqual(data.stale_sources,['Hacker News','GitHub']);
 });
+
+
+test('source retry backoff reaches the documented one-hour ceiling',async()=>{
+ const w=await worker(),DB=makeDb(),original=global.fetch,now=Date.now();
+ const old=new Date(now-10*60_000).toISOString();
+ DB.state.payload=JSON.stringify({
+  generated_at:old,items:[],
+  source_updated_at:{'Hacker News':old,GitHub:old},
+  source_health:{
+   'Hacker News':{failures:16,next_attempt_at:new Date(now-1).toISOString(),last_success_at:old},
+   GitHub:{failures:0,next_attempt_at:null,last_success_at:old},
+  },
+  stale_sources:['Hacker News','GitHub'],stale:true,
+ });
+ global.fetch=async url=>String(url).includes('hn.algolia.com')
+  ? new Response('temporarily unavailable',{status:503})
+  : Response.json({items:[{id:992,full_name:'owner/backoff',description:'Backoff cap',stargazers_count:2,created_at:new Date(now).toISOString(),html_url:'https://github.com/owner/backoff'}]});
+ try{
+  await scheduled(w,envFor(DB),now);
+  const payload=JSON.parse(DB.state.payload);
+  assert.equal(payload.source_health['Hacker News'].failures,17);
+  assert.equal(Date.parse(payload.source_health['Hacker News'].next_attempt_at),now+60*60_000);
+  assert.ok(payload.stale_sources.includes('Hacker News'));
+ }finally{global.fetch=original}
+});
