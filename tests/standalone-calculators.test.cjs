@@ -61,7 +61,7 @@ function loadPage(file, values = {}) {
 test('date difference: leap day interval counts two elapsed days', () => {
   const app = loadPage('date-difference-calculator.html', { 'start-date': '2024-02-28', 'end-date': '2024-03-01' });
   app.click();
-  assert.equal(app.elements.get('result').textContent, '2 years · 0 months · 2 days');
+  assert.equal(app.elements.get('result').textContent, '0 years · 0 months · 2 days');
   assert.match(app.elements.get('stats').innerHTML, /Total days/);
 });
 
