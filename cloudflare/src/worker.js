@@ -251,7 +251,10 @@ async function refreshAndStore(env, now = Date.now()) {
   for (const source of SOURCES) {
     const state = sourceState(previous, source);
     const retryAt = Date.parse(state.next_attempt_at || '');
-    if (Number.isFinite(retryAt) && retryAt > now) {
+    // Retry timestamps are internal scheduling hints, not an authority to pause a
+    // source indefinitely. Ignore corrupt or implausibly distant values; valid
+    // exponential backoff is always capped by MAX_BACKOFF_MS.
+    if (Number.isFinite(retryAt) && retryAt > now && retryAt <= now + MAX_BACKOFF_MS) {
       health[source] = state;
       continue;
     }
