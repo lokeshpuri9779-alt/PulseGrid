@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const source = fs.readFileSync(new URL('../assets/trend-visibility.mjs', \`file://\${__filename}\`), 'utf8');
+const source = fs.readFileSync(new URL('../assets/trend-visibility.mjs', `file://${__filename}`), 'utf8');
 const moduleUrl = 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
 let modulePromise;
 async function select() {
@@ -29,7 +29,7 @@ const hn = (id = 'hn-1', extra = {}) => ({
 
 test('seed placeholder trend feed is never shown as live data', async () => {
   const selectVisibleTrends = await select();
-  const seed = JSON.parse(fs.readFileSync(new URL('../data/trends.json', \`file://\${__filename}\`), 'utf8'));
+  const seed = JSON.parse(fs.readFileSync(new URL('../data/trends.json', `file://${__filename}`), 'utf8'));
   assert.deepEqual(selectVisibleTrends(seed, NOW), []);
 });
 
