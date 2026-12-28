@@ -46,3 +46,18 @@ Each of the ten tools now has its own standalone page with a dedicated calculato
 ## Cost and architecture
 
 Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid API, database, server-side processing or build workflow required.
+
+
+## Content quality pass — worked examples
+
+- Added a practical worked example to each of the ten standalone calculator pages.
+- Examples show representative inputs and outputs, explain assumptions, and include relevant cross-links where useful.
+- Corrected and verified the word-counter sample: the sample sentence contains 5 words and 46 characters including spaces and punctuation.
+- Re-fetched all ten pages from GitHub and verified each contains its worked-example section, FAQPage structured data, canonical URL, and content section.
+- Examples are explanatory and do not guarantee financial, tax, health or investment outcomes.
+
+## Latest source checkpoint
+
+- Worked-example content committed across all ten standalone pages.
+- Latest commit: f49085c32643341dc8f424e3694ba113b223f406
+- Actual browser interaction testing and owner-side Search Console verification remain outstanding.
