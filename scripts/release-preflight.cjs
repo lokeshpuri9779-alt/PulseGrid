@@ -255,9 +255,10 @@ function getTomlSection(source, header) {
   return active ? lines.join('\n') : '';
 }
 function getUniqueTomlString(section, key) {
-  const pattern = new RegExp('^\\s*' + key + '\\s*=\\s*"([^"]*)"\\s*$', 'gim');
-  const matches = [...section.matchAll(pattern)];
-  return matches.length === 1 ? matches[0][1] : '';
+  const assignments = [...section.matchAll(new RegExp('^\\s*' + key + '\\s*=', 'gim'))];
+  if (assignments.length !== 1) return '';
+  const pattern = new RegExp('^\\s*' + key + '\\s*=\\s*"([^"]*)"\\s*$', 'im');
+  return section.match(pattern)?.[1] || '';
 }
 const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
 if (fs.existsSync(wranglerPath)) {
@@ -299,7 +300,8 @@ if (fs.existsSync(wranglerPath)) {
   const cronMatches = [...triggersSection.matchAll(/^\s*crons\s*=\s*\[([^\]]*)\]\s*$/gim)];
   const cronBlock = cronMatches.length === 1 ? cronMatches[0][1] : '';
   const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
-  if (crons.length !== 1 || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
+  const invalidCronArray = cronBlock.replace(/"[^"]*"/g, '').replace(/[\\s,]/g, '').length > 0;
+  if (crons.length !== 1 || invalidCronArray || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
 }
 if (fs.existsSync(path.join(root, '.github/workflows'))) {
   const workflows = fs.readdirSync(path.join(root, '.github/workflows'))
