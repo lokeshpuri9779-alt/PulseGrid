@@ -84,7 +84,7 @@ A dependency-free Node.js smoke suite contains 44 cases covering representative 
 node --test tests/standalone-calculators.test.cjs
 ```
 
-The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. All 44 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 55 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
+The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. All 44 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 56 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
 
 
 ## Accessibility
