@@ -240,7 +240,7 @@ function sourceState(previous, source) {
   const timestamps = isRecord(previous?.source_updated_at) ? previous.source_updated_at : {};
   const old = isRecord(health[source]) ? health[source] : {};
   return {
-    failures: Number.isInteger(old.failures) && old.failures > 0 ? Math.min(old.failures, 16) : 0,
+    failures: Number.isInteger(old.failures) && old.failures > 0 ? Math.min(old.failures, 17) : 0,
     next_attempt_at: typeof old.next_attempt_at === 'string' ? old.next_attempt_at : null,
     last_success_at: typeof timestamps[source] === 'string' ? timestamps[source] : null,
   };
@@ -298,7 +298,7 @@ async function refreshAndStore(env, now = Date.now()) {
       updatedAt[source] = nowIso(now);
       health[source] = { failures: 0, next_attempt_at: null, last_success_at: updatedAt[source] };
     } catch (error) {
-      const failures = Math.min(state.failures + 1, 16);
+      const failures = Math.min(state.failures + 1, 17);
       const delay = Math.min(60_000 * (2 ** (failures - 1)), MAX_BACKOFF_MS);
       const nextAttempt = nowIso(now + delay);
       health[source] = { failures, next_attempt_at: nextAttempt, last_success_at: state.last_success_at };
@@ -355,7 +355,7 @@ function healthPayload(snapshot, now = Date.now()) {
   for (const source of SOURCES) {
     const sourceTimestamp = Date.parse(snapshot?.source_updated_at?.[source] || '');
     const failures = snapshot?.source_health?.[source]?.failures;
-    const invalidFailures = !Number.isInteger(failures) || failures < 0 || failures > 16;
+    const invalidFailures = !Number.isInteger(failures) || failures < 0 || failures > 17;
     const sourceStale = !Number.isFinite(sourceTimestamp) || sourceTimestamp > now + 60_000 ||
       now - sourceTimestamp > SOURCE_MAX_AGE_MS || invalidFailures || failures > 0;
     if (sourceStale) staleSet.add(source);
