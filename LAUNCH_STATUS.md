@@ -148,3 +148,11 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Improved the privacy page description and added a canonical URL, theme color and social-sharing metadata.
 - Added a keyboard skip link, a labelled main navigation landmark and a stable main-content target.
 - Re-fetched the page and verified the metadata and accessibility landmarks. The privacy notice still describes the current static site and GitHub Pages hosting accurately.
+
+
+## Modal accessibility refinement — homepage tools
+
+- Opening a homepage calculator now makes the page header, main content and footer inert while the modal is active, preventing background interaction by keyboard and assistive technology.
+- Page scrolling is locked while the modal is open and restored on close.
+- The modal's Tab and Shift+Tab cycle now includes all visible focusable elements, and Escape closes the dialog while restoring focus to its trigger.
+- The updated homepage application script was re-fetched from GitHub and passed JavaScript syntax compilation. Real screen-reader and browser testing remains outstanding.
