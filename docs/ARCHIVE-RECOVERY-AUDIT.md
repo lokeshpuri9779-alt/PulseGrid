@@ -279,3 +279,24 @@ The exact Library artifact `PulseGrid-Cloudflare-Deploy.zip` was materialized an
 - The static export's trend data is a stale October 2026 placeholder and its runtime Worker endpoint is blank.
 
 The ZIP is therefore not the hardened Run 110 archive. It is retained as recovery evidence only and was not imported into `main`. The separately documented Run 110 ZIP is not currently present among the Library's ZIP files or current conversation attachments, so its bytes cannot be used for a direct repository import in this session.
+
+
+## Run 196 — materialized archive and transfer-path recheck (2026-12-28)
+
+The existing Library archive was materialized into the working container; no user upload was needed. Its SHA-256 matches the recorded value: `c37b04c545e244ffd4a596666f69aece558ed85043f98941d4c451b58e3b8c15`.
+
+Fresh checks against the actual archive bytes:
+
+- 204 files; 98 HTML pages; 95 JavaScript/MJS files; 76 unique tool records.
+- All 95 JavaScript/MJS files pass `node --check` under Node 22.16.0.
+- ZIP extraction completed successfully.
+- 42 inline style attributes remain.
+- One missing local reference remains: `privacy.html` points to `/admin.html`.
+- Six PDF tool pages load pdf-lib 1.17.1 from jsDelivr without SRI or anonymous CORS.
+- The archive still has 327 `example.com` occurrences in HTML/XML/JSON/text assets; 96 canonical URLs remain placeholders.
+- `robots.txt` is correctly disallow-all for pre-launch; `assets/runtime-config.js` still has an empty Worker endpoint.
+- The archive contains no root `sw.js`, Worker source, D1 migration or Wrangler configuration.
+
+The GitHub repository tree was independently checked: `main` contains 54 entries and only the existing scaffold/Worker/docs/tests, not the 76-tool static site. A direct `git ls-remote` attempt from the working container failed because DNS could not resolve `github.com`. The connected GitHub API supports Git blob/tree/commit operations, but the available tool bridge cannot pass local container file bytes into those calls; therefore it is not yet a usable bulk-transfer path. No partial file import was attempted.
+
+Conclusion: the archive is recovered and locally syntax-validated, but not synchronized. The original archive must not be deployed unchanged. Continue to preserve the current Worker/security work while pursuing a supported binary-to-GitHub transfer path.
