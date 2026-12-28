@@ -701,3 +701,34 @@ test('release preflight rejects duplicate CSP directives instead of auditing onl
     }
   } finally { clean(root); }
 });
+
+
+test('release preflight rejects a duplicate required Wrangler key with a non-string value', () => {
+  const root = fixture();
+  try {
+    const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    fs.writeFileSync(wranglerPath, original.replace(
+      'name = "pulsegrid-trends"',
+      'name = "pulsegrid-trends"\nname = 42'
+    ));
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /must define a valid Worker name/);
+  } finally { clean(root); }
+});
+
+test('release preflight rejects non-string values inside the Cron array', () => {
+  const root = fixture();
+  try {
+    const wranglerPath = path.join(root, 'cloudflare/wrangler.toml');
+    const original = fs.readFileSync(wranglerPath, 'utf8');
+    fs.writeFileSync(wranglerPath, original.replace(
+      'crons = ["* * * * *"]',
+      'crons = ["* * * * *", 60]'
+    ));
+    const result = run(root);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /must contain exactly one every-minute Cron Trigger/);
+  } finally { clean(root); }
+});
