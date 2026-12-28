@@ -1115,3 +1115,12 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a Worker regression with otherwise-fresh timestamps and health counters but a string-valued stale flag.
 - Worker suite now declares 43 cases; repository inventory declares 251 cases (234 Node.js + 17 Python).
 - Source and test declarations were committed on main; the new regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
+
+
+## Run 200 — tighten Wrangler configuration value validation
+
+- Required Wrangler string settings now reject duplicate assignments even when a duplicate uses a non-string value; the previous string-only matcher could overlook a malformed second assignment.
+- Cron validation now rejects mixed-type arrays instead of counting only quoted entries and potentially accepting a numeric extra element.
+- Added two release-preflight regressions for a duplicate Worker name with a numeric value and a Cron array containing a number.
+- Release-preflight suite now declares 53 cases; repository inventory declares 253 cases (236 Node.js + 17 Python).
+- Source and test declarations were committed on main; tests have not been executed. No Wrangler deployment, Cloudflare configuration or Cron validation was performed.
