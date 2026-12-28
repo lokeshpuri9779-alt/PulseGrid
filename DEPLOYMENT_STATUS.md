@@ -10,7 +10,7 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 34 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 235 tests (224 Node + 11 Python): 20 calculator, 39 Worker, 5 PDF loader, 7 trend-visibility, 59 service-worker, 51 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 236 tests (225 Node + 11 Python): 20 calculator, 39 Worker, 5 PDF loader, 7 trend-visibility, 59 service-worker, 52 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -1030,3 +1030,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a regression covering duplicate `script-src` and `connect-src` directives, including a later broad HTTPS source.
 - Release-preflight suite now declares 51 cases; repository inventory declares 235 cases (224 Node.js + 11 Python).
 - Changes were committed on `main`; tests were not executed. No deployment or live hosting validation was performed.
+
+
+## Run 189 — reject multiple CSP headers
+
+- Release preflight now requires exactly one active `Content-Security-Policy` header in `_headers`; multiple header lines fail closed instead of auditing only the first policy.
+- Added regression coverage for a second CSP header line, alongside the existing duplicate-directive cases.
+- Release-preflight suite now declares 52 cases; repository inventory declares 236 cases (225 Node.js + 11 Python).
+- Tests have not been executed against this GitHub revision. This is a static policy guard, not browser validation.
