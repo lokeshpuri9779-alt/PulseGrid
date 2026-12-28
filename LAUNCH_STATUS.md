@@ -39,7 +39,7 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 20 URLs: homepage, privacy page and 17 calculators.
+- Sitemap contains 20 URLs: homepage, privacy page and 18 calculators.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -51,10 +51,10 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 
 ## Source-level checks
 
-- All 17 tool IDs are unique and have matching modal definitions.
-- All 17 standalone pages are represented in the sitemap.
-- Regression file `tests/standalone-calculators.test.cjs` defines 44 test cases.
-- The recorded in-memory V8 mock-DOM pass covered all 44 scenarios with 56 assertions.
+- All 17 modal tool IDs are unique and have matching modal definitions.
+- All 18 standalone pages are represented in the sitemap.
+- Regression file `tests/standalone-calculators.test.cjs` defines 49 test cases.
+- The recorded in-memory V8 mock-DOM pass covered all 49 scenarios with 61 assertions.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
