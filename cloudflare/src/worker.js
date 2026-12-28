@@ -256,9 +256,11 @@ function validStoredTrend(item) {
       item.trend_score < 0 || item.trend_score > 1e12 ||
       typeof item.url !== 'string' || safeHttpsUrl(item.url, '') !== item.url) return false;
   if (item.source === 'GitHub') {
+    if (!validGitHubFullName(item.title)) return false;
     try {
       const url = new URL(item.url);
-      return url.hostname === 'github.com' && url.pathname.split('/').filter(Boolean).length === 2;
+      return url.protocol === 'https:' && url.hostname === 'github.com' &&
+        url.pathname === `/${item.title}` && !url.search && !url.hash;
     } catch {
       return false;
     }
