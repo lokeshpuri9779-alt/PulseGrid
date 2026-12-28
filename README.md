@@ -101,3 +101,8 @@ The privacy page includes a canonical URL, descriptive metadata, keyboard skip n
 ## Homepage dialog accessibility
 
 The homepage calculator dialog isolates background page content while open, locks background scrolling, traps keyboard focus within visible dialog controls, and restores focus to the launching tool when closed. Verify these interactions with real keyboard, screen-reader and mobile-browser testing before treating them as fully validated.
+
+
+## Unit converter input boundaries
+
+Negative values are rejected for length and weight conversions because those quantities cannot be negative in this tool's supported use cases. Negative Celsius/Fahrenheit temperatures remain valid. Two regression cases cover both behaviors; run the Node.js suite with `node --test tests/standalone-calculators.test.cjs`.
