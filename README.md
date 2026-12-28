@@ -6,29 +6,30 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 Eighteen tools run locally in the visitor's browser:
 
-1. CGPA to percentage converter (editable institution-specific factor)\n2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
-2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
-3. Percentage calculator (percentage of, ratio, percentage change)
-4. BMI calculator
-5. GST calculator (CGST, SGST and IGST breakdown)
-6. EMI calculator
-7. Word counter
-8. Age calculator (exact age, age on a selected date, days lived and next birthday countdown)
-9. Discount calculator
-10. Tip splitter
-11. Unit converter (length, weight, temperature)
-12. Volume converter (metric, US customary and imperial units)
-13. Area converter (metric and imperial surface units)
-14. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
-15. Speed converter (km/h, mph, m/s, knots and ft/s)
-16. Compound interest estimator (monthly compounding and recurring deposits)
-17. Time duration calculator (overnight shifts and unpaid breaks)
+1. CGPA to percentage converter (editable institution-specific factor)
+2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
+3. Average calculator (mean, median, mode, range, sum, minimum and maximum)
+4. Percentage calculator (percentage of, ratio, percentage change)
+5. BMI calculator
+6. GST calculator (CGST, SGST and IGST breakdown)
+7. EMI calculator
+8. Word counter
+9. Age calculator (exact age, age on a selected date, days lived and next birthday countdown)
+10. Discount calculator
+11. Tip splitter
+12. Unit converter (length, weight, temperature)
+13. Volume converter (metric, US customary and imperial units)
+14. Area converter (metric and imperial surface units)
+15. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
+16. Speed converter (km/h, mph, m/s, knots and ft/s)
+17. Compound interest estimator (monthly compounding and recurring deposits)
+18. Time duration calculator (overnight shifts and unpaid breaks)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
 ## Dedicated calculator pages
 
-- [Time duration](time-duration-calculator.html)
+- [CGPA to percentage](cgpa-percentage-converter.html)\n- [Time duration](time-duration-calculator.html)
 
 All eighteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
@@ -82,7 +83,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 44 cases covering representative calculations across all seventeen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 44 cases covering representative calculations across all eighteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -98,12 +99,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all seventeen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all eighteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 19 site URLs (homepage, privacy page and 17 calculators) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 20 site URLs (homepage, privacy page and 18 calculators) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
