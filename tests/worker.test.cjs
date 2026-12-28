@@ -513,3 +513,28 @@ test('GitHub rejects boolean star counts instead of coercing them into numbers',
     assert.equal(payload.source_health.GitHub.failures, 1);
   } finally { global.fetch = original; }
 });
+
+
+test('upstream JSON parsing requires a JSON media type and accepts vendor JSON', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      return new Response(JSON.stringify({ hits: [{ objectID: '101', title: 'HN story', points: 10, num_comments: 2, created_at_i: Math.floor(Date.now() / 1000) }] }), {
+        headers: { 'content-type': 'text/html; charset=utf-8' },
+      });
+    }
+    return new Response(JSON.stringify({ items: [{ id: 202, full_name: 'owner/project', description: 'GitHub project', stargazers_count: 20, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] }), {
+      headers: { 'content-type': 'application/vnd.github+json; charset=utf-8' },
+    });
+  };
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(!payload.items.some(item => item.id === 'hn-101'));
+    assert.ok(payload.items.some(item => item.id === 'gh-202'));
+    assert.equal(payload.source_health['Hacker News'].failures, 1);
+    assert.equal(payload.source_health.GitHub.failures, 0);
+  } finally { global.fetch = original; }
+});
