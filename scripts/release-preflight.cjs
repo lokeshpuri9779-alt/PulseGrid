@@ -149,7 +149,9 @@ if (!validHttps(workerUrl) || (() => { try { return new URL(workerUrl).pathname 
 const headersPath = path.join(root, '_headers');
 if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
   const headers = fs.readFileSync(headersPath, 'utf8');
-  const csp = headers.match(/Content-Security-Policy:\s*([^\n]+)/i)?.[1] || '';
+  const cspHeaders = [...headers.matchAll(/^Content-Security-Policy:\s*([^\r\n]*)\s*$/gim)];
+  if (cspHeaders.length !== 1) blockers.push('_headers must declare exactly one Content-Security-Policy header');
+  const csp = cspHeaders[0]?.[1] || '';
   const cspDirectiveNames = csp.split(';').map(part => part.trim().split(/\s+/, 1)[0].toLowerCase()).filter(Boolean);
   const seenCspDirectives = new Set();
   for (const directive of cspDirectiveNames) {
