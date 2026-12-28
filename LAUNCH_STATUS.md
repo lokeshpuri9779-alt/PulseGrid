@@ -35,6 +35,7 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - 17 homepage cards, search and calculator modals.
 - 17 standalone calculator pages.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
+- EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Sitemap contains 19 URLs: homepage, privacy page and 17 calculators.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
@@ -79,3 +80,7 @@ No claim of complete browser QA or search-engine indexing is made.
 ## GST calculator traffic and accuracy update
 
 The GST page now targets CGST, SGST, IGST and reverse-GST use cases. The calculator distinguishes intra-state and inter-state tax presentation and accepts an editable rate rather than relying on an outdated fixed list of four slabs. The applicable rate remains the user's responsibility and depends on classification and effective date. This is a calculation aid, not tax advice.
+
+## EMI calculator search coverage update
+
+The EMI page now explicitly addresses home, car and personal loan use cases, tenure conversion from years to months, the reducing-balance formula, key EMI factors and worked examples. No lender rates, eligibility promises or financial recommendations are presented.
