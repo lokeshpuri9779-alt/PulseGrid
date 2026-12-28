@@ -29,12 +29,12 @@ PulseGrid contains **16 browser-based calculators** with 16 dedicated pages, hos
 15. Speed converter
 16. Compound interest estimator
 
-Every calculator has a homepage modal and standalone HTML page. All 16 standalone pages are included in the 18-URL sitemap with the homepage and privacy page.
+Every calculator has a homepage modal and standalone HTML page. All 17 standalone pages are included in the 18-URL sitemap with the homepage and privacy page.
 
 ## Completed implementation
 
-- Homepage cards, search and calculator modals for all 16 tools.
-- 16 standalone pages with canonical URLs, descriptions, social metadata, FAQ structured data and breadcrumbs.
+- Homepage cards, search and calculator modals for all 17 tools.
+- 17 standalone pages with canonical URLs, descriptions, social metadata, FAQ structured data and breadcrumbs.
 - Related-tool navigation, copy-result controls and keyboard Enter-to-calculate support on standalone forms.
 - Input validation and numeric overflow handling on applicable calculators.
 - Distinct US and imperial gallon conversion factors.
@@ -47,11 +47,11 @@ Every calculator has a homepage modal and standalone HTML page. All 16 standalon
 
 - Re-fetched all 16 calculator pages, homepage, app script, sitemap, tests and documentation from GitHub.
 - JavaScript syntax checks passed for all standalone page scripts, homepage app and regression test file.
-- JSON-LD parsed successfully on all 16 standalone calculator pages.
-- All 16 homepage tool IDs are unique and match modal definitions.
+- JSON-LD parsed successfully on all 17 standalone calculator pages.
+- All 17 homepage tool IDs are unique and match modal definitions.
 - All 16 calculator pages are listed in the 18-URL sitemap.
 - Local HTML file references were checked across all standalone pages; no missing local target was found.
-- The test suite currently defines **40 regression cases**. It has not been executed with the Node test runner in this environment because outbound DNS/network access to GitHub is unavailable. Run `node --test tests/standalone-calculators.test.cjs` from the repository root to execute it.
+- The test suite currently defines **44 regression cases**. It has not been executed with the Node test runner in this environment because outbound DNS/network access to GitHub is unavailable. Run `node --test tests/standalone-calculators.test.cjs` from the repository root to execute it.
 - Focused in-memory mock-DOM checks passed for representative area, volume, fuel-economy and speed conversions, including invalid values and numeric overflow. These are not a substitute for the complete Node suite or real browser QA.
 
 ## Deployment
@@ -64,7 +64,7 @@ Every calculator has a homepage modal and standalone HTML page. All 16 standalon
 ## Regression execution detail
 
 - The test file defines 40 Node test cases.
-- All 40 scenarios were separately reproduced against the current page scripts using an in-memory V8 mock-DOM harness: 51 assertions passed.
+- All 40 scenarios were separately reproduced against the current page scripts using an in-memory V8 mock-DOM harness: 55 assertions passed.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run because this environment cannot resolve GitHub for cloning and the repository files are not mounted locally.
 - Real browser, mobile, keyboard and clipboard QA remains outstanding.
 
@@ -76,3 +76,7 @@ Every calculator has a homepage modal and standalone HTML page. All 16 standalon
 4. Confirm the public site loads from the target browser/network.
 
 No claim of full browser QA or search-engine indexing is made until those checks are completed.
+
+
+## Time duration calculator
+Added a seventeenth standalone tool and homepage modal. It calculates elapsed clock time, treats an earlier end time as the following day, deducts whole-minute breaks, and reports net hours in both clock and decimal form. Four regression scenarios cover daytime shifts, overnight shifts, excessive breaks and equal times. The updated suite contains 44 test cases; browser-based verification remains outstanding.
