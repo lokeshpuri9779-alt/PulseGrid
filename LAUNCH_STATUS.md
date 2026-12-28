@@ -24,7 +24,7 @@ Each of the ten tools now has its own standalone page with a dedicated calculato
 
 ## Completed
 
-- Responsive static homepage and ten browser-side tools.
+- Responsive static homepage and eleven browser-side tools.
 - Ten standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
 - FAQPage structured data on each standalone tool page.
 - All ten tool cards link to their standalone pages.
@@ -117,7 +117,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 - Age calculator now sets the date input maximum to the user's local current date and marks the field required; its calculation still rejects invalid and future dates.
 - EMI tenure field now exposes the existing 1–1,200 month validation as an HTML maximum.
-- Re-fetched all 12 HTML pages from GitHub. All embedded JSON-LD blocks parsed as JSON, and all ten calculator scripts passed JavaScript syntax compilation.
+- Re-fetched all 12 HTML pages from GitHub. All embedded JSON-LD blocks parsed as JSON, and all eleven calculator scripts passed JavaScript syntax compilation.
 - Existing 11-case Node regression suite remains available at `tests/standalone-calculators.test.cjs`. It has not been executed in this environment; source syntax validation is not a substitute for running the suite or testing in a browser.
 
 
