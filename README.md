@@ -2,18 +2,22 @@
 
 A lightweight, zero-cost-first collection of everyday browser tools.
 
-## Current MVP
+## Current toolkit
 
-The current homepage is a deliberately small fresh build. It includes:
+Ten tools run locally in the visitor's browser:
 
-- Percentage calculator
-- BMI calculator
-- GST calculator
-- EMI calculator
-- Word counter
-- Age calculator
+1. Percentage calculator
+2. BMI calculator
+3. GST calculator
+4. EMI calculator
+5. Word counter
+6. Age calculator
+7. Discount calculator
+8. Tip splitter
+9. Unit converter (length, weight, temperature)
+10. Compound interest estimator
 
-The tools run in the visitor's browser. The MVP has no account system, analytics, database, paid API, or server-side calculator processing.
+No account, analytics, database, paid API, or server-side calculator processing is required.
 
 ## Run locally
 
@@ -21,25 +25,21 @@ Open `index.html` in a browser. The site is static HTML, CSS, and JavaScript; no
 
 ## Live site and free hosting
 
-Live project URL:
-
 `https://lokeshpuri9779-alt.github.io/PulseGrid/`
 
-The site is hosted on GitHub Pages from the `main` branch and repository root.
+Hosted on GitHub Pages from the `main` branch and repository root.
 
 ## Search discovery
 
 - XML sitemap: [sitemap.xml](sitemap.xml)
 - Crawler rules: [robots.txt](robots.txt)
-- The homepage includes a canonical URL, social sharing metadata, and WebApplication structured data.
-- Search engines decide independently when and whether to index the site. Sitemap submission through Google Search Console or Bing Webmaster Tools is optional and requires the site owner to verify ownership.
+- Homepage includes canonical, social sharing, and WebApplication structured data.
+- Search engines decide independently when and whether to index the site. Sitemap submission through Google Search Console or Bing Webmaster Tools requires owner verification.
 
 ## Privacy
 
-Calculator inputs are processed locally in the browser. See [privacy.html](privacy.html).
+Inputs are processed locally in the browser. The compound-interest tool provides an estimate, not a guaranteed return. BMI is a screening measure, not a diagnosis. See [privacy.html](privacy.html).
 
-## Scope and release notes
+## Scope
 
-This MVP is a new, intentionally reduced implementation. Historical recovery archives, Worker/D1 trend infrastructure, and prior test counts documented in older handoff notes are not part of this MVP and must not be treated as validation of these six tools.
-
-No paid service, custom domain, database, or build step is required for this static MVP.
+This is a deliberately lightweight static MVP. Historical recovery archives and Worker/D1 infrastructure are not part of the live toolkit. No paid service, custom domain, database, or build step is required.
