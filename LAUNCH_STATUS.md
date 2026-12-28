@@ -8,9 +8,9 @@ Public GitHub Pages URL: `https://lokeshpuri9779-alt.github.io/PulseGrid/`. The 
 
 ## Current toolkit
 
-Eleven browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
+Twelve browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
 
-Each of the ten tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
+Each of the twelve tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
 - `percentage-calculator.html`
 - `bmi-calculator.html`
 - `gst-calculator.html`
@@ -24,8 +24,8 @@ Each of the ten tools now has its own standalone page with a dedicated calculato
 
 ## Completed
 
-- Responsive static homepage and eleven browser-side tools.
-- Ten standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
+- Responsive static homepage and twelve browser-side tools.
+- Twelve standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
 - FAQPage structured data on each standalone tool page.
 - All ten tool cards link to their standalone pages.
 - XML sitemap lists the homepage, privacy page and all ten tool pages.
@@ -179,3 +179,4 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Accepts comma, whitespace, semicolon and newline-separated input, with a 1,000-value limit and finite-number/overflow validation.
 - Added page metadata, FAQ and breadcrumb structured data, related-tool links, and sitemap entry.
 - Source and script verification is recorded separately from browser testing; no real-browser test has been performed for this addition.
+\n\n## Date difference calculator addition\n\n- Added a standalone date-difference page and homepage modal/card.\n- Calculates calendar years/months/days, elapsed days, weeks and business days.\n- Business-day convention: Monday–Friday, start date excluded, end date included; public holidays are not removed.\n- Uses validated UTC calendar dates to avoid time-zone and daylight-saving boundary errors.\n- Added four regression cases and sitemap/metadata/documentation entries.\n- Source and in-memory checks are distinct from real browser testing; browser verification remains outstanding.\n
