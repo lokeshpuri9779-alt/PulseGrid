@@ -562,3 +562,34 @@ test('Hacker News links to private-use DNS suffixes are replaced with trusted fa
     assert.ok(hnItems.every(item => item.url.startsWith('https://news.ycombinator.com/item?id=')));
   } finally { global.fetch = original; }
 });
+
+
+test('corrupt far-future retry timestamps cannot suppress a source indefinitely', async () => {
+  const w = await worker(), originalFetch = global.fetch, DB = makeDb();
+  const now = Date.now(), old = new Date(now - 10 * 60_000).toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: old,
+    items: [],
+    source_updated_at: { 'Hacker News': old, GitHub: old },
+    source_health: {
+      'Hacker News': { failures: 0, next_attempt_at: null },
+      GitHub: { failures: 1, next_attempt_at: new Date(now + 24 * 60 * 60_000).toISOString() },
+    },
+  });
+  let githubCalls = 0;
+  global.fetch = async url => {
+    if (String(url).includes('hn.algolia.com')) {
+      return Response.json({ hits: [{ objectID: 'retry-bound-hn', title: 'Retry bound HN', points: 2, num_comments: 1, created_at_i: Math.floor(now / 1000) }] });
+    }
+    githubCalls++;
+    return Response.json({ items: [{ id: 990, full_name: 'owner/retry-bound', description: 'Retry bound', stargazers_count: 3, created_at: new Date(now).toISOString(), html_url: 'https://github.com/owner/retry-bound' }] });
+  };
+  try {
+    await scheduled(w, envFor(DB), now);
+    const payload = JSON.parse(DB.state.payload);
+    assert.equal(githubCalls, 1);
+    assert.equal(payload.source_health.GitHub.failures, 0);
+    assert.equal(payload.source_health.GitHub.next_attempt_at, null);
+    assert.ok(payload.items.some(item => item.id === 'gh-990'));
+  } finally { global.fetch = originalFetch; }
+});
