@@ -4,9 +4,9 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Seventeen tools run locally in the visitor's browser:
+Eighteen tools run locally in the visitor's browser:
 
-1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
+1. CGPA to percentage converter (editable institution-specific factor)\n2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
 2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
 3. Percentage calculator (percentage of, ratio, percentage change)
 4. BMI calculator
@@ -30,7 +30,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 - [Time duration](time-duration-calculator.html)
 
-All seventeen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
+All eighteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
 - [Date difference](date-difference-calculator.html)
 - [Average](average-calculator.html)
@@ -49,7 +49,7 @@ All seventeen tools have standalone pages with dedicated calculator forms, expla
 - [Speed converter](speed-converter.html)
 - [Compound interest](compound-interest-calculator.html)
 
-Each is linked from its homepage tool card and included in the XML sitemap.
+- [CGPA to percentage](cgpa-percentage-converter.html)\n\nEach is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
