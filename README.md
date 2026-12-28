@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Discount calculator search coverage
+
+The discount calculator supports both forward pricing (original price, percentage off, savings and sale price) and reverse pricing (discounted price plus percentage off to estimate the original price). Reverse calculation rejects a 100% discount because the original price cannot be recovered from a zero sale price. Additional taxes, delivery fees and retailer-specific conditions are not included.
+
+
 ## Word counter search coverage
 
 The word counter reports words, characters including whitespace, characters excluding whitespace, estimated sentences, non-empty paragraphs, reading time at 200 words per minute and speaking time at 130 words per minute. It uses browser word segmentation where available and a Unicode-aware fallback. Timing and sentence counts are estimates; text is processed locally in the browser.
