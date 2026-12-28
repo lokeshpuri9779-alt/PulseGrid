@@ -19,6 +19,10 @@ Ten tools run locally in the visitor's browser:
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
+## Dedicated calculator pages
+
+Four calculators also have standalone pages with their own explanations and FAQs: [percentage](percentage-calculator.html), [EMI](emi-calculator.html), [GST](gst-calculator.html), and [discount](discount-calculator.html). These pages are linked from their homepage tool cards and included in the XML sitemap.
+
 ## Run locally
 
 Open `index.html` in a browser. The site is static HTML, CSS, and JavaScript; no build step or package installation is required.
