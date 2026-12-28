@@ -132,20 +132,22 @@ function safeHttpsUrl(value, fallback) {
 async function fetchHackerNews(now = Date.now()) {
   const data = await fetchJson('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=10');
   const items = (Array.isArray(data.hits) ? data.hits : []).slice(0, 10).map(hit => {
-    const id = String(hit.objectID || '').slice(0, 100);
-    const points = Number(hit.points || 0);
-    const comments = Number(hit.num_comments || 0);
-    const created = Number(hit.created_at_i || 0);
+    const rawId = hit.objectID;
+    const id = (typeof rawId === 'string' || typeof rawId === 'number') ? String(rawId).trim().slice(0, 100) : '';
+    const title = typeof hit.title === 'string' ? hit.title.trim() : '';
+    const points = hit.points;
+    const comments = hit.num_comments;
+    const created = hit.created_at_i;
     const nowSeconds = now / 1000;
-    if (!id || !String(hit.title || '').trim() || !Number.isFinite(points) || points < 0 || points > 1e9 ||
-        !Number.isFinite(comments) || comments < 0 || comments > 1e9 ||
-        !Number.isFinite(created) || created <= 0 || created > nowSeconds + 60) return null;
+    if (!id || !title || typeof points !== 'number' || !Number.isFinite(points) || points < 0 || points > 1e9 ||
+        typeof comments !== 'number' || !Number.isFinite(comments) || comments < 0 || comments > 1e9 ||
+        typeof created !== 'number' || !Number.isFinite(created) || created <= 0 || created > nowSeconds + 60) return null;
     const ageHours = Math.max(0, (nowSeconds - created) / 3600);
     const freshness = Math.max(0, 72 - ageHours);
     return {
       type: 'trend',
       id: `hn-${id}`,
-      title: String(hit.title).slice(0, 180),
+      title: title.slice(0, 180),
       desc: 'Trending discussion from Hacker News.',
       velocity: `▲ ${points} pts · ${comments} comments`,
       trend_score: Math.round((points + comments * 1.5 + freshness * 2) * 100) / 100,
@@ -190,11 +192,13 @@ async function fetchGitHub(env, now = Date.now()) {
   if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
   const data = await fetchJson(`https://api.github.com/search/repositories?q=${query}&sort=stars&order=desc&per_page=8`, headers);
   const items = (Array.isArray(data.items) ? data.items : []).slice(0, 8).map(repo => {
-    const id = String(repo.id || '').slice(0, 100);
-    const stars = Number(repo.stargazers_count || 0);
-    const created = Date.parse(repo.created_at || '');
+    const id = typeof repo.id === 'number' && Number.isSafeInteger(repo.id) && repo.id > 0
+      ? String(repo.id) : '';
+    const stars = repo.stargazers_count;
+    const created = typeof repo.created_at === 'string' ? Date.parse(repo.created_at) : NaN;
     const fullName = typeof repo.full_name === 'string' ? repo.full_name : '';
-    if (!id || !validGitHubFullName(fullName) || !Number.isFinite(stars) || stars < 0 || stars > 1e9 ||
+    if (!id || !validGitHubFullName(fullName) || typeof stars !== 'number' ||
+        !Number.isFinite(stars) || stars < 0 || stars > 1e9 ||
         !Number.isFinite(created) || created <= 0 || created > now + 60_000) return null;
     const hours = Math.max(1, (now - created) / 3600000);
     return {
