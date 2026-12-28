@@ -7,10 +7,10 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - The connected Library contains a 76-tool static frontend ZIP and an older 74-tool v10 ZIP. Both pass ZIP integrity checks, but they are not a matched release. See `docs/ARCHIVE-RECOVERY-AUDIT.md`.
 - The 76-tool frontend's missing local dashboard route and service-worker file have been reconstructed in `main`, but the referenced frontend assets still need to be imported before either can work as a complete site. The dashboard is a local-device privacy control, not a protected administrator console.
 - A locally assembled recovery candidate passed its static checker: 99 HTML pages, 76 tools, local links valid. JavaScript syntax, JSON/manifest parsing, unique tool-index and CSS local-asset checks also passed. The package still has production-domain placeholders and an unset Worker URL.
-- A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 32 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
+- A historical local recovery candidate recorded 10 passing mocked Worker tests. The current checked-in Worker suite declares 34 cases and has not been executed against current `main`; live Cloudflare, D1, Cron and provider behavior remain unverified.
 - The current 20-case calculator suite has not been freshly re-run; the previously recorded 17-case run passed before the last three cases were added.
 - GitHub branch search currently returns only `main`; the latest deployment-status commit has no CI status checks. The separate historical four-part PULSEFALL archive remains unreassembled.
-- The current repository inventory declares 227 tests (216 Node + 11 Python); the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
+- The current repository inventory declares 227 tests (216 Node + 11 Python): 20 calculator, 34 Worker, 5 PDF loader, 7 trend-visibility, 57 service-worker, 50 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, 7 admin-dashboard, 5 site-configuration, and 6 inline-style/security-policy cases; the principal Worker, service-worker and release-preflight source/test files pass syntax compilation, but the suites have not been executed.
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
@@ -21,7 +21,7 @@ Do not deploy, enable indexing, configure production DNS, create production data
 ## Run 177 — cover navigation no-store headers
 
 - Added a regression proving that a navigation request carrying `Cache-Control: no-store` bypasses service-worker interception, matching the existing global behavior for static assets.
-- The service-worker suite now declares 52 cases; repository inventory declares 220 total (209 Node + 11 Python). Tests have not been executed against this GitHub revision.
+- The service-worker suite now declares 52 cases; repository inventory declares 220 total (209 Node + 11 Python). Tests have not been executed against this GitHub revision. (Historical Run 177 count; superseded by the current 57-case suite.)
 
 ## Run 176 — test eviction for cookie-varied entries
 
@@ -955,3 +955,11 @@ Verified archive contents:
 - No inline executable script tags were found; external script references are used.
 
 This archive is older than the previously audited Run 110 recovery candidate and cannot replace it without rebuilding and revalidating the missing security, service-worker, admin and Cloudflare integration pieces. It has not been copied into `main` and must not be deployed as-is. The original full-source synchronization blocker remains open.
+
+
+## Run 182 — deployment inventory reconciled
+
+- Reconciled the current deployment inventory with the checked-in README and test files: 227 declared cases (216 Node.js + 11 Python), including 34 Worker and 57 service-worker cases.
+- Corrected stale Worker-suite counts in the deployment status and identified the Run 177 totals as historical rather than current.
+- Reviewed the current Worker read/health path, source refresh cadence, source-specific retry behavior, CORS preflight, and D1 trigger migration. No new live-provider or Cloudflare claims are made; test suites remain unexecuted against this revision.
+- The production gate remains blocked because the complete frontend source is not synchronized to `main` and production Cloudflare values remain unverified.
