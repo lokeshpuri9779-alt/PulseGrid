@@ -37,6 +37,7 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
+- Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
 - Sitemap contains 19 URLs: homepage, privacy page and 17 calculators.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
@@ -89,3 +90,7 @@ The EMI page now explicitly addresses home, car and personal loan use cases, ten
 ## Percentage calculator search coverage update
 
 The standalone percentage calculator now supports seven modes: percentage of a value, part as a percentage of a whole, percentage change, percentage increase, percentage decrease, percentage difference and reverse percentage. Formula explanations, FAQs, worked examples and homepage search terms cover these intents. Percentage difference uses the average absolute input as its denominator; percentage change uses the starting value.
+
+## Age calculator search coverage update
+
+The age page now accepts a date of birth and a selected calculation date (defaulting to the current local date), and displays calendar age, elapsed days lived and the next birthday countdown. Date parsing validates calendar dates and calculations use UTC day values to avoid time-of-day and daylight-saving shifts. February 29 birthdays use February 28 in non-leap years. These are calendar estimates, not legal-age determinations.
