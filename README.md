@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Sixteen tools run locally in the visitor's browser:
+Seventeen tools run locally in the visitor's browser:
 
 1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
 2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
@@ -27,7 +27,9 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-All sixteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
+- [Time duration](time-duration-calculator.html)
+
+All seventeen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
 - [Date difference](date-difference-calculator.html)
 - [Average](average-calculator.html)
@@ -76,13 +78,13 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 40 cases covering representative calculations across all sixteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 44 cases covering representative calculations across all seventeen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
 ```
 
-The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. All 40 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 51 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
+The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. All 44 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 55 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
 
 
 ## Accessibility
@@ -92,7 +94,7 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all sixteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all seventeen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
@@ -107,7 +109,7 @@ The age input is capped at the current local date, and EMI tenure exposes its 1,
 
 ## Latest regression smoke check
 
-Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 37-case Node suite or testing in real browsers.
+Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 41-case Node suite or testing in real browsers.
 
 
 ## Copy results
