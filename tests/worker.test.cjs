@@ -688,3 +688,17 @@ test('source retry backoff reaches the documented one-hour ceiling',async()=>{
   assert.ok(payload.stale_sources.includes('Hacker News'));
  }finally{global.fetch=original}
 });
+
+
+test('health fails closed when the persisted stale flag has a non-boolean type', async () => {
+  const w = await worker(), DB = makeDb(), fresh = new Date().toISOString();
+  DB.state.payload = JSON.stringify({
+    generated_at: fresh, stale: 'false', stale_sources: [],
+    source_updated_at: { 'Hacker News': fresh, GitHub: fresh },
+    source_health: { 'Hacker News': { failures: 0 }, GitHub: { failures: 0 } },
+  });
+  const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
+  const data = await response.json();
+  assert.equal(data.ok, false);
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
+});
