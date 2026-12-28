@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## BMI calculator search coverage
+
+The BMI calculator accepts metric weight/height (kg and cm) or imperial measurements (lb, ft and in), converts inputs to metric units and calculates adult BMI using the same formula. The result is a screening measure, not a diagnosis; adult categories are not intended for children or teenagers.
+
+
 ## Tip calculator search coverage
 
 The tip and bill splitter accepts a bill, tip percentage, optional sales-tax percentage and group size. Users choose whether the tip is calculated on the pre-tax bill or the bill including tax. It reports tax, tip, total and equal per-person share. Tax and tip are user-entered estimates; local rules and customary tip bases vary.
