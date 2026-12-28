@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/</loc><changefreq="monthly" /><priority="1.0" /></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/privacy.html</loc><changefreq="yearly" /><priority="0.3" /></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/percentage-calculator.html</loc><changefreq="yearly" /><priority="0.8" /></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/emi-calculator.html</loc><changefreq="yearly" /><priority="0.8" /></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/gst-calculator.html</loc><changefreq="yearly" /><priority="0.8" /></url>
+  <url><loc>https://lokeshpuri9779-alt.github.io/PulseGrid/discount-calculator.html</loc><changefreq="yearly" /><priority="0.8" /></url>
 </urlset>
