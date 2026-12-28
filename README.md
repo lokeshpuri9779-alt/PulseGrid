@@ -29,7 +29,9 @@ No account, analytics, database, paid API, or server-side calculator processing 
 
 ## Dedicated calculator pages
 
-- [CGPA to percentage](cgpa-percentage-converter.html)\n- [Time duration](time-duration-calculator.html)
+- [CGPA to percentage](cgpa-percentage-converter.html)
+- [CGPA conversion guide](cgpa-to-percentage-guide.html)
+- [Time duration](time-duration-calculator.html)
 
 All eighteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
 
@@ -50,7 +52,9 @@ All eighteen tools have standalone pages with dedicated calculator forms, explan
 - [Speed converter](speed-converter.html)
 - [Compound interest](compound-interest-calculator.html)
 
-- [CGPA to percentage](cgpa-percentage-converter.html)\n\nEach is linked from its homepage tool card and included in the XML sitemap.
+- [CGPA to percentage](cgpa-percentage-converter.html)
+
+Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -104,7 +108,7 @@ Each standalone calculator page includes canonical metadata, FAQ structured data
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 20 site URLs (homepage, privacy page and 18 calculators) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 21 site URLs (homepage, privacy page, 18 calculators and the CGPA conversion guide) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
