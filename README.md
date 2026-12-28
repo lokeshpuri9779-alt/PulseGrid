@@ -10,7 +10,7 @@ Seventeen tools run locally in the visitor's browser:
 2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
 3. Percentage calculator (percentage of, ratio, percentage change)
 4. BMI calculator
-5. GST calculator
+5. GST calculator (CGST, SGST and IGST breakdown)
 6. EMI calculator
 7. Word counter
 8. Age calculator
@@ -177,3 +177,8 @@ Added a local-only speed converter for km/h, mph, m/s, knots and ft/s. Uses exac
 ## Conversion precision
 
 Area, volume, fuel-economy and speed converters display very small or very large finite results in scientific notation when locale formatting would otherwise round them to zero or produce unreadable output. The homepage modal converters use the same small-number formatting rule. Three regression cases protect small area, volume and speed conversions.
+
+
+## GST calculator update
+
+The GST page accepts a numeric rate, offers common rate suggestions, and calculates the CGST/SGST split for intra-state supplies or IGST for inter-state supplies. Users must select the legally applicable rate for their specific goods or service; the tool is not a rate-classification service.
