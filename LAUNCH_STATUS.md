@@ -64,7 +64,7 @@ Every calculator has a homepage modal and standalone HTML page. All 17 standalon
 ## Regression execution detail
 
 - The test file defines 40 Node test cases.
-- All 40 scenarios were separately reproduced against the current page scripts using an in-memory V8 mock-DOM harness: 55 assertions passed.
+- All 40 scenarios were separately reproduced against the current page scripts using an in-memory V8 mock-DOM harness: 56 assertions passed.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run because this environment cannot resolve GitHub for cloning and the repository files are not mounted locally.
 - Real browser, mobile, keyboard and clipboard QA remains outstanding.
 
