@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s);
 const modal=$("#modal"), body=$("#tool-body");
 let lastTrigger=null;
 const numberField=(label,id,placeholder="0")=>'<label class="field">'+label+'<input id="'+id+'" type="number" inputmode="decimal" step="any" placeholder="'+placeholder+'"></label>';
-const selectField=(label,id,options)=>'<label class="field">'+label+'<select id="'+id+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("")+'</select></label>';
+const selectField=(label,options)=>{const ids={"GST rate":"rate","Calculation":"mode","Category":"category","From unit":"from","To unit":"to"};const id=ids[label];return '<label class="field">'+label+'<select id="'+id+'">'+options.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join("")+'</select></label>'};
 const output='<div class="result" id="result" aria-live="polite">Your result appears here.</div>';
 const read=(...ids)=>ids.map(id=>{const el=$("#"+id);return el&&el.value.trim()!==""?Number(el.value):NaN});
 const show=s=>{const el=$("#result");if(el)el.textContent=s};
