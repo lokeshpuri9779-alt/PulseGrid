@@ -1086,4 +1086,4 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added six Python integration tests that execute the checked-in D1 migrations against SQLite's JSON1 engine, covering valid insert/update, malformed and non-object JSON, blank timestamps, non-array source errors, singleton ID enforcement, and idempotent migration reapplication with existing-row preservation.
 - This exercises the SQL migration logic locally; it is not a Cloudflare D1 deployment test.
 - Python migration suite now declares 6 cases; repository inventory declares 249 cases (232 Node.js + 17 Python).
-- Tests have not been run through the repository's full test runner in this environment.
+- Executed the six migration test cases in an isolated local SQLite/JSON1 harness: 6/6 passed. The repository-wide test runner was not run; this does not validate Cloudflare D1 behavior.
