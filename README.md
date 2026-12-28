@@ -6,7 +6,7 @@ PulseGrid is intended to be a zero-cost-first utility and discovery website with
 
 **This repository is not currently deployable.** The checked-in tree contains two calculator scripts, the trend-visibility gate and hidden seed feed, the on-demand PDF engine loader and its regression tests, a candidate trend Worker with D1 schema/configuration template, an admin-page scaffold, a service worker, and project/readiness documentation. The complete static website is still absent from `main`. Recovered archives are local handoff artifacts, not a synchronized production source tree. See [docs/ARCHIVE-RECOVERY-AUDIT.md](docs/ARCHIVE-RECOVERY-AUDIT.md), [docs/PRODUCTION-READINESS.md](docs/PRODUCTION-READINESS.md), and [docs/RELEASE-GATE.md](docs/RELEASE-GATE.md).
 
-The checked-in test suites are local mocked/unit regression tests only: 20 calculator, 40 Worker, 5 PDF loader, 7 trend-visibility, 65 service-worker, 51 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, and 7 admin-dashboard cases, plus 5 site-configuration and 6 inline-style/security-policy Python cases (242 total: 231 Node.js + 11 Python). They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
+The checked-in test suites are local mocked/unit regression tests only: 20 calculator, 41 Worker, 5 PDF loader, 7 trend-visibility, 65 service-worker, 51 release-preflight, 10 listings-validation, 5 listings-UI, 12 telemetry/privacy, 9 discovery, and 7 admin-dashboard cases, plus 5 site-configuration and 6 inline-style/security-policy Python cases (243 total: 232 Node.js + 11 Python). They do not prove live Cloudflare, D1, Cron, provider, or browser lifecycle operation.
 
 ## Operating requirements
 
