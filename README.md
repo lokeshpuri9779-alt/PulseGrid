@@ -19,20 +19,20 @@ The tools run in the visitor's browser. The MVP has no account system, analytics
 
 Open `index.html` in a browser. The site is static HTML, CSS, and JavaScript; no build step or package installation is required.
 
-## Free hosting
+## Live site and free hosting
 
-The intended host is GitHub Pages from the `main` branch and repository root.
-
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then save.
-4. Wait for the Pages deployment to complete.
-
-Expected project URL:
+Live project URL:
 
 `https://lokeshpuri9779-alt.github.io/PulseGrid/`
 
-The URL is not considered live until the Pages deployment and public site are verified.
+The site is hosted on GitHub Pages from the `main` branch and repository root.
+
+## Search discovery
+
+- XML sitemap: [sitemap.xml](sitemap.xml)
+- Crawler rules: [robots.txt](robots.txt)
+- The homepage includes a canonical URL, social sharing metadata, and WebApplication structured data.
+- Search engines decide independently when and whether to index the site. Sitemap submission through Google Search Console or Bing Webmaster Tools is optional and requires the site owner to verify ownership.
 
 ## Privacy
 
@@ -40,6 +40,6 @@ Calculator inputs are processed locally in the browser. See [privacy.html](priva
 
 ## Scope and release notes
 
-This MVP is a new, intentionally reduced implementation. Historical recovery archives, Worker/D1 trend infrastructure, and prior test counts documented in older handoff notes are not part of this deployed MVP and must not be treated as validation of these six tools.
+This MVP is a new, intentionally reduced implementation. Historical recovery archives, Worker/D1 trend infrastructure, and prior test counts documented in older handoff notes are not part of this MVP and must not be treated as validation of these six tools.
 
-Before promoting the site, verify the public Pages URL, test every tool in a real browser, check mobile layout and keyboard operation, and review the privacy page. No paid service or custom domain is required for this static MVP.
+No paid service, custom domain, database, or build step is required for this static MVP.
