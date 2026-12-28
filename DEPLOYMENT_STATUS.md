@@ -14,6 +14,13 @@ The current `main` branch contains a candidate trend Worker, D1 schema and Wrang
 - GitHub Actions CI and scheduled workflows remain disabled.
 - Cloudflare Pages, Worker, D1, Cron Trigger, production URL and live trend refresh are not verified.
 
+## Run 197 — independently reconcile the local test runner inventory
+
+- Re-read every test file referenced by `scripts/test-all.sh` and counted declared cases directly from the current `main` branch: 232 Node.js cases across 11 suites and 17 Python cases across 3 suites, 249 total.
+- Confirmed the runner invokes all 11 Node.js files and discovers all three Python files through `unittest discover -s tests -p 'test_*.py'`.
+- This is a source/inventory audit only. No test suite was executed, and it does not change the existing qualification that the full repository runner has not been run against this revision.
+- No application code, CI, Cloudflare resources, D1, Cron, or deployment state changed.
+
 ## Run 196 — reconcile deployment inventory and migration evidence
 
 - Corrected the deployment-status overview to match the current README and checked-in suite declarations: 249 total cases (232 Node.js + 17 Python), including 41 Worker, 65 service-worker, 51 release-preflight, and 6 D1 migration cases.
