@@ -68,3 +68,8 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 ## Search metadata
 
 Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all ten calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+
+
+## Navigation and release checks
+
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 12 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
