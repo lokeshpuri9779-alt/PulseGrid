@@ -93,3 +93,6 @@ Each standalone calculator includes a keyboard-accessible Copy result control. I
 ## Not-found page
 
 GitHub Pages serves the custom `404.html` page for missing site paths. It links visitors back to the homepage and directly to popular calculators.
+
+
+The privacy page includes a canonical URL, descriptive metadata, keyboard skip navigation and labelled site navigation.
