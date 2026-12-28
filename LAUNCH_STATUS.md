@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Tip calculator traffic update
+
+The tip splitter now supports sales tax and an explicit tip basis (before tax or after tax), then calculates tax, tip, total and equal per-person share. Homepage search terms target tip calculator, tip with tax, restaurant bill splitter and per-person tip. Tax and tip practices vary by location; the user selects the assumptions.
+
 ## Discount calculator traffic update
 
 The standalone discount page now covers sale price, percent off, discount amount, savings and reverse discount/original-price calculations. Homepage search terms include these purchase-intent phrases. A 100% discount is valid for forward sale-price calculation but cannot be reversed. Taxes and delivery charges are excluded.
