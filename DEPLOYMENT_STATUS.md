@@ -1132,3 +1132,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a regression with stale=false, fresh provider timestamps and counters, and an unrecognized provider in stale_sources.
 - Worker suite now declares 44 cases; repository inventory declares 254 cases (237 Node.js + 17 Python).
 - Source and test declarations were committed on main; the regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
+
+
+## Run 202 — ignore orphaned retry timestamps for healthy sources
+
+- Scheduled refresh now honors a persisted future `next_attempt_at` only when the corresponding source failure counter is greater than zero. A stray retry timestamp paired with zero failures can no longer delay a source refresh.
+- Added a Worker regression with both providers carrying future retry timestamps but zero failures; both providers must refresh successfully.
+- Worker suite now declares 45 cases; repository inventory declares 255 cases (238 Node.js + 17 Python).
+- Source and test declarations were committed on main; the regression and full suite have not been executed. No live Worker, D1, Cron or deployment validation was performed.
