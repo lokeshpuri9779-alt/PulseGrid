@@ -121,6 +121,18 @@ test('unit converter: one kilometre equals 1,000 metres', () => {
   assert.equal(app.elements.get('result').textContent, '1,000 m');
 });
 
+test('unit converter: rejects negative length values', () => {
+  const app = loadPage('unit-converter.html', { category: 'length', from: 'km', to: 'm', value: -1 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Negative values are not valid/);
+});
+
+test('unit converter: permits negative temperatures', () => {
+  const app = loadPage('unit-converter.html', { category: 'temperature', from: 'c', to: 'f', value: -10 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '14 °F');
+});
+
 test('compound interest: ₹1,000 plus ₹100 monthly at zero rate gives ₹2,200', () => {
   const app = loadPage('compound-interest-calculator.html', {
     principal: 1000, rate: 0, years: 1, monthly: 100,
