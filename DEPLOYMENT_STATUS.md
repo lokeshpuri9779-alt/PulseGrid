@@ -1062,3 +1062,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added four service-worker regressions for CacheStorage-open failures across those request paths.
 - Service-worker suite now declares 65 cases; repository inventory declares 241 cases (230 Node.js + 11 Python).
 - These are source-level changes and mocked regression declarations. Tests have not been executed; browser CacheStorage quota and lifecycle behavior remain unverified.
+
+
+## Run 193 — fail closed on contradictory snapshot health metadata
+
+- The health endpoint now treats an explicit `stale: true` flag with an empty `stale_sources` list as stale for both known providers, rather than returning `ok: true` from otherwise fresh timestamps.
+- Added a Worker regression for this inconsistent stored-snapshot case.
+- Worker suite now declares 40 cases; repository inventory declares 242 cases (231 Node.js + 11 Python).
+- This is source inspection and a declared mocked regression. Tests have not been executed, and live D1/Worker behavior remains unverified.
