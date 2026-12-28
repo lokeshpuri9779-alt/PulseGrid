@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## BMI calculator traffic update
+
+The BMI page now accepts both metric (kg/cm) and imperial (lb/ft/in) inputs. Homepage search terms cover both unit systems and adult BMI queries. The page retains screening-only language and does not apply adult categories to children or teenagers.
+
 ## Tip calculator traffic update
 
 The tip splitter now supports sales tax and an explicit tip basis (before tax or after tax), then calculates tax, tip, total and equal per-person share. Homepage search terms target tip calculator, tip with tax, restaurant bill splitter and per-person tip. Tax and tip practices vary by location; the user selects the assumptions.
