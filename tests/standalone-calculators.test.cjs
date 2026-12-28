@@ -81,6 +81,12 @@ test('speed converter: converts metres per second to feet per second', () => {
   assert.equal(app.elements.get('result').textContent, '1 m/s = 3.2808399 ft/s');
 });
 
+test('speed converter: keeps very small converted speeds visible', () => {
+  const app = loadPage('speed-converter.html', { from: 'kmh', to: 'ms', value: '1e-9' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1.00000000e-9 km/h = 2.77777778e-10 m/s');
+});
+
 test('speed converter: supports signed velocity and rejects non-finite values', () => {
   const app = loadPage('speed-converter.html', { from: 'kmh', to: 'mph', value: -10 });
   app.click();
@@ -141,6 +147,12 @@ test('area converter: converts square kilometres to hectares', () => {
   assert.equal(app.elements.get('result').textContent, '1 km² = 100 ha');
 });
 
+test('area converter: displays small converted areas without rounding to zero', () => {
+  const app = loadPage('area-converter.html', { from: 'm2', to: 'km2', value: '0.01' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '0.01 m² = 1.00000000e-8 km²');
+});
+
 test('area converter: rejects negative and overflowing areas', () => {
   const app = loadPage('area-converter.html', { from: 'm2', to: 'mm2', value: -1 });
   app.click();
@@ -169,6 +181,12 @@ test('volume converter: converts cubic metres to cubic feet', () => {
   const app = loadPage('volume-converter.html', { from: 'm3', to: 'ft3', value: 1 });
   app.click();
   assert.equal(app.elements.get('result').textContent, '1 m³ = 35.31466672 ft³');
+});
+
+test('volume converter: displays very small converted volumes without rounding to zero', () => {
+  const app = loadPage('volume-converter.html', { from: 'l', to: 'm3', value: '1e-6' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1.00000000e-6 L = 1.00000000e-9 m³');
 });
 
 test('volume converter: rejects negative and overflowing quantities', () => {
