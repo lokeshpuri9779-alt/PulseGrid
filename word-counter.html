@@ -12,9 +12,17 @@
  const countWords=value=>{
    if(!value.trim())return 0;
    if(typeof Intl!=="undefined"&&Intl.Segmenter){
-     try{return [...new Intl.Segmenter(undefined,{granularity:"word"}).segment(value)].filter(part=>part.isWordLike).length;}catch{}
+     try{
+       const parts=[...new Intl.Segmenter(undefined,{granularity:"word"}).segment(value)].filter(part=>part.isWordLike);
+       return parts.reduce((count,part,index)=>{
+         if(index===0)return 1;
+         const previous=parts[index-1];
+         const separator=value.slice(previous.index+previous.segment.length,part.index);
+         return count+(/^[-‐‑‒–—]+$/u.test(separator)?0:1);
+       },0);
+     }catch{}
    }
-   return (value.match(/[\\p{L}\\p{N}]+(?:['’][\\p{L}\\p{N}]+)*/gu)||[]).length;
+   return (value.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*(?:[-‐‑‒–—][\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*)*/gu)||[]).length;
  };
  const update=()=>{
    const raw=input.value;
