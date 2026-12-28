@@ -998,3 +998,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a regression covering a 24-hour future retry timestamp and confirming the GitHub source is retried and its failure state cleared.
 - Worker suite now declares 37 cases; repository inventory is 230 declared cases (219 Node.js + 11 Python).
 - Source edits and declaration counts were verified on `main`; runtime tests were not executed against this revision. No live Cloudflare/D1/Cron validation was performed.
+
+
+## Run 185 — repair and syntax audit of the trend-visibility suite
+
+- Repaired four escaped template-literal delimiters and two escaped interpolation markers in `tests/trend-visibility.test.cjs`. The previous source was syntactically invalid and would have prevented that suite from running.
+- Syntax-parsed all 11 checked-in Node test files; all passed after the repair. Also syntax-parsed the Worker, service worker, release preflight, trend-visibility module, listings/discovery modules, admin script, telemetry and runtime config.
+- The Node test declarations remain 218; Python declarations remain 11; total remains 229.
+- This is a syntax-only audit. No Node or Python test suite was executed, and no browser/live Cloudflare behavior was validated.
