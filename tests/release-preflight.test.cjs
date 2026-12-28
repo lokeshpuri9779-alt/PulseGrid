@@ -690,6 +690,8 @@ test('release preflight rejects duplicate CSP directives instead of auditing onl
       [original.replace("connect-src 'self' https://trends.pulsegrid-preview.com;",
         "connect-src 'self' https://trends.pulsegrid-preview.com; connect-src https:;"),
         /CSP contains duplicate connect-src directives/],
+      [original + original.match(/^Content-Security-Policy:.*$/im)[0] + "\n",
+        /must declare exactly one Content-Security-Policy header/],
     ];
     for (const [policy, expected] of cases) {
       fs.writeFileSync(headersPath, policy);
