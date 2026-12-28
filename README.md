@@ -78,3 +78,8 @@ Standalone calculator pages include relevant links to related tools. The sitemap
 ## Calculator validation
 
 The age input is capped at the current local date, and EMI tenure exposes its 1,200-month limit in the form. All calculator scripts and embedded JSON-LD were source-checked for syntax. Run the regression suite locally with `node --test tests/standalone-calculators.test.cjs`; it has not yet been executed in this environment.
+
+
+## Latest regression smoke check
+
+All 11 calculator scenarios were exercised against the current page scripts with an in-memory mock DOM and matched their expected outputs. The unit-converter test now expects locale-formatted `1,000 m`. The standalone Node test command remains to be run with `node --test tests/standalone-calculators.test.cjs` in a Node.js environment.
