@@ -4,25 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="PulseGrid — fast, free everyday calculators and browser tools. Private by design, no sign-up.">
 <meta name="theme-color" content="#101827">
+<meta name="robots" content="noindex,nofollow">
 <title>PulseGrid — Useful tools. Zero friction.</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav><a href="#tools">Tools</a><a href="#about">About</a></nav></header>
-<main>
-<section class="hero"><div class="eyebrow">FREE EVERYDAY TOOLS</div><h1>Small tasks.<br><span>Done in seconds.</span></h1><p>Fast, simple tools that work right in your browser. No account. No clutter.</p><a class="cta" href="#tools">Explore tools <span>↓</span></a><div class="hero-note"><i></i> Runs locally in your browser</div></section>
-<section class="tool-section" id="tools"><div class="section-head"><div><div class="eyebrow">THE TOOLKIT</div><h2>What do you need done?</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Find a tool…" aria-label="Find a tool"></label></div>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="#tools">Tools</a><a href="#about">About</a></nav></header>
+<main id="main-content">
+<section class="hero"><div class="eyebrow">FREE EVERYDAY TOOLS</div><h1>Small tasks.<br><span>Done in seconds.</span></h1><p>Fast, simple tools that work right in your browser. No account. No clutter.</p><a class="cta" href="#tools">Explore tools <span aria-hidden="true">↓</span></a><div class="hero-note"><i></i> Runs locally in your browser</div></section>
+<section class="tool-section" id="tools"><div class="section-head"><div><div class="eyebrow">THE TOOLKIT</div><h2>What do you need done?</h2></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Find a tool…" aria-label="Find a tool"></label></div>
 <div class="cards">
-<article class="card featured" data-search="percentage calculator percent"><div class="card-icon">％</div><div class="tag">POPULAR</div><h3>Percentage calculator</h3><p>Find a percentage, compare values, or calculate a change.</p><button data-tool="percentage">Open calculator <b>↗</b></button></article>
-<article class="card" data-search="bmi body mass index health"><div class="card-icon">⌁</div><h3>BMI calculator</h3><p>Calculate body mass index from height and weight.</p><button data-tool="bmi">Open calculator <b>↗</b></button></article>
-<article class="card" data-search="gst tax india"><div class="card-icon">₹</div><h3>GST calculator</h3><p>Add or remove GST with common Indian tax rates.</p><button data-tool="gst">Open calculator <b>↗</b></button></article>
-<article class="card" data-search="emi loan monthly payment"><div class="card-icon">▤</div><h3>EMI calculator</h3><p>Estimate monthly loan payments and total interest.</p><button data-tool="emi">Open calculator <b>↗</b></button></article>
-<article class="card" data-search="word counter text writing"><div class="card-icon">¶</div><h3>Word counter</h3><p>Count words, characters, and reading time.</p><button data-tool="words">Open counter <b>↗</b></button></article>
-<article class="card" data-search="age date birthday"><div class="card-icon">◷</div><h3>Age calculator</h3><p>Calculate age in years, months, and days.</p><button data-tool="age">Open calculator <b>↗</b></button></article>
-</div></section>
+<article class="card featured" data-search="percentage calculator percent"><div class="card-icon" aria-hidden="true">％</div><div class="tag">POPULAR</div><h3>Percentage calculator</h3><p>Find a percentage, compare values, or calculate a change.</p><button type="button" data-tool="percentage">Open calculator <b aria-hidden="true">↗</b></button></article>
+<article class="card" data-search="bmi body mass index health"><div class="card-icon" aria-hidden="true">⌁</div><h3>BMI calculator</h3><p>Calculate body mass index from height and weight.</p><button type="button" data-tool="bmi">Open calculator <b aria-hidden="true">↗</b></button></article>
+<article class="card" data-search="gst tax india"><div class="card-icon" aria-hidden="true">₹</div><h3>GST calculator</h3><p>Add or remove GST with common Indian tax rates.</p><button type="button" data-tool="gst">Open calculator <b aria-hidden="true">↗</b></button></article>
+<article class="card" data-search="emi loan monthly payment"><div class="card-icon" aria-hidden="true">▤</div><h3>EMI calculator</h3><p>Estimate monthly loan payments and total interest.</p><button type="button" data-tool="emi">Open calculator <b aria-hidden="true">↗</b></button></article>
+<article class="card" data-search="word counter text writing"><div class="card-icon" aria-hidden="true">¶</div><h3>Word counter</h3><p>Count words, characters, and reading time.</p><button type="button" data-tool="words">Open counter <b aria-hidden="true">↗</b></button></article>
+<article class="card" data-search="age date birthday"><div class="card-icon" aria-hidden="true">◷</div><h3>Age calculator</h3><p>Calculate age in years, months, and days.</p><button type="button" data-tool="age">Open calculator <b aria-hidden="true">↗</b></button></article>
+</div><p class="empty" id="no-results" role="status">No matching tools. Try another search.</p></section>
 <section class="about" id="about"><div class="eyebrow">BUILT FOR EVERYDAY</div><h2>Useful by default.<br>Private by design.</h2><p>PulseGrid starts with a simple promise: tools should be quick to use, easy to understand, and respectful of your data. Calculations happen on your device.</p></section>
 </main>
 <footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><a href="privacy.html">Privacy</a></footer>
-<div class="modal" id="modal" aria-hidden="true"><div class="dialog"><button class="close" id="close" aria-label="Close">×</button><div class="eyebrow">PULSEGRID TOOL</div><h2 id="tool-title">Calculator</h2><div id="tool-body"></div></div></div>
+<div class="modal" id="modal" aria-hidden="true"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="tool-title"><button type="button" class="close" id="close" aria-label="Close calculator">×</button><div class="eyebrow">PULSEGRID TOOL</div><h2 id="tool-title">Calculator</h2><div id="tool-body"></div></div></div>
 <script src="app.js" defer></script>
 </body></html>
