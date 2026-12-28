@@ -300,7 +300,7 @@ if (fs.existsSync(wranglerPath)) {
   const cronMatches = [...triggersSection.matchAll(/^\s*crons\s*=\s*\[([^\]]*)\]\s*$/gim)];
   const cronBlock = cronMatches.length === 1 ? cronMatches[0][1] : '';
   const crons = [...cronBlock.matchAll(/"([^"]+)"/g)].map(match => match[1]);
-  const invalidCronArray = cronBlock.replace(/"[^"]*"/g, '').replace(/[\\s,]/g, '').length > 0;
+  const invalidCronArray = cronBlock.replace(/"[^"]*"/g, '').replace(/[\s,]/g, '').length > 0;
   if (crons.length !== 1 || invalidCronArray || crons[0] !== '* * * * *') blockers.push('cloudflare/wrangler.toml must contain exactly one every-minute Cron Trigger');
 }
 if (fs.existsSync(path.join(root, '.github/workflows'))) {
