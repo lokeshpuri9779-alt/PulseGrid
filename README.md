@@ -73,3 +73,8 @@ Each standalone calculator page includes canonical metadata, FAQ structured data
 ## Navigation and release checks
 
 Standalone calculator pages include relevant links to related tools. The sitemap lists all 12 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+
+
+## Calculator validation
+
+The age input is capped at the current local date, and EMI tenure exposes its 1,200-month limit in the form. All calculator scripts and embedded JSON-LD were source-checked for syntax. Run the regression suite locally with `node --test tests/standalone-calculators.test.cjs`; it has not yet been executed in this environment.
