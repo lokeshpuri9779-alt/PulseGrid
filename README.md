@@ -83,3 +83,8 @@ The age input is capped at the current local date, and EMI tenure exposes its 1,
 ## Latest regression smoke check
 
 All 11 calculator scenarios were exercised against the current page scripts with an in-memory mock DOM and matched their expected outputs. The unit-converter test now expects locale-formatted `1,000 m`. The standalone Node test command remains to be run with `node --test tests/standalone-calculators.test.cjs` in a Node.js environment.
+
+
+## Copy results
+
+Each standalone calculator includes a keyboard-accessible Copy result control. It uses the browser clipboard after a user click and reports success or an unavailable/failed copy state. Actual clipboard behavior should be verified in a browser over HTTPS.
