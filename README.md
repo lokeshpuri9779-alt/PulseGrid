@@ -76,7 +76,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 37 cases covering representative calculations across all sixteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 40 cases covering representative calculations across all sixteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -166,3 +166,8 @@ Added a local-only vehicle fuel-economy converter for km/L, L/100 km, US MPG and
 ## Speed converter
 
 Added a local-only speed converter for km/h, mph, m/s, knots and ft/s. Uses exact international unit factors, accepts signed values for velocity use cases, and rejects non-finite inputs or overflowed results. Four regression cases cover road-speed conversion, knots, SI-to-imperial conversion and signed values.
+
+
+## Conversion precision
+
+Area, volume, fuel-economy and speed converters display very small or very large finite results in scientific notation when locale formatting would otherwise round them to zero or produce unreadable output. The homepage modal converters use the same small-number formatting rule. Three regression cases protect small area, volume and speed conversions.
