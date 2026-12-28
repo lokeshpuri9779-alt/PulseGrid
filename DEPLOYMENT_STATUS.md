@@ -939,3 +939,19 @@ Re-audited the actual Run 104 ZIP and found it had regressed behind the reposito
 - Added two mocked regressions for malformed HN title data and boolean GitHub star counts. Invalid records make their source refresh fail and remain marked stale instead of appearing fresh.
 - Worker suite now declares 34 cases; total inventory is 227 (216 Node + 11 Python).
 - No runtime test execution or live upstream validation is claimed.
+
+
+## Run 181 — recovered Library archive audit
+
+Located the Library archive `PulseGrid-Cloudflare-Deploy.zip` (187,347 bytes; SHA-256 `c37b04c545e244ffd4a596666f69aece558ed85043f98941d4c451b58e3b8c15`). It is a useful source recovery, but it is not the later hardened Run 110 package and is not release-ready.
+
+Verified archive contents:
+- 204 files, including 98 HTML pages and 76 unique tool records.
+- 42 inline style attributes remain; the prior hardened candidate had migrated these to CSS classes.
+- 96 canonical tags are present, but the archive contains 327 `example.com` occurrences across HTML/metadata/sitemap-related content.
+- One missing local target: `privacy.html` links to `/admin.html`; `assets/admin.js` exists, but `admin.html` does not.
+- No root service worker, Cloudflare Worker, D1 migration, or Wrangler configuration is included.
+- The archived `_headers` policy still allows `style-src 'unsafe-inline'`, broad HTTPS image/connect sources and jsDelivr scripts.
+- No inline executable script tags were found; external script references are used.
+
+This archive is older than the previously audited Run 110 recovery candidate and cannot replace it without rebuilding and revalidating the missing security, service-worker, admin and Cloudflare integration pieces. It has not been copied into `main` and must not be deployed as-is. The original full-source synchronization blocker remains open.
