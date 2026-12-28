@@ -64,7 +64,10 @@ function isCacheableResponse(response, { navigation = false, request } = {}) {
 async function updateCacheEntry(cache, request, response, options = {}) {
   if (isCacheableResponse(response, options)) {
     try { await putBounded(cache, request, response.clone()); } catch {}
-  } else if (hasUnsafeCachePolicy(response)) {
+  } else if (hasUnsafeCachePolicy(response) || response?.status === 404 || response?.status === 410 ||
+      (response?.status === 200 && response.type === 'basic')) {
+    // Do not let an older cached copy mask a definitive route/content change.
+    // Preserve cached content for transient server errors and network failures.
     try { await cache.delete(request); } catch {}
   }
 }
