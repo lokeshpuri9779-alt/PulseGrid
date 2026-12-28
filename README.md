@@ -88,3 +88,8 @@ All 11 calculator scenarios were exercised against the current page scripts with
 ## Copy results
 
 Each standalone calculator includes a keyboard-accessible Copy result control. It uses the browser clipboard after a user click and reports success or an unavailable/failed copy state. Actual clipboard behavior should be verified in a browser over HTTPS.
+
+
+## Not-found page
+
+GitHub Pages serves the custom `404.html` page for missing site paths. It links visitors back to the homepage and directly to popular calculators.
