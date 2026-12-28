@@ -103,7 +103,7 @@ test('fuel economy: distinguishes US MPG from UK MPG', () => {
 test('fuel economy: round-trips km/L through US MPG', () => {
   const app = loadPage('fuel-economy-converter.html', { from: 'kmpl', to: 'usmpg', value: 20 });
   app.click();
-  assert.equal(app.elements.get('result').textContent, '20 km/L = 47.04301744 US MPG');
+  assert.equal(app.elements.get('result').textContent, '20 km/L = 47.04291667 US MPG');
 });
 
 test('fuel economy: rejects zero, negative and overflowing values', () => {
