@@ -1,0 +1,130 @@
+// Run with: node --test tests/standalone-calculators.test.cjs
+// Dependency-free smoke tests for the standalone calculator page scripts.
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const root = join(__dirname, '..');
+
+class MockElement {
+  constructor(id, value = '') {
+    this.id = id;
+    this.value = value;
+    this.textContent = '';
+    this.listeners = {};
+    this.options = [];
+  }
+  addEventListener(type, callback) {
+    (this.listeners[type] ||= []).push(callback);
+  }
+  set innerHTML(html) {
+    this.options = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+    this.value = this.options[0] || '';
+  }
+  click() {
+    for (const callback of this.listeners.click || []) callback();
+  }
+  dispatch(type, event = {}) {
+    for (const callback of this.listeners[type] || []) callback(event);
+  }
+}
+
+function loadPage(file, values = {}) {
+  const html = readFileSync(join(root, file), 'utf8');
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.equal(scripts.length, 1, file + ' should contain one inline calculator script');
+  const elements = new Map();
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
+    if (!elements.has(id)) elements.set(id, new MockElement(id));
+  }
+  for (const [id, value] of Object.entries(values)) {
+    if (!elements.has(id)) elements.set(id, new MockElement(id));
+    elements.get(id).value = String(value);
+  }
+  const document = {
+    querySelector(selector) {
+      return elements.get(selector.replace(/^#/, '')) || null;
+    },
+    querySelectorAll(selector) {
+      if (selector === '.calculator-panel input, .calculator-panel select') {
+        return [...elements.values()];
+      }
+      return [];
+    },
+  };
+  vm.runInNewContext(scripts[0], { document, Number, Math, Date, String });
+  return { elements, click: () => elements.get('calculate').click() };
+}
+
+test('percentage: 15% of 200 is 30', () => {
+  const app = loadPage('percentage-calculator.html', { x: 15, y: 200, mode: 'of' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '30');
+});
+
+test('percentage: zero denominator is rejected', () => {
+  const app = loadPage('percentage-calculator.html', { x: 15, y: 0, mode: 'is' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /cannot be zero/);
+});
+
+test('BMI: 70 kg at 175 cm returns 22.9', () => {
+  const app = loadPage('bmi-calculator.html', { w: 70, h: 175 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /BMI: 22\.9/);
+});
+
+test('GST: adding 18% to ₹1,000 returns ₹1,180', () => {
+  const app = loadPage('gst-calculator.html', { amount: 1000, rate: 18, mode: 'add' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Total: ₹1,180\.00/);
+});
+
+test('EMI: zero-interest ₹12,000 over 12 months returns ₹1,000', () => {
+  const app = loadPage('emi-calculator.html', { p: 12000, rate: 0, months: 12 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Monthly EMI: ₹1,000\.00/);
+});
+
+test('word counter: counts words and characters including newline', () => {
+  const app = loadPage('word-counter.html', { text: 'hello\nworld' });
+  app.elements.get('text').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, '2 words · 11 characters · 1 min read');
+});
+
+test('age calculator: rejects a future date', () => {
+  const futureYear = new Date().getFullYear() + 1;
+  const app = loadPage('age-calculator.html', { dob: String(futureYear) + '-01-01' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /not in the future/);
+});
+
+test('discount: 20% off ₹1,000 saves ₹200', () => {
+  const app = loadPage('discount-calculator.html', { price: 1000, discount: 20 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /You save: ₹200\.00 · Sale price: ₹800\.00/);
+});
+
+test('tip splitter: ₹1,000 plus 10% split two ways is ₹550 each', () => {
+  const app = loadPage('tip-splitter.html', { bill: 1000, tip: 10, people: 2 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Each person: ₹550\.00/);
+});
+
+test('unit converter: one kilometre equals 1,000 metres', () => {
+  const app = loadPage('unit-converter.html', { category: 'length', value: 1 });
+  app.elements.get('from').value = 'km';
+  app.elements.get('to').value = 'm';
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '1000 m');
+});
+
+test('compound interest: ₹1,000 plus ₹100 monthly at zero rate gives ₹2,200', () => {
+  const app = loadPage('compound-interest-calculator.html', {
+    principal: 1000, rate: 0, years: 1, monthly: 100,
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Estimated future value: ₹2,200\.00/);
+});
