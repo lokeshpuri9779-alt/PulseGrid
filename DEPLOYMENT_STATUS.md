@@ -1070,3 +1070,12 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a Worker regression for this inconsistent stored-snapshot case.
 - Worker suite now declares 40 cases; repository inventory declares 242 cases (231 Node.js + 11 Python).
 - This is source inspection and a declared mocked regression. Tests have not been executed, and live D1/Worker behavior remains unverified.
+
+
+## Run 194 — align exponential retry backoff with the one-hour ceiling
+
+- The retry failure counter now permits 17 consecutive failures, allowing the exponential schedule to reach its documented one-hour cap (rather than topping out at 32 minutes).
+- Health validation accepts the bounded 17-failure state; corrupted larger counters remain stale.
+- Added a Worker regression starting from 16 failures and verifying the next retry is scheduled exactly one hour later.
+- Worker suite now declares 41 cases; repository inventory declares 243 cases (232 Node.js + 11 Python).
+- This is a source-level correction and mocked regression declaration. Tests have not been executed; live timing and Cron behavior remain unverified.
