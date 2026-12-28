@@ -22,7 +22,7 @@ function calculate(){
  const raw=valuesInput.value.trim(),result=document.querySelector("#result"),stats=document.querySelector("#stats"),hint=document.querySelector("#count-hint");
  stats.innerHTML="";
  if(!raw){result.textContent="Enter at least one number.";hint.textContent="No values entered.";return;}
- const tokens=raw.split(/[\\s,;]+/u).filter(Boolean);
+ const tokens=raw.split(/[\s,;]+/u).filter(Boolean);
  if(tokens.length>1000){result.textContent="Enter no more than 1,000 numbers.";hint.textContent=tokens.length+" values detected.";return;}
  const nums=tokens.map(Number);
  if(nums.some(n=>!Number.isFinite(n))){result.textContent="Use valid finite numbers separated by commas, spaces, semicolons or new lines.";hint.textContent=tokens.length+" entries detected.";return;}
