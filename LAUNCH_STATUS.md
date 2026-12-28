@@ -8,7 +8,7 @@ Public GitHub Pages URL: `https://lokeshpuri9779-alt.github.io/PulseGrid/`. The 
 
 ## Current toolkit
 
-Ten browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
+Eleven browser-side tools are available from the homepage: percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), and compound-interest estimator.
 
 Each of the ten tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
 - `percentage-calculator.html`
@@ -20,7 +20,7 @@ Each of the ten tools now has its own standalone page with a dedicated calculato
 - `discount-calculator.html`
 - `tip-splitter.html`
 - `unit-converter.html`
-- `compound-interest-calculator.html`
+- `compound-interest-calculator.html`, `average-calculator.html`
 
 ## Completed
 
@@ -170,3 +170,12 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added finite-result checks to the standalone unit converter and homepage calculator so extreme values that overflow JavaScript numeric range display a clear error instead of Infinity.
 - Added a regression case using an extreme kilometre-to-metre input.
 - Updated source and test files were re-fetched and passed JavaScript syntax compilation. The Node.js test runner and real browser testing have not been run here.
+
+
+## Average calculator addition
+
+- Added a standalone average calculator and a homepage modal entry.
+- Calculates mean, median, mode (including ties), range, sum, minimum and maximum.
+- Accepts comma, whitespace, semicolon and newline-separated input, with a 1,000-value limit and finite-number/overflow validation.
+- Added page metadata, FAQ and breadcrumb structured data, related-tool links, and sitemap entry.
+- Source and script verification is recorded separately from browser testing; no real-browser test has been performed for this addition.
