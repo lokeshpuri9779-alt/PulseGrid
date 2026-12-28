@@ -29,7 +29,8 @@ PulseGrid contains **19 browser-based calculators**, each with a standalone page
 15. Fuel economy converter
 16. Speed converter
 17. Compound interest estimator
-18. Time duration calculator\n19. GPA and CGPA calculator
+18. Time duration calculator
+19. GPA and CGPA calculator
 
 ## Completed implementation
 
@@ -58,7 +59,10 @@ PulseGrid contains **19 browser-based calculators**, each with a standalone page
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
 - Real desktop/mobile browser and screen-reader QA remains outstanding.
 
-- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.\n- GPA/CGPA calculator added for credit-weighted semester GPA and cumulative CGPA, with editable maximum grade-point scale and user-entered course grade points.\n\n## Traffic and monetization priorities
+- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.
+- GPA/CGPA calculator added for credit-weighted semester GPA and cumulative CGPA, with editable maximum grade-point scale and user-entered course grade points.
+
+## Traffic and monetization priorities
 
 - Homepage title, description and primary heading explicitly target the broad "free online calculators" search intent.
 - Google Search Console and Bing Webmaster Tools setup remains an owner-verification task; submit the XML sitemap after verification.
@@ -127,4 +131,8 @@ The standalone percentage calculator now supports seven modes: percentage of a v
 ## Age calculator search coverage update
 
 The age page now accepts a date of birth and a selected calculation date (defaulting to the current local date), and displays calendar age, elapsed days lived and the next birthday countdown. Date parsing validates calendar dates and calculations use UTC day values to avoid time-of-day and daylight-saving shifts. February 29 birthdays use February 28 in non-leap years. These are calendar estimates, not legal-age determinations.
-\n\n## GPA and CGPA traffic update\n\nA dedicated GPA/CGPA calculator now calculates weighted semester GPA from course credits and grade points, and cumulative CGPA from semester GPA weighted by represented credits. The maximum grade-point scale is editable; the tool does not impose a universal letter-grade mapping or percentage formula. Homepage search terms and the XML sitemap include the new student-intent page.\n
+
+
+## GPA and CGPA traffic update
+
+A dedicated GPA/CGPA calculator now calculates weighted semester GPA from course credits and grade points, and cumulative CGPA from semester GPA weighted by represented credits. The maximum grade-point scale is editable; the tool does not impose a universal letter-grade mapping or percentage formula. Homepage search terms and the XML sitemap include the new student-intent page.
