@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Compound interest and SIP-style estimator
+
+The compound-interest page estimates a starting balance plus fixed monthly contributions using monthly compounding and a constant assumed annual rate. It reports estimated future value, total contributions and illustrative growth. It is not a fund-specific SIP forecast or guaranteed return; taxes, fees and inflation are excluded. Durations are converted to whole monthly periods.
+
+
 ## BMI calculator search coverage
 
 The BMI calculator accepts metric weight/height (kg and cm) or imperial measurements (lb, ft and in), converts inputs to metric units and calculates adult BMI using the same formula. The result is a screening measure, not a diagnosis; adult categories are not intended for children or teenagers.
