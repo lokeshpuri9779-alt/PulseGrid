@@ -1052,7 +1052,7 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 
 - Extended the activation hardening: if CacheStorage cache enumeration itself fails, the worker now continues to `clients.claim()` rather than failing activation. Individual obsolete-cache deletion failures remain isolated as well.
 - Added a second lifecycle regression for a rejected `caches.keys()` call.
-- Service-worker suite now declares 61 cases; repository inventory declares 242 cases (231 Node.js + 11 Python).
+- Service-worker suite now declares 61 cases; repository inventory declares 238 cases (227 Node.js + 11 Python).
 - Tests have not been executed against this GitHub revision. These are mocked lifecycle regressions, not browser CacheStorage validation.
 
 
