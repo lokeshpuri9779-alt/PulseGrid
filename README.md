@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Fourteen tools run locally in the visitor's browser:
+Fifteen tools run locally in the visitor's browser:
 
 1. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
 2. Average calculator (mean, median, mode, range, sum, minimum and maximum)
@@ -19,13 +19,14 @@ Fourteen tools run locally in the visitor's browser:
 11. Unit converter (length, weight, temperature)
 12. Volume converter (metric, US customary and imperial units)
 13. Area converter (metric and imperial surface units)
-14. Compound interest estimator (monthly compounding and recurring deposits)
+14. Fuel economy converter (km/L, L/100 km, US MPG and UK MPG)
+15. Compound interest estimator (monthly compounding and recurring deposits)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
 ## Dedicated calculator pages
 
-All fourteen tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html), and [volume](volume-converter.html), and [area](area-converter.html). Each is linked from its homepage tool card and included in the XML sitemap.
+All fifteen tools also have standalone pages with dedicated calculator forms, explanations and FAQs: [percentage](percentage-calculator.html), [BMI](bmi-calculator.html), [GST](gst-calculator.html), [EMI](emi-calculator.html), [word counter](word-counter.html), [age](age-calculator.html), [discount](discount-calculator.html), [tip splitter](tip-splitter.html), [unit converter](unit-converter.html), [compound interest](compound-interest-calculator.html), [average](average-calculator.html), and [date difference](date-difference-calculator.html), and [volume](volume-converter.html), and [area](area-converter.html), and [fuel economy](fuel-economy-converter.html). Each is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -55,7 +56,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite covers representative calculations across all fourteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite covers representative calculations across all fifteen standalone pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -71,12 +72,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all fourteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all fifteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 16 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 17 site URLs with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
@@ -135,3 +136,8 @@ Added a local-only volume converter for millilitres, litres, cubic metres, US ga
 ## Area converter
 
 Added a local-only area converter for square millimetres, square centimetres, square metres, hectares, square kilometres, acres, square inches, square feet and square yards. Factors use square metres as the base unit, including the international acre and international foot. Four regression cases cover hectares, acres, square kilometres and invalid numeric ranges.
+
+
+## Fuel economy converter
+
+Added a local-only vehicle fuel-economy converter for km/L, L/100 km, US MPG and UK imperial MPG. Uses distinct US and imperial gallon constants and reciprocal conversion for consumption versus distance-per-fuel units. Rejects zero, negative, non-finite and overflowed values. Four regression cases cover consumption conversion, US/UK distinction, round-tripping and invalid inputs.
