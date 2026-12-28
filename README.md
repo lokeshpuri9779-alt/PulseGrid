@@ -187,3 +187,8 @@ The GST page accepts a numeric rate, offers common rate suggestions, and calcula
 ## EMI calculator search coverage
 
 The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries, explains converting loan years into monthly instalments, and includes reducing-balance formula examples. Estimates exclude lender-specific fees and charges.
+
+
+## Percentage calculator search coverage
+
+The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
