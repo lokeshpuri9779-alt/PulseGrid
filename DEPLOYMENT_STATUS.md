@@ -1079,3 +1079,11 @@ A fresh scan of `tests/worker.test.cjs` on the current `main` revision found 36 
 - Added a Worker regression starting from 16 failures and verifying the next retry is scheduled exactly one hour later.
 - Worker suite now declares 41 cases; repository inventory declares 243 cases (232 Node.js + 11 Python).
 - This is a source-level correction and mocked regression declaration. Tests have not been executed; live timing and Cron behavior remain unverified.
+
+
+## Run 195 — execute D1 migration constraints against SQLite
+
+- Added six Python integration tests that execute the checked-in D1 migrations against SQLite's JSON1 engine, covering valid insert/update, malformed and non-object JSON, blank timestamps, non-array source errors, singleton ID enforcement, and idempotent migration reapplication with existing-row preservation.
+- This exercises the SQL migration logic locally; it is not a Cloudflare D1 deployment test.
+- Python migration suite now declares 6 cases; repository inventory declares 249 cases (232 Node.js + 17 Python).
+- Tests have not been run through the repository's full test runner in this environment.
