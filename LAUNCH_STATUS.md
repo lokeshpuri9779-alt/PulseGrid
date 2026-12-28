@@ -65,6 +65,10 @@ PulseGrid contains **17 browser-based calculators**, each with a standalone page
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
+## Unit converter traffic update
+
+The unit converter page now explicitly targets common conversion searches such as cm to inches, kg to lbs and Celsius to Fahrenheit, with examples in the page content. The homepage search index includes these conversion phrases.
+
 ## Compound interest and SIP-style traffic update
 
 The compound-interest estimator now targets lump-sum and SIP-style monthly investment searches, explains month-end contributions and monthly compounding, and reports contributions separately from illustrative growth. It explicitly avoids guaranteed-return claims and notes that taxes, fees and inflation are excluded.
