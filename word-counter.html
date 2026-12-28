@@ -28,12 +28,12 @@
    const raw=input.value;
    const words=countWords(raw);
    const chars=Array.from(raw).length;
-   const compactChars=Array.from(raw.replace(/\\s/gu,"")).length;
+   const compactChars=Array.from(raw.replace(/\s/gu,"")).length;
    const sentences=raw.trim()?((raw.match(/[^.!?…]+[.!?…]+(?:["'”’)]*)|[^.!?…]+$/gu)||[]).filter(s=>s.trim()).length):0;
    const paragraphs=raw.trim()?raw.replace(/\r\n?/g,"\n").trim().split(/\n[\t ]*\n+/u).filter(p=>p.trim()).length:0;
    const reading=words?Math.max(0.1,words/200).toFixed(1):"0";
    const speaking=words?Math.max(0.1,words/130).toFixed(1):"0";
-   result.innerHTML=words+" words · "+chars+" characters · "+compactChars+" characters without spaces · "+sentences+" sentences · "+paragraphs+" paragraphs<br>Reading time: "+reading+" min · Speaking time: "+speaking+" min";
+   result.innerHTML=words+" words · "+chars+" characters · "+compactChars+" characters without spaces · "+sentences+" "+(sentences===1?"sentence":"sentences")+" · "+paragraphs+" "+(paragraphs===1?"paragraph":"paragraphs")+"<br>Reading time: "+reading+" min · Speaking time: "+speaking+" min";
  };
  input.addEventListener("input",update);
  update();
