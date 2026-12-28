@@ -8,7 +8,7 @@ Public GitHub Pages URL: `https://lokeshpuri9779-alt.github.io/PulseGrid/`. The 
 
 ## Current toolkit
 
-Fourteen browser-side tools are available from the homepage: date difference, average, percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), volume converter, area converter, and compound-interest estimator.
+Fifteen browser-side tools are available from the homepage: date difference, average, percentage, BMI, GST, EMI, word counter, age, discount, tip splitter, unit converter (length/weight/temperature), volume converter, area converter, fuel economy converter, and compound-interest estimator.
 
 Each of the thirteen tools now has its own standalone page with a dedicated calculator, explanatory content and FAQ structured data. The pages are linked from their homepage cards and included in the sitemap:
 - `percentage-calculator.html`
@@ -25,16 +25,16 @@ Each of the thirteen tools now has its own standalone page with a dedicated calc
 ## Completed
 
 - Responsive static homepage and thirteen browser-side tools.
-- Fourteen standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
+- Fifteen standalone calculator pages with unique titles, descriptions, canonical URLs, explanatory copy and FAQs.
 - FAQPage structured data on each standalone tool page.
-- All fourteen tool cards link to their standalone pages.
-- XML sitemap lists the homepage, privacy page and all fourteen tool pages.
+- All fifteen tool cards link to their standalone pages.
+- XML sitemap lists the homepage, privacy page and all fifteen tool pages.
 - Crawler rules permit indexing and point to the sitemap.
 - Local browser-only calculations; no paid APIs, database, account system or analytics.
 - Search filter, modal close controls, Escape handling, focus return and modal Tab focus containment.
 - Privacy notice, favicon and social metadata.
 - Executable JavaScript syntax validation passed for all thirteen standalone page scripts and the homepage app.
-- Homepage exposes thirteen tool cards; all fourteen tool links and sitemap entries verified in committed source.
+- Homepage exposes thirteen tool cards; all fifteen tool links and sitemap entries verified in committed source.
 - Files re-fetched from GitHub after changes.
 
 ## Remaining validation
@@ -71,7 +71,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 
 ## Regression test coverage
 
-- Added `tests/standalone-calculators.test.cjs`, a dependency-free Node.js smoke suite covering representative calculations across all fourteen standalone pages, including percentage edge cases, BMI, GST, zero-interest EMI, word counting, future-date rejection, discounts, bill splitting, unit conversion, and monthly compound-interest contributions.
+- Added `tests/standalone-calculators.test.cjs`, a dependency-free Node.js smoke suite covering representative calculations across all fifteen standalone pages, including percentage edge cases, BMI, GST, zero-interest EMI, word counting, future-date rejection, discounts, bill splitting, unit conversion, and monthly compound-interest contributions.
 - The test file passed a JavaScript syntax check and was re-fetched from GitHub.
 - Run from the repository root with `node --test tests/standalone-calculators.test.cjs`.
 - The suite has not been executed in this environment because the runtime cannot clone the GitHub repository; do not treat its cases as passed until the command is run in a Node.js environment.
@@ -109,7 +109,7 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added two context-relevant cross-links to each of the ten standalone calculator pages, with a labeled Related calculators navigation landmark.
 - Styled the related-tool section to remain readable and keyboard accessible on narrow screens.
 - Audited local page anchors: no missing in-page anchor targets were found across the homepage, privacy page and ten calculator pages.
-- Refreshed the homepage sitemap `lastmod`; all 16 sitemap URLs now carry the same source-refresh date.
+- Refreshed the homepage sitemap `lastmod`; all 17 sitemap URLs now carry the same source-refresh date.
 - Internal links were checked against the repository's known page inventory. This is a source audit, not an HTTP status or browser crawl.
 
 
@@ -195,5 +195,14 @@ Static HTML/CSS/JavaScript on GitHub Pages. No custom domain, paid hosting, paid
 - Added a standalone area converter and homepage modal/card.
 - Supports nine metric and imperial surface units, including hectares and acres.
 - Uses square metres as the base unit and validates non-negative finite values with overflow detection.
+- Added four regression cases, structured metadata, sitemap entry and documentation.
+- Syntax and mock-DOM checks are separate from full Node runner and browser testing.
+
+
+## Fuel economy converter addition
+
+- Added a standalone fuel economy converter and homepage modal/card.
+- Supports km/L, L/100 km, US MPG and UK imperial MPG with distinct gallon factors.
+- Rejects zero/negative values and detects overflow in reciprocal conversions.
 - Added four regression cases, structured metadata, sitemap entry and documentation.
 - Syntax and mock-DOM checks are separate from full Node runner and browser testing.
