@@ -194,6 +194,11 @@ The standalone EMI page covers home-loan, car-loan and personal-loan EMI queries
 The standalone percentage page supports percentage of a value, part-as-a-percentage, percentage change, increase, decrease, percentage difference and reverse-percentage calculations. The percentage difference formula uses the average of the absolute input values as its reference; percentage change uses the starting value.
 
 
+## Word counter search coverage
+
+The word counter reports words, characters including whitespace, characters excluding whitespace, estimated sentences, non-empty paragraphs, reading time at 200 words per minute and speaking time at 130 words per minute. It uses browser word segmentation where available and a Unicode-aware fallback. Timing and sentence counts are estimates; text is processed locally in the browser.
+
+
 ## Age calculator search coverage
 
 The age calculator supports exact calendar age in years, months and days, age on a selected past or future date, elapsed days lived and a next-birthday countdown. The calculation uses local calendar dates converted to UTC day values to avoid time-of-day and daylight-saving errors. February 29 birthdays are treated as February 28 in non-leap years.
