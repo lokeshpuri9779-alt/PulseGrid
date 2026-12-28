@@ -12,23 +12,24 @@ PulseGrid contains **18 browser-based calculators**, each with a standalone page
 
 ## Calculator inventory
 
-1. Average
-2. Date difference
-3. Percentage
-4. BMI
-5. GST
-6. EMI
-7. Word counter
-8. Age
-9. Discount
-10. Tip splitter
-11. Unit converter
-12. Volume converter
-13. Area converter
-14. Fuel economy converter
-15. Speed converter
-16. Compound interest estimator
-17. Time duration calculator
+1. CGPA to percentage converter
+2. Average
+3. Date difference
+4. Percentage
+5. BMI
+6. GST
+7. EMI
+8. Word counter
+9. Age
+10. Discount
+11. Tip splitter
+12. Unit converter
+13. Volume converter
+14. Area converter
+15. Fuel economy converter
+16. Speed converter
+17. Compound interest estimator
+18. Time duration calculator
 
 ## Completed implementation
 
