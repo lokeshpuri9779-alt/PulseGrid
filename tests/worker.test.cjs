@@ -482,3 +482,34 @@ test('CORS rejects an Origin with an explicit default HTTPS port', async () => {
   assert.equal(response.status, 403);
   assert.equal(response.headers.get('access-control-allow-origin'), null);
 });
+
+
+test('Hacker News rejects non-string titles and non-numeric metrics', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'bad-title', title: { text: 'not plain text' }, points: 1, num_comments: 1, created_at_i: Math.floor(Date.now() / 1000) }] })
+    : Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'valid', stargazers_count: 20, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(!payload.items.some(item => item.id === 'hn-bad-title'));
+    assert.equal(payload.source_health['Hacker News'].failures, 1);
+  } finally { global.fetch = original; }
+});
+
+test('GitHub rejects boolean star counts instead of coercing them into numbers', async () => {
+  const w = await worker();
+  const original = global.fetch;
+  global.fetch = async url => String(url).includes('hn.algolia.com')
+    ? Response.json({ hits: [{ objectID: 'valid', title: 'Valid HN', points: 1, num_comments: 1, created_at_i: Math.floor(Date.now() / 1000) }] })
+    : Response.json({ items: [{ id: 202, full_name: 'owner/project', description: 'invalid metrics', stargazers_count: true, created_at: new Date().toISOString(), html_url: 'https://github.com/owner/project' }] });
+  try {
+    const DB = makeDb();
+    await scheduled(w, envFor(DB));
+    const payload = JSON.parse(DB.state.payload);
+    assert.ok(!payload.items.some(item => item.id === 'gh-202'));
+    assert.equal(payload.source_health.GitHub.failures, 1);
+  } finally { global.fetch = original; }
+});
