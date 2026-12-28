@@ -58,6 +58,39 @@ function loadPage(file, values = {}) {
   return { elements, click: () => elements.get('calculate').click() };
 }
 
+test('fuel economy: converts 15 km/L to L/100 km', () => {
+  const app = loadPage('fuel-economy-converter.html', { from: 'kmpl', to: 'l100', value: 15 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '15 km/L = 6.66666667 L/100 km');
+});
+
+test('fuel economy: distinguishes US MPG from UK MPG', () => {
+  const app = loadPage('fuel-economy-converter.html', { from: 'usmpg', to: 'kmpl', value: 30 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '30 US MPG = 12.75431121 km/L');
+  app.elements.get('from').value = 'ukmpg';
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '30 UK MPG = 10.6201857 km/L');
+});
+
+test('fuel economy: round-trips km/L through US MPG', () => {
+  const app = loadPage('fuel-economy-converter.html', { from: 'kmpl', to: 'usmpg', value: 20 });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '20 km/L = 47.04301744 US MPG');
+});
+
+test('fuel economy: rejects zero, negative and overflowing values', () => {
+  const app = loadPage('fuel-economy-converter.html', { from: 'kmpl', to: 'l100', value: 0 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /positive, finite/);
+  app.elements.get('value').value = '-1';
+  app.click();
+  assert.match(app.elements.get('result').textContent, /positive, finite/);
+  app.elements.get('value').value = '1e308';
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('area converter: one hectare equals 10,000 square metres', () => {
   const app = loadPage('area-converter.html', { from: 'ha', to: 'm2', value: 1 });
   app.click();
