@@ -58,6 +58,31 @@ function loadPage(file, values = {}) {
   return { elements, click: () => elements.get('calculate').click() };
 }
 
+test('date difference: leap day interval counts two elapsed days', () => {
+  const app = loadPage('date-difference-calculator.html', { 'start-date': '2024-02-28', 'end-date': '2024-03-01' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '2 years · 0 months · 2 days');
+  assert.match(app.elements.get('stats').innerHTML, /Total days/);
+});
+
+test('date difference: Jan 31 to Mar 31 is two calendar months', () => {
+  const app = loadPage('date-difference-calculator.html', { 'start-date': '2025-01-31', 'end-date': '2025-03-31' });
+  app.click();
+  assert.equal(app.elements.get('result').textContent, '0 years · 2 months · 0 days');
+});
+
+test('date difference: counts weekdays excluding start and including end', () => {
+  const app = loadPage('date-difference-calculator.html', { 'start-date': '2026-12-28', 'end-date': '2027-01-01' });
+  app.click();
+  assert.match(app.elements.get('stats').innerHTML, /Business days[\s\S]*?4/);
+});
+
+test('date difference: rejects end dates before start dates', () => {
+  const app = loadPage('date-difference-calculator.html', { 'start-date': '2025-03-02', 'end-date': '2025-03-01' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /on or after the start date/);
+});
+
 test('average: calculates mean, median, mode and range', () => {
   const app = loadPage('average-calculator.html', { values: '12, 7, 3, 9, 12, 15' });
   app.click();
