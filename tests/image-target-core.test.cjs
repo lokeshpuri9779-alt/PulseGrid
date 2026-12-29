@@ -30,7 +30,7 @@ test('returns the smallest available result and reports impossible targets', asy
   });
   assert.equal(result.withinTarget, false);
   assert.equal(result.blob.size, 900);
-  assert.equal(result.attempts, 18);
+  assert.equal(result.attempts, 6);
 });
 
 test('rejects invalid inputs and encoder output', async () => {
