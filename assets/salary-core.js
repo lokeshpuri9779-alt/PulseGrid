@@ -53,18 +53,20 @@
 
   function surchargeFor(income, tax, resident) {
     if (income <= 5000000 || tax <= 0) return { rate: 0, surcharge: 0, marginalRelief: 0 };
-    let band = SURCHARGE_BANDS[1];
-    for (const candidate of SURCHARGE_BANDS.slice(1)) {
-      if (income > candidate.threshold) band = candidate;
+    let rate, previousRate, previousThreshold;
+    if (income <= 10000000) {
+      rate = 0.10; previousRate = 0; previousThreshold = 5000000;
+    } else if (income <= 20000000) {
+      rate = 0.15; previousRate = 0.10; previousThreshold = 10000000;
+    } else {
+      rate = 0.25; previousRate = 0.15; previousThreshold = 20000000;
     }
-    const normalSurcharge = tax * band.rate;
-    const previousThreshold = band === SURCHARGE_BANDS[1] ? 5000000 :
-      band === SURCHARGE_BANDS[2] ? 10000000 : 20000000;
+    const normalSurcharge = tax * rate;
     const previousTax = taxAfterRebate(previousThreshold, resident).taxAfterRebate;
-    const maximumTaxAtIncome = previousTax * (1 + band.previousRate) + (income - previousThreshold);
+    const maximumTaxAtIncome = previousTax * (1 + previousRate) + (income - previousThreshold);
     const permittedSurcharge = Math.max(0, Math.min(normalSurcharge, maximumTaxAtIncome - tax));
     return {
-      rate: band.rate,
+      rate,
       surcharge: permittedSurcharge,
       marginalRelief: normalSurcharge - permittedSurcharge
     };
