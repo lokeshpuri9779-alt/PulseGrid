@@ -351,3 +351,22 @@ Do not mass-produce pages for every league. First validate a competition's provi
 2. Confirm the team endpoint's response shape for cricket and football teams, including match IDs/URLs and dates.
 3. Consider team-specific landing pages only after stable future fixtures and enough distinct information are confirmed.
 4. Monitor SportScore's rate limits and attribution requirements before increasing refresh frequency or adding more pages.
+
+
+### Verified team schedules and cross-competition labels — 29 December 2026
+
+- Extended the provider audit to discover teams dynamically from the SportScore search endpoint and then query the team's own fixture feed. No team slug is assumed or hardcoded.
+- Mumbai Indians resolved to `mumbai-indians`; the team endpoint returned 15 matches across the Indian Premier League and Syed Mushtaq Ali Trophy (14 finished, 1 abandoned).
+- Mohun Bagan Super Giant resolved to `mohun-bagan-super-giant`; the team endpoint returned 16 matches across the Indian Super League, IFA Shield and international club friendlies (15 finished, 1 upcoming). The upcoming sample is Mohun Bagan Super Giant vs Kerala Blasters FC on 10 January 2027.
+- Argentina resolved to `argentina`; the team endpoint returned 15 matches across FIFA World Cup and international friendlies (all 15 finished in the sampled response).
+- Team schedule tables on the three competition pages now explicitly explain that team schedules can span multiple competitions and each match displays its competition label. This prevents a national-team or franchise schedule from being misrepresented as tournament-only fixtures.
+- The health checker now records match status counts and distinct competition labels for each team schedule.
+- Provider audit: [run 52511487564](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511487564) succeeded.
+- Full validation including team lookup, schedule rendering, match details, standings/scorers, mobile layout, calculators and SEO: [run 52511487736](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511487736) succeeded.
+- Pages deployment for the competition-page changes: [run 52511486643](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511486643) succeeded.
+
+### Next work gate
+
+- Use the team endpoint's competition labels to add optional competition filtering to team schedules, so an IPL franchise's domestic-team fixtures can be separated from its IPL fixtures.
+- Confirm how the provider handles empty future schedules and stale team data before adding auto-refresh to the team panel.
+- Do not create separate team SEO pages until the provider supplies sufficiently distinct team data and stable fixtures.
