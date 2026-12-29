@@ -10,6 +10,8 @@ on:
       - "finance-calculators.html"
       - "emi-calculator.html"
       - "home-loan-affordability-calculator.html"
+      - "home-loan-prepayment-calculator.html"
+      - "tests/home-loan-prepayment-smoke.mjs"
       - "sports-live-scores.html"
       - "tests/sports-live-scores-smoke.mjs"
       - "tests/home-loan-affordability-smoke.mjs"
@@ -51,5 +53,7 @@ jobs:
         run: node tests/salary-calculator-smoke.mjs
       - name: Test home loan affordability calculator in Chromium
         run: node tests/home-loan-affordability-smoke.mjs
+      - name: Test home loan prepayment calculator in Chromium
+        run: node tests/home-loan-prepayment-smoke.mjs
       - name: Test sports live scores in Chromium
         run: node tests/sports-live-scores-smoke.mjs
