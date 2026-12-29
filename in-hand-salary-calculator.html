@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate monthly in-hand salary in India for Tax Year 2026-27. Calculate new-regime income tax, rebate, cess, PF and payroll deductions.">
+<meta name="theme-color" content="#101827">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/in-hand-salary-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/in-hand-salary-calculator.html">
+<meta property="og:title" content="In-Hand Salary Calculator India 2026-27 | PulseGrid">
+<meta property="og:description" content="Estimate take-home salary after new-regime income tax, rebate, cess, employee PF and professional tax.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="In-Hand Salary Calculator India 2026-27">
+<meta name="twitter:description" content="Calculate estimated monthly take-home pay using Tax Year 2026-27 rules.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"In-Hand Salary Calculator India 2026-27","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/in-hand-salary-calculator.html","description":"Estimate monthly take-home salary after tax and payroll deductions."}</script>
+<title>In-Hand Salary Calculator India 2026-27 | PulseGrid</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.salary-main{max-width:900px;margin:auto;padding:54px 24px 80px}.salary-main h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}.salary-main .intro{max-width:700px;color:var(--muted)}.salary-card,.result-card{margin:24px 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}.field{display:flex;flex-direction:column;gap:7px;font-size:14px}.field input,.field select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:var(--text);font:inherit}.go{min-height:44px;padding:10px 18px;border:0;border-radius:8px;background:var(--lime);color:#101827;font:inherit;font-weight:800;cursor:pointer}.privacy{margin:18px 0;padding:14px;border:1px solid #547b66;background:#142a2a;border-radius:10px;font-size:13px}.result-card[hidden]{display:none}.hero-result{padding:16px;margin:10px 0 20px;border-radius:10px;background:#0b1220}.hero-result strong{display:block;font-size:clamp(30px,5vw,42px);line-height:1.15}.breakdown{width:100%;border-collapse:collapse}.breakdown td{padding:10px 4px;border-bottom:1px solid var(--line)}.breakdown td:last-child{text-align:right;font-variant-numeric:tabular-nums}.hint{font-size:13px;color:var(--muted)}.faq{margin-top:34px}.faq h2{margin-top:28px}.sources{font-size:14px}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="file-tools.html">File tools</a></nav></header>
+<main class="salary-main" id="main">
+<div class="eyebrow">INDIA PAYROLL CALCULATOR · TAX YEAR 2026-27</div>
+<h1>In-hand salary calculator</h1>
+<p class="intro">Estimate your monthly take-home pay after new-regime income tax, employee PF, professional tax and other payroll deductions. Uses the Income-tax Act, 2025 rules for Tax Year 2026-27.</p>
+<div class="privacy"><strong>Private calculation:</strong> your salary figures stay in this browser. They are not sent to a PulseGrid server.</div>
+<section class="salary-card" aria-labelledby="salaryInputs">
+<h2 id="salaryInputs">Enter your salary details</h2>
+<div class="fields">
+<label class="field">Annual gross salary (₹)<input id="gross" type="number" min="0" max="100000000" step="1000" value="1200000"></label>
+<label class="field">Employee PF withheld per year (₹)<input id="pf" type="number" min="0" step="100" value="0"></label>
+<label class="field">Professional tax paid per year (₹)<input id="professionalTax" type="number" min="0" step="100" value="0"></label>
+<label class="field">Other annual payroll deductions (₹)<input id="other" type="number" min="0" step="100" value="0"></label>
+<label class="field">Are you a resident individual for tax purposes?<select id="resident"><option value="yes">Yes</option><option value="no">No</option></select></label>
+</div>
+<p class="hint">Enter gross salary before employee-side deductions, not CTC. If your CTC includes employer PF, gratuity or non-cash benefits, remove those amounts before entering gross salary.</p>
+<button id="calculate" class="go">Calculate in-hand salary</button>
+<p id="error" class="hint" role="alert"></p>
+</section>
+<section id="resultCard" class="result-card" hidden aria-live="polite">
+<h2>Your estimated take-home pay</h2>
+<div class="hero-result"><span class="hint">Monthly in-hand salary</span><strong id="monthlyTakeHome">₹0</strong><span id="annualTakeHome" class="hint"></span></div>
+<table class="breakdown">
+<tbody>
+<tr><td>Annual gross salary</td><td id="grossOut"></td></tr>
+<tr><td>Standard deduction</td><td id="standardOut"></td></tr>
+<tr><td>Professional tax deduction from taxable salary</td><td id="ptTaxableOut"></td></tr>
+<tr><td>Estimated taxable income</td><td id="taxableOut"></td></tr>
+<tr><td>Tax before rebate</td><td id="taxBeforeOut"></td></tr>
+<tr><td>Section 156 rebate / marginal relief</td><td id="rebateOut"></td></tr>
+<tr><td>Income tax after rebate</td><td id="taxAfterOut"></td></tr>
+<tr><td>Surcharge</td><td id="surchargeOut"></td></tr>
+<tr><td>Health and education cess</td><td id="cessOut"></td></tr>
+<tr><td><strong>Estimated annual income tax</strong></td><td id="annualTaxOut"></td></tr>
+<tr><td>Employee PF withheld</td><td id="pfOut"></td></tr>
+<tr><td>Professional tax withheld</td><td id="ptOut"></td></tr>
+<tr><td>Other payroll deductions</td><td id="otherOut"></td></tr>
+<tr><td><strong>Estimated annual take-home</strong></td><td id="netOut"></td></tr>
+</tbody>
+</table>
+<p id="taxNote" class="hint"></p>
+</section>
+<section class="faq">
+<h2>How this salary calculator works</h2>
+<p>The calculator applies the new tax regime for Tax Year 2026-27. It subtracts the ₹75,000 standard deduction and any professional tax paid from gross salary, applies the section 202 tax slabs, then applies the eligible section 156 rebate, surcharge and 4% cess. Employee PF and other payroll deductions reduce take-home pay but are not deducted from taxable salary in this estimate.</p>
+<h2>Tax slabs for Tax Year 2026-27</h2>
+<table class="breakdown">
+<tbody>
+<tr><td>Up to ₹4,00,000</td><td>Nil</td></tr>
+<tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+<tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+<tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+<tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+<tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+<tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+</tbody>
+</table>
+<h2>Frequently asked questions</h2>
+<h3>Is ₹12.75 lakh salary tax-free in Tax Year 2026-27?</h3>
+<p>For a resident individual with salary income only, the ₹75,000 standard deduction can reduce gross salary of ₹12.75 lakh to taxable income of ₹12 lakh. The section 156 rebate can then offset up to ₹60,000 of tax. Other income, special-rate income and eligibility conditions can change the result.</p>
+<h3>Does employee PF reduce taxable income under the new regime?</h3>
+<p>Employee PF contributions are included as a payroll deduction in this take-home estimate, but they are not subtracted from taxable salary under the new regime's ordinary deduction assumptions.</p>
+<h3>Is this a CTC-to-in-hand calculator?</h3>
+<p>It calculates take-home from gross salary. CTC can include employer PF, gratuity, insurance and other benefits that are not all paid as monthly cash. Remove employer-side components from CTC to estimate gross salary before using this calculator.</p>
+<h3>Does the calculator compare old and new tax regimes?</h3>
+<p>Not yet. This version estimates the new regime only for Tax Year 2026-27. A proper old-versus-new comparison requires the relevant deductions and exemptions to be entered separately.</p>
+<h3>What is not included?</h3>
+<p>This is a salary-only estimate for normal slab-rate income. It does not calculate special-rate capital gains, other income, HRA exemptions, employer NPS deductions, arrears relief, tax credits, or employer-specific payroll structures. Verify your final liability using the official Income Tax Department calculator.</p>
+<h2>Official tax references</h2>
+<ul class="sources">
+<li><a href="https://www.indiabudget.gov.in/doc/memo.pdf" target="_blank" rel="noopener noreferrer">Finance Bill 2026 memorandum</a> — Tax Year 2026-27 slabs, surcharge and cess.</li>
+<li><a href="https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Section-156_2026-04-01_05-11-58_344893_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 156</a> — resident-individual rebate and marginal relief.</li>
+<li><a href="https://wmstatic-prd.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 19</a> — standard deduction and professional tax deduction.</li>
+<li><a href="https://www.incometax.gov.in/iec/foportal/income-tax-calculator" target="_blank" rel="noopener noreferrer">Official Income Tax Department calculator</a> — use for final verification.</li>
+</ul>
+<p class="hint">This tool is an estimate, not tax-filing software or professional tax advice. Rules and individual eligibility may vary; check current government guidance before making payroll or filing decisions.</p>
+<p>Explore more <a href="emi-calculator.html">EMI</a>, <a href="gst-calculator.html">GST</a> and <a href="percentage-calculator.html">percentage calculators</a>.</p>
+</section>
+<p><a href="./">← Back to PulseGrid</a></p>
+</main>
+<footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><nav aria-label="Footer"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></nav></footer>
+<script src="./assets/salary-core.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.round(value));
+ const fields={gross:"gross",pf:"pf",professionalTax:"professionalTax",other:"other"};
+ const set=(id,value)=>$(id).textContent=money(value);
+ $("calculate").addEventListener("click",()=>{
+  try{
+   const result=PulseGridSalary.calculateTakeHome({
+    annualGrossSalary:+$(fields.gross).value,
+    employeePfAnnual:+$(fields.pf).value,
+    professionalTaxAnnual:+$(fields.professionalTax).value,
+    otherDeductionsAnnual:+$(fields.other).value,
+    resident:$( "resident").value==="yes"
+   });
+   set("monthlyTakeHome",result.monthlyTakeHome);
+   $("annualTakeHome").textContent="Annual take-home: "+money(result.annualTakeHome);
+   set("grossOut",result.annualGrossSalary);
+   set("standardOut",result.standardDeduction);
+   set("ptTaxableOut",result.deductibleProfessionalTax);
+   set("taxableOut",result.taxableIncome);
+   set("taxBeforeOut",result.taxBeforeRebate);
+   set("rebateOut",result.rebate);
+   set("taxAfterOut",result.taxAfterRebate);
+   set("surchargeOut",result.surcharge);
+   set("cessOut",result.cess);
+   set("annualTaxOut",result.annualTax);
+   set("pfOut",result.employeePf);
+   set("ptOut",result.professionalTax);
+   set("otherOut",result.otherDeductions);
+   set("netOut",result.annualTakeHome);
+   $("taxNote").textContent=(result.resident?"Resident individual rebate eligibility applied. ":"No resident-individual rebate applied. ")+
+    (result.surcharge>0?"Surcharge rate: "+Math.round(result.surchargeRate*100)+"%. ":"No surcharge applied. ")+
+    "Monthly tax provision: "+money(result.monthlyTax)+".";
+   $("error").textContent="";
+   $("resultCard").hidden=false;
+  }catch(error){$("error").textContent=error.message||"Enter valid salary details.";$("resultCard").hidden=true}
+ });
+ $("calculate").click();
+})();
+</script>
+</body>
+</html>
