@@ -8,6 +8,10 @@ on:
       - "assets/world-clock-core.mjs"
       - "tests/image-target-core.test.cjs"
       - "tests/world-clock-core.test.mjs"
+      - "tests/accessibility-smoke.test.mjs"
+      - "file-tools.html"
+      - "sports-live-scores.html"
+      - "finance-calculators.html"
       - "world-clock-time-zone-converter.html"
       - "index.html"
       - "sitemap.xml"
@@ -34,3 +38,5 @@ jobs:
         run: node --test tests/image-target-core.test.cjs
       - name: Test world clock and time-zone conversion
         run: node --test tests/world-clock-core.test.mjs
+      - name: Test keyboard navigation and accessible controls
+        run: node --test tests/accessibility-smoke.test.mjs
