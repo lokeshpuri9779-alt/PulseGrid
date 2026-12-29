@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World Clock & Time Zone Converter | PulseGrid</title>
+<meta name="description" content="Compare current times across major world cities and convert a local date and time to another time zone. Free world clock with daylight-saving-aware formatting.">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/world-clock-time-zone-converter.html">
+<meta name="theme-color" content="#101827">
+<meta property="og:type" content="website"><meta property="og:title" content="World Clock & Time Zone Converter | PulseGrid"><meta property="og:description" content="Compare times across world cities and convert your device's local date and time to another time zone."><meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/world-clock-time-zone-converter.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"PulseGrid World Clock & Time Zone Converter","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/world-clock-time-zone-converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/"},{"@type":"ListItem","position":2,"name":"World clock & time zone converter","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/world-clock-time-zone-converter.html"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:58px 28px 90px}.tool-page h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.055em}.tool-page .lead{font-size:18px;color:var(--muted);max-width:720px}.tool-page h2{margin-top:42px}.tool-page p,.tool-page li{color:var(--muted)}.calculator-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:26px 0}.clock-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0}.clock-card{background:#0b1220;border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.clock-card h3{font-size:15px;margin:0 0 4px}.clock-time{font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--lime);font-variant-numeric:tabular-nums}.clock-date,.clock-offset,.note{font-size:12px;color:var(--muted)}.clock-date{margin-top:4px}.clock-offset{margin-top:2px}.result{line-height:1.6;white-space:pre-line}.tool-page details{border-bottom:1px solid var(--line);padding:14px 0}.tool-page summary{cursor:pointer;font-weight:700}.tool-page details p{margin-bottom:0}
+@media(max-width:480px){.tool-page{padding:42px 20px 70px}.calculator-panel{padding:17px}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="./#tools">All tools</a><a href="finance-calculators.html">Finance</a><a href="sports-live-scores.html">Sports</a></nav></header>
+<main id="main" class="tool-page">
+<div class="eyebrow">FREE WORLD CLOCK · NO SIGN-UP</div><h1>World clock & time zone converter</h1>
+<p class="lead">Compare the current time in major cities, then convert a date and time from your device's local time zone to another city. Daylight-saving changes are handled by your browser's international time-zone database.</p>
+<section class="calculator-panel" aria-labelledby="clock-heading"><div class="eyebrow">LIVE WORLD CLOCK</div><h2 id="clock-heading" style="margin:6px 0 0">Current time around the world</h2><p class="note">Times update automatically using your device clock.</p><div class="clock-grid" id="clock-grid" aria-live="off"></div></section>
+<section class="calculator-panel" aria-labelledby="convert-heading"><div class="eyebrow">TIME CONVERTER</div><h2 id="convert-heading" style="margin:6px 0 0">Convert your local time</h2>
+<label class="field" for="local-time">Date and time on your device<input id="local-time" type="datetime-local"></label>
+<label class="field" for="target-zone">Convert to city / time zone<select id="target-zone"></select></label>
+<button class="action" id="convert" type="button">Convert time</button>
+<div class="result" id="conversion-result" role="status" aria-live="polite">Choose a date and time to see the corresponding time in another city.</div>
+<button class="action copy-result" type="button" id="copy-result">Copy converted time</button><span class="copy-status" id="copy-status" aria-live="polite"></span>
+<p class="note">The entered date and time are interpreted in your device's current time zone. The selected city is the destination. If a local time falls in a daylight-saving gap or repeated hour, browser rules determine how it is interpreted.</p>
+</section>
+<h2>How to use the world clock</h2><ol><li>Compare the live clocks to see the current time in major cities.</li><li>Choose a date and time in your device's local time zone.</li><li>Select a destination city and convert to its local time.</li></ol>
+<h2>Frequently asked questions</h2>
+<details><summary>Does it account for daylight saving time?</summary><p>Yes. It uses the browser's IANA time-zone database through the JavaScript Internationalization API, which applies the applicable offset for the selected date where supported by the browser.</p></details>
+<details><summary>Does it use my location?</summary><p>No. The page reads your device's configured time zone, not your GPS location, and does not request location permission.</p></details>
+<details><summary>Are times sent to a server?</summary><p>No. Clock formatting and conversion run locally in your browser.</p></details>
+<details><summary>Why might two cities show the same abbreviation?</summary><p>Time-zone abbreviations are not globally unique. Use the city and UTC offset shown together rather than relying on an abbreviation alone.</p></details>
+<nav class="related-tools" aria-label="Related tools"><h2>Related tools</h2><p><a href="date-difference-calculator.html">Date difference calculator</a> · <a href="time-duration-calculator.html">Time duration calculator</a> · <a href="unit-converter.html">Unit converter</a></p></nav>
+<p><a class="cta" href="./#tools">Explore all PulseGrid tools</a></p>
+</main><footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><nav aria-label="Footer"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></nav></footer>
+<script type="module">
+import {formatZoneTime,formatZoneOffset,localInputToInstant,isValidTimeZone} from "./assets/world-clock-core.mjs";
+const zones=[
+["UTC","UTC"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Toronto","America/Toronto"],["London","Europe/London"],["Paris","Europe/Paris"],["Berlin","Europe/Berlin"],["Dubai","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["Singapore","Asia/Singapore"],["Hong Kong","Asia/Hong_Kong"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"]
+];
+const grid=document.querySelector("#clock-grid"),select=document.querySelector("#target-zone"),input=document.querySelector("#local-time"),result=document.querySelector("#conversion-result");
+const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
+const zoneList=[...zones];
+if(!zoneList.some(item=>item[1]===localZone))zoneList.unshift(["Your device",localZone]);
+select.innerHTML=zoneList.map(([city,zone])=>'<option value="'+zone+'">'+city+' — '+zone+'</option>').join("");
+select.value=zoneList.find(item=>item[1]==="America/New_York")?.[1]||"UTC";
+function renderClocks(){const now=new Date();grid.innerHTML=zoneList.map(([city,zone])=>'<article class="clock-card"><h3>'+city+'</h3><div class="clock-time">'+formatZoneTime(now,zone)+'</div><div class="clock-offset">'+formatZoneOffset(now,zone)+'</div></article>').join("");}
+function convert(){const instant=localInputToInstant(input.value);if(!instant){result.textContent="Enter a valid date and time on your device.";return;}const zone=select.value;if(!isValidTimeZone(zone)){result.textContent="Choose a supported time zone.";return;}result.textContent="Your device time: "+formatZoneTime(instant,localZone)+" ("+localZone+")\nDestination time: "+formatZoneTime(instant,zone)+" ("+zone+")\nDestination offset: "+formatZoneOffset(instant,zone);}
+function setDefault(){const now=new Date(),pad=n=>String(n).padStart(2,"0");input.value=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate())+"T"+pad(now.getHours())+":"+pad(now.getMinutes());}
+setDefault();renderClocks();const interval=setInterval(renderClocks,1000);
+document.querySelector("#convert").addEventListener("click",convert);
+input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();convert();}});
+select.addEventListener("change",()=>{if(input.value)convert();});
+document.querySelector("#copy-result").addEventListener("click",async()=>{const status=document.querySelector("#copy-status"),value=result.textContent.trim();if(!value||!navigator.clipboard?.writeText){status.textContent="Copy is unavailable in this browser.";return;}try{await navigator.clipboard.writeText(value);status.textContent="Converted time copied.";}catch{status.textContent="Could not copy. Select the result text to copy it.";}});
+window.addEventListener("pagehide",()=>clearInterval(interval),{once:true});
+</script></body></html>
