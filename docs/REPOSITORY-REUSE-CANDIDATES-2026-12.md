@@ -85,3 +85,12 @@ Tax logic must be checked against primary government sources, not copied from an
 https://www.indiabudget.gov.in/doc/memo.pdf
 
 This document is a research note, not legal, tax or investment advice. It intentionally does not claim that any candidate repository is production-ready.
+
+## Implementation follow-up: target-KB image compression
+
+- PulseGrid added a browser-local target-size mode to the existing File Tools image panel.
+- Users choose JPEG or WebP, set a maximum KB target, and run a quality-first search. If quality alone cannot meet the limit, the algorithm reduces output dimensions in controlled steps.
+- PNG is excluded from this mode because the browser Canvas quality parameter does not control PNG encoding size.
+- The implementation uses a small first-party search helper over the existing Canvas encoder rather than importing the third-party package. This avoids adding a runtime dependency while keeping the same target-size use case.
+- The helper is covered by Node tests for quality search, dimension fallback, impossible targets and invalid inputs. A new GitHub Actions regression workflow runs the Node and Python suites.
+- Browser-level verification and successful Pages deployment are still required before calling the feature fully validated. The tool must not claim an exact byte count: it treats the entered size as an upper limit and reports when that limit could not be met.
