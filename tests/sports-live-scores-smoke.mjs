@@ -38,6 +38,7 @@ try{
  await page.locator('[data-filter="upcoming"]').click();
  assert.match(await page.locator("#matches").innerText(),/Team A/);
  await page.locator('[data-sport="football"]').click();
+ await page.locator('[data-filter="all"]').click();
  await page.locator(".match-card").first().waitFor();
  assert.match(await page.locator("#matches").innerText(),/Arsenal/);
  await page.locator('[data-filter="live"]').click();
