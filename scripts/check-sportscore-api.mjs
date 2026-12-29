@@ -155,6 +155,19 @@ async function checkCompetition(entry) {
             teamQuery: entry.teamQuery, selectedTeam: selectedTeam.name, slug: selectedTeam.slug,
             searchStatus: teamSearchStatus, responseStatus: teamStatus,
             topLevelKeys: Object.keys(teamData).slice(0, 15),
+            teamProfile: {
+              available: Boolean(teamData.team && typeof teamData.team === "object" && !Array.isArray(teamData.team)),
+              keys: teamData.team && typeof teamData.team === "object" && !Array.isArray(teamData.team) ? Object.keys(teamData.team).slice(0, 40) : [],
+              scalarFields: teamData.team && typeof teamData.team === "object" && !Array.isArray(teamData.team)
+                ? Object.entries(teamData.team).filter(([, value]) => value !== null && ["string", "number", "boolean"].includes(typeof value)).map(([key]) => key).slice(0, 40)
+                : []
+            },
+            squadCoverage: {
+              isArray: Array.isArray(teamData.squad),
+              playersReturned: Array.isArray(teamData.squad) ? teamData.squad.length : null,
+              samplePlayerKeys: Array.isArray(teamData.squad) && teamData.squad[0] && typeof teamData.squad[0] === "object" ? Object.keys(teamData.squad[0]).slice(0, 35) : [],
+              playersWithProfileSlug: Array.isArray(teamData.squad) ? teamData.squad.filter(player => typeof (player.player_slug || player.slug) === "string" && /^[a-z0-9-]{1,100}$/i.test(player.player_slug || player.slug)).length : 0
+            },
             fixturesReturned: Array.isArray(teamRows) ? teamRows.length : null,
             statusCounts: Array.isArray(teamRows) ? teamRows.reduce((counts, row) => {
               const status = String(row.status || row.status_text || "unknown").toLowerCase();
