@@ -93,7 +93,13 @@ def local_target(href, current_path):
     if not parsed.path.startswith(base_path):
         return None
     relative = unquote(parsed.path[len(base_path):])
-    target = (ROOT / relative) if relative else (ROOT / "index.html")
+    target = ((ROOT / relative) if relative else (ROOT / "index.html")).resolve()
+    # Encoded dot segments can survive URL parsing and become traversal after
+    # unquoting. Resolve symlinks too, then refuse any target outside the site.
+    try:
+        target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None
     if target.is_dir():
         target = target / "index.html"
     return target, unquote(parsed.fragment)
