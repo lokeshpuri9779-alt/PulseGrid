@@ -134,3 +134,36 @@ test('EMI: rejects blank rate instead of silently treating it as zero', () => {
   app.click();
   assert.match(app.elements.get('result').textContent, /positive loan amount/);
 });
+
+test('EMI: rejects blank months and negative interest rates', () => {
+  const blankMonths = loadPage('emi-calculator.html', { p: 100000, rate: 8.5, months: '' });
+  blankMonths.click();
+  assert.match(blankMonths.elements.get('result').textContent, /whole-number months/);
+  const negativeRate = loadPage('emi-calculator.html', { p: 100000, rate: -1, months: 12 });
+  negativeRate.click();
+  assert.match(negativeRate.elements.get('result').textContent, /non-negative rate/);
+});
+
+test('GST: rejects a blank amount and a negative rate', () => {
+  const blankAmount = loadPage('gst-calculator.html', { amount: '', rate: 18, mode: 'add', supply: 'intra' });
+  blankAmount.click();
+  assert.match(blankAmount.elements.get('result').textContent, /non-negative amount/);
+  const negativeRate = loadPage('gst-calculator.html', { amount: 1000, rate: -1, mode: 'add', supply: 'inter' });
+  negativeRate.click();
+  assert.match(negativeRate.elements.get('result').textContent, /GST rate from 0% to 100%/);
+});
+
+test('Discount: rejects blank values and negative original prices', () => {
+  const blank = loadPage('discount-calculator.html', { mode: 'sale', price: '', discount: 10 });
+  blank.click();
+  assert.match(blank.elements.get('result').textContent, /valid price/);
+  const negative = loadPage('discount-calculator.html', { mode: 'sale', price: -1, discount: 10 });
+  negative.click();
+  assert.match(negative.elements.get('result').textContent, /valid price/);
+});
+
+test('Compound interest: rejects numeric overflow from an extreme principal', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: '1e308', rate: 100, years: 100, monthly: 1e308 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
