@@ -22,7 +22,10 @@ try{
    }
    if(u.pathname==="/api/widget/topscorers/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({topscorers:[{rank:1,player:"Erling Haaland",team:"Manchester City",goals:18,matches:20},{rank:2,player:"Mohamed Salah",team:"Liverpool",goals:16,matches:19}]})});return;}
    if(u.pathname==="/api/widget/leaders/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({leaders:{points:[{rank:1,player:"Player A",team:"Team A",ppg:31.2}],rebounds:[{rank:1,player:"Player B",team:"Team B",rpg:12.4}]}})});return;}
-   if(u.pathname==="/api/v1/search/"){const q=(u.searchParams.get("q")||"").toLowerCase();const item=q.includes("chelsea")?{name:"Chelsea",slug:"chelsea",type:"team"}:{name:"Arsenal",slug:"arsenal",type:"team"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[item]})});return;}
+   if(u.pathname==="/api/widget/team-leaders/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({team_leaders:{points:[{rank:1,team:"Boston Celtics",ppg:120.5},{rank:2,team:"Denver Nuggets",ppg:118.2}],rebounds:[{rank:1,team:"Denver Nuggets",rpg:45.1}]}})});return;}
+   if(u.pathname==="/api/widget/player/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({player:{name:"Lionel Messi",team:"Inter Miami",nationality:"Argentina",position:"Forward",age:39,season_averages:{goals:12,assists:8}}})});return;}
+
+   if(u.pathname==="/api/v1/search/"){const q=(u.searchParams.get("q")||"").toLowerCase();const item=q.includes("chelsea")?{name:"Chelsea",slug:"chelsea",type:"team"}:q.includes("messi")?{name:"Lionel Messi",player_slug:"lionel-messi",type:"player"}:{name:"Arsenal",slug:"arsenal",type:"team"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[item]})});return;}
    if(u.pathname==="/api/v1/h2h/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({summary:{team1_wins:4,draws:2,team2_wins:3},meetings:[{date:"2026-12-01",home:"Arsenal",away:"Chelsea",score:"2-1",competition:"Premier League"},{date:"2026-10-01",home:"Chelsea",away:"Arsenal",score:"1-1",competition:"Premier League"}]})});return;}
    if(u.pathname==="/api/widget/bracket/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({bracket:{rounds:[{name:"Semi-finals",number:1,nodes:[{slots:[{participant:{name:"Arsenal"},score:"2"},{participant:{name:"Chelsea"},score:"1"}],events:[{date:"2026-12-20",home_result:2,away_result:1}],winner:{name:"Arsenal"}}]},{name:"Final",number:2,nodes:[{slots:[{participant:{name:"Arsenal"}},{participant:{name:"TBD"}}]}]}]}})});return;}
    if(u.pathname==="/api/widget/team/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Arsenal",away:"Chelsea",status:"upcoming",competition:"Premier League"},{date:"2026-12-27",home:"Arsenal",away:"Liverpool",status:"finished",result:"2-1"}]})});return;}
@@ -75,6 +78,18 @@ try{
  await page.locator("#load-leaders").click();
  await page.locator("#leader-results").getByText("Player A").first().waitFor();
  assert.match(await page.locator("#leader-results").innerText(),/12.4/);
+ await page.locator("#load-team-leaders").click();
+ await page.locator("#team-leader-results").getByText("Boston Celtics").waitFor();
+ assert.match(await page.locator("#team-leader-results").innerText(),/120.5/);
+ await page.locator("#player-query").fill("Lionel Messi");
+ await page.locator("#search-player").click();
+ await page.locator("#player-search-results button").getByText("Lionel Messi").waitFor();
+ await page.locator("#player-search-results button").click();
+ assert.equal(await page.locator("#player-slug").inputValue(),"lionel-messi");
+ await page.locator("#load-player").click();
+ await page.locator("#player-profile-results").getByText("Inter Miami").waitFor();
+ assert.match(await page.locator("#player-profile-results").innerText(),/Argentina/);
+ assert.match(await page.locator("#player-profile-results").innerText(),/Assists/);
  await page.locator("#team-sport").selectOption("football");
  await page.locator("#team-query").fill("Arsenal");
  await page.locator("#search-team").click();
