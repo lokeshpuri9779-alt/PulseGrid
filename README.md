@@ -282,7 +282,7 @@ The File Tools page also provides PDF page reordering, crop margins, scaling to 
 
 ### PowerPoint and batch image support
 
-The File Tools page can extract text from standard PPTX slide XML and export a plain-text slide outline. It does not render or edit presentation layouts and does not include speaker notes or embedded media. Batch image resizing/conversion processes selected images in the browser and packages the results into a ZIP archive.
+The File Tools page can extract text from standard PPTX slide XML and export a plain-text slide outline. It follows the slide order stored in the presentation relationship data when available, with numeric slide-file ordering as a fallback. It does not render or edit presentation layouts and does not include speaker notes or embedded media. Batch image resizing/conversion processes selected images in the browser and packages the results into a ZIP archive.
 
 ### PDF preview and page removal
 
