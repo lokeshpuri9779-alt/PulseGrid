@@ -1,0 +1,31 @@
+name: Third-party file dependency health
+
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "file-tools.html"
+      - "scripts/check-file-dependencies.mjs"
+      - ".github/workflows/file-dependency-health.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: file-dependency-health
+  cancel-in-progress: true
+
+jobs:
+  check-dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check pinned file-processing CDN libraries
+        run: node scripts/check-file-dependencies.mjs
