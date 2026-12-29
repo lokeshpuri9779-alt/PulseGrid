@@ -27,6 +27,14 @@ class PerformanceAuditPathTests(unittest.TestCase):
         target = AUDIT.local_file("/PulseGrid/assets/app.js", AUDIT.SITE)
         self.assertEqual(target, self.root / "assets" / "app.js")
 
+    def test_parses_srcset_candidates(self):
+        self.assertEqual(AUDIT.parse_srcset("small.webp 480w, large.webp 960w"),
+                         ["small.webp", "large.webp"])
+
+    def test_parses_css_url_and_import_references(self):
+        refs = AUDIT.parse_css_resources('body { background: url("../img/bg.webp"); } @import "theme.css";')
+        self.assertEqual(refs, ["../img/bg.webp", "theme.css"])
+
     def test_ignores_external_resources(self):
         self.assertIsNone(AUDIT.local_file("https://cdn.example/app.js", AUDIT.SITE))
 

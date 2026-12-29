@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
 import json
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,8 +29,11 @@ class ResourceParser(HTMLParser):
         a = dict(attrs)
         if tag == "script" and a.get("src"):
             self.resources.append(a["src"])
-        elif tag == "img" and a.get("src"):
-            self.resources.append(a["src"])
+        elif tag == "img":
+            if a.get("src"):
+                self.resources.append(a["src"])
+            if a.get("srcset"):
+                self.resources.extend(parse_srcset(a["srcset"]))
         elif tag in ("audio", "video", "source") and a.get("src"):
             self.resources.append(a["src"])
         elif tag == "video" and a.get("poster"):
@@ -39,6 +43,22 @@ class ResourceParser(HTMLParser):
             if rel.intersection({"stylesheet", "preload", "modulepreload", "icon"}):
                 self.resources.append(a["href"])
 
+
+
+def parse_srcset(value):
+    """Return candidate URLs from a conventional HTML srcset attribute."""
+    return [candidate.strip().split()[0] for candidate in value.split(",") if candidate.strip()]
+
+
+def parse_css_resources(source):
+    """Return URLs referenced by CSS url(...) and quoted @import rules."""
+    found = [match.group(2).strip() for match in re.finditer(
+        r"url\(\s*([\"']?)(.*?)\1\s*\)", source, re.IGNORECASE
+    ) if match.group(2).strip()]
+    found.extend(match.group(2) for match in re.finditer(
+        r"@import\s+([\"'])(.*?)\1", source, re.IGNORECASE
+    ))
+    return found
 
 def local_file(url, current_url):
     if not url or url.startswith(("data:", "blob:", "javascript:", "mailto:", "tel:")):
@@ -97,18 +117,28 @@ def main():
         parser = ResourceParser()
         parser.feed(page.read_text(encoding="utf-8"))
         asset_paths = set()
-        for resource in parser.resources:
+        pending = [(resource, url) for resource in parser.resources]
+        while pending:
+            resource, base_url = pending.pop()
             try:
-                target = local_file(resource, url)
+                target = local_file(resource, base_url)
             except ValueError as exc:
                 errors.append(f"{page.relative_to(ROOT)}: {resource}: {exc}")
                 continue
-            if target is None:
+            if target is None or target in asset_paths:
                 continue
             if not target.is_file():
                 errors.append(f"{page.relative_to(ROOT)}: missing first-party resource {resource}")
                 continue
             asset_paths.add(target)
+            if target.suffix.lower() == ".css":
+                css_url = urljoin(base_url, resource)
+                try:
+                    css = target.read_text(encoding="utf-8")
+                except (OSError, UnicodeError) as exc:
+                    errors.append(f"{page.relative_to(ROOT)}: cannot read stylesheet {resource}: {exc}")
+                    continue
+                pending.extend((child, css_url) for child in parse_css_resources(css))
 
         asset_total = sum(p.stat().st_size for p in asset_paths)
         for asset in asset_paths:
