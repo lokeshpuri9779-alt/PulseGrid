@@ -20,30 +20,38 @@
     let smallest = null;
 
     for (let scaleStep = 0; scaleStep <= maxScaleSteps; scaleStep++) {
-      let low = minQuality;
-      let high = maxQuality;
-      let bestAtScale = null;
+      const maxBlob = await encode(maxQuality, scale);
+      attempts++;
+      if (!maxBlob || !Number.isFinite(maxBlob.size)) throw new Error("Image encoder returned an invalid result");
+      let best = maxBlob.size <= targetBytes ? { blob: maxBlob, quality: maxQuality, scale } : null;
+      if (!smallest || maxBlob.size < smallest.blob.size) smallest = { blob: maxBlob, quality: maxQuality, scale };
 
-      for (let step = 0; step < qualitySteps; step++) {
-        const quality = step === 0 ? maxQuality : (low + high) / 2;
-        const blob = await encode(quality, scale);
+      if (!best) {
+        const minBlob = await encode(minQuality, scale);
         attempts++;
-        if (!blob || !Number.isFinite(blob.size)) throw new Error("Image encoder returned an invalid result");
-        const candidate = { blob, quality, scale, attempts };
-        if (!smallest || blob.size < smallest.blob.size) smallest = candidate;
-
-        if (blob.size <= targetBytes) {
-          bestAtScale = candidate;
-          low = quality;
-        } else {
-          high = quality;
+        if (!minBlob || !Number.isFinite(minBlob.size)) throw new Error("Image encoder returned an invalid result");
+        if (!smallest || minBlob.size < smallest.blob.size) smallest = { blob: minBlob, quality: minQuality, scale };
+        if (minBlob.size <= targetBytes) {
+          best = { blob: minBlob, quality: minQuality, scale };
+          let low = minQuality;
+          let high = maxQuality;
+          for (let step = 0; step < qualitySteps; step++) {
+            const quality = (low + high) / 2;
+            const blob = await encode(quality, scale);
+            attempts++;
+            if (!blob || !Number.isFinite(blob.size)) throw new Error("Image encoder returned an invalid result");
+            if (blob.size <= targetBytes) {
+              best = { blob, quality, scale };
+              low = quality;
+            } else {
+              high = quality;
+            }
+            if (Math.abs(high - low) < 0.005) break;
+          }
         }
-        if (Math.abs(high - low) < 0.005) break;
       }
 
-      if (bestAtScale) {
-        return { ...bestAtScale, withinTarget: true, targetBytes, attempts };
-      }
+      if (best) return { ...best, withinTarget: true, targetBytes, attempts };
       scale *= scaleFactor;
     }
 
