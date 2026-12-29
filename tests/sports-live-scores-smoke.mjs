@@ -90,6 +90,7 @@ try{
  await page.locator("#player-profile-results").getByText("Inter Miami").waitFor();
  assert.match(await page.locator("#player-profile-results").innerText(),/Argentina/);
  assert.match(await page.locator("#player-profile-results").innerText(),/Assists/);
+ for (const status of ["live","upcoming","finished","postponed","interrupted","abandoned","cancelled"]) assert.equal(await page.locator(`#fixture-status option[value="${status}"]`).count(),1,`missing fixture status ${status}`);
  await page.locator("#fixture-date").fill("2026-12-29");
  await page.locator("#fixture-status").selectOption("live");
  await page.locator("#fixture-competition-query").fill("Indian Premier League");
