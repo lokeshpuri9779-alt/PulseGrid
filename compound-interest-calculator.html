@@ -19,9 +19,16 @@
    if(raw.some(v=>v==="")||!values.every(Number.isFinite)||p<0||rate<0||years<1/12||years>100||monthly<0)out="Enter non-negative amounts and rate, and a duration of at least one month and up to 100 years.";
    else{
      const months=Math.max(1,Math.round(years*12)),r=rate/1200;
-     let balance=p;
-     for(let i=0;i<months;i++)balance=balance*(1+r)+monthly;
-     const invested=p+monthly*months,growth=balance-invested;
+     const invested=p+monthly*months;
+     let balance;
+     if(r===0)balance=invested;
+     else{
+       const exponent=months*Math.log1p(r);
+       const growthFactor=Math.expm1(exponent);
+       const factor=Math.exp(exponent);
+       balance=p*factor+monthly*(growthFactor/r);
+     }
+     const growth=balance-invested;
      if(![balance,invested,growth].every(Number.isFinite))out="The estimate is outside the supported numeric range. Try smaller amounts, rate or duration.";
      else out="Estimated future value: "+fmt(balance)+" · Contributions: "+fmt(invested)+" · Illustrative growth: "+fmt(growth)+". "+months+" monthly periods; assumes month-end deposits and a constant rate.";
    }

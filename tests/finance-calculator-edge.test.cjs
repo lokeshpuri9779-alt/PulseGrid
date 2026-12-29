@@ -196,3 +196,12 @@ test('EMI: stable formula preserves precision for a very small positive interest
   assert.doesNotMatch(app.elements.get('result').textContent, /outside the supported numeric range|NaN|Infinity/);
 });
 
+
+
+test('Compound interest: zero-rate contributions do not create false negative growth at large principal values', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: '1e16', rate: 0, years: 100, monthly: 1 });
+  app.click();
+  const output = app.elements.get('result').textContent;
+  assert.ok(output.includes('Illustrative growth: ₹0.00'));
+  assert.doesNotMatch(output, /Illustrative growth: ₹-/);
+});
