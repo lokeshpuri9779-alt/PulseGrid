@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calculateTakeHome } = require('../assets/salary-core.js');
+const { calculateTakeHome, roundToTen } = require('../assets/salary-core.js');
 
 test('TY 2026-27 new-regime standard deduction and section 156 rebate produce zero tax at ₹12.75 lakh salary', () => {
   const result = calculateTakeHome({ annualGrossSalary: 1275000 });
@@ -73,6 +73,14 @@ test('surcharge rate changes at ₹1 crore and ₹2 crore taxable income thresho
   assert.equal(aboveTwoCrore.surchargeRate, 0.25);
   assert.ok(aboveOneCrore.marginalRelief > 0);
   assert.ok(aboveTwoCrore.marginalRelief > 0);
+});
+
+test('section 516 rounds taxable income and tax payable to the nearest ten rupees after ignoring paise', () => {
+  assert.equal(roundToTen(1234.99), 1230);
+  assert.equal(roundToTen(1235.01), 1240);
+  const result = calculateTakeHome({ annualGrossSalary: 10750005 });
+  assert.equal(result.taxableIncome, 1000010);
+  assert.equal(result.annualTax % 10, 0);
 });
 
 test('rejects invalid salary and deductions exceeding gross salary', () => {
