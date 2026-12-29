@@ -8,6 +8,7 @@ function asText(value){if(value===null||value===undefined)return "";if(typeof va
 function dateLabel(value){if(!value)return "";const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"})+" UTC";}
 async function getJson(path,params){const url=new URL(path,api);for(const [key,value] of Object.entries({...params,src:"pulsegrid"}))url.searchParams.set(key,value);const response=await fetch(url,{headers:{accept:"application/json"},signal:AbortSignal.timeout(15000)});if(!response.ok)throw new Error("Provider returned HTTP "+response.status);const data=await response.json();if(!data||typeof data!=="object")throw new Error("Provider returned an unexpected response");if(data.success===false)throw new Error(data.error||data.message||"Provider reported an error");return data;}
 function getFixtures(data){const value=data.fixtures||data.matches||data.events||(data.data&&(data.data.fixtures||data.data.matches));return Array.isArray(value)?value:[];}
+function matchSlugFromUrl(value){if(!value)return "";try{const parsed=new URL(value,api);if(parsed.origin!==api)return "";const parts=parsed.pathname.split("/").filter(Boolean);return parts.at(-1)||"";}catch{return "";}}
 function scoreText(value){if(value===null||value===undefined)return "";if(typeof value==="object"){return [value.runs,value.wickets!==undefined?"/"+value.wickets:"",value.overs!==undefined?" ("+value.overs+" ov)":""].filter(Boolean).join("");}return String(value);}
 function renderFixtures(data,target){
  const rows=getFixtures(data);
@@ -22,7 +23,7 @@ function renderFixtures(data,target){
   const competition=match.competition||match.league||"";
   const venue=match.venue||match.stadium||"";
   const matchId=match.id||match.match_id||"";
-  const matchSlug=match.slug||match.match_slug||"";
+  const matchSlug=match.slug||match.match_slug||matchSlugFromUrl(match.url)||"";
   const detailButton=(matchId||matchSlug)?'<button type="button" class="match-detail-button" data-match-detail data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'">Match details</button>':"";
   return '<article class="fixture-card"><div class="fixture-meta"><span>'+esc(competition)+'</span><span>'+esc(status)+'</span></div><div class="fixture-teams"><strong>'+esc(home)+'</strong><span class="fixture-score">'+esc(homeScore||"—")+'</span></div><div class="fixture-teams"><strong>'+esc(away)+'</strong><span class="fixture-score">'+esc(awayScore||"—")+'</span></div><div class="fixture-meta"><span>'+esc(dateLabel(time))+'</span><span>'+esc(venue)+'</span></div>'+detailButton+'<div class="fixture-detail" data-detail-panel hidden></div></article>';
  }).join("");
