@@ -101,7 +101,7 @@ async function checkCompetition(entry) {
       const fixtureKeys = Object.keys(sampleFixture || {}).slice(0, 30);
       const fixtureUrl = sampleFixture?.url || null;
       const matchId = sampleFixture?.id || sampleFixture?.match_id || "";
-      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || (() => { try { const parsed = new URL(sampleFixture?.url || ""); return parsed.origin === "https://sportscore.com" ? parsed.pathname.split("/").filter(Boolean).at(-1) || "" : ""; } catch { return ""; } })();
+      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || (() => { try { const parsed = new URL(sampleFixture?.url || "", "https://sportscore.com"); return parsed.origin === "https://sportscore.com" ? parsed.pathname.split("/").filter(Boolean).at(-1) || "" : ""; } catch { return ""; } })();
       matchDetail = { fixtureKeys, fixtureUrl, identifierType: matchId ? "id" : matchSlug ? "slug" : "missing" };
       if (matchId || matchSlug) {
         try {
