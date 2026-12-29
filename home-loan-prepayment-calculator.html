@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Loan Prepayment Calculator India — Interest Savings | PulseGrid</title>
+<meta name="description" content="Calculate how monthly extra payments or annual lump-sum prepayments can reduce home-loan tenure and interest in India. Free browser-based calculator.">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-prepayment-calculator.html">
+<meta name="theme-color" content="#101827"><meta property="og:type" content="website"><meta property="og:title" content="Home Loan Prepayment Calculator | PulseGrid"><meta property="og:description" content="Compare regular EMI repayment with monthly extra payments or annual lump-sum prepayments."><meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-prepayment-calculator.html"><meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Home Loan Prepayment Calculator India","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-prepayment-calculator.html","description":"Estimate home-loan interest and tenure savings from extra monthly or annual principal payments."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does prepayment reduce EMI or tenure?","acceptedAnswer":{"@type":"Answer","text":"This calculator assumes the regular EMI stays unchanged and extra payments reduce the outstanding principal and loan tenure. Lender rules may differ."}},{"@type":"Question","name":"When is an annual lump-sum prepayment applied?","acceptedAnswer":{"@type":"Answer","text":"The estimate applies the lump sum after the regular EMI in each 12th month while a balance remains."}},{"@type":"Question","name":"Are fees and changing interest rates included?","acceptedAnswer":{"@type":"Answer","text":"No. The estimate assumes a constant interest rate and excludes lender fees, taxes, payment timing differences and contractual restrictions."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/"},{"@type":"ListItem","position":2,"name":"Finance calculators","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/finance-calculators.html"},{"@type":"ListItem","position":3,"name":"Home loan prepayment calculator","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-prepayment-calculator.html"}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<style>
+.tool-page{max-width:900px;margin:auto;padding:58px 28px 90px}.tool-page h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.05em}.tool-page .lead{font-size:18px;color:var(--muted);max-width:760px}.calculator-panel{max-width:680px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:28px 0}.tool-page h2{margin-top:40px}.tool-page p,.tool-page li{color:var(--muted)}.field-hint{display:block;color:var(--muted);font-size:13px;margin-top:5px}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:16px}.result-card{border:1px solid var(--line);border-radius:10px;padding:14px}.result-card strong{display:block;font-size:21px;margin-top:5px}.result{line-height:1.65;margin-top:18px}.tool-page details{border-bottom:1px solid var(--line);padding:14px 0}.tool-page summary{cursor:pointer;font-weight:700}@media(max-width:560px){.tool-page{padding:38px 18px 70px}.calculator-panel{padding:18px}}
+</style>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="finance-calculators.html">Finance</a><a href="sports-live-scores.html">Sports</a><a href="file-tools.html">File tools</a></nav></header>
+<main id="main" class="tool-page">
+<div class="eyebrow">FREE INDIA FINANCE TOOL · NO SIGN-UP</div>
+<h1>Home loan prepayment calculator</h1>
+<p class="lead">Compare your regular home-loan schedule with extra monthly payments or an annual lump-sum prepayment. Estimate how much interest and repayment time you could save.</p>
+<section class="calculator-panel" aria-label="Home loan prepayment calculator">
+<div class="eyebrow">CURRENT LOAN DETAILS</div>
+<label class="field">Outstanding loan principal (₹)<input id="principal" type="number" min="1" max="1000000000" step="10000" value="5000000" inputmode="decimal"></label>
+<label class="field">Annual interest rate (%)<input id="rate" type="number" min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
+<label class="field">Remaining tenure (years)<input id="years" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></label>
+<label class="field">Prepayment method<select id="method"><option value="monthly">Extra amount every month</option><option value="annual">Lump sum once every 12 months</option></select></label>
+<label class="field" id="extra-label">Extra monthly payment (₹)<input id="extra" type="number" min="0" max="100000000" step="500" value="5000" inputmode="decimal"></label>
+<button class="action" id="calculate" type="button">Calculate interest savings</button>
+<div class="result" id="result" aria-live="polite">Your comparison will appear here.</div>
+<button class="action copy-result" type="button" id="copy-result">Copy result</button><span class="copy-status" id="copy-status" aria-live="polite"></span>
+</section>
+<h2>How this estimate works</h2>
+<p>The calculator first estimates the regular EMI and simulates the outstanding balance month by month. It then repeats the calculation with your extra payment applied after the regular EMI. Monthly extras are applied each month; annual lump sums are applied after every 12th EMI. The regular EMI remains unchanged, so extra principal payments shorten the estimated tenure.</p>
+<h2>Important limitations</h2>
+<ul><li>This is an illustration, not a lender quote or a recommendation to prepay instead of maintaining emergency savings or other financial priorities.</li><li>It assumes the entered interest rate remains constant and the regular EMI does not change.</li><li>It excludes prepayment charges, administrative fees, taxes, rate-reset timing, payment-date effects and lender-specific allocation rules.</li><li>Actual schedules may differ because lenders calculate interest and post payments according to the loan agreement.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Does the calculator reduce my EMI or my tenure?</summary><p>It assumes your EMI stays the same and extra payments reduce principal, shortening the repayment period. Ask your lender how it applies prepayments to your specific loan.</p></details>
+<details><summary>When is an annual lump sum applied?</summary><p>After the regular EMI in month 12, 24, 36 and so on, provided a balance remains.</p></details>
+<details><summary>What if the extra payment is larger than the balance?</summary><p>The simulation caps the final extra payment at the remaining principal. It never creates a negative balance.</p></details>
+<p><strong>Related calculators:</strong> <a href="home-loan-affordability-calculator.html">Home loan affordability</a> · <a href="emi-calculator.html">EMI calculator</a> · <a href="in-hand-salary-calculator.html">In-hand salary</a> · <a href="finance-calculators.html">All finance calculators</a></p>
+</main><footer><span>© 2026 PulseGrid</span><a href="privacy.html">Privacy</a></footer>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+function simulate(principal,rate,years,emi,method,extra){
+ const r=rate/1200,limit=Math.round(years*12);let balance=principal,interest=0,extraPaid=0,months=0,paid=0;
+ for(let month=1;month<=limit&&balance>0.005;month++){
+  const dueInterest=balance*r;interest+=dueInterest;
+  const payment=Math.min(emi,balance+dueInterest);paid+=payment;
+  balance=Math.max(0,balance-(payment-dueInterest));
+  let add=method==='monthly'?extra:(month%12===0?extra:0);
+  add=Math.min(Math.max(0,add),balance);balance=Math.max(0,balance-add);extraPaid+=add;paid+=add;months=month;
+ }
+ if(balance>0.005)throw new Error('The entered loan schedule did not amortise within the selected tenure.');
+ return {months,interest,extraPaid,paid};
+}
+function calculate(v){
+ const {principal,rate,years,method,extra}=v;
+ if(!Number.isFinite(principal)||principal<=0||principal>1e9||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(extra)||extra<0||extra>1e8)throw new Error('Enter valid values within the stated limits.');
+ const n=Math.round(years*12),r=rate/1200;
+ const emi=r===0?principal/n:principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ const base=simulate(principal,rate,years,emi,'none',0);
+ const accelerated=simulate(principal,rate,years,emi,method,extra);
+ return {emi,base,accelerated,interestSaved:Math.max(0,base.interest-accelerated.interest),monthsSaved:Math.max(0,base.months-accelerated.months),extraPaid:accelerated.extraPaid};
+}
+function values(){return {principal:Number($('principal').value),rate:Number($('rate').value),years:Number($('years').value),method:$('method').value,extra:Number($('extra').value)};}
+function render(){
+ const result=$('result');
+ try{
+  const v=values(),a=calculate(v),time=(m)=>Math.floor(m/12)+' years '+(m%12)+' months';
+  result.innerHTML='<div class="result-grid"><div class="result-card">Regular monthly EMI<strong>'+money(a.emi)+'</strong></div><div class="result-card">Interest without prepayment<strong>'+money(a.base.interest)+'</strong></div><div class="result-card">Interest with prepayment<strong>'+money(a.accelerated.interest)+'</strong></div><div class="result-card">Estimated interest saved<strong>'+money(a.interestSaved)+'</strong></div><div class="result-card">Tenure without prepayment<strong>'+time(a.base.months)+'</strong></div><div class="result-card">Tenure with prepayment<strong>'+time(a.accelerated.months)+'</strong></div></div><p><strong>Estimated time saved:</strong> '+a.monthsSaved+' months. <strong>Extra principal paid:</strong> '+money(a.extraPaid)+'.</p><p class="field-hint">The model keeps the regular EMI unchanged and applies extra payments directly to principal. Figures are estimates before fees or lender-specific adjustments.</p>';
+  result.dataset.copy='Home loan prepayment estimate\nRegular EMI: '+money(a.emi)+'\nInterest without prepayment: '+money(a.base.interest)+'\nInterest with prepayment: '+money(a.accelerated.interest)+'\nInterest saved: '+money(a.interestSaved)+'\nTenure without prepayment: '+a.base.months+' months\nTenure with prepayment: '+a.accelerated.months+' months\nMonths saved: '+a.monthsSaved+'\nExtra principal paid: '+money(a.extraPaid);
+ }catch(e){result.textContent=e.message;delete result.dataset.copy;}
+}
+function updateLabel(){$('extra-label').firstChild.textContent=$('method').value==='monthly'?'Extra monthly payment (₹)':'Annual lump-sum prepayment (₹)';}
+$('method').addEventListener('change',()=>{updateLabel();render();});
+$('calculate').addEventListener('click',render);
+$('copy-result').addEventListener('click',async()=>{const status=$('copy-status'),value=$('result').dataset.copy;if(!value){status.textContent='Calculate a valid estimate first.';return;}try{await navigator.clipboard.writeText(value);status.textContent='Result copied.';}catch{status.textContent='Copy is unavailable in this browser.';}});
+['principal','rate','years','extra'].forEach(id=>$(id).addEventListener('input',render));
+updateLabel();render();
+})();
+</script>
+</body></html>
