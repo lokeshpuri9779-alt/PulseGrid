@@ -35,12 +35,27 @@ function collectObjects(value, path = "root", output = []) {
   }
   return output;
 }
+function summarizePayload(value) {
+  const objects = collectObjects(value);
+  const arrays = [];
+  function visit(node, path = "root", depth = 0) {
+    if (depth > 7 || !node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      arrays.push({ path, rows: node.length, objectRows: node.filter(item => item && typeof item === "object" && !Array.isArray(item)).length });
+      node.forEach((item, index) => visit(item, `${path}[${index}]`, depth + 1));
+    } else {
+      for (const [key, child] of Object.entries(node)) if (child && typeof child === "object") visit(child, `${path}.${key}`, depth + 1);
+    }
+  }
+  visit(value);
+  return { objectCount: objects.length, arrays: arrays.slice(0, 20), sampleObjectKeys: objects.slice(0, 5).map(item => ({ path: item.path, keys: Object.keys(item.value).slice(0, 20) })) };
+}
 const competitionChecks = [
-  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2026-05-31", matchNames: ["indian premier league", "ipl"] },
+  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDates: ["2026-04-12", "2026-04-26", "2026-05-10", "2026-05-24", "2026-05-31"], matchNames: ["indian premier league", "ipl"] },
   { sport: "cricket", query: "WPL", searchQueries: ["WPL", "Women’s Premier League", "Womens Premier League", "Women Premier League India"], label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
   { sport: "cricket", query: "ICC Men T20 World Cup", searchQueries: ["ICC Men T20 World Cup", "Men’s T20 World Cup", "T20 World Cup"], label: "T20 World Cup", sampleDates: ["2026-02-07", "2026-02-08", "2026-02-15", "2026-02-22", "2026-03-08"], matchNames: ["icc men t20 world cup", "men s t20 world cup", "t20 world cup"] },
   { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
-  { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDate: "2025-04-12", matchNames: ["indian super league"] }
+  { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDates: ["2025-02-15", "2025-03-15", "2025-04-12", "2025-04-26"], matchNames: ["indian super league"] }
 ];
 async function checkCompetition(entry) {
   try {
@@ -78,21 +93,26 @@ async function checkCompetition(entry) {
     const slug = selected.value.competition_slug || selected.value.slug;
     const sampleDates = entry.sampleDates || [entry.sampleDate];
     let date = sampleDates[0];
-    let fixtureData, fixtureStatus, fixtureArray;
+    let fixtureData, fixtureStatus, fixtureArray = [];
     const attemptedSampleDates = [];
+    const fixtureCoverage = [];
     for (const candidateDate of sampleDates) {
       const result = await getJson(
         "/api/v1/fixtures/", { sport: entry.sport, date: candidateDate, competition: slug, limit: "5" },
         entry.label + " historical sample fixtures (" + candidateDate + ")"
       );
-      fixtureData = result.data;
-      fixtureStatus = result.responseStatus;
-      fixtureArray = fixtureData.fixtures || fixtureData.matches || fixtureData.events ||
-        (fixtureData.data && (fixtureData.data.fixtures || fixtureData.data.matches));
-      assert.ok(Array.isArray(fixtureArray), entry.label + " fixtures response has no recognized fixture array");
+      const candidateData = result.data;
+      const candidateFixtures = candidateData.fixtures || candidateData.matches || candidateData.events ||
+        (candidateData.data && (candidateData.data.fixtures || candidateData.data.matches));
+      assert.ok(Array.isArray(candidateFixtures), entry.label + " fixtures response has no recognized fixture array");
       attemptedSampleDates.push(candidateDate);
-      date = candidateDate;
-      if (fixtureArray.length) break;
+      fixtureCoverage.push({ date: candidateDate, responseStatus: result.responseStatus, fixturesReturned: candidateFixtures.length });
+      if (candidateFixtures.length && !fixtureArray.length) {
+        fixtureData = candidateData;
+        fixtureStatus = result.responseStatus;
+        fixtureArray = candidateFixtures;
+        date = candidateDate;
+      }
     }
     const relatedEndpoints = [];
     let matchDetail = { coverage: "no sample fixture available" };
@@ -118,6 +138,7 @@ async function checkCompetition(entry) {
             responseStatus,
             topLevelKeys: Object.keys(data).slice(0, 20),
             detailKeys: detailObject && typeof detailObject === "object" ? Object.keys(detailObject).slice(0, 30) : [],
+            payloadQuality: summarizePayload(detailObject),
             coverage: "match detail endpoint responded"
           };
         } catch (error) {
@@ -131,7 +152,7 @@ async function checkCompetition(entry) {
       for (const endpoint of ["/api/widget/standings/", "/api/widget/topscorers/"]) {
         try {
           const { data, responseStatus } = await getJson(endpoint, { sport: entry.sport, slug, limit: "10" }, entry.label + " " + endpoint);
-          relatedEndpoints.push({ endpoint, responseStatus, topLevelKeys: Object.keys(data).slice(0, 10) });
+          relatedEndpoints.push({ endpoint, responseStatus, topLevelKeys: Object.keys(data).slice(0, 10), payloadQuality: summarizePayload(data) });
         } catch (error) {
           relatedEndpoints.push({ endpoint, coverage: "unavailable", detail: error.message });
         }
@@ -139,13 +160,13 @@ async function checkCompetition(entry) {
       if (entry.label === "FIFA World Cup") {
         try {
           const { data, responseStatus } = await getJson("/api/widget/bracket/", { sport: entry.sport, slug }, "FIFA World Cup bracket");
-          relatedEndpoints.push({ endpoint: "/api/widget/bracket/", responseStatus, topLevelKeys: Object.keys(data).slice(0, 10) });
+          relatedEndpoints.push({ endpoint: "/api/widget/bracket/", responseStatus, topLevelKeys: Object.keys(data).slice(0, 10), payloadQuality: summarizePayload(data) });
         } catch (error) {
           relatedEndpoints.push({ endpoint: "/api/widget/bracket/", coverage: "unavailable", detail: error.message });
         }
       }
     }
-    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", matchDetail, relatedEndpoints };
+    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixtureCoverage, fixturesReturned: fixtureArray.length, totalFixturesAcrossSamples: fixtureCoverage.reduce((sum, item) => sum + item.fixturesReturned, 0), coverage: fixtureCoverage.some(item => item.fixturesReturned) ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", matchDetail, relatedEndpoints };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
