@@ -6,6 +6,8 @@ on:
     paths:
       - "assets/salary-core.js"
       - "in-hand-salary-calculator.html"
+      - "home-loan-affordability-calculator.html"
+      - "tests/home-loan-affordability-smoke.mjs"
       - "tests/salary-core.test.cjs"
       - "tests/salary-calculator-smoke.mjs"
       - "scripts/check_seo.py"
@@ -42,3 +44,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test salary calculator in Chromium
         run: node tests/salary-calculator-smoke.mjs
+      - name: Test home loan affordability calculator in Chromium
+        run: node tests/home-loan-affordability-smoke.mjs
