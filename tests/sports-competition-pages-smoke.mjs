@@ -23,6 +23,15 @@ try{
    const url=new URL(route.request().url());
    if(url.hostname!=="sportscore.com"){await route.continue();return;}
    calls.push(url);
+   if(url.pathname==="/api/v1/fixtures/"&&url.searchParams.has("team")){
+    assert.equal(url.searchParams.get("sport"),item.sport);
+    assert.equal(url.searchParams.get("team"),item.slug==="indian-premier-league"?"mumbai-indians":item.slug==="indian-super-league"?"mohun-bagan-super-giant":"argentina");
+    assert.equal(url.searchParams.get("date"),"2026-12-30");
+    assert.equal(url.searchParams.get("status"),"upcoming");
+    const fixture={home:"Selected Team",away:"Upcoming Opponent",status:"upcoming",competition:item.slug,time:"2026-12-30T12:00:00Z"};
+    fixture.url=item.sport==="cricket"?"/cricket/match/team-upcoming-sample/":"/football/match/team-upcoming-sample/123456789012345/";
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
+   }
    if(url.pathname==="/api/v1/fixtures/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.equal(url.searchParams.get("competition"),item.slug);
@@ -75,6 +84,11 @@ try{
   assert.ok(await page.locator("#team-slug").inputValue());
   await page.locator("#load-team").click();
   await page.locator("#team-results").getByText("Selected Team").first().waitFor();
+  await page.locator("#team-fixture-date").fill("2026-12-30");
+  await page.locator("#team-fixture-status").selectOption("upcoming");
+  await page.locator("#find-team-date").click();
+  await page.locator("#team-day-results").getByText("Upcoming Opponent").waitFor();
+  assert.match(await page.locator("#team-day-results").innerText(),/Upcoming Opponent/);
   assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),2);
   assert.match(await page.locator("#team-results").innerText(),/1 upcoming · 1 completed/);
   assert.match(await page.locator("#team-results tbody tr").first().innerText(),/2026-12-30/);
@@ -110,5 +124,5 @@ try{
   assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
   await page.close();
  }
- console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, schedules, competition/status filters and expandable team match details, available stats, attribution, no page errors and mobile layout.");
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, recent schedules, date/status-filtered fixtures, competition/status filters and expandable team match details, available stats, attribution, no page errors and mobile layout.");
 }finally{await browser.close();server.close();}
