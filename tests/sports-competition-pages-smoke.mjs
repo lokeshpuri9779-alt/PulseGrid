@@ -123,6 +123,11 @@ try{
   if(item.stats){
    await page.locator("#standings-results").getByText("Team A").waitFor();
    await page.locator("#scorers-results").getByText("Player One").waitFor();
+   await page.locator("#scorers-results [data-player-profile]").click();
+   await page.locator("#scorers-results").getByText("Sample Cup").waitFor();
+   await page.locator("#scorers-results").getByText("7.8").waitFor();
+   assert.equal(await page.locator("#scorers-results [data-player-profile]").getAttribute("aria-expanded"),"true");
+   assert.equal(calls.some(url=>url.pathname==="/api/widget/player/"&&url.searchParams.get("slug")==="sample-player"),true);
   }else{
    assert.equal(await page.locator("#standings-results").count(),0);
    assert.equal(calls.some(url=>url.pathname.includes("standings")),false);
@@ -134,5 +139,5 @@ try{
   assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
   await page.close();
  }
- console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, squad display, recent schedules, date/status-filtered fixtures, competition/status filters and expandable team match details, available stats, attribution, no page errors and mobile layout.");
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, squad display, recent schedules, date/status-filtered fixtures, competition/status filters and expandable team match details, available stats, expandable scorer player profiles, attribution, no page errors and mobile layout.");
 }finally{await browser.close();server.close();}
