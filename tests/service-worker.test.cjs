@@ -466,3 +466,28 @@ test('cache-first requests still fetch from network when CacheStorage cannot ope
  assert.equal(await response.text(),'network despite cache failure');
  await Promise.all(h.background);
 });
+
+test('Cache-Control no-store request header bypasses service-worker interception',()=>{
+ const h=harness();
+ assert.equal(dispatchFetch(h,'https://pulsegrid.example/assets/header-no-store.js',{headers:{'cache-control':'public, no-store'}}),undefined);
+ assert.deepEqual(h.opened,[]);
+});
+
+test('Cache-Control no-cache and max-age=0 request headers force network revalidation',async()=>{
+ for(const directive of ['no-cache','max-age=0']){
+  const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh')});
+  const response=await dispatchFetch(h,'https://pulsegrid.example/assets/header-revalidate.js',{headers:{'cache-control':directive}});
+  assert.equal(await response.text(),'fresh',directive);
+  await Promise.all(h.background);
+  assert.ok(h.stored.includes('/assets/header-revalidate.js'),directive);
+ }
+});
+
+test('Pragma no-cache request header forces network revalidation',async()=>{
+ const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh')});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/pragma-revalidate.js',{headers:{pragma:'no-cache'}});
+ assert.equal(await response.text(),'fresh');
+ await Promise.all(h.background);
+ assert.ok(h.stored.includes('/assets/pragma-revalidate.js'));
+});
+
