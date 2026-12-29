@@ -41,8 +41,9 @@ class AuditParser(HTMLParser):
         if tag == "label":
             self._label_depth += 1
             if a.get("for"): self.labels.add(a["for"])
-        if tag in ("input", "select", "textarea"):
+        if tag in ("button", "input", "meter", "output", "progress", "select", "textarea"):
             if a.get("id"): self.labelable_ids.add(a["id"])
+        if tag in ("input", "select", "textarea"):
             self.controls.append({
                 "tag": tag, "id": a.get("id"),
                 "aria": bool(a.get("aria-label", "").strip() or a.get("aria-labelledby", "").strip()),
