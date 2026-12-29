@@ -15,6 +15,7 @@ TZ=America/New_York node --test \
   tests/pdf-tools.test.cjs \
   tests/image-target-core.test.cjs \
   tests/salary-core.test.cjs \
+  tests/gold-jewellery-core.test.cjs \
   tests/standalone-calculators.test.cjs \
   tests/new-calculators.test.cjs \
   tests/trend-visibility.test.cjs \
