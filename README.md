@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Twenty-one tools run locally in the visitor's browser:
+PulseGrid's homepage currently presents **28 tool cards**: 21 browser-based calculators plus seven additional destinations for file utilities, image compression, salary and home-loan estimates, gold-jewellery estimates, sports scores and world time zones. The 21 calculators run locally in the visitor's browser:
 
 1. CGPA to percentage converter (editable institution-specific factor)
 2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
@@ -135,7 +135,7 @@ Each standalone calculator page includes canonical metadata, FAQ structured data
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap currently lists 31 URLs: the homepage, privacy page, About, Contact, Terms, 21 calculator pages, four guides and the file-tools page. The manual `python3 scripts/check_seo.py` preflight checks sitemap-to-file mapping, canonical URLs, titles, descriptions, one H1 per indexed page, and local link/fragment targets. It does not perform an HTTP crawl or browser-based checks.
+Standalone calculator pages include relevant links to related tools. The sitemap currently lists 42 URLs. It includes the homepage, legal and information pages, calculator pages, supporting guides, file utilities, sports pages, finance tools and the world-clock page. The manual `python3 scripts/check_seo.py` preflight checks sitemap-to-file mapping, canonical URLs, titles, descriptions, one H1 per indexed page, and local link/fragment targets. It does not perform an HTTP crawl or browser-based checks.
 
 
 ## Calculator validation
