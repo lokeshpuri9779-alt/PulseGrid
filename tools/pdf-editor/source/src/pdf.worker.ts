@@ -1,5 +1,6 @@
 // PDF.js worker bootstrap. The worker runs in a separate global from index.html,
-// so it needs its own Map.getOrInsertComputed compatibility polyfill.
+// so it needs its own runtime compatibility polyfills.
+import "./math-sum-precise";
 if (typeof (Map.prototype as any).getOrInsertComputed !== "function") {
   Object.defineProperty(Map.prototype, "getOrInsertComputed", {
     configurable: true,
