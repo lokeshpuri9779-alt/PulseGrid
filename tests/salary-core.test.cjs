@@ -62,6 +62,19 @@ test('new-regime surcharge is capped at 25% above ₹2 crore', () => {
   assert.equal(result.surchargeRate, 0.25);
 });
 
+test('surcharge rate changes at ₹1 crore and ₹2 crore taxable income thresholds', () => {
+  const atOneCrore = calculateTakeHome({ annualGrossSalary: 10075000 });
+  const aboveOneCrore = calculateTakeHome({ annualGrossSalary: 10075001 });
+  const atTwoCrore = calculateTakeHome({ annualGrossSalary: 20075000 });
+  const aboveTwoCrore = calculateTakeHome({ annualGrossSalary: 20075001 });
+  assert.equal(atOneCrore.surchargeRate, 0.10);
+  assert.equal(aboveOneCrore.surchargeRate, 0.15);
+  assert.equal(atTwoCrore.surchargeRate, 0.15);
+  assert.equal(aboveTwoCrore.surchargeRate, 0.25);
+  assert.ok(aboveOneCrore.marginalRelief > 0);
+  assert.ok(aboveTwoCrore.marginalRelief > 0);
+});
+
 test('rejects invalid salary and deductions exceeding gross salary', () => {
   assert.throws(() => calculateTakeHome({ annualGrossSalary: -1 }), RangeError);
   assert.throws(() => calculateTakeHome({ annualGrossSalary: 100000, employeePfAnnual: 100001 }), /cannot exceed/i);
