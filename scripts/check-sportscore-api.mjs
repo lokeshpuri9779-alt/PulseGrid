@@ -100,8 +100,9 @@ async function checkCompetition(entry) {
       const sampleFixture = fixtureArray[0];
       const fixtureKeys = Object.keys(sampleFixture || {}).slice(0, 30);
       const fixtureUrl = sampleFixture?.url || null;
-      const matchId = sampleFixture?.id || sampleFixture?.match_id || "";
-      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || (() => { try { const parsed = new URL(sampleFixture?.url || "", "https://sportscore.com"); return parsed.origin === "https://sportscore.com" ? parsed.pathname.split("/").filter(Boolean).at(-1) || "" : ""; } catch { return ""; } })();
+      const urlReference = (() => { try { const parsed = new URL(sampleFixture?.url || "", "https://sportscore.com"); if (parsed.origin !== "https://sportscore.com") return { id: "", slug: "" }; const last = parsed.pathname.split("/").filter(Boolean).at(-1) || ""; return /^[a-z0-9]{12,}$/i.test(last) ? { id: last, slug: "" } : { id: "", slug: last }; } catch { return { id: "", slug: "" }; } })();
+      const matchId = sampleFixture?.id || sampleFixture?.match_id || urlReference.id;
+      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || urlReference.slug;
       matchDetail = { fixtureKeys, fixtureUrl, identifierType: matchId ? "id" : matchSlug ? "slug" : "missing" };
       if (matchId || matchSlug) {
         try {
