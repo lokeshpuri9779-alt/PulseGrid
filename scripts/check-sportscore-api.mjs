@@ -87,6 +87,7 @@ console.log(JSON.stringify({
   provider: "SportScore",
   checkedAt: new Date().toISOString(),
   results,
+  competitions,
   additionalEndpoints: [
     { endpoint: "basketball team leaders", responseStatus: teamLeaders.responseStatus, topLevelKeys: Object.keys(teamLeaders.data).slice(0, 12) },
     { endpoint: "football player profile", responseStatus: player.responseStatus, topLevelKeys: Object.keys(player.data).slice(0, 12) }
