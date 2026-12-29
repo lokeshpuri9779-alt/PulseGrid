@@ -104,11 +104,14 @@ try{
   await page.locator("#team-results [data-team-match-detail]").click();
   await page.locator("#team-results").getByText("Team Sample Venue").waitFor();
   await page.locator("#team-results").getByText("Team Player").waitFor();
-  assert.equal(await page.locator("#match-date").inputValue(),item.sample);
+  assert.equal(await page.locator("#match-date").inputValue(),new Date().toISOString().slice(0,10));
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
   await page.locator("#fixture-results [data-match-detail]").click();
   await page.locator("#fixture-results").getByText("Sample Stadium").waitFor();
   assert.equal(await page.locator("#fixture-results [data-match-detail]").innerText(),"Hide details");
+  await page.locator("#sample-date").click();
+  assert.equal(await page.locator("#match-date").inputValue(),item.sample);
+  await page.locator("#fixture-results").getByText("Sample Home").waitFor();
   assert.equal(await page.locator(".provider-credit").innerText(),"Powered by SportScore");
   if(item.stats){
    await page.locator("#standings-results").getByText("Team A").waitFor();
