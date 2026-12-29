@@ -430,3 +430,11 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Provider check with the next-known-fixture lookup: [run 52516539169](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516539169) succeeded.
 - Full browser/SEO/finance/sports regression validation: [run 52516539081](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516539081) succeeded.
 - Pages deployment for the health-check change: [run 52516538081](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516538081) succeeded.
+
+### Team squad display — 29 December 2026
+
+- The live team endpoint returns a 30-player squad for Mohun Bagan Super Giant and a 20-player squad for Argentina. Mumbai Indians returned an empty squad array in the sampled response, so the interface correctly omits the squad section when no roster data is supplied.
+- Added a compact roster table when the provider returns squad rows: player, position, country, age and height. It is rendered from the live team response, not hardcoded, and is kept separate from the match schedule filters.
+- Extended competition-centre browser tests to verify roster rows appear when present and the squad section is omitted for an empty roster. The first test attempt exposed an overly broad test selector that counted roster rows as match rows; the selector was narrowed to the schedule container and the full suite then passed.
+- Full validation, including the roster UI tests, SEO, salary/tax and home-loan regressions, live scores and all three competition centres: [run 52517068613](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52517068613) succeeded.
+- Pages deployment: [run 52517066768](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52517066768) succeeded.
