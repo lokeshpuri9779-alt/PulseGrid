@@ -7,13 +7,13 @@
 
 Do not import VERT or the AGPL-licensed ranuts/document application into PulseGrid at this stage.
 
-Run an isolated proof of concept for **p10node/office-engine v0.23.1** as a possible separate Office-editor page. Keep the existing PDF tools as the PDF-processing layer unless a dedicated PDF editor is independently validated.
+Run an isolated proof of concept for **p10node/office-engine v0.23.0** as a possible separate Office-editor page. Keep the existing PDF tools as the PDF-processing layer unless a dedicated PDF editor is independently validated.
 
 ## Candidate comparison
 
 | Project | Licence | Useful capability | Fit and risks |
 |---|---|---|---|
-| [p10node/office-engine](https://github.com/p10node/office-engine) | MIT | Browser editing of DOCX, XLSX, PPTX; also legacy Office and OpenDocument formats. PDF is view-only and requires host-provided pdf.js. Has a vanilla custom-element embed. | Best candidate for a contained Office-editor experiment. The repo is very new (created Nov 2026) and actively changing. The advertised capabilities and performance claims have not been independently verified by PulseGrid. Pin v0.23.1, review its full feature/limitations matrix, test round-trip fidelity, worker/CSP behavior, mobile performance and package size before release. Preserve MIT notices. |
+| [p10node/office-engine](https://github.com/p10node/office-engine) | MIT | Browser editing of DOCX, XLSX, PPTX; also legacy Office and OpenDocument formats. PDF is view-only and requires host-provided pdf.js. Has a vanilla custom-element embed. | Best candidate for a contained Office-editor experiment. The repo is very new (created Nov 2026) and actively changing. The advertised capabilities and performance claims have not been independently verified by PulseGrid. Pin v0.23.0, review its full feature/limitations matrix, test round-trip fidelity, worker/CSP behavior, mobile performance and package size before release. Preserve MIT notices. |
 | [VERT](https://github.com/VERT-sh/VERT) | AGPL-3.0 | Local browser conversion for many image, audio and document formats; video may use a separate daemon. Has an adapter-static build and a Pages workflow. | Not a PDF tool and not a full Office editor. Its SvelteKit/Vite/WASM stack is substantially larger than PulseGrid's no-build static HTML site. The official configuration can make requests to analytics, donation and video services; external requests must be disabled and verified if ever used. AGPL obligations need review before distributing a modified/combined deployment. |
 | [ranuts/document](https://github.com/ranuts/document) | AGPL-3.0 | Local-first Word, Excel, PowerPoint and PDF editor; static self-hosting and embedding are documented. | Broad feature overlap, but a large multi-package TypeScript application with a complex build and AGPL-3.0 obligations. Do not embed or fork into PulseGrid without a deliberate licensing and deployment decision. |
 | [Ream / reamkit](https://github.com/alex-krassavin/reamkit) | MIT | Reads DOCX/XLSX/PPTX/PDF and converts among document formats in browser-compatible TypeScript. | Useful conversion engine candidate, not a WYSIWYG Office editor. Test output fidelity and loss reports before considering it. |
@@ -22,7 +22,7 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.1** as a poss
 
 - VERT's own README describes a WebAssembly-based converter for 250+ formats and explicitly notes that some video conversions use server-side processing. Its licence is AGPL-3.0.
 - VERT's current build configuration uses SvelteKit, Vite, adapter-static, WASM plugins and a large converter dependency set. Its Pages workflow sets a repository base path, so it is not a drop-in script for the existing root-level HTML site.
-- p10node/office-engine v0.23.1 publishes a vanilla `office-viewer` custom element bundle as well as a React API. Its README says DOCX/XLSX/PPTX are editable; PDF is view-only. Its package declares MIT and optional pdf.js peer support.
+- p10node/office-engine v0.23.0 publishes a vanilla `office-viewer` custom element bundle as well as a React API. Its README says DOCX/XLSX/PPTX are editable; PDF is view-only. Its package declares MIT and optional pdf.js peer support.
 - ranuts/document declares AGPL-3.0 and a Node 24+/pnpm workspace build.
 
 ## Integration gates for office-engine
@@ -39,9 +39,9 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.1** as a poss
 
 ## Proof-of-concept status
 
-- Added `office-editor-experiment.html` as a separate, noindex/nofollow experiment. It loads the pinned v0.23.1 standalone embed from jsDelivr and passes the selected local `File` object to the editor. The file-processing code does not upload the selected file to PulseGrid.
+- Added `office-editor-experiment.html` as a separate, noindex/nofollow experiment. It loads the pinned v0.23.0 standalone embed from jsDelivr and passes the selected local `File` object to the editor. The file-processing code does not upload the selected file to PulseGrid.
 - The page is not linked from the main File Tools page or sitemap. It is not a production feature.
 - The prototype does not enable PDF viewing because that requires a separately supplied pdf.js module. The existing PDF tools remain unchanged.
-- The prototype uses a pinned CDN URL but does not yet have a verified Subresource Integrity hash. This is a remaining supply-chain hardening gate before production use.
+- The prototype uses the exact npm-listed v0.23.0 CDN version. A verified Subresource Integrity hash is still missing; obtain and verify the hash against the exact CDN bytes before production use. This is a remaining supply-chain hardening gate before production use.
 
-**Not yet verified:** live browser initialization, desktop/mobile behavior, worker loading, network requests, bundle size, memory use, and DOCX/XLSX/PPTX round-trip fidelity. The GitHub Pages deployment must complete before the page can be tested at its public URL. Do not describe this prototype as tested or production-ready.
+**Not yet verified:** live browser initialization, desktop/mobile behavior, worker loading, network requests, bundle size, memory use, and DOCX/XLSX/PPTX round-trip fidelity. The GitHub Pages build and deploy jobs completed successfully, but browser initialization and interactive behavior have not been tested. Do not describe this prototype as tested or production-ready.
