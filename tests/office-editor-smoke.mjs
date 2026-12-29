@@ -48,6 +48,8 @@ let failures = 0;
 try {
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   page.setDefaultTimeout(timeout);
+  const documentNetworkRequests = [];
+  page.on("request", request => documentNetworkRequests.push(request.url()));
   page.on("pageerror", error => console.error("PAGE_ERROR:", error.message));
   const response = await page.goto(TARGET, { waitUntil: "domcontentloaded", timeout });
   assert(response && response.ok(), "Editor page returned " + (response && response.status()));
@@ -58,6 +60,8 @@ try {
   await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
   await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", null, { timeout });
   await page.evaluate(() => { window.__officeLoads = 0; document.getElementById("viewer").addEventListener("load", () => window.__officeLoads++, true); });
+  await page.waitForTimeout(500);
+  const initialNetworkRequestCount = documentNetworkRequests.length;
   fs.mkdirSync("office-editor-exports", { recursive: true });
 
   for (const fixture of fixtures) {
@@ -69,7 +73,9 @@ try {
         buffer: fixture.data
       });
       await status.filter({ hasText: "Opened locally:" }).waitFor({ state: "visible", timeout });
-      console.log("PASS: " + fixture.name + " opens and emits the editor load event");
+      await page.waitForTimeout(300);
+      assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Opening " + fixture.name + " triggered a network request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
+      console.log("PASS: " + fixture.name + " opens locally without additional network requests");
       await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
       const editedMarker = fixture.name.endsWith(".pptx") ? "PPTXOK" : "PulseGrid EDITED " + fixture.name.toUpperCase();
       let expectedStoredMarker = editedMarker;
@@ -150,7 +156,9 @@ try {
         await slide.waitFor({ state: "visible", timeout });
         await slide.getByText(expectedStoredMarker, { exact: true }).waitFor({ state: "visible", timeout });
       }
-      console.log("PASS: " + fixture.name + " exported file reopens with edited content visible");
+      await page.waitForTimeout(300);
+      assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Editing, exporting or reopening " + fixture.name + " triggered a network request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
+      console.log("PASS: " + fixture.name + " exported file reopens with edited content visible; open/edit/export/reopen made no network requests");
     } catch (error) {
       failures++;
       console.error("FAIL: " + fixture.name + " edit/save/reopen. Current status: " + await status.textContent());
