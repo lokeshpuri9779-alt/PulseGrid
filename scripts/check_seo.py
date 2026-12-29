@@ -196,6 +196,32 @@ def main():
                 if isinstance(structured_url, str) and structured_url != expected:
                     errors.append(f"{label} URL does not match canonical URL ({structured_url})")
 
+    # Metadata length and duplication checks are advisory; snippets vary by query/device.
+    title_owners = {}
+    description_owners = {}
+    for url, (path, parser) in parsed_pages.items():
+        rel = path.relative_to(ROOT).as_posix()
+        title = parser.titles[0] if len(parser.titles) == 1 else ""
+        description = parser.descriptions[0] if len(parser.descriptions) == 1 else ""
+        if title:
+            if len(title) < 20:
+                warnings.append(f"{rel}: title is unusually short ({len(title)} characters)")
+            elif len(title) > 70:
+                warnings.append(f"{rel}: title is long ({len(title)} characters); review for truncation")
+            title_owners.setdefault(" ".join(title.casefold().split()), []).append(rel)
+        if description:
+            if len(description) < 70:
+                warnings.append(f"{rel}: meta description is short ({len(description)} characters)")
+            elif len(description) > 170:
+                warnings.append(f"{rel}: meta description is long ({len(description)} characters); review for truncation")
+            description_owners.setdefault(" ".join(description.casefold().split()), []).append(rel)
+    for owners in title_owners.values():
+        if len(owners) > 1:
+            warnings.append("duplicate page title across: " + ", ".join(owners))
+    for owners in description_owners.values():
+        if len(owners) > 1:
+            warnings.append("duplicate meta description across: " + ", ".join(owners))
+
     for url, (path, parser) in parsed_pages.items():
         for href in parser.links:
             result = local_target(href, path)
@@ -213,11 +239,14 @@ def main():
                 if target_parser is not None and fragment not in target_parser.ids:
                     errors.append(f"{rel}: missing fragment target {href}")
 
+    if warnings:
+        print("\\n".join("WARNING: " + item for item in warnings))
     if errors:
-        print("\n".join("ERROR: " + item for item in errors))
-        print(f"FAILED: {len(errors)} issue(s), {len(urls)} sitemap URLs checked.")
+        print("\\n".join("ERROR: " + item for item in errors))
+        print(f"FAILED: {len(errors)} issue(s), {len(warnings)} metadata warning(s), {len(urls)} sitemap URLs checked.")
         return 1
     print(f"OK: {len(urls)} unique sitemap URLs; all map to HTML files with matching canonical URLs, titles, descriptions, one H1, and valid internal link targets.")
+    print(f"Metadata quality review: {len(warnings)} warning(s); warnings do not fail validation.")
     return 0
 
 
