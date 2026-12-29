@@ -129,7 +129,7 @@ try{
    await page.locator("#standings-results").getByText("Team A").waitFor();
    await page.locator("#scorers-results").getByText("Player One").waitFor();
    await page.locator("#scorers-results [data-player-profile]").click();
-   await page.locator("#scorers-results").getByText("Sample Cup").waitFor();
+   await page.locator("#scorers-results").getByText("Sample Cup",{exact:true}).waitFor();
    await page.locator("#scorers-results").getByText("7.8").waitFor();
    assert.equal(await page.locator("#scorers-results [data-player-profile]").getAttribute("aria-expanded"),"true");
    assert.equal(calls.some(url=>url.pathname==="/api/widget/player/"&&url.searchParams.get("slug")==="sample-player"),true);
