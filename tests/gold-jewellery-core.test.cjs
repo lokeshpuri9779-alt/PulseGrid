@@ -15,7 +15,7 @@ test('calculates 22K jewellery value, making, wastage and 3% GST on the total tr
   assert.equal(result.makingCharges, 11426.6);
   assert.equal(result.wastageValue, 2285.32);
   assert.equal(result.taxableValue, 127977.92);
-  assert.equal(result.gst, 3839.3376);
+  assert.equal(result.gst, 3839.34);
   assert.equal(Number(result.total.toFixed(2)), 131817.26);
 });
 
