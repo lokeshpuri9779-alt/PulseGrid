@@ -27,6 +27,7 @@ class PageParser(HTMLParser):
         self.canonicals = []
         self.titles = []
         self.descriptions = []
+        self.robots = []
         self.h1_count = 0
         self._title_depth = 0
         self._h1_depth = 0
@@ -43,6 +44,8 @@ class PageParser(HTMLParser):
             self.canonicals.append(a.get("href", "").strip())
         if tag == "meta" and a.get("name", "").lower() == "description":
             self.descriptions.append(a.get("content", "").strip())
+        if tag == "meta" and a.get("name", "").lower() == "robots":
+            self.robots.append(a.get("content", "").strip().lower())
         if tag == "title":
             self._title_depth += 1
         if tag == "h1":
@@ -88,6 +91,19 @@ def main():
     if not sitemap.is_file():
         print("ERROR: sitemap.xml is missing")
         return 1
+    robots_path = ROOT / "robots.txt"
+    if not robots_path.is_file():
+        errors.append("robots.txt is missing")
+    else:
+        robots_text = robots_path.read_text(encoding="utf-8")
+        if not re.search(r"(?im)^\\s*User-agent:\\s*\\*\\s*$", robots_text):
+            errors.append("robots.txt must contain a wildcard User-agent group")
+        if not re.search(r"(?im)^\\s*Allow:\\s*/\\s*$", robots_text):
+            errors.append("robots.txt must explicitly allow crawling")
+        sitemap_directives = re.findall(r"(?im)^\\s*Sitemap:\\s*(\\S+)\\s*$", robots_text)
+        if SITE + "sitemap.xml" not in sitemap_directives:
+            errors.append("robots.txt must declare the production sitemap URL")
+
     try:
         tree = ET.parse(sitemap)
     except ET.ParseError as exc:
@@ -140,6 +156,8 @@ def main():
             errors.append(f"{path.relative_to(ROOT)}: missing or duplicate page title")
         if len(parser.descriptions) != 1 or not parser.descriptions[0]:
             errors.append(f"{path.relative_to(ROOT)}: missing or duplicate meta description")
+        if any("noindex" in value.split(",") for value in parser.robots):
+            errors.append(f"{path.relative_to(ROOT)}: noindex page must not be included in sitemap")
         if parser.h1_count != 1:
             errors.append(f"{path.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
 
