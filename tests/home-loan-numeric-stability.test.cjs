@@ -8,7 +8,7 @@ const root = join(__dirname, '..');
 
 function loadPage(file, values) {
   const html = readFileSync(join(root, file), 'utf8');
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
   assert.equal(scripts.length, 1, file + ' should contain one inline script');
   const elements = new Map();
   const makeElement = id => ({
@@ -17,7 +17,7 @@ function loadPage(file, values) {
     addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); },
     click() { for (const callback of this.listeners.click || []) callback(); }
   });
-  for (const [, id] of html.matchAll(/\\bid="([^"]+)"/g)) {
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
     if (!elements.has(id)) elements.set(id, makeElement(id));
   }
   for (const [id, value] of Object.entries(values)) {
