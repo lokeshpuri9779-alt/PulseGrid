@@ -60,7 +60,7 @@
 ## CTC mode extension
 
 - Gross-salary mode remains available.
-- CTC mode accepts annual employer PF, gratuity provision, other non-taxable employer benefits and taxable non-cash perquisites as separate amounts.
-- Cash gross salary is CTC less those components. Taxable perquisites are added back to taxable salary but are not treated as monthly cash pay.
-- The calculator does not infer employer PF or gratuity amounts. Users must use their salary structure values and enter any taxable employer contribution/perquisite in the taxable-perquisites field.
+- CTC mode accepts the non-taxable portions of employer PF, gratuity provision, other non-taxable employer benefits and taxable non-cash perquisites as separate, non-overlapping amounts.
+- Cash gross salary is CTC less those components. Taxable perquisites are added to taxable salary but are not treated as monthly cash pay.
+- The calculator does not infer employer PF or gratuity amounts. Users must use their salary structure values, enter only non-taxable portions in the PF/gratuity fields, and place any taxable employer contribution/perquisite in the taxable-perquisites field. Never count the same CTC component twice.
 - Employer contribution tax exemptions, perquisite valuation rules and non-standard benefit treatment can be complex; this mode is an estimate, not a payroll engine.
