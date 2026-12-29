@@ -70,7 +70,8 @@ try {
       await status.filter({ hasText: "Opened locally:" }).waitFor({ state: "visible", timeout });
       console.log("PASS: " + fixture.name + " opens and emits the editor load event");
       await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
-      const editedMarker = "PulseGrid EDITED " + fixture.name.toUpperCase();
+      const editedMarker = fixture.name.endsWith(".pptx") ? "PPTXOK" : "PulseGrid EDITED " + fixture.name.toUpperCase();
+      let expectedStoredMarker = editedMarker;
 
       if (fixture.name.endsWith(".docx")) {
         const selected = await page.locator(".de-pages").evaluate((root, marker) => {
@@ -140,7 +141,7 @@ try {
       } else {
         const slide = page.locator(".de-slide-frame").first();
         await slide.waitFor({ state: "visible", timeout });
-        assert((await slide.innerText()).includes(editedMarker), "Reopened PPTX does not display edited slide text");
+        assert((await slide.innerText()).includes(expectedStoredMarker), "Reopened PPTX does not display edited slide text: " + expectedStoredMarker);
       }
       console.log("PASS: " + fixture.name + " exported file reopens with edited content visible");
     } catch (error) {
