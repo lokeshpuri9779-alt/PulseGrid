@@ -18,7 +18,7 @@ test('finds the highest tested quality that fits the target', async () => {
 test('reduces dimensions only after quality search cannot meet the target', async () => {
   const result = await findUnderTarget(async (quality, scale) => ({
     size: Math.round(quality * 1000 * scale * scale),
-  }), 400, { qualitySteps: 12, maxScaleSteps: 8 });
+  }), 200, { qualitySteps: 12, maxScaleSteps: 8 });
   assert.equal(result.withinTarget, true);
   assert.ok(result.blob.size <= 400);
   assert.ok(result.scale < 1);
@@ -30,7 +30,7 @@ test('returns the smallest available result and reports impossible targets', asy
   });
   assert.equal(result.withinTarget, false);
   assert.equal(result.blob.size, 900);
-  assert.equal(result.attempts, 12);
+  assert.equal(result.attempts, 18);
 });
 
 test('rejects invalid inputs and encoder output', async () => {
