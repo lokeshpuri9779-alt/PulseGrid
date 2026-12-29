@@ -88,3 +88,23 @@ The Office engine is not a PDF editor. Keep the existing PDF utilities and evalu
 - The workflow applied compatible npm security updates; the production dependency audit and full dependency audit both report zero vulnerabilities after the lockfile update. The PDF.js worker and support assets are hosted locally.
 - GitHub Pages deployment [run 52493409275](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52493487063) is the deployment for the corrected worker build; succeeded for the latest corrected worker build.
 
+
+## Verified follow-up — 29 December 2026
+
+### PDF editor experiment
+- The PDF.js compatibility fix now installs a standards-based `Math.sumPrecise` fallback in both the main browser page and the dedicated worker.
+- The isolated PDF editor workflow passed its production dependency audit, upstream unit tests, build and Playwright browser smoke test in run [52496338163](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496338163).
+- Browser smoke verified local PDF open/render, page rotation, extraction, deletion, merge, free-text annotation save/reopen, mobile layout, zero page/console errors, zero failed requests and no external HTTP/HTTPS requests during local document operations.
+- The generated static assets were published into the repository successfully. The experiment remains isolated and is not linked from production File Tools.
+
+### Target-KB image compression
+- Added a first-party Canvas-based JPEG/WebP compressor to the File Tools page and a dedicated SEO landing page at `image-compressor.html`.
+- The target is treated as a maximum file size. The search checks the highest quality first, then minimum quality and a binary quality search; if necessary it reduces dimensions in controlled steps. Impossible targets are reported honestly.
+- PNG is accepted as input but target-size output is limited to JPEG/WebP because Canvas quality settings do not control PNG encoding.
+- The reusable search helper has no runtime dependencies. Its four unit tests passed in [run 52496236147](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496236147).
+- The File Tools page passed a Chromium smoke test in [run 52496295521](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496295521): a synthetic image was compressed to 100 KB maximum and produced a 100,531-byte JPG with zero browser page errors.
+- A second browser check for the dedicated `image-compressor.html` landing page is in progress. Do not mark that page's browser validation complete until its own run passes.
+
+### Deployment and promotion
+- The PDF editor and target-KB image compressor are separate from the existing File Tools production workflow. Keep the PDF editor noindex and unlinked until its feature matrix and accessibility/performance testing are complete.
+- The image compressor is linked from the homepage and File Tools page and is included in the sitemap. Confirm the latest Pages deployment before claiming it is live.
