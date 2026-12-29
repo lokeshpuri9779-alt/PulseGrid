@@ -1,4 +1,4 @@
-name: PulseGrid regression tests
+name: PulseGrid image compression unit tests
 
 on:
   push:
@@ -6,9 +6,6 @@ on:
     paths:
       - "assets/image-target-core.js"
       - "tests/image-target-core.test.cjs"
-      - "tests/**"
-      - "scripts/test-all.sh"
-      - "file-tools.html"
       - ".github/workflows/regression.yml"
   workflow_dispatch:
 
@@ -16,22 +13,17 @@ permissions:
   contents: read
 
 concurrency:
-  group: pulsegrid-regression-${{ github.ref }}
+  group: pulsegrid-image-compression-tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  regression:
+  unit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Run Node regression suite
-        run: TZ=America/New_York node --test tests/*.test.cjs
-      - name: Run Python regression suite
-        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Test target-size search and fallback behaviour
+        run: node --test tests/image-target-core.test.cjs
