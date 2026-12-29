@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../file-tools.html", import.meta.url), "utf8");
+const match = html.match(/const libraryUrls\s*=\s*\{([\s\S]*?)\};/);
+assert.ok(match, "file-tools.html must expose its pinned library URL map");
+
+const urls = [...match[1].matchAll(/["'](https:\/\/[^"']+\.js)["']/g)].map(item => item[1]);
+assert.ok(urls.length >= 6, `expected at least six pinned file-tool libraries, found ${urls.length}`);
+for (const url of urls) {
+  const parsed = new URL(url);
+  assert.equal(parsed.protocol, "https:", `dependency must use HTTPS: ${url}`);
+  assert.match(parsed.pathname, /\/@?\d+\.\d+\.\d+|\/\d+\.\d+\.\d+\//,
+    `dependency URL should pin an explicit version: ${url}`);
+}
+
+const results = await Promise.all(urls.map(async url => {
+  let response = await fetch(url, {
+    method: "HEAD",
+    redirect: "follow",
+    headers: { "user-agent": "PulseGrid-dependency-health/1.0" },
+    signal: AbortSignal.timeout(20000)
+  });
+  if (response.status === 405 || response.status === 501) {
+    response = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: { "user-agent": "PulseGrid-dependency-health/1.0", range: "bytes=0-0" },
+      signal: AbortSignal.timeout(20000)
+    });
+  }
+  assert.ok(response.ok, `dependency returned HTTP ${response.status}: ${url}`);
+  const contentType = (response.headers.get("content-type") || "").toLowerCase();
+  assert.ok(/javascript|ecmascript|octet-stream/.test(contentType),
+    `unexpected content type for ${url}: ${contentType || "missing"}`);
+  return {
+    requested: url,
+    finalUrl: response.url,
+    status: response.status,
+    contentType: contentType || "not supplied"
+  };
+}));
+
+console.log(JSON.stringify({
+  checkedAt: new Date().toISOString(),
+  dependencyCount: results.length,
+  results
+}, null, 2));
