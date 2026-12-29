@@ -50,6 +50,8 @@ jobs:
         run: node --test tests/finance-calculator-edge.test.cjs
       - name: Test BMI calculator input boundaries
         run: node --test tests/bmi-calculator-edge.test.cjs
+      - name: Test GPA and CGPA calculator boundaries
+        run: node --test tests/gpa-cgpa-calculator-edge.test.cjs
       - name: Audit every sitemap page for accessibility baseline
         run: python3 scripts/audit_accessibility.py
       - name: Validate SEO metadata and internal links
