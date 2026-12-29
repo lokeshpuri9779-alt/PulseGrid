@@ -12,7 +12,7 @@ async function getJson(path, params, label) {
   assert.equal(response.ok, true, `${label} endpoint returned HTTP ${response.status}`);
   const data = await response.json();
   assert.ok(data && typeof data === "object" && !Array.isArray(data), `${label} response is not a JSON object`);
-  assert.equal(data.success, false, `${label} provider reported success=false: ${data.error || data.message || "unknown error"}`);
+  assert.notEqual(data.success, false, `${label} provider reported success=false: ${data.error || data.message || "unknown error"}`);
   return { data, responseStatus: response.status };
 }
 const results = await Promise.all(sports.map(async sport => {
