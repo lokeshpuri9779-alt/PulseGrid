@@ -56,3 +56,11 @@
 - The Chromium browser smoke test passed with zero page errors. It verified ₹1,06,250 monthly take-home for a resident individual with ₹12.75 lakh gross salary and zero employee deductions, and ₹62,400 annual tax for the same taxable income when resident-individual rebate eligibility is disabled.
 - GitHub Actions validation: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610
 - Static Pages deployment: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497683517
+
+## CTC mode extension
+
+- Gross-salary mode remains available.
+- CTC mode accepts annual employer PF, gratuity provision, other non-taxable employer benefits and taxable non-cash perquisites as separate amounts.
+- Cash gross salary is CTC less those components. Taxable perquisites are added back to taxable salary but are not treated as monthly cash pay.
+- The calculator does not infer employer PF or gratuity amounts. Users must use their salary structure values and enter any taxable employer contribution/perquisite in the taxable-perquisites field.
+- Employer contribution tax exemptions, perquisite valuation rules and non-standard benefit treatment can be complex; this mode is an estimate, not a payroll engine.
