@@ -4,7 +4,7 @@ export default defineConfig({
   base: "./",
   build: {
     target: "es2022",
-    sourcemap: true,
+    sourcemap: false,
     chunkSizeWarningLimit: 2000,
   },
   server: { port: 5173, strictPort: false },
