@@ -25,7 +25,12 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ acceptDownloads: true });
   const errors = [];
+  const externalRequests = [];
   page.on("pageerror", error => errors.push(error.message));
+  page.on("request", request => {
+    const url = new URL(request.url());
+    if (url.hostname !== "127.0.0.1" && url.hostname !== "localhost") externalRequests.push(url.href);
+  });
   await page.route("**/*", route => {
     const url = new URL(route.request().url());
     if (url.hostname === "127.0.0.1" || url.hostname === "localhost") return route.continue();
@@ -34,6 +39,7 @@ try {
   await page.goto("http://127.0.0.1:4179/file-tools.html", { waitUntil: "domcontentloaded" });
   await page.locator('[data-tab="image"]').click();
   await page.locator("#tab-image").waitFor({ state: "visible" });
+  assert.deepEqual(externalRequests, [], "File Tools should not download optional processing libraries on initial page load");
 
   const dataUrl = await page.evaluate(() => {
     const canvas = document.createElement("canvas");
