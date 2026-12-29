@@ -61,3 +61,18 @@ test('GST: rejects arithmetic overflow instead of displaying Infinity', () => {
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
+
+test('Compound interest: worked example totals ₹83,258.53 with month-end deposits', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: 10000, rate: 6, years: 5, monthly: 1000 });
+  app.click();
+  const output = app.elements.get('result').textContent;
+  assert.ok(output.includes('Estimated future value: ₹83,258.53'));
+  assert.ok(output.includes('Contributions: ₹70,000.00'));
+  assert.ok(output.includes('Illustrative growth: ₹13,258.53'));
+});
+
+test('Compound interest: rejects a blank duration instead of treating it as zero', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: 10000, rate: 6, years: '', monthly: 1000 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /duration greater than 0/);
+});
