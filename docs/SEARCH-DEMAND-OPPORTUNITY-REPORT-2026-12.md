@@ -169,3 +169,10 @@ The first two high-intent tool clusters have moved from research into implementa
 - Build an old-versus-new regime comparison only when the old-regime exemption/deduction inputs and age categories are fully specified and independently tested.
 - Continue expanding pages only when there is a distinct search intent; avoid thin duplicate landing pages.
 - Obtain Search Console and Keyword Planner data before claiming actual search volume, ranking or revenue.
+
+3. **Sports and live scores**
+   - Dedicated page: `sports-live-scores.html`, linked from the homepage and navigation.
+   - Covers cricket, football, basketball and tennis, with live/upcoming/completed filters and automatic refresh.
+   - Uses SportScore's public, no-key CORS API. Provider terms require a visible "Powered by SportScore" link; the page includes it. The provider documents an approximate 10,000 requests per 24 hours per IP limit, 60-second edge caching and no uptime warranty.
+   - Browser smoke tests use mocked provider responses to validate rendering, sport switching, filters, refresh, attribution and mobile layout. They do not prove current upstream API availability or live-score accuracy.
+   - Provider documentation: https://sportscore.com/developers/
