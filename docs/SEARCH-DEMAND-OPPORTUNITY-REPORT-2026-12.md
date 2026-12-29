@@ -176,3 +176,5 @@ The first two high-intent tool clusters have moved from research into implementa
    - Uses SportScore's public, no-key CORS API. Provider terms require a visible "Powered by SportScore" link; the page includes it. The provider documents an approximate 10,000 requests per 24 hours per IP limit, 60-second edge caching and no uptime warranty.
    - Browser smoke tests use mocked provider responses to validate rendering, sport switching, filters, refresh, attribution and mobile layout. They do not prove current upstream API availability or live-score accuracy.
    - Provider documentation: https://sportscore.com/developers/
+
+- A separate live provider check passed on 29 December 2026 at 10:14:58 UTC: the cricket, football, basketball and tennis endpoints each returned HTTP 200 with a valid `matches` array and two matches. A scheduled workflow repeats the check every six hours. This confirms the API was responding at that time; it is not an uptime guarantee.
