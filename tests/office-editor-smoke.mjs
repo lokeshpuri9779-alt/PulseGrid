@@ -197,10 +197,66 @@ try {
       assert.equal(state.canEdit, true, sample.name + " did not open in an editable mode");
       await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
       assert.equal(await page.evaluate(() => document.getElementById("viewer").controller.snapshot().editing), true, sample.name + " could not enter editing mode");
-      await page.evaluate(() => document.getElementById("viewer").controller.setEditing(false));
+      const editedMarker = "PULSEGRID_CONVERTED_" + sample.name.toUpperCase().replace(/[^A-Z0-9]/g, "_");
+      if (sample.kind === "docx") {
+        const selected = await page.locator(".de-pages").evaluate(root => {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (node.textContent.trim().length < 3 || node.parentElement?.closest("[contenteditable=false]")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            const selection = getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            root.focus();
+            return true;
+          }
+          return false;
+        });
+        assert(selected, sample.name + " had no editable document text to replace");
+        await page.keyboard.type(editedMarker);
+      } else if (sample.kind === "xlsx") {
+        const cell = page.locator(".de-grid .de-cell").first();
+        await cell.click();
+        await page.keyboard.type(editedMarker);
+        await page.keyboard.press("Enter");
+      } else {
+        const firstText = page.locator(".de-slide-frame").first().locator("text").first();
+        await firstText.waitFor({ state: "visible", timeout });
+        await firstText.click();
+        const textEditor = page.locator(".de-txt-edit");
+        await textEditor.waitFor({ state: "visible", timeout });
+        await textEditor.fill(editedMarker);
+        await page.keyboard.press("Escape");
+      }
+      await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
+      const downloadPromise = page.waitForEvent("download", { timeout });
+      await page.evaluate(() => document.getElementById("viewer").controller.save());
+      const convertedDownload = await downloadPromise;
+      const convertedPath = await convertedDownload.path();
+      assert(convertedPath, sample.name + " did not export a converted Office file");
+      const convertedBytes = fs.readFileSync(convertedPath);
+      const convertedExt = sample.kind === "docx" ? "docx" : sample.kind === "xlsx" ? "xlsx" : "pptx";
+      const convertedName = "converted-" + sample.name.replace(/\\.[^.]+$/, "") + "." + convertedExt;
+      fs.writeFileSync("office-editor-exports/" + convertedName, convertedBytes);
+      const convertedZip = await JSZip.loadAsync(convertedBytes);
+      const convertedXml = await Promise.all(Object.keys(convertedZip.files).filter(name => name.endsWith(".xml")).map(name => convertedZip.file(name).async("string")));
+      assert(convertedXml.some(xml => xml.includes(editedMarker)), sample.name + " converted export did not preserve the edited marker");
+      const previousLoads = await page.evaluate(() => window.__officeLoads);
+      await page.locator("#office-file").setInputFiles({ name: convertedName, mimeType: "application/octet-stream", buffer: convertedBytes });
+      await page.waitForFunction(previous => window.__officeLoads > previous, previousLoads, { timeout });
+      if (sample.kind === "docx") {
+        await page.locator(".de-pages").waitFor({ state: "visible", timeout });
+        assert((await page.locator(".de-pages").innerText()).includes(editedMarker), sample.name + " converted DOCX did not reopen with edited text");
+      } else if (sample.kind === "xlsx") {
+        await page.locator(".de-grid .de-cell").first().waitFor({ state: "visible", timeout });
+        assert((await page.locator(".de-grid").innerText()).includes(editedMarker), sample.name + " converted XLSX did not reopen with edited cell");
+      } else {
+        await page.locator(".de-slide-frame").first().getByText(editedMarker, { exact: true }).waitFor({ state: "visible", timeout });
+      }
       await page.waitForTimeout(300);
-      assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Opening " + sample.name + " triggered an external request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
-      console.log("PASS: real upstream " + sample.name + " opens as editable " + sample.kind.toUpperCase() + " without external requests");
+      assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Opening, editing or converting " + sample.name + " triggered an external request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
+      console.log("PASS: real upstream " + sample.name + " edits, exports as " + convertedExt.toUpperCase() + ", reopens with edited content, and makes no external requests");
     } catch (error) {
       failures++;
       console.error("FAIL: " + sample.name + " format-open test. Current status: " + await page.locator("#status").textContent());
