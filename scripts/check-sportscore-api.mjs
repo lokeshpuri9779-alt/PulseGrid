@@ -36,8 +36,8 @@ function collectObjects(value, path = "root", output = []) {
   return output;
 }
 const competitionChecks = [
-  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2025-06-03", matchNames: ["indian premier league", "ipl"] },
-  { sport: "cricket", query: "Women's Premier League", label: "WPL", sampleDate: "2025-03-15", matchNames: ["women s premier league", "womens premier league", "wpl"] },
+  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2026-05-31", matchNames: ["indian premier league", "ipl"] },
+  { sport: "cricket", query: "WPL", label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
   { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2022-12-18", matchNames: ["fifa world cup"] },
   { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDate: "2025-04-12", matchNames: ["indian super league"] }
 ];
