@@ -19,11 +19,11 @@
 <p class="lead">Compare your regular home-loan schedule with extra monthly payments or an annual lump-sum prepayment. Estimate how much interest and repayment time you could save.</p>
 <section class="calculator-panel" aria-label="Home loan prepayment calculator">
 <div class="eyebrow">CURRENT LOAN DETAILS</div>
-<label class="field">Outstanding loan principal (₹)<input id="principal" type="number" min="1" max="1000000000" step="10000" value="5000000" inputmode="decimal"></label>
-<label class="field">Annual interest rate (%)<input id="rate" type="number" min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
-<label class="field">Remaining tenure (years)<input id="years" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></label>
+<label class="field">Outstanding loan principal (₹)<input id="principal" type="number" required min="1" max="1000000000" step="10000" value="5000000" inputmode="decimal"></label>
+<label class="field">Annual interest rate (%)<input id="rate" type="number" required min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
+<label class="field">Remaining tenure (years)<input id="years" type="number" required min="1" max="40" step="1" value="20" inputmode="numeric"></label>
 <label class="field">Prepayment method<select id="method"><option value="monthly">Extra amount every month</option><option value="annual">Lump sum once every 12 months</option></select></label>
-<label class="field" id="extra-label">Extra monthly payment (₹)<input id="extra" type="number" min="0" max="100000000" step="500" value="5000" inputmode="decimal"></label>
+<label class="field" id="extra-label">Extra monthly payment (₹)<input id="extra" type="number" required min="0" max="100000000" step="500" value="5000" inputmode="decimal"></label>
 <button class="action" id="calculate" type="button">Calculate interest savings</button>
 <div class="result" id="result" aria-live="polite">Your comparison will appear here.</div>
 <button class="action copy-result" type="button" id="copy-result">Copy result</button><span class="copy-status" id="copy-status" aria-live="polite"></span>
@@ -57,6 +57,7 @@ function simulate(principal,rate,years,emi,method,extra){
  return {months,interest,extraPaid,paid};
 }
 function calculate(v){
+ if(['principal','rate','years','extra'].some(id=>$(id).value.trim()==='')) throw new Error('Complete all fields. Use 0 where an amount is zero.');
  const {principal,rate,years,method,extra}=v;
  if(!Number.isFinite(principal)||principal<=0||principal>1e9||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(extra)||extra<0||extra>1e8)throw new Error('Enter valid values within the stated limits.');
  const n=Math.round(years*12),r=rate/1200;

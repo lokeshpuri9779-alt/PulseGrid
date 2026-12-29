@@ -17,6 +17,12 @@ try{
  await page.locator("#calculate").click();
  assert.match(await result.innerText(),/₹40,000\/month/);
  assert.match(await result.innerText(),/Interest-rate sensitivity/);
+ assert.match(await result.innerText(),/₹46,09,234/);
+ assert.match(await result.innerText(),/₹56,09,234/);
+ await page.locator("#rate").fill("");
+ await page.locator("#calculate").click();
+ assert.match(await result.innerText(),/Complete all fields/);
+ await page.locator("#rate").fill("8.5");
  await page.locator("#rate").fill("0");
  await page.locator("#calculate").click();
  assert.match(await result.innerText(),/₹96,00,000/);

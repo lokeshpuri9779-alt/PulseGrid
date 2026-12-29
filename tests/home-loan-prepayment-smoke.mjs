@@ -19,6 +19,9 @@ try{
  assert.match(initial,/Tenure with prepayment/);
  const saved=Number((initial.match(/Estimated interest saved\s*₹([\d,]+)/)||[])[1].replaceAll(",",""));
  assert.ok(saved>0,"monthly extra payment should save interest");
+ assert.match(initial,/₹13,89,250/);
+ assert.match(initial,/53 months/);
+ assert.match(initial,/₹9,30,000/);
  await page.locator("#extra").fill("0");
  await page.locator("#calculate").click();
  const noExtra=await page.locator("#result").innerText();
@@ -47,6 +50,10 @@ try{
  await page.locator("#principal").fill("0");
  await page.locator("#calculate").click();
  assert.match(await page.locator("#result").innerText(),/Enter valid values/);
+ await page.locator("#principal").fill("5000000");
+ await page.locator("#rate").fill("");
+ await page.locator("#calculate").click();
+ assert.match(await page.locator("#result").innerText(),/Complete all fields/);
  const box=await page.locator("body").evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
  assert.ok(box.scroll<=box.client+1,"mobile page has horizontal overflow");
  assert.deepEqual(errors,[]);

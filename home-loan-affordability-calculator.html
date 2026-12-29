@@ -18,12 +18,12 @@
 <p class="lead">Estimate a possible home-loan amount from household take-home income, existing monthly EMIs, an assumed instalment-to-income ratio, interest rate and repayment tenure.</p>
 <div class="calculator-panel">
 <div class="eyebrow">YOUR HOUSEHOLD DETAILS</div>
-<label class="field">Monthly household take-home income (₹)<input id="income" type="number" min="1" max="100000000" step="1000" value="100000" inputmode="decimal"></label>
-<label class="field">Existing monthly loan EMIs (₹)<input id="existing" type="number" min="0" max="100000000" step="500" value="10000" inputmode="decimal"></label>
-<label class="field">Maximum total EMI as share of income (%)<input id="ratio" type="number" min="10" max="80" step="1" value="50" inputmode="numeric"><span class="field-hint">Illustrative assumption only. Adjust it to test a more conservative or aggressive budget.</span></label>
-<label class="field">Annual home-loan interest rate (%)<input id="rate" type="number" min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
-<label class="field">Loan tenure (years)<input id="years" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></label>
-<label class="field">Available down payment (₹)<input id="down" type="number" min="0" max="1000000000" step="10000" value="1000000" inputmode="decimal"></label>
+<label class="field">Monthly household take-home income (₹)<input id="income" type="number" required min="1" max="100000000" step="1000" value="100000" inputmode="decimal"></label>
+<label class="field">Existing monthly loan EMIs (₹)<input id="existing" type="number" required min="0" max="100000000" step="500" value="10000" inputmode="decimal"></label>
+<label class="field">Maximum total EMI as share of income (%)<input id="ratio" type="number" required min="10" max="80" step="1" value="50" inputmode="numeric"><span class="field-hint">Illustrative assumption only. Adjust it to test a more conservative or aggressive budget.</span></label>
+<label class="field">Annual home-loan interest rate (%)<input id="rate" type="number" required min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
+<label class="field">Loan tenure (years)<input id="years" type="number" required min="1" max="40" step="1" value="20" inputmode="numeric"></label>
+<label class="field">Available down payment (₹)<input id="down" type="number" required min="0" max="1000000000" step="10000" value="1000000" inputmode="decimal"></label>
 <button class="action" id="calculate" type="button">Estimate affordability</button>
 <div class="result" id="result" aria-live="polite">Your affordability estimate will appear here.</div>
 <button class="action copy-result" type="button" id="copy-result">Copy result</button><span class="copy-status" id="copy-status" aria-live="polite"></span>
@@ -48,6 +48,7 @@ const ids=['income','existing','ratio','rate','years','down'];
 const el=id=>document.getElementById(id);
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
 function calc(v){
+ if(ids.some(id=>el(id).value.trim()==='')) throw new Error('Complete all fields. Use 0 where an amount is zero.');
  const {income,existing,ratio,rate,years,down}=v;
  if(!Number.isFinite(income)||income<=0||!Number.isFinite(existing)||existing<0||!Number.isFinite(ratio)||ratio<10||ratio>80||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(down)||down<0) throw new Error('Enter valid values within the stated limits.');
  const n=Math.round(years*12), cap=income*ratio/100, emi=Math.max(0,cap-existing), r=rate/1200;
