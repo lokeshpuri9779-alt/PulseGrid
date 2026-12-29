@@ -30,13 +30,25 @@
 <section class="salary-card" aria-labelledby="salaryInputs">
 <h2 id="salaryInputs">Enter your salary details</h2>
 <div class="fields">
+<label class="field">Salary input type<select id="salaryMode"><option value="gross">Gross salary</option><option value="ctc">CTC breakdown</option></select></label>
+</div>
+<div id="grossFields" class="fields">
 <label class="field">Annual gross salary (₹)<input id="gross" type="number" min="0" max="100000000" step="1000" value="1200000"></label>
+</div>
+<div id="ctcFields" class="fields" hidden>
+<label class="field">Annual CTC (₹)<input id="ctc" type="number" min="0" max="100000000" step="1000" value="1800000"></label>
+<label class="field">Employer PF included in CTC (₹/year)<input id="employerPf" type="number" min="0" step="100" value="0"></label>
+<label class="field">Gratuity provision included in CTC (₹/year)<input id="gratuity" type="number" min="0" step="100" value="0"></label>
+<label class="field">Other non-taxable benefits included in CTC (₹/year)<input id="otherCtc" type="number" min="0" step="100" value="0"></label>
+<label class="field">Taxable non-cash perquisites included in CTC (₹/year)<input id="taxablePerquisites" type="number" min="0" step="100" value="0"></label>
+</div>
+<div class="fields">
 <label class="field">Employee PF withheld per year (₹)<input id="pf" type="number" min="0" step="100" value="0"></label>
 <label class="field">Professional tax paid per year (₹)<input id="professionalTax" type="number" min="0" step="100" value="0"></label>
 <label class="field">Other annual deductions excluding TDS (₹)<input id="other" type="number" min="0" step="100" value="0"></label>
 <label class="field">Are you a resident individual for tax purposes?<select id="resident"><option value="yes">Yes</option><option value="no">No</option></select></label>
 </div>
-<p class="hint">Enter gross salary before employee-side deductions, not CTC. If your CTC includes employer PF, gratuity or non-cash benefits, remove those amounts before entering gross salary.</p>
+<p class="hint">Gross mode: enter cash gross salary before employee-side deductions. CTC mode: enter employer PF, gratuity and benefits as annual CTC components. Taxable perquisites are excluded from cash pay but added to taxable salary. If employer contributions exceed tax-exempt limits, enter the taxable portion as perquisites. Do not double-count components.</p>
 <button id="calculate" class="go">Calculate in-hand salary</button>
 <p id="error" class="hint" role="alert"></p>
 </section>
@@ -45,7 +57,13 @@
 <div class="hero-result"><span class="hint">Monthly in-hand salary</span><strong id="monthlyTakeHome">₹0</strong><span id="annualTakeHome" class="hint"></span></div>
 <table class="breakdown">
 <tbody>
-<tr><td>Annual gross salary</td><td id="grossOut"></td></tr>
+<tr id="ctcResultRow" hidden><td>Annual CTC</td><td id="ctcOut"></td></tr>
+<tr><td>Annual cash gross salary</td><td id="grossOut"></td></tr>
+<tr><td>Annual taxable salary including perquisites</td><td id="taxableSalaryOut"></td></tr>
+<tr id="employerPfResultRow" hidden><td>Employer PF excluded from cash pay</td><td id="employerPfOut"></td></tr>
+<tr id="gratuityResultRow" hidden><td>Gratuity provision excluded from cash pay</td><td id="gratuityOut"></td></tr>
+<tr id="otherCtcResultRow" hidden><td>Other non-taxable CTC benefits</td><td id="otherCtcOut"></td></tr>
+<tr id="perquisitesResultRow" hidden><td>Taxable non-cash perquisites</td><td id="perquisitesOut"></td></tr>
 <tr><td>Standard deduction</td><td id="standardOut"></td></tr>
 <tr><td>Professional tax deduction from taxable salary</td><td id="ptTaxableOut"></td></tr>
 <tr><td>Estimated taxable income</td><td id="taxableOut"></td></tr>
@@ -65,7 +83,7 @@
 </section>
 <section class="faq">
 <h2>How this salary calculator works</h2>
-<p>The calculator applies the new tax regime for Tax Year 2026-27. It subtracts the ₹75,000 standard deduction and any professional tax paid from gross salary, rounds taxable income and final tax under section 516, applies the section 202 tax slabs, then applies the eligible section 156 rebate, surcharge and 4% cess. Employee PF and other non-tax payroll deductions reduce take-home pay but are not deducted from taxable salary in this estimate. Do not include TDS in other deductions; estimated annual income tax is subtracted separately.</p>
+<p>The calculator applies the new tax regime for Tax Year 2026-27. It subtracts the ₹75,000 standard deduction and any professional tax paid from taxable salary, rounds taxable income and final tax under section 516, applies the section 202 tax slabs, then applies the eligible section 156 rebate, surcharge and 4% cess. Employee PF and other non-tax payroll deductions reduce take-home pay but are not deducted from taxable salary in this estimate. Do not include TDS in other deductions; estimated annual income tax is subtracted separately.</p>
 <h2>Tax slabs for Tax Year 2026-27</h2>
 <table class="breakdown">
 <tbody>
@@ -83,8 +101,8 @@
 <p>For a resident individual with salary income only, the ₹75,000 standard deduction can reduce gross salary of ₹12.75 lakh to taxable income of ₹12 lakh. The section 156 rebate can then offset up to ₹60,000 of tax. Other income, special-rate income and eligibility conditions can change the result.</p>
 <h3>Does employee PF reduce taxable income under the new regime?</h3>
 <p>Employee PF contributions are included as a payroll deduction in this take-home estimate, but they are not subtracted from taxable salary under the new regime's ordinary deduction assumptions.</p>
-<h3>Is this a CTC-to-in-hand calculator?</h3>
-<p>It calculates take-home from gross salary. CTC can include employer PF, gratuity, insurance and other benefits that are not all paid as monthly cash. Remove employer-side components from CTC to estimate gross salary before using this calculator.</p>
+<h3>Can I calculate in-hand salary from CTC?</h3>
+<p>Yes. Choose CTC breakdown and enter employer PF, gratuity provision, other non-taxable benefits and taxable perquisites separately. The calculator subtracts non-cash components from cash pay and adds taxable perquisites to taxable salary. It does not infer employer PF or gratuity amounts; use the figures from your salary structure. Employer contributions that become taxable must be included in taxable perquisites.</p>
 <h3>Does the calculator compare old and new tax regimes?</h3>
 <p>Not yet. This version estimates the new regime only for Tax Year 2026-27. A proper old-versus-new comparison requires the relevant deductions and exemptions to be entered separately.</p>
 <h3>What is not included?</h3>
@@ -107,20 +125,41 @@
 (()=>{
  const $=id=>document.getElementById(id);
  const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.round(value));
- const fields={gross:"gross",pf:"pf",professionalTax:"professionalTax",other:"other"};
  const set=(id,value)=>$(id).textContent=money(value);
+ const toggleCtc=()=>{
+  const isCtc=$("salaryMode").value==="ctc";
+  $("grossFields").hidden=isCtc;
+  $("ctcFields").hidden=!isCtc;
+ };
+ $("salaryMode").addEventListener("change",toggleCtc);
  $("calculate").addEventListener("click",()=>{
   try{
+   const isCtc=$("salaryMode").value==="ctc";
+   let cashGross=+$("gross").value,ctc=0,employerPf=0,gratuity=0,otherCtc=0,taxablePerquisites=0;
+   if(isCtc){
+    ctc=+$("ctc").value;employerPf=+$("employerPf").value;gratuity=+$("gratuity").value;
+    otherCtc=+$("otherCtc").value;taxablePerquisites=+$("taxablePerquisites").value;
+    const parts=[employerPf,gratuity,otherCtc,taxablePerquisites];
+    if(parts.some(value=>!Number.isFinite(value)||value<0))throw Error("CTC components must be non-negative numbers.");
+    if(!Number.isFinite(ctc)||ctc<0||parts.reduce((sum,value)=>sum+value,0)>ctc)throw Error("CTC components cannot exceed annual CTC.");
+    cashGross=ctc-parts.reduce((sum,value)=>sum+value,0);
+   }
    const result=PulseGridSalary.calculateTakeHome({
-    annualGrossSalary:+$(fields.gross).value,
-    employeePfAnnual:+$(fields.pf).value,
-    professionalTaxAnnual:+$(fields.professionalTax).value,
-    otherDeductionsAnnual:+$(fields.other).value,
-    resident:$( "resident").value==="yes"
+    annualGrossSalary:cashGross,
+    taxablePerquisitesAnnual:taxablePerquisites,
+    employeePfAnnual:+$("pf").value,
+    professionalTaxAnnual:+$("professionalTax").value,
+    otherDeductionsAnnual:+$("other").value,
+    resident:$("resident").value==="yes"
    });
    set("monthlyTakeHome",result.monthlyTakeHome);
    $("annualTakeHome").textContent="Annual take-home: "+money(result.annualTakeHome);
    set("grossOut",result.annualGrossSalary);
+   set("taxableSalaryOut",result.annualTaxableSalary);
+   $("ctcResultRow").hidden=!isCtc;$("employerPfResultRow").hidden=!isCtc;
+   $("gratuityResultRow").hidden=!isCtc;$("otherCtcResultRow").hidden=!isCtc;
+   $("perquisitesResultRow").hidden=!isCtc;
+   if(isCtc){set("ctcOut",ctc);set("employerPfOut",employerPf);set("gratuityOut",gratuity);set("otherCtcOut",otherCtc);set("perquisitesOut",taxablePerquisites)}
    set("standardOut",result.standardDeduction);
    set("ptTaxableOut",result.deductibleProfessionalTax);
    set("taxableOut",result.taxableIncome);
@@ -136,11 +175,12 @@
    set("netOut",result.annualTakeHome);
    $("taxNote").textContent=(result.resident?"Resident individual rebate eligibility applied. ":"No resident-individual rebate applied. ")+
     (result.surcharge>0?"Surcharge rate: "+Math.round(result.surchargeRate*100)+"%. ":"No surcharge applied. ")+
-    "Monthly tax provision: "+money(result.monthlyTax)+".";
+    "Monthly tax provision: "+money(result.monthlyTax)+". "+(isCtc?"CTC components were excluded from monthly cash pay.":"Gross salary mode selected.");
    $("error").textContent="";
    $("resultCard").hidden=false;
   }catch(error){$("error").textContent=error.message||"Enter valid salary details.";$("resultCard").hidden=true}
  });
+ toggleCtc();
  $("calculate").click();
 })();
 </script>
