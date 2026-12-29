@@ -75,15 +75,17 @@
     const employeePf = number(input.employeePfAnnual ?? 0, "Employee PF");
     const professionalTax = number(input.professionalTaxAnnual ?? 0, "Professional tax");
     const otherDeductions = number(input.otherDeductionsAnnual ?? 0, "Other deductions");
+    const taxablePerquisites = number(input.taxablePerquisitesAnnual ?? 0, "Taxable perquisites");
     const resident = input.resident !== false;
     if (gross > 100000000) throw new RangeError("Annual gross salary must not exceed ₹10 crore");
     if (employeePf + professionalTax + otherDeductions > gross) {
       throw new RangeError("Employee deductions cannot exceed gross salary");
     }
 
-    const standardDeduction = Math.min(STANDARD_DEDUCTION, gross);
-    const deductibleProfessionalTax = Math.min(professionalTax, Math.max(0, gross - standardDeduction));
-    const taxableIncome = roundToTen(Math.max(0, gross - standardDeduction - deductibleProfessionalTax));
+    const annualTaxableSalary = gross + taxablePerquisites;
+    const standardDeduction = Math.min(STANDARD_DEDUCTION, annualTaxableSalary);
+    const deductibleProfessionalTax = Math.min(professionalTax, Math.max(0, annualTaxableSalary - standardDeduction));
+    const taxableIncome = roundToTen(Math.max(0, annualTaxableSalary - standardDeduction - deductibleProfessionalTax));
     const base = taxAfterRebate(taxableIncome, resident);
     const surchargeData = surchargeFor(taxableIncome, base.taxAfterRebate, resident);
     const cess = (base.taxAfterRebate + surchargeData.surcharge) * CESS_RATE;
@@ -92,6 +94,8 @@
 
     return {
       annualGrossSalary: gross,
+      annualTaxableSalary,
+      taxablePerquisites,
       standardDeduction,
       deductibleProfessionalTax,
       taxableIncome,
