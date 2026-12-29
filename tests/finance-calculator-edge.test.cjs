@@ -187,3 +187,11 @@ test('Attendance: rejects a future class total beyond safe integer precision', (
   app.click();
   assert.match(app.elements.get('result').textContent, /additional classes is outside the supported range/);
 });
+
+
+test('EMI: stable formula preserves precision for a very small positive interest rate', () => {
+  const app = loadPage('emi-calculator.html', { p: 12000, rate: '1e-10', months: 12 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Monthly EMI: ₹1,000\.00/);
+  assert.doesNotMatch(app.elements.get('result').textContent, /outside the supported numeric range|NaN|Infinity/);
+});
