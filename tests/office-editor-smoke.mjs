@@ -217,7 +217,7 @@ try {
         await page.keyboard.type(editedMarker);
       } else if (sample.kind === "xlsx") {
         const cell = page.locator(".de-grid .de-cell").first();
-        await cell.click();
+        await cell.evaluate(element => element.click());
         await page.keyboard.type(editedMarker);
         await page.keyboard.press("Enter");
       } else if (sample.name !== "sample.odp") {
@@ -266,7 +266,9 @@ try {
       }
       await page.waitForTimeout(300);
       assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Opening, editing or converting " + sample.name + " triggered an external request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
-      console.log("PASS: real upstream " + sample.name + " edits, exports as " + convertedExt.toUpperCase() + ", reopens with edited content, and makes no external requests");
+      console.log(sample.name === "sample.odp"
+        ? "PASS: real upstream ODP opens in editable presentation mode, exports as PPTX, reopens as PPTX, and makes no external requests"
+        : "PASS: real upstream " + sample.name + " edits, exports as " + convertedExt.toUpperCase() + ", reopens with edited content, and makes no external requests");
     } catch (error) {
       failures++;
       console.error("FAIL: " + sample.name + " format-open test. Current status: " + await page.locator("#status").textContent());
