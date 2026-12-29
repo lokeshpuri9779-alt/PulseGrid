@@ -181,3 +181,47 @@ The first two high-intent tool clusters have moved from research into implementa
 
 - Combined validation run [52498947284](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52498947284) passed the 12 salary calculation tests, SEO checker, salary/CTC browser test, home-loan affordability browser test and sports-scoreboard browser test. All three browser tests reported zero page errors; the home-loan and sports pages also passed 390px mobile-overflow checks.
 - SportScore live API check [52498886999](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52498886999) returned HTTP 200 with a valid matches array for all four sports.
+
+## Direct answers: traffic, advertising and searches
+
+### Most visited website
+
+For November 2026, both Similarweb and Semrush rank **google.com #1 and youtube.com #2** worldwide. They disagree substantially on estimated visit totals because their measurement models differ:
+
+| Source (November 2026) | Google.com | YouTube.com | Facebook.com |
+|---|---:|---:|---:|
+| Similarweb | 86.0B visits | 29.2B | 11.0B |
+| Semrush | 63.84B visits | 49.79B | 7.32B |
+
+These are third-party monthly visit estimates, not unique people. Use the ranking agreement more confidently than the exact counts.
+- Similarweb: https://www.similarweb.com/blog/research/market-research/most-visited-websites/
+- Semrush: https://www.semrush.com/trending-websites/global/all
+
+### Most visited websites in India
+
+Semrush's November 2026 estimates put Google at 4.03B monthly visits and YouTube at 2.65B. Instagram follows at 580.12M, ChatGPT at 496.73M, WhatsApp at 451.61M and Facebook at 293.76M.
+- Source: https://www.semrush.com/trending-websites/in/all
+
+### Which company earns the most from advertising?
+
+Among the major publicly reported platforms reviewed, **Alphabet (Google) reported the largest advertising revenue** for calendar 2025:
+- Google advertising: **US$294.691B**, including Search & other US$224.532B, YouTube ads US$40.367B and Google Network US$29.792B.
+- Meta advertising: **US$196.175B**.
+- Amazon advertising services: **US$68.635B**.
+
+These are company-level revenue categories, not clean revenue figures for one individual website. Google's total includes multiple properties and network placements; Meta's advertising is across its family of apps.
+- Alphabet 2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm
+- Meta 2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm
+- Amazon 2025 Form 10-K: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+
+### What is most searched?
+
+There is no single universally accepted "most searched" ranking; keyword databases group spelling variants and estimate searches differently.
+
+- **Worldwide, Ahrefs November 2026:** "chatgpt" was estimated at about 914M searches, followed by "whatsapp web" at 470M and "youtube" at 378M. Source: https://ahrefs.com/blog/top-google-searches/
+- **India, November 2026 estimates:** Instagram and ChatGPT were each estimated at roughly 226M monthly searches; Cricbuzz and YouTube about 185M each; WhatsApp Web and weather about 151M each. These are third-party estimates, not Google's first-party query counts. Source: https://grx.agency/blogs/most-searched-things-on-google-india/
+- **India's top trending search in Google's 2026 Year in Search:** "Gold rate today". This is a trend-growth ranking, not a ranking by total annual search volume. Source: https://trends.withgoogle.com/year-in-search/2026/in/
+
+### What this means for PulseGrid
+
+Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on enormous network effects, proprietary distribution and scale. PulseGrid's rational route is to own smaller, specific search intents: salary/CTC, home-loan affordability, GST, EMI, exam photo compression, PDF tasks and useful live sports pages. Measure organic clicks and page-level RPM before expanding. A high search count alone does not guarantee ad revenue; publisher RPM and advertiser CPC are different metrics.
