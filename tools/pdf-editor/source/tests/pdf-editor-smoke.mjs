@@ -47,9 +47,27 @@ try {
   await page.locator("#thumbnails .thumb").first().click({ modifiers: ["Control"] });
   console.log("Browser errors after selection:", pageErrors.length);
   await page.locator("#pagesSelectionBar").waitFor({ state: "visible", timeout: 10000 });
+
+  // Exercise page rotation and extraction through the actual UI, not only pageops unit tests.
+  await page.locator("#pgRotateCw").click();
+  await page.getByText("Rotated 1 page(s).", { exact: false }).waitFor({ state: "visible", timeout: 30000 });
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 7, null, { timeout: 30000 });
+  const extractPromise = page.waitForEvent("download", { timeout: 30000 });
+  await page.locator("#pgExtract").click();
+  const extracted = await extractPromise;
+  const extractedPath = await extracted.path();
+  assert(extractedPath, "Selected-page extraction did not produce a download");
+  assert.equal(fs.readFileSync(extractedPath).subarray(0, 5).toString("ascii"), "%PDF-", "Extracted file is not a PDF");
+
   await page.locator("#pgDelete").click();
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 6, null, { timeout: 30000 });
-  console.log("Browser errors after page deletion:", pageErrors.length);
+  console.log("Browser errors after rotate/extract/delete:", pageErrors.length);
+
+  // Merge a second local PDF and verify the page count grows by its seven pages.
+  await page.locator("#mergeInput").setInputFiles("public/samples/welcome.pdf");
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 13, null, { timeout: 30000 });
+  await page.locator("#viewer .page canvas").first().waitFor({ state: "visible", timeout: 30000 });
+  console.log("Browser errors after merge:", pageErrors.length);
   await page.evaluate(() => {
     Object.defineProperty(window, "showSaveFilePicker", {
       configurable: true,
