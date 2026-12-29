@@ -76,6 +76,8 @@ Hosted on GitHub Pages from the `main` branch and repository root.
 
 ## Search discovery and traffic measurement
 
+Run the static sitemap and internal-link audit from the repository root with `python3 scripts/check_seo.py`. It uses only the Python standard library, makes no network requests, and checks sitemap-to-file mapping, canonical URLs, page titles, meta descriptions, one H1 per indexed page, and local link/fragment targets. This is a manual pre-publish check; it does not submit URLs to search engines or measure traffic.
+
 - XML sitemap: [sitemap.xml](sitemap.xml)
 - Crawler rules: [robots.txt](robots.txt)
 - The homepage and all calculator pages have canonical URLs; calculator pages also include FAQ and breadcrumb structured data.
