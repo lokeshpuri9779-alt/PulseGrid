@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 
 ## Current release
 
-PulseGrid contains **19 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA calculator opens as a dedicated page.
+PulseGrid contains **20 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA calculator opens as a dedicated page.
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
@@ -34,13 +34,13 @@ PulseGrid contains **19 browser-based calculators**, each with a standalone page
 
 ## Completed implementation
 
-- 19 homepage cards with search; 18 existing modal calculators and one direct standalone GPA/CGPA calculator link.
-- 19 standalone calculator pages plus two supporting student guides.
+- 20 homepage cards with search; 18 existing modal calculators and one direct standalone GPA/CGPA calculator link.
+- 20 standalone calculator pages plus two supporting student guides.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 23 URLs: homepage, privacy page, 19 calculators and two student guides.
+- Sitemap contains 24 URLs: homepage, privacy page, 19 calculators and two student guides.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -53,7 +53,7 @@ PulseGrid contains **19 browser-based calculators**, each with a standalone page
 ## Source-level checks
 
 - All 17 modal tool IDs are unique and have matching modal definitions.
-- All 18 standalone pages are represented in the sitemap.
+- All 19 standalone pages are represented in the sitemap.
 - Regression file `tests/standalone-calculators.test.cjs` defines 56 test cases.
 - The recorded in-memory V8 mock-DOM pass covered all 49 existing scenarios with 62 assertions; five GPA/CGPA source checks and two GPA-guide source checks are defined but not executed.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
@@ -141,3 +141,4 @@ A dedicated GPA/CGPA calculator now calculates weighted semester GPA from course
 ## GPA and CGPA guide traffic update
 
 Added a supporting article explaining credit-weighted semester GPA and cumulative CGPA, with worked examples that demonstrate why unequal credit totals change the result. The page includes Article and FAQ structured data, canonical and social metadata, and internal links to the calculator. It is listed in the XML sitemap and linked from the homepage and calculator page. Institutional rules for repeated, failed or excluded courses are explicitly left to the official transcript policy.
+\n\n## Exam marks percentage traffic update\n\nAdded a dedicated exam marks percentage calculator for searches such as marks to percentage, exam percentage, subject-wise marks percentage and total marks percentage. The calculator supports multiple subjects with different maximum marks and calculates the overall result from combined totals. It does not assume board-specific best-of-subject, practical or internal assessment rules. The page includes formula examples, FAQ structured data, canonical/social metadata, related-tool links and a sitemap entry.\n
