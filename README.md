@@ -278,4 +278,4 @@ The [File Tools page](file-tools.html) now includes local browser operations for
 
 ### Additional document editing capabilities
 
-The File Tools page also provides PDF page scaling to common paper sizes (A4, A5, Letter and Legal), text watermarking, plain-text extraction and editing from DOCX with export to a new text-only DOCX, and CSV-based worksheet editing with export to CSV or a new XLSX workbook. DOCX and spreadsheet exports are simplified rebuilds; they do not preserve original document formatting, macros, formulas or embedded objects.
+The File Tools page also provides PDF page reordering, crop margins, scaling to common paper sizes (A4, A5, Letter and Legal), text watermarking, plain-text extraction and editing from DOCX with export to a new text-only DOCX, image resizing with aspect-ratio preservation, and CSV-based worksheet editing with export to CSV or a new XLSX workbook. DOCX and spreadsheet exports are simplified rebuilds; they do not preserve original document formatting, macros, formulas or embedded objects.
