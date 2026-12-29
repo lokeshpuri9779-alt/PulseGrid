@@ -21,7 +21,8 @@ for (const page of pages) {
     assert.ok(skipTarget, 'skip link must use an in-page fragment target');
     const mainLandmarks = [...html.matchAll(/<main\b([^>]*)>/gi)];
     assert.equal(mainLandmarks.length, 1, 'page must have exactly one main landmark');
-    assert.match(mainLandmarks[0][1], new RegExp('\\\\bid=["\\\\x27]' + skipTarget + '["\\\\x27]', 'i'),
+    const mainId = (mainLandmarks[0][1].match(/\\bid=["']([^"']+)["']/i) || [])[1];
+    assert.equal(mainId, skipTarget, 'skip link must target the main landmark');
       'skip link must target the main landmark');
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, 'page must have one primary heading');
     assert.equal((html.match(/<img\b(?![^>]*\balt=)[^>]*>/gi) || []).length, 0,
