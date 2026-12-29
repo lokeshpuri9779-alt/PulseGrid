@@ -192,6 +192,33 @@ async function checkCompetition(entry) {
             payloadQuality: summarizePayload(teamData),
             coverage: Array.isArray(teamRows) && teamRows.length ? "team schedule returned" : "team endpoint responded without recognized fixture rows"
           };
+          const utcToday = new Date();
+          const dateOffsets = [0, 1, 7];
+          const dateFilteredUpcomingChecks = [];
+          for (const offset of dateOffsets) {
+            const date = new Date(Date.UTC(utcToday.getUTCFullYear(), utcToday.getUTCMonth(), utcToday.getUTCDate() + offset)).toISOString().slice(0, 10);
+            const { data: dailyData, responseStatus: dailyStatus } = await getJson(
+              "/api/v1/fixtures/",
+              { sport: entry.sport, date, team: selectedTeam.slug, status: "upcoming", limit: "10" },
+              entry.label + " upcoming team fixtures (" + selectedTeam.name + ", " + date + ")"
+            );
+            const dailyRows = dailyData.fixtures || dailyData.matches || dailyData.events ||
+              (dailyData.data && (dailyData.data.fixtures || dailyData.data.matches || dailyData.data.events));
+            assert.ok(Array.isArray(dailyRows), entry.label + " team-filtered daily fixtures response has no recognized fixture array");
+            dateFilteredUpcomingChecks.push({
+              date, responseStatus: dailyStatus, fixturesReturned: dailyRows.length,
+              sampleFixtures: dailyRows.slice(0, 3).map(row => ({
+                date: row.date || row.time || row.start_time || null,
+                home: row.home || row.home_team?.name || null,
+                away: row.away || row.away_team?.name || null,
+                status: row.status || row.status_text || null,
+                competition: row.competition || row.league || null,
+                url: row.url || null
+              }))
+            });
+          }
+          teamSchedule.dateFilteredUpcomingChecks = dateFilteredUpcomingChecks;
+          teamSchedule.upcomingFixturesAcrossCheckedDates = dateFilteredUpcomingChecks.reduce((sum, item) => sum + item.fixturesReturned, 0);
         }
       } catch (error) {
         teamSchedule = { teamQuery: entry.teamQuery, coverage: "team schedule unavailable", detail: error.message };
