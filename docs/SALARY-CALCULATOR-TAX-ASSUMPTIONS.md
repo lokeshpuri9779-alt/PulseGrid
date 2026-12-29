@@ -1,0 +1,49 @@
+# In-hand salary calculator — tax assumptions
+
+**Version:** 1.0  
+**Tax year:** 2026-27  
+**Scope:** Resident or non-resident individual with salary income taxed under the default/new regime only.
+
+## Calculation
+
+1. Start with annual gross salary before employee-side deductions.
+2. Subtract the standard deduction, capped at ₹75,000 for section 202(1) salary income.
+3. Subtract professional tax actually paid, limited so taxable salary does not become negative.
+4. Apply the Tax Year 2026-27 section 202 slabs:
+   - Up to ₹4,00,000: nil
+   - ₹4,00,001–₹8,00,000: 5%
+   - ₹8,00,001–₹12,00,000: 10%
+   - ₹12,00,001–₹16,00,000: 15%
+   - ₹16,00,001–₹20,00,000: 20%
+   - ₹20,00,001–₹24,00,000: 25%
+   - Above ₹24,00,000: 30%
+5. For resident individuals, apply section 156:
+   - Taxable income up to ₹12,00,000: rebate up to the tax payable or ₹60,000, whichever is lower.
+   - Above ₹12,00,000: marginal relief where the tax exceeds the amount by which taxable income exceeds ₹12,00,000.
+6. Apply new-regime surcharge where taxable income exceeds ₹50 lakh. The implemented bands are 10% above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore, with marginal relief at the thresholds.
+7. Add 4% health and education cess on tax after rebate and surcharge.
+8. Estimate take-home by subtracting annual income tax, employee PF, professional tax and user-entered other payroll deductions from gross salary; divide by 12 for monthly take-home.
+
+## Important limitations
+
+- This is a salary-only estimate, not a complete CTC calculator. Users must enter gross salary, not CTC. Employer PF, gratuity, insurance and non-cash benefits are not modelled.
+- Employee PF is treated as a payroll deduction from take-home, not as a taxable-income deduction under the new-regime estimate.
+- Professional tax is deducted from salary income where paid, and from take-home.
+- No old-regime comparison is provided.
+- Other income, special-rate capital gains, HRA exemption, employer NPS contribution, tax credits, salary arrears relief, foreign income and complex perquisites are not modelled.
+- Rebate under section 156 is only for resident individuals. Non-residents receive no section 156 rebate in this calculator.
+- For income above ₹50 lakh, surcharge and threshold marginal relief are included for normal slab-rate salary income. Special-rate income can change the result.
+- Output is an estimate. Users should verify with the official Income Tax Department calculator and their payroll documents.
+
+## Official references
+
+- Finance Bill 2026 memorandum (Tax Year 2026-27 slabs, surcharge and 4% cess): https://www.indiabudget.gov.in/doc/memo.pdf
+- Income-tax Act, 2025, section 156 (rebate and marginal relief): https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Section-156_2026-04-01_05-11-58_344893_en.pdf
+- Income-tax Act, 2025, section 19 (₹75,000 standard deduction under section 202(1), professional tax): https://wmstatic-prd.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
+- Official Income Tax Department calculator: https://www.incometax.gov.in/iec/foportal/income-tax-calculator
+
+## Automated checks
+
+- `tests/salary-core.test.cjs`: slabs, section 156 rebate, marginal relief, resident eligibility, PF handling, professional tax, surcharge and invalid inputs.
+- `tests/salary-calculator-smoke.mjs`: browser check for the ₹12.75 lakh gross-salary example and non-resident no-rebate result.
+- `.github/workflows/salary-calculator-validation.yml`: runs the unit tests, sitemap/SEO check and Chromium smoke test.
