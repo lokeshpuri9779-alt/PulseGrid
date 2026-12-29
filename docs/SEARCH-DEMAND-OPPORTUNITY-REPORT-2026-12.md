@@ -160,7 +160,7 @@ The first two high-intent tool clusters have moved from research into implementa
    - Scope: new-regime estimate under Tax Year 2026-27; standard deduction, section 156 rebate/marginal relief, surcharge, cess, employee PF and professional tax.
    - Added CTC breakdown mode: users enter employer PF, gratuity, other non-taxable benefits and taxable perquisites separately. The tool calculates cash gross and tax on salary plus taxable perquisites.
    - It is not a full payroll engine and excludes old-regime comparison, special-rate income and complex perquisite valuation rules.
-   - 11 unit tests, SEO checks and Chromium browser smoke test passed in [run 52497684610](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610).
+   - 12 unit tests, SEO checks and Chromium browser smoke test passed in [run 52497684610](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610).
    - Browser example: resident individual, ₹12.75 lakh gross salary, no employee deductions -> estimated ₹1,06,250 monthly take-home; non-resident example -> ₹62,400 annual tax.
    - Static Pages deployment succeeded in [run 52497683517](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497683517).
 
@@ -178,3 +178,6 @@ The first two high-intent tool clusters have moved from research into implementa
    - Provider documentation: https://sportscore.com/developers/
 
 - A separate live provider check passed on 29 December 2026 at 10:14:58 UTC: the cricket, football, basketball and tennis endpoints each returned HTTP 200 with a valid `matches` array and two matches. A scheduled workflow repeats the check every six hours. This confirms the API was responding at that time; it is not an uptime guarantee.
+
+- Combined validation run [52498947284](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52498947284) passed the 12 salary calculation tests, SEO checker, salary/CTC browser test, home-loan affordability browser test and sports-scoreboard browser test. All three browser tests reported zero page errors; the home-loan and sports pages also passed 390px mobile-overflow checks.
+- SportScore live API check [52498886999](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52498886999) returned HTTP 200 with a valid matches array for all four sports.
