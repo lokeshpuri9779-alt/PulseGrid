@@ -80,9 +80,10 @@ function loadPage(file, containerIds) {
   }
   for (const id of containerIds) {
     const container = elements.get(id);
-    const rowPattern = /<div class="(course-row|semester-row|subject)">([\s\S]*?)<\/div>/g;
+    const rowClass = { courses: 'course-row', semesters: 'semester-row', subjects: 'subject' }[id];
+    const rowPattern = new RegExp('<div class="' + rowClass + '">([\\s\\S]*?)<\\/div>', 'g');
     for (const match of html.matchAll(rowPattern)) {
-      const row = new MockRow(match[1], match[2]);
+      const row = new MockRow(rowClass, match[1]);
       row.parent = container;
       container.children.push(row);
     }
