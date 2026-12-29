@@ -27,6 +27,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate sitemap, metadata and internal links
+        run: python scripts/check_seo.py
       - name: Install pinned Playwright
         run: npm install --no-save --no-package-lock playwright@1.57.0
       - name: Install Chromium
