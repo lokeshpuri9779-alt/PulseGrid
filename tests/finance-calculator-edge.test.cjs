@@ -13,7 +13,7 @@ function loadPage(file, values) {
   assert.equal(scripts.length, 1, file + ' should contain one inline script');
   const elements = new Map();
   const makeElement = id => ({
-    id, value: '', textContent: '', listeners: {},
+    id, value: '', textContent: '', firstChild: { textContent: '' }, placeholder: '', listeners: {},
     addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); },
     click() { for (const callback of this.listeners.click || []) callback(); },
   });
@@ -75,4 +75,28 @@ test('Compound interest: rejects a blank duration instead of treating it as zero
   const app = loadPage('compound-interest-calculator.html', { principal: 10000, rate: 6, years: '', monthly: 1000 });
   app.click();
   assert.match(app.elements.get('result').textContent, /duration greater than 0/);
+});
+
+test('Discount: 25% off ₹2,000 saves ₹500 and returns ₹1,500', () => {
+  const app = loadPage('discount-calculator.html', { mode: 'sale', price: 2000, discount: 25 });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('You save: ₹500.00 · Sale price: ₹1,500.00'));
+});
+
+test('Discount: 100% sale discount returns a zero sale price', () => {
+  const app = loadPage('discount-calculator.html', { mode: 'sale', price: 2499, discount: 100 });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('You save: ₹2,499.00 · Sale price: ₹0.00'));
+});
+
+test('Discount: reverse calculation rejects a 100% discount as undefined', () => {
+  const app = loadPage('discount-calculator.html', { mode: 'reverse', price: 0, discount: 100 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /cannot be reversed/);
+});
+
+test('Discount: reverse calculation detects an overflowing original price', () => {
+  const app = loadPage('discount-calculator.html', { mode: 'reverse', price: '1e308', discount: 99.99999999999999 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
