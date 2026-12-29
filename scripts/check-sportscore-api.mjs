@@ -153,6 +153,14 @@ async function checkCompetition(entry) {
               return counts;
             }, {}) : {},
             competitions: Array.isArray(teamRows) ? [...new Set(teamRows.map(row => row.competition || row.league).filter(Boolean))] : [],
+            sampleFixtureKeys: Array.isArray(teamRows) && teamRows[0] ? Object.keys(teamRows[0]).slice(0, 35) : [],
+            sampleFixtureReferences: Array.isArray(teamRows) ? teamRows.slice(0, 5).map(row => ({
+              id: row.id || row.match_id || null,
+              slug: row.slug || row.match_slug || null,
+              url: row.url || null,
+              homeSlug: row.home_slug || null,
+              awaySlug: row.away_slug || null
+            })) : [],
             sampleFixtures: Array.isArray(teamRows) ? teamRows.slice(0, 5).map(row => ({
               date: row.date || row.time || row.start_time || null,
               home: row.home || row.home_team?.name || null,
