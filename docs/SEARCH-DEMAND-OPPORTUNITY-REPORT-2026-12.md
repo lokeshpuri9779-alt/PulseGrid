@@ -157,8 +157,9 @@ The first two high-intent tool clusters have moved from research into implementa
 
 2. **India in-hand salary calculator**
    - Dedicated page: `in-hand-salary-calculator.html`.
-   - Scope: salary-only estimate under the new regime for Tax Year 2026-27; standard deduction, section 156 rebate/marginal relief, surcharge, cess, employee PF and professional tax.
-   - It explicitly is not a complete CTC calculator and excludes old-regime comparison, special-rate income and complex perquisites.
+   - Scope: new-regime estimate under Tax Year 2026-27; standard deduction, section 156 rebate/marginal relief, surcharge, cess, employee PF and professional tax.
+   - Added CTC breakdown mode: users enter employer PF, gratuity, other non-taxable benefits and taxable perquisites separately. The tool calculates cash gross and tax on salary plus taxable perquisites.
+   - It is not a full payroll engine and excludes old-regime comparison, special-rate income and complex perquisite valuation rules.
    - 11 unit tests, SEO checks and Chromium browser smoke test passed in [run 52497684610](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610).
    - Browser example: resident individual, ₹12.75 lakh gross salary, no employee deductions -> estimated ₹1,06,250 monthly take-home; non-resident example -> ₹62,400 annual tax.
    - Static Pages deployment succeeded in [run 52497683517](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497683517).
