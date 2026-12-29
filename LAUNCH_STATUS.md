@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 
 ## Current release
 
-PulseGrid contains **20 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA and marks-percentage calculators open as dedicated pages.
+PulseGrid contains **21 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA and marks-percentage calculators open as dedicated pages.
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
@@ -32,16 +32,17 @@ PulseGrid contains **20 browser-based calculators**, each with a standalone page
 18. Time duration calculator
 19. GPA and CGPA calculator
 20. Marks percentage calculator
+21. Attendance calculator
 
 ## Completed implementation
 
-- 20 homepage cards with search; 18 modal calculators and two direct standalone calculator links.
-- 20 standalone calculator pages plus three supporting student guides.
+- 21 homepage cards with search; 18 modal calculators and two direct standalone calculator links.
+- 21 standalone calculator pages plus three supporting student guides.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 25 URLs: homepage, privacy page, 20 calculators and three student guides.
+- Sitemap contains 26 URLs: homepage, privacy page, 20 calculators and three student guides.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -152,3 +153,8 @@ Added a dedicated exam marks percentage calculator for searches such as marks to
 ## Exam marks percentage guide
 
 A supporting article explains the marks-percentage formula for one subject and combined subject totals, including why unequal maximum marks should be weighted using raw totals rather than averaging percentages. It includes worked examples, common mistakes, FAQ structured data, canonical/social metadata and links to the calculator. The sitemap now uses normal XML line breaks and includes the guide.
+
+
+## Attendance calculator traffic update
+
+Added a student attendance calculator targeting attendance percentage, attendance shortage, classes required to reach 75% (or another chosen target), and classes that can be missed while remaining above a target. The calculation uses whole class counts and a user-entered target; institutional exemptions, condonation and subject-specific rules are excluded. The page includes FAQ structured data, canonical/social metadata, internal links and a sitemap entry.
