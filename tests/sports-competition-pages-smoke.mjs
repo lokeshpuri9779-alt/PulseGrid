@@ -22,6 +22,7 @@ try{
   await page.route("**/*",async route=>{
    const url=new URL(route.request().url());
    if(url.hostname!=="sportscore.com"){await route.continue();return;}
+   if(!url.pathname.startsWith("/api/")){await route.fulfill({status:200,contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>'});return;}
    calls.push(url);
    if(url.pathname==="/api/v1/fixtures/"&&url.searchParams.has("team")){
     assert.equal(url.searchParams.get("sport"),item.sport);
