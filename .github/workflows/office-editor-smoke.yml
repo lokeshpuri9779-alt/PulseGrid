@@ -99,3 +99,13 @@ jobs:
             test -s "/tmp/libreoffice-output/source-$ext/sample.pdf"
             echo "PASS: LibreOffice opened original sample.$ext and exported a non-empty PDF"
           done
+          for file in office-editor-exports/converted-*; do
+            test -f "$file" || continue
+            name="$(basename "$file")"
+            ext="${name##*.}"
+            base="${name%.*}"
+            mkdir -p "/tmp/libreoffice-output/converted-$ext"
+            timeout 90s libreoffice --headless --convert-to pdf --outdir "/tmp/libreoffice-output/converted-$ext" "$file"
+            test -s "/tmp/libreoffice-output/converted-$ext/$base.pdf"
+            echo "PASS: LibreOffice opened converted $name and exported a non-empty PDF"
+          done
