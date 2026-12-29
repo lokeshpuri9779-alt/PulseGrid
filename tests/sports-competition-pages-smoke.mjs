@@ -68,7 +68,7 @@ try{
   await page.locator("#team-search-results button").first().click();
   assert.ok(await page.locator("#team-slug").inputValue());
   await page.locator("#load-team").click();
-  await page.locator("#team-results").getByText("Selected Team").waitFor();
+  await page.locator("#team-results").getByText("Selected Team").first().waitFor();
   assert.equal(await page.locator("#team-results tbody tr").count(),2);
   await page.locator("#team-competition-filter").selectOption(item.slug);
   assert.equal(await page.locator("#team-results tbody tr").count(),1);
