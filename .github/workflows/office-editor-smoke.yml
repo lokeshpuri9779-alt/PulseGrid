@@ -1,0 +1,56 @@
+name: Office editor browser smoke test
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1"
+  push:
+    paths:
+      - "office-editor-experiment.html"
+      - "tests/office-editor-smoke.mjs"
+      - ".github/workflows/office-editor-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: office-editor-smoke
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        run: npm install --no-save --no-package-lock playwright jszip
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Wait for Pages deployment
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl --fail --silent --show-error https://lokeshpuri9779-alt.github.io/PulseGrid/office-editor-experiment.html -o /tmp/editor.html; then
+              if grep -q 'office-engine@0.23.0' /tmp/editor.html; then
+                exit 0
+              fi
+            fi
+            sleep 10
+          done
+          echo "Published editor page did not reach the expected version in time."
+          exit 1
+      - name: Run DOCX, XLSX, PPTX and mobile smoke tests
+        run: node tests/office-editor-smoke.mjs
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-editor-smoke-failures
+          path: office-editor-*.png
+          if-no-files-found: ignore
+          retention-days: 7
