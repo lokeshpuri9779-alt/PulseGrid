@@ -409,8 +409,9 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Added a date-specific team-fixture search to the IPL, ISL and FIFA World Cup centres. Visitors select a provider-resolved team, UTC match date and status; PulseGrid sends one team-filtered daily fixtures request and renders the returned match cards and available details.
 - Team recent-result tables now sort future-dated matches first (nearest first), followed by historical results (newest first), and show a concise upcoming/completed summary.
 - Competition centres now default their fixture date to the current UTC date instead of opening on a stale historical sample day. The sample-matchday button remains available for historical checks.
-- Pages deployment for the implementation: [run 52514415939](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514415939) succeeded for commit 8781f251.
-- Browser regression run: [run 52514822771](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514822771) succeeded for commit `9e201742`; calculator, SEO, live-score and competition-centre browser checks all passed, including date/status-filtered team fixtures and current-day defaults.
+- Latest Pages deployment, including the health-check update: [run 52515051066](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52515051066) succeeded for commit 906f1ed9.
+- Browser regression run: [run 52515052005](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52515052005) succeeded for commit `906f1ed9`; calculator, SEO, live-score and competition-centre browser checks all passed, including date/status-filtered team fixtures and current-day defaults.
+- Scheduled live provider audit: [run 52515052012](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52515052012) succeeded. Team-filtered upcoming queries returned HTTP 200 but zero fixtures for Mumbai Indians, Argentina and Mohun Bagan on 29 December, 30 December and 5 January. This is an availability result for those selected teams/dates, not proof the endpoint is broken; visitors can still choose other dates and statuses.
 - Provider source: [SportScore developer API reference](https://sportscore.com/developers/).
 
 ### Next checks
