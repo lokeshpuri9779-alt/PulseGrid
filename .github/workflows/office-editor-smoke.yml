@@ -54,6 +54,13 @@ jobs:
           exit 1
       - name: Run DOCX, XLSX, PPTX and mobile smoke tests
         run: node tests/office-editor-smoke.mjs
+      - name: Upload exported Office documents
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: office-editor-roundtrip-files
+          path: office-editor-exports/
+          retention-days: 1
       - name: Upload failure screenshots
         if: failure()
         uses: actions/upload-artifact@v4
@@ -62,3 +69,27 @@ jobs:
           path: office-editor-*.png
           if-no-files-found: ignore
           retention-days: 7
+
+  libreoffice-interop:
+    needs: browser-smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download edited Office files
+        uses: actions/download-artifact@v4
+        with:
+          name: office-editor-roundtrip-files
+          path: office-editor-exports
+      - name: Install LibreOffice applications
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libreoffice-writer libreoffice-calc libreoffice-impress
+      - name: Open each exported file with LibreOffice
+        run: |
+          set -euo pipefail
+          for ext in docx xlsx pptx; do
+            mkdir -p "/tmp/libreoffice-output/$ext"
+            timeout 90s libreoffice --headless --convert-to pdf --outdir "/tmp/libreoffice-output/$ext" "office-editor-exports/pulsegrid-smoke.$ext"
+            test -s "/tmp/libreoffice-output/$ext/pulsegrid-smoke.pdf"
+            echo "PASS: LibreOffice opened pulsegrid-smoke.$ext and exported a non-empty PDF"
+          done
