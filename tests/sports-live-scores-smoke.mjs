@@ -10,12 +10,16 @@ await new Promise(resolve=>server.listen(4182,"127.0.0.1",resolve));
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage({viewport:{width:390,height:844}});
- const errors=[];let apiCalls=0;
+ const errors=[];let apiCalls=0,detailCalls=0;
  page.on("pageerror",e=>errors.push(e.message));
  await page.route("**/*",async route=>{
   const u=new URL(route.request().url());
   if(u.hostname==="sportscore.com"){
    apiCalls++;
+   if(u.pathname.includes("/api/widget/match/")){
+    detailCalls++;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"India",away:"Australia",home_score:"200/5",away_score:"180/9",status:"finished",time:"2026-12-28T09:00:00Z",competition:"Test Series",venue:"Mumbai",result_text:"India won by 20 runs",home_innings:[{runs:200,wickets:5,overs:"20"}],away_innings:[{runs:180,wickets:9,overs:"20"}],incidents:[{time:18,type:"Wicket",player:"Batter X"}],lineups:{home_xi:[{number:1,name:"Player One",position:"Batter"}]}}})});return;
+   }
    const sport=u.searchParams.get("sport");
    const matches=sport==="football"?[
     {id:"f1",competition:"Premier League",home:"Arsenal",away:"Chelsea",home_score:"2",away_score:"1",status:"live",time:"2026-12-29T12:00:00Z"},
@@ -32,6 +36,14 @@ try{
  });
  await page.goto("http://127.0.0.1:4182/sports-live-scores.html",{waitUntil:"domcontentloaded"});
  await page.locator(".match-card").first().waitFor();
+ await page.locator('[data-match-detail]').first().click();
+ await page.locator(".match-detail").first().getByText("India won by 20 runs").waitFor();
+ assert.match(await page.locator(".match-detail").first().innerText(),/Mumbai/);
+ assert.match(await page.locator(".match-detail").first().innerText(),/Batter X/);
+ assert.match(await page.locator(".match-detail").first().innerText(),/Player One/);
+ await page.locator('[data-match-detail]').first().click();
+ assert.equal(await page.locator(".match-detail").first().isVisible(),false);
+ assert.ok(detailCalls===1,"match detail endpoint should be fetched once and cached in the open card");
  assert.match(await page.locator("#matches").innerText(),/India/);
  assert.match(await page.locator("#matches").innerText(),/Australia/);
  assert.match(await page.locator("#matches").innerText(),/Dec 29/);
@@ -57,5 +69,5 @@ try{
  const box=await page.locator("body").evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
  assert.ok(box.scroll<=box.client+1,"mobile page has horizontal overflow");
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,standingsSwitch:true,mobileOverflow:false,pageErrors:0,apiCalls}));
+ console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,matchDetails:true,standingsSwitch:true,mobileOverflow:false,pageErrors:0,apiCalls}));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
