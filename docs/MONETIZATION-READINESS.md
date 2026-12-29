@@ -5,7 +5,7 @@
 ## Current status
 
 - Static GitHub Pages deployment.
-- 23 calculator pages, a browser-local file-tools cluster, an image compressor, a salary/CTC calculator, a home-loan affordability calculator, a gold jewellery calculator and a sports live-score page.
+- 24 calculator pages, a browser-local file-tools cluster, an image compressor, a salary/CTC calculator, home-loan affordability and prepayment calculators, a gold jewellery calculator and a sports live-score page.
 - Sitemap and SEO metadata/internal-link checks are automated.
 - Image compression, salary/CTC, home-loan and sports UI have browser smoke tests.
 - SportScore live API health is checked every six hours; attribution remains visible on the sports page.
