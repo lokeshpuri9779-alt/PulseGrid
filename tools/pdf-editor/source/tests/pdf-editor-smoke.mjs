@@ -19,13 +19,22 @@ try {
   page.on("console", message => {
     if (message.type() === "error") {
       consoleErrors.push(message.text());
-      const args = message.args();
-      void Promise.all(args.map(arg => arg.evaluate(value => ({
-        name: value?.name ?? null, message: value?.message ?? null,
-        stack: value?.stack ?? null, value: String(value)
-      })).catch(() => ({ value: "[unavailable]" }))).then(details => {
+      void (async () => {
+        const details = [];
+        for (const arg of message.args()) {
+          try {
+            details.push(await arg.evaluate(value => ({
+              name: value?.name ?? null,
+              message: value?.message ?? null,
+              stack: value?.stack ?? null,
+              value: String(value)
+            })));
+          } catch {
+            details.push({ value: "[unavailable]" });
+          }
+        }
         console.error("BROWSER_CONSOLE_ERROR:", JSON.stringify({ text: message.text(), location: message.location(), details }));
-      });
+      })();
     }
   });
   page.on("pageerror", error => { pageErrors.push(error.stack || error.message); console.error("PAGE_ERROR_STACK:", error.stack || error.message); });
