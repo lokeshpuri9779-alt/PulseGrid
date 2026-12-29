@@ -17,9 +17,12 @@ for (const page of pages) {
     const skipLinks = [...html.matchAll(/<a\b[^>]*>/gi)]
       .filter(([tag]) => /\bclass=["'][^"']*\bskip-link\b[^"']*["']/i.test(tag));
     assert.equal(skipLinks.length, 1, 'exactly one skip link must be present');
-    assert.match(skipLinks[0][0], /\bhref=["']#main["']/i, 'skip link must target main content');
-    assert.equal((html.match(/<main\b[^>]*id=["']main["']/gi) || []).length, 1,
-      'exactly one main landmark must have the skip-link target');
+    const skipTarget = (skipLinks[0][0].match(/\bhref=["']#([^"']+)["']/i) || [])[1];
+    assert.ok(skipTarget, 'skip link must use an in-page fragment target');
+    const mainLandmarks = [...html.matchAll(/<main\b([^>]*)>/gi)];
+    assert.equal(mainLandmarks.length, 1, 'page must have exactly one main landmark');
+    assert.match(mainLandmarks[0][1], new RegExp('\\\\bid=["\\\\x27]' + skipTarget + '["\\\\x27]', 'i'),
+      'skip link must target the main landmark');
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, 'page must have one primary heading');
     assert.equal((html.match(/<img\b(?![^>]*\balt=)[^>]*>/gi) || []).length, 0,
       'all images must declare alternative text');
