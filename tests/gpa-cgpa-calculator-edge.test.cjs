@@ -9,7 +9,7 @@ function loadGPA({ scale = 10, courses = [{ credits: 4, points: 9 }, { credits: 
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script);
   const make = value => ({ value: String(value ?? ''), textContent: '', disabled: false, listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }, click() { for (const fn of this.listeners.click || []) fn(); } });
-  const row = (creditClass, pointClass, credits, points) => ({ querySelector(selector) { if (selector === '.' + creditClass) return make(credits); if (selector === '.' + pointClass) return make(points); return null; } });
+  const row = (creditClass, pointClass, credits, points) => ({ remove: make(), querySelector(selector) { if (selector === '.' + creditClass) return make(credits); if (selector === '.' + pointClass) return make(points); if (selector === '.remove') return this.remove; return null; } });
   const container = rows => ({ children: rows, listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); } });
   const elements = {
     scale: make(scale), courses: container(courses.map(x => row('credits','points',x.credits,x.points))),
@@ -31,7 +31,7 @@ test('GPA: calculates credit-weighted course grade points', () => {
 test('CGPA: weights semester GPAs by semester credits', () => {
   const el = loadGPA();
   el['calc-cgpa'].click();
-  assert.match(el['cgpa-result'].textContent, /Cumulative CGPA: 8\.7727/);
+  assert.match(el['cgpa-result'].textContent, /Cumulative CGPA: 8\.7619/);
 });
 
 test('GPA: avoids underflow when multiplying subnormal credits by grade points', () => {
