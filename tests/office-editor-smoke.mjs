@@ -167,6 +167,48 @@ try {
     }
   }
 
+
+  // Real upstream legacy and OpenDocument samples: verify that each is parsed
+  // into the expected editable Office document kind without external requests.
+  const sampleFormats = [
+    { name: "sample.odt", mimeType: "application/vnd.oasis.opendocument.text", kind: "docx" },
+    { name: "sample.ods", mimeType: "application/vnd.oasis.opendocument.spreadsheet", kind: "xlsx" },
+    { name: "sample.odp", mimeType: "application/vnd.oasis.opendocument.presentation", kind: "pptx" },
+    { name: "sample.rtf", mimeType: "application/rtf", kind: "docx" }
+  ];
+  fs.mkdirSync("office-editor-exports/source-samples", { recursive: true });
+  for (const sample of sampleFormats) {
+    try {
+      const url = "https://raw.githubusercontent.com/p10node/office-engine/v0.23.0/playground/public/samples/" + sample.name;
+      const sampleResponse = await fetch(url);
+      assert(sampleResponse.ok, "Could not fetch pinned upstream " + sample.name + " fixture: " + sampleResponse.status);
+      const sampleBytes = Buffer.from(await sampleResponse.arrayBuffer());
+      assert(sampleBytes.length > 1000, "Upstream fixture unexpectedly small: " + sample.name);
+      fs.writeFileSync("office-editor-exports/source-samples/" + sample.name, sampleBytes);
+      const previousLoads = await page.evaluate(() => window.__officeLoads);
+      await page.locator("#office-file").setInputFiles({
+        name: sample.name,
+        mimeType: sample.mimeType,
+        buffer: sampleBytes
+      });
+      await page.waitForFunction(previous => window.__officeLoads > previous, previousLoads, { timeout });
+      const state = await page.evaluate(() => document.getElementById("viewer").controller.snapshot());
+      assert.equal(state.kind, sample.kind, sample.name + " converted to unexpected editor kind");
+      assert.equal(state.canEdit, true, sample.name + " did not open in an editable mode");
+      await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
+      assert.equal(await page.evaluate(() => document.getElementById("viewer").controller.snapshot().editing), true, sample.name + " could not enter editing mode");
+      await page.evaluate(() => document.getElementById("viewer").controller.setEditing(false));
+      await page.waitForTimeout(300);
+      assert.equal(documentNetworkRequests.length, initialNetworkRequestCount, "Opening " + sample.name + " triggered an external request: " + documentNetworkRequests.slice(initialNetworkRequestCount).join(", "));
+      console.log("PASS: real upstream " + sample.name + " opens as editable " + sample.kind.toUpperCase() + " without external requests");
+    } catch (error) {
+      failures++;
+      console.error("FAIL: " + sample.name + " format-open test. Current status: " + await page.locator("#status").textContent());
+      console.error(error.stack || error.message);
+      await page.screenshot({ path: "office-editor-" + sample.name + ".png", fullPage: true }).catch(() => {});
+    }
+  }
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByText("Editor ready.", { exact: false }).waitFor({ state: "visible", timeout });
