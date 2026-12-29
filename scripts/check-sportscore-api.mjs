@@ -359,9 +359,10 @@ const results = await Promise.all(sports.map(async sport => {
 }));
 const competitions = [];
 for (const entry of competitionChecks) competitions.push(await checkCompetition(entry));
-const [teamLeaders, playerSearch] = await Promise.all([
+const [teamLeaders, playerSearch, fifaScorers] = await Promise.all([
   getJson("/api/widget/team-leaders/", { sport: "basketball", slug: "nba", limit: "5" }, "basketball team leaders"),
-  getJson("/api/v1/search/", { sport: "football", q: "Lionel Messi", limit: "10" }, "football player search")
+  getJson("/api/v1/search/", { sport: "football", q: "Lionel Messi", limit: "10" }, "football player search"),
+  getJson("/api/widget/topscorers/", { sport: "football", slug: "fifa-world-cup", limit: "10" }, "FIFA World Cup player leaders")
 ]);
 assert.ok(teamLeaders.data && typeof teamLeaders.data === "object", "team-leaders response is missing");
 const playerCandidates = collectObjects(playerSearch.data).filter(({ value }) => {
@@ -372,8 +373,11 @@ const playerCandidates = collectObjects(playerSearch.data).filter(({ value }) =>
     (value.player_slug || /player|athlete/.test(type)) &&
     (!name || name.includes("messi") || name.includes("lionel"));
 });
+const scorerRows = Array.isArray(fifaScorers.data.scorers) ? fifaScorers.data.scorers : [];
+const scorerPlayer = scorerRows.find(row => typeof row.player_slug === "string" && row.player_slug.length > 0);
 const selectedPlayer = playerCandidates[0]?.value;
-const playerSlug = selectedPlayer?.player_slug || selectedPlayer?.slug || "lionel-messi";
+const playerSlug = scorerPlayer?.player_slug || selectedPlayer?.player_slug || selectedPlayer?.slug || "lionel-messi";
+const playerSlugSource = scorerPlayer ? "FIFA World Cup top-scorer data" : selectedPlayer ? "player search" : "known-slug fallback";
 const { data: playerData, responseStatus: playerStatus } = await getJson(
   "/api/widget/player/", { sport: "football", slug: playerSlug }, "football player profile"
 );
@@ -393,9 +397,12 @@ console.log(JSON.stringify({
       responseStatus: playerSearch.responseStatus,
       query: "Lionel Messi",
       candidates: playerCandidates.length,
-      selectedName: selectedPlayer?.player_name || selectedPlayer?.name || selectedPlayer?.title || null,
+      selectedName: scorerPlayer?.player || selectedPlayer?.player_name || selectedPlayer?.name || selectedPlayer?.title || null,
       selectedSlug: playerSlug,
-      usedKnownSlugFallback: !selectedPlayer
+      selectedSlugSource: playerSlugSource,
+      scorerRowsReturned: scorerRows.length,
+      scorerSampleKeys: scorerRows[0] ? Object.keys(scorerRows[0]).slice(0, 20) : [],
+      usedKnownSlugFallback: !scorerPlayer && !selectedPlayer
     },
     {
       endpoint: "football player profile",
