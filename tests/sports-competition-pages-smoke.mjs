@@ -1,0 +1,62 @@
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml"};
+const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);const file=path.resolve(root,"."+pathname);if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(error,data)=>{if(error){res.writeHead(404).end();return;}res.writeHead(200,{"content-type":mime[path.extname(file)]||"application/octet-stream"});res.end(data);});});
+await new Promise(resolve=>server.listen(4183,"127.0.0.1",resolve));
+const browser=await chromium.launch({headless:true});
+try{
+ const pages=[
+  {file:"ipl-live-scores.html",slug:"indian-premier-league",sport:"cricket",sample:"2026-05-31",stats:false},
+  {file:"fifa-world-cup-live-scores.html",slug:"fifa-world-cup",sport:"football",sample:"2026-07-19",stats:true,bracket:true},
+  {file:"indian-super-league-live-scores.html",slug:"indian-super-league",sport:"football",sample:"2025-04-12",stats:true}
+ ];
+ for(const item of pages){
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  const errors=[],calls=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  await page.route("**/*",async route=>{
+   const url=new URL(route.request().url());
+   if(url.hostname!=="sportscore.com"){await route.continue();return;}
+   calls.push(url);
+   if(url.pathname==="/api/v1/fixtures/"){
+    assert.equal(url.searchParams.get("sport"),item.sport);
+    assert.equal(url.searchParams.get("competition"),item.slug);
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[{competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue"}]})});return;
+   }
+   if(url.pathname==="/api/widget/standings/"){
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
+   }
+   if(url.pathname==="/api/widget/topscorers/"){
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({scorers:[{rank:1,player:"Player One",team:"Team A",goals:6}]})});return;
+   }
+   if(url.pathname==="/api/widget/bracket/"){
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({rounds:[{name:"Final",matches:[{home:"Team A",away:"Team B",score:"2-1"}]}]})});return;
+   }
+   await route.fulfill({status:404,contentType:"application/json",body:JSON.stringify({error:"unexpected endpoint"})});
+  });
+  await page.goto("http://127.0.0.1:4183/"+item.file);
+  await page.locator("#fixture-results").getByText("Sample Home").waitFor();
+  assert.equal(await page.locator("#match-date").inputValue(),item.sample);
+  assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
+  assert.equal(await page.locator(".provider-credit").innerText(),"Powered by SportScore");
+  if(item.stats){
+   await page.locator("#standings-results").getByText("Team A").waitFor();
+   await page.locator("#scorers-results").getByText("Player One").waitFor();
+  }else{
+   assert.equal(await page.locator("#standings-results").count(),0);
+   assert.equal(calls.some(url=>url.pathname.includes("standings")),false);
+  }
+  if(item.bracket)await page.locator("#bracket-results").getByText("Team A").waitFor();
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth);
+  assert.equal(overflow,false,item.file+" has horizontal overflow");
+  assert.deepEqual(errors,[],item.file+" raised page errors");
+  assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
+  await page.close();
+ }
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, available stats, attribution, no page errors and mobile layout.");
+}finally{await browser.close();server.close();}
