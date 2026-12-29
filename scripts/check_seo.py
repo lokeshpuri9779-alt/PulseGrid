@@ -153,7 +153,7 @@ def main():
             if not target.is_file():
                 errors.append(f"{rel}: broken internal link {href}")
             elif fragment:
-                target_parser = parsed_pages.get(urljoin(SITE, href), (None, None))[1]
+                target_parser = parser if href.startswith("#") else parsed_pages.get(urljoin(SITE, href), (None, None))[1]
                 if target_parser is None and target.suffix.lower() == ".html":
                     target_parser = PageParser()
                     target_parser.feed(target.read_text(encoding="utf-8"))
