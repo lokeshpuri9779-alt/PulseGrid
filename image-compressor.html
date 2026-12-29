@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Compress JPG and WebP photos to a target KB size for online forms, exams and applications. Free image compressor that works in your browser.">
+<meta name="description" content="Compress JPG, PNG and WebP images to a 20KB, 50KB or 100KB upload limit. Resize photos and signatures free in your browser.">
 <meta name="theme-color" content="#101827">
 <link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/image-compressor.html">
 <meta property="og:type" content="website">
@@ -60,7 +60,18 @@
 <p>No. Image decoding, resizing and encoding run locally in your browser. The page loads from the public website, but the selected image bytes are not sent to PulseGrid.</p>
 <h3>Which formats are supported?</h3>
 <p>JPG, PNG and WebP can be selected as input. You can export JPG or WebP. Transparent areas are flattened onto a white background.</p>
-<p>Need more file operations? Open <a href="file-tools.html">PulseGrid PDF and file tools</a>.</p>
+<h2>Choose the right image size for an online form</h2>
+<p>Start with the exact file-size and pixel-dimension requirements shown by the destination website. A 20 KB limit is a maximum file size, while a requirement such as 200 × 230 pixels describes image dimensions. These are different constraints: changing dimensions can reduce file size, but meeting one requirement does not automatically meet the other.</p>
+<p>If a form specifies both a maximum size and dimensions, enter its maximum width and height in this tool. Keep the original aspect ratio where possible; stretching a photograph can distort faces and signatures. If the form requires a particular aspect ratio, crop the image separately before compression.</p>
+<h2>JPG or WebP: which output should I choose?</h2>
+<p>Choose JPG when an application explicitly accepts JPEG or JPG, which is common for identity photos and scanned signatures. WebP can produce smaller files at similar visual quality, but some older upload forms do not accept it. Follow the destination form’s accepted file types rather than assuming every website supports WebP.</p>
+<p>PNG is accepted as an input format, but this tool exports JPG or WebP. Transparent areas are filled with white during conversion. If you need to preserve transparency, use a PNG-capable image editor instead.</p>
+<h2>Why might a very small target not be achievable?</h2>
+<p>Detailed photographs, noisy backgrounds and large dimensions contain more visual information and may need more bytes. The compressor first searches for a lower encoding quality and then tries smaller dimensions. If the target still cannot be reached, it reports that the limit was not met; it does not promise a result that the image encoder cannot produce.</p>
+<p>For a form that rejects the downloaded image, check its maximum byte size, accepted extension, pixel width and height, aspect ratio and any file-name rules. Some portals also impose minimum dimensions or require a recent photograph. Those rules are set by the portal, not by this compressor.</p>
+<h2>Can I reduce image size without changing dimensions?</h2>
+<p>Yes, set the maximum width and height to the original image dimensions. The tool will try to meet the size limit by changing encoding quality first. If it cannot reach the limit at those dimensions, allow smaller dimensions or choose a larger file-size limit.</p>
+<p>Need PDF merging, page extraction, image resizing or Office-file utilities? Open <a href="file-tools.html">all PulseGrid PDF and file tools</a>.</p>
 </section>
 <p><a href="./">← Back to PulseGrid</a></p>
 </main>
