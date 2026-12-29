@@ -48,3 +48,11 @@
 - `tests/salary-core.test.cjs`: slabs, section 156 rebate, marginal relief, resident eligibility, PF handling, professional tax, surcharge and invalid inputs.
 - `tests/salary-calculator-smoke.mjs`: browser check for the ₹12.75 lakh gross-salary example and non-resident no-rebate result.
 - `.github/workflows/salary-calculator-validation.yml`: runs the unit tests, sitemap/SEO check and Chromium smoke test.
+
+## Verified release status
+
+- The calculation engine's 11 unit tests passed.
+- SEO/sitemap/internal-link validation passed.
+- The Chromium browser smoke test passed with zero page errors. It verified ₹1,06,250 monthly take-home for a resident individual with ₹12.75 lakh gross salary and zero employee deductions, and ₹62,400 annual tax for the same taxable income when resident-individual rebate eligibility is disabled.
+- GitHub Actions validation: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610
+- Static Pages deployment: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497683517
