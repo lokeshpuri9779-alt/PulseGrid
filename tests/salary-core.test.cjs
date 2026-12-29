@@ -64,9 +64,9 @@ test('new-regime surcharge is capped at 25% above ₹2 crore', () => {
 
 test('surcharge rate changes at ₹1 crore and ₹2 crore taxable income thresholds', () => {
   const atOneCrore = calculateTakeHome({ annualGrossSalary: 10075000 });
-  const aboveOneCrore = calculateTakeHome({ annualGrossSalary: 10075001 });
+  const aboveOneCrore = calculateTakeHome({ annualGrossSalary: 10075005 });
   const atTwoCrore = calculateTakeHome({ annualGrossSalary: 20075000 });
-  const aboveTwoCrore = calculateTakeHome({ annualGrossSalary: 20075001 });
+  const aboveTwoCrore = calculateTakeHome({ annualGrossSalary: 20075005 });
   assert.equal(atOneCrore.surchargeRate, 0.10);
   assert.equal(aboveOneCrore.surchargeRate, 0.15);
   assert.equal(atTwoCrore.surchargeRate, 0.15);
@@ -78,7 +78,7 @@ test('surcharge rate changes at ₹1 crore and ₹2 crore taxable income thresho
 test('section 516 rounds taxable income and tax payable to the nearest ten rupees after ignoring paise', () => {
   assert.equal(roundToTen(1234.99), 1230);
   assert.equal(roundToTen(1235.01), 1240);
-  const result = calculateTakeHome({ annualGrossSalary: 10750005 });
+  const result = calculateTakeHome({ annualGrossSalary: 1075005 });
   assert.equal(result.taxableIncome, 1000010);
   assert.equal(result.annualTax % 10, 0);
 });
