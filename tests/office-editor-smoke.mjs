@@ -31,13 +31,10 @@ async function xlsxFixture() {
   });
 }
 async function pptxFixture() {
-  return makeZip({
-    "[Content_Types].xml": contentTypes('<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>'),
-    "_rels/.rels": rootRels("ppt/presentation.xml", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"),
-    "ppt/presentation.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><p:sldIdLst><p:sldId id="256" r:id="rId1"/></p:sldIdLst><p:sldSz cx="9144000" cy="5143500"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>',
-    "ppt/_rels/presentation.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/></Relationships>',
-    "ppt/slides/slide1.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/><p:sp><p:nvSpPr><p:cNvPr id="2" name="Title"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US"/><a:t>PulseGrid PPTX smoke test</a:t></a:r><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp></p:spTree></p:cSld></p:sld>'
-  });
+  const url = "https://raw.githubusercontent.com/p10node/office-engine/v0.23.0/playground/public/samples/sample.pptx";
+  const response = await fetch(url);
+  assert(response.ok, "Could not fetch pinned upstream PPTX test fixture: " + response.status);
+  return Buffer.from(await response.arrayBuffer());
 }
 
 const fixtures = [
@@ -103,7 +100,7 @@ try {
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
       } else {
         const slide = page.locator(".de-slide-frame").first();
-        await slide.getByText("PulseGrid PPTX smoke test", { exact: true }).click();
+        await slide.getByText("office-engine", { exact: true }).click();
         await page.locator(".de-txt-edit").waitFor({ state: "visible", timeout });
         await page.keyboard.press("ControlOrMeta+a");
         await page.keyboard.type(editedMarker);
