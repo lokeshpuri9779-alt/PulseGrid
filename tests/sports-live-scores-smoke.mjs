@@ -18,11 +18,12 @@ try{
    apiCalls++;
    const sport=u.searchParams.get("sport");
    const matches=sport==="football"?[
-    {id:"f1",league:"Premier League",home:{name:"Arsenal"},away:{name:"Chelsea"},home_score:"2",away_score:"1",status:"live",status_text:"LIVE"},
+    {id:"f1",competition:"Premier League",home:"Arsenal",away:"Chelsea",home_score:"2",away_score:"1",status:"live",time:"2026-12-29T12:00:00Z"},
     {id:"f2",league:"Premier League",home:{name:"Liverpool"},away:{name:"Everton"},status:"upcoming",status_text:"Scheduled",start_time:"2027-01-01T15:00:00Z"}
    ]:[
-    {id:"c1",league:"International",home:{name:"India"},away:{name:"Australia"},home_score:"150/3 (18.2)",away_score:"",status:"live",status_text:"LIVE"},
-    {id:"c2",league:"Domestic",home:{name:"Team A"},away:{name:"Team B"},status:"upcoming",status_text:"Scheduled",start_time:"2027-01-01T15:00:00Z"}
+    {id:"c1",competition:"International",home:"India",away:"Australia",home_score:"150/3 (18.2)",away_score:"",status:"live",time:"2026-12-29T12:00:00Z"},
+    {id:"c2",competition:"Domestic",home:"Team A",away:"Team B",status:"upcoming",status_text:"Scheduled",time:"2027-01-01T15:00:00Z"},
+    {id:"c3",competition:"Test Series",home:"India",away:"Australia",home_score:"200",away_score:"180",status:"finished",result_text:"India won by 20 runs",time:"2026-12-28T09:00:00Z"}
    ];
    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches})});return;
   }
@@ -33,6 +34,8 @@ try{
  await page.locator(".match-card").first().waitFor();
  assert.match(await page.locator("#matches").innerText(),/India/);
  assert.match(await page.locator("#matches").innerText(),/Australia/);
+ assert.match(await page.locator("#matches").innerText(),/Dec 29/);
+ assert.match(await page.locator("#matches").innerText(),/India won by 20 runs/);
  await page.locator('[data-filter="live"]').click();
  assert.equal(await page.locator(".match-card").count(),1);
  await page.locator('[data-filter="upcoming"]').click();
