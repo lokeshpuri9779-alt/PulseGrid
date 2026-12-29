@@ -9,6 +9,8 @@ on:
       - "index.html"
       - "finance-calculators.html"
       - "home-loan-affordability-calculator.html"
+      - "sports-live-scores.html"
+      - "tests/sports-live-scores-smoke.mjs"
       - "tests/home-loan-affordability-smoke.mjs"
       - "tests/salary-core.test.cjs"
       - "tests/salary-calculator-smoke.mjs"
@@ -48,3 +50,5 @@ jobs:
         run: node tests/salary-calculator-smoke.mjs
       - name: Test home loan affordability calculator in Chromium
         run: node tests/home-loan-affordability-smoke.mjs
+      - name: Test sports live scores in Chromium
+        run: node tests/sports-live-scores-smoke.mjs
