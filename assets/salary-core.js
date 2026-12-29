@@ -14,13 +14,6 @@
     [2400000, 0.25],
     [Infinity, 0.30]
   ];
-  const SURCHARGE_BANDS = [
-    { threshold: 5000000, rate: 0, previousRate: 0 },
-    { threshold: 10000000, rate: 0.10, previousRate: 0 },
-    { threshold: 20000000, rate: 0.15, previousRate: 0.10 },
-    { threshold: Infinity, rate: 0.25, previousRate: 0.15 }
-  ];
-
   function number(value, label) {
     const result = Number(value);
     if (!Number.isFinite(result) || result < 0) throw new RangeError(label + " must be a non-negative number");
