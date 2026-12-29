@@ -5,8 +5,11 @@ const html = await readFile(new URL("../file-tools.html", import.meta.url), "utf
 const match = html.match(/const libraryUrls\s*=\s*\{([\s\S]*?)\};/);
 assert.ok(match, "file-tools.html must expose its pinned library URL map");
 
-const urls = [...match[1].matchAll(/["'](https:\/\/[^"']+\.js)["']/g)].map(item => item[1]);
-assert.ok(urls.length >= 6, `expected at least six pinned file-tool libraries, found ${urls.length}`);
+const urls = [...match[1].matchAll(/["\'](https:\/\/[^"\']+\.js)["\']/g)].map(item => item[1]);
+const workerMatch = html.match(/pdfjsLib\.GlobalWorkerOptions\.workerSrc\s*=\s*["\'](https:\/\/[^"\']+\.js)["\']/);
+assert.ok(workerMatch, "PDF.js worker URL must be explicitly configured and monitored");
+urls.push(workerMatch[1]);
+assert.ok(urls.length >= 7, `expected at least six libraries plus the PDF.js worker, found ${urls.length}`);
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.protocol, "https:", `dependency must use HTTPS: ${url}`);
