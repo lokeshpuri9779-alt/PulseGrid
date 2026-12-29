@@ -19,7 +19,13 @@ try {
   page.on("console", message => {
     if (message.type() === "error") {
       consoleErrors.push(message.text());
-      console.error("BROWSER_CONSOLE_ERROR:", message.text());
+      const args = message.args();
+      void Promise.all(args.map(arg => arg.evaluate(value => ({
+        name: value?.name ?? null, message: value?.message ?? null,
+        stack: value?.stack ?? null, value: String(value)
+      })).catch(() => ({ value: "[unavailable]" }))).then(details => {
+        console.error("BROWSER_CONSOLE_ERROR:", JSON.stringify({ text: message.text(), location: message.location(), details }));
+      });
     }
   });
   page.on("pageerror", error => { pageErrors.push(error.stack || error.message); console.error("PAGE_ERROR_STACK:", error.stack || error.message); });
@@ -90,9 +96,17 @@ try {
       value: async () => { throw new Error("smoke-test fallback to browser download"); }
     });
   });
-  const downloadPromise = page.waitForEvent("download", { timeout: 30000 });
+  const downloadPromise = page.waitForEvent("download", { timeout: 30000 }).catch(() => null);
   await page.locator("#btnSave").click();
+  await page.waitForFunction(() => {
+    const app = document.querySelector("#app");
+    const messages = document.querySelector("#toasts")?.textContent || "";
+    return app?.dataset.dirty === "false" || messages.includes("Could not save:");
+  }, null, { timeout: 30000 });
+  const saveMessages = await page.locator("#toasts").innerText();
+  console.log("ANNOTATION_SAVE_TOASTS:", saveMessages);
   const download = await downloadPromise;
+  assert(download, "Saving the annotated PDF did not trigger a download");
   const path = await download.path();
   assert(path, "PDF save did not produce a downloadable file");
   const bytes = fs.readFileSync(path);
