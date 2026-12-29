@@ -54,8 +54,10 @@ try {
   page.on("pageerror", error => console.error("PAGE_ERROR:", error.message));
   const response = await page.goto(TARGET, { waitUntil: "domcontentloaded", timeout });
   assert(response && response.ok(), "Editor page returned " + (response && response.status()));
+  assert.equal(await page.locator("#office-engine-script").getAttribute("integrity"), "sha384-j7C9dI4x+dLIjgKUb8dc5JKOA8z6AxFUoePXRtorjjV1Mty8HpzYLCliiPkZPDrK", "pinned CDN integrity hash changed");
+  assert.equal(await page.locator("#office-engine-script").getAttribute("crossorigin"), "anonymous");
   await page.getByText("Editor ready.", { exact: false }).waitFor({ state: "visible", timeout });
-  console.log("PASS: pinned editor library loads and registers office-viewer");
+  console.log("PASS: SRI-protected pinned editor library loads and registers office-viewer");
   await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
   await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", null, { timeout });
 
