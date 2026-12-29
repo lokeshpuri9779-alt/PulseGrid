@@ -3,6 +3,10 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.PulseGridGold = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  function round2(value) {
+    return Math.round((value + Number.EPSILON) * 100) / 100;
+  }
+
   function amount(value, label, allowZero = true) {
     const n = Number(value);
     if (!Number.isFinite(n) || n < 0 || (!allowZero && n === 0)) {
@@ -26,14 +30,14 @@
       throw new RangeError("Wastage, discount and GST percentages must be 0–100");
     }
 
-    const goldValue = ratePerGram * weightGrams;
-    const wastageValue = goldValue * wastagePercent / 100;
-    const makingCharges = makingMode === "percent" ? goldValue * makingRate / 100 : weightGrams * makingRate;
-    const beforeDiscount = goldValue + wastageValue + makingCharges + otherCharges;
-    const discount = beforeDiscount * discountPercent / 100;
-    const taxableValue = beforeDiscount - discount;
-    const gst = taxableValue * gstPercent / 100;
-    const total = taxableValue + gst;
+    const goldValue = round2(ratePerGram * weightGrams);
+    const wastageValue = round2(goldValue * wastagePercent / 100);
+    const makingCharges = round2(makingMode === "percent" ? goldValue * makingRate / 100 : weightGrams * makingRate);
+    const beforeDiscount = round2(goldValue + wastageValue + makingCharges + otherCharges);
+    const discount = round2(beforeDiscount * discountPercent / 100);
+    const taxableValue = round2(beforeDiscount - discount);
+    const gst = round2(taxableValue * gstPercent / 100);
+    const total = round2(taxableValue + gst);
 
     return {
       ratePerGram, weightGrams, goldValue, wastagePercent, wastageValue,
