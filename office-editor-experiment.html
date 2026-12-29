@@ -32,7 +32,7 @@ ul{line-height:1.7;color:var(--muted)}
 <h1>Office document editor</h1>
 <p class="lead">A separate browser-only test of editing Word, Excel and PowerPoint files without introducing a PulseGrid application server.</p>
 <div class="notice"><strong>Privacy and loading notice</strong>
-The editor library is loaded from jsDelivr at a pinned version. The selected document is passed to the editor as a local browser File object; this page does not send it to a PulseGrid server. This prototype has not yet passed full desktop/mobile, security, performance or document-fidelity testing. Do not use it for confidential or irreplaceable files.
+The editor library is loaded from jsDelivr at a pinned version. The selected document is passed to the editor as a local browser File object; this page does not send it to a PulseGrid server. This prototype has not yet passed full desktop/mobile, security, performance or document-fidelity testing. Do not use it for confidential or irreplaceable files. Password-protected Office files may open, but the engine's documented save output is unencrypted.
 </div>
 <div class="controls">
 <label for="office-file"><strong>Choose a document</strong></label>
@@ -45,8 +45,9 @@ The editor library is loaded from jsDelivr at a pinned version. The selected doc
 <ul>
 <li>Intended editable formats include DOCX, XLSX, PPTX, legacy DOC/XLS/PPT, RTF and OpenDocument formats; text, CSV/TSV and supported diagram formats are also accepted by the engine.</li>
 <li>PDF is not enabled here. The engine's PDF view requires a separately supplied pdf.js module and is view-only.</li>
-<li>Encrypted/password-protected Office files are not supported by the engine.</li>
-<li>Some document features are not fully supported; charts, conditional formatting, SmartArt, animations and other complex content may be limited or omitted depending on format.</li>
+<li>The editor's default parsing worker uses a Blob URL; a restrictive Content Security Policy must allow <code>worker-src blob:</code>, or the host must provide a separately hosted worker.</li>
+<li>Password-protected Office files can be opened by the engine when the password is supplied. Important: the engine's documented save path produces an unencrypted Office file, so do not use it to preserve password protection.</li>
+<li>Some features are not fully supported. The engine documents gaps including SmartArt without a saved drawing, OLE objects (which may show only a fallback picture), certain advanced shape effects and some comment/format features. Validate any complex document before relying on its exported copy.</li>
 <li>Save/export fidelity must be checked against the original in a separate office application before this experiment can become a production feature.</li>
 </ul>
 <p class="muted">Engine: <a href="https://github.com/p10node/office-engine/tree/v0.23.0">p10node/office-engine v0.23.0</a> · MIT licence. Its standalone embed bundles its own React runtime and worker.</p>
