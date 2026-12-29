@@ -99,9 +99,10 @@ async function checkCompetition(entry) {
     if (fixtureArray.length) {
       const sampleFixture = fixtureArray[0];
       const fixtureKeys = Object.keys(sampleFixture || {}).slice(0, 30);
+      const fixtureUrl = sampleFixture?.url || null;
       const matchId = sampleFixture?.id || sampleFixture?.match_id || "";
-      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || "";
-      matchDetail = { fixtureKeys, identifierType: matchId ? "id" : matchSlug ? "slug" : "missing" };
+      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || (() => { try { const parsed = new URL(sampleFixture?.url || ""); return parsed.origin === "https://sportscore.com" ? parsed.pathname.split("/").filter(Boolean).at(-1) || "" : ""; } catch { return ""; } })();
+      matchDetail = { fixtureKeys, fixtureUrl, identifierType: matchId ? "id" : matchSlug ? "slug" : "missing" };
       if (matchId || matchSlug) {
         try {
           const detailParams = { sport: entry.sport };
