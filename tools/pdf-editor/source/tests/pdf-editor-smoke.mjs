@@ -23,6 +23,11 @@ try {
   assert((await page.locator("#viewer .page").count()) >= 7, "Sample PDF pages did not render");
   await page.locator("#btnSidebar").click();
   assert.equal(await page.locator("#sidebar").isVisible(), true, "Pages/outline sidebar did not open");
+  await page.locator("#thumbnails .thumb").first().waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#thumbnails .thumb-check").first().check({ force: true });
+  await page.locator("#pagesSelectionBar").waitFor({ state: "visible", timeout: 10000 });
+  await page.locator("#pgDelete").click();
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 6, null, { timeout: 30000 });
   await page.evaluate(() => {
     Object.defineProperty(window, "showSaveFilePicker", {
       configurable: true,
@@ -36,11 +41,19 @@ try {
   assert(path, "PDF save did not produce a downloadable file");
   const bytes = fs.readFileSync(path);
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
+  await page.evaluate(() => { window.__previousPdf = window.leafline.pdf; });
+  await page.locator("#fileInput").setInputFiles("public/samples/encrypted.pdf");
+  await page.locator("#dlgPassword").waitFor({ state: "visible", timeout: 30000 });
+  await page.locator("#passwordInput").fill("leaf");
+  await page.locator("#passwordOk").click();
+  await page.waitForFunction(() => window.leafline.pdf && window.leafline.pdf !== window.__previousPdf, null, { timeout: 30000 });
+  await page.locator("#dlgPassword").waitFor({ state: "hidden", timeout: 10000 });
+  assert(Number(await page.locator("#pageCount").textContent()) > 0, "Encrypted PDF did not open after password entry");
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
   assert.deepEqual(externalRequests, [], "Local PDF open/save unexpectedly contacted an external origin: " + externalRequests.join(", "));
-  console.log("PASS: local PDF opens and renders all pages, sidebar works, export is a PDF, mobile layout fits, and no external requests occur");
+  console.log("PASS: local PDF opens and renders, page deletion/export work, password-protected PDF opens, mobile layout fits, and no external requests occur");
 } finally {
   await browser.close();
 }
