@@ -20,6 +20,11 @@
     return result;
   }
 
+  function roundToTen(value) {
+    const wholeRupees = Math.floor(value);
+    return Math.round(wholeRupees / 10) * 10;
+  }
+
   function taxAtSlabs(income) {
     let tax = 0;
     let lower = 0;
@@ -78,11 +83,11 @@
 
     const standardDeduction = Math.min(STANDARD_DEDUCTION, gross);
     const deductibleProfessionalTax = Math.min(professionalTax, Math.max(0, gross - standardDeduction));
-    const taxableIncome = Math.max(0, gross - standardDeduction - deductibleProfessionalTax);
+    const taxableIncome = roundToTen(Math.max(0, gross - standardDeduction - deductibleProfessionalTax));
     const base = taxAfterRebate(taxableIncome, resident);
     const surchargeData = surchargeFor(taxableIncome, base.taxAfterRebate, resident);
     const cess = (base.taxAfterRebate + surchargeData.surcharge) * CESS_RATE;
-    const annualTax = Math.round(base.taxAfterRebate + surchargeData.surcharge + cess);
+    const annualTax = roundToTen(base.taxAfterRebate + surchargeData.surcharge + cess);
     const annualTakeHome = gross - employeePf - professionalTax - otherDeductions - annualTax;
 
     return {
@@ -111,5 +116,5 @@
     };
   }
 
-  return { calculateTakeHome, taxAtSlabs, STANDARD_DEDUCTION, SLABS };
+  return { calculateTakeHome, taxAtSlabs, roundToTen, STANDARD_DEDUCTION, SLABS };
 });
