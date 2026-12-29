@@ -143,7 +143,7 @@ try {
       } else {
         const slide = page.locator(".de-slide-frame").first();
         await slide.waitFor({ state: "visible", timeout });
-        assert((await slide.innerText()).includes(expectedStoredMarker), "Reopened PPTX does not display edited slide text: " + expectedStoredMarker);
+        await slide.getByText(expectedStoredMarker, { exact: true }).waitFor({ state: "visible", timeout });
       }
       console.log("PASS: " + fixture.name + " exported file reopens with edited content visible");
     } catch (error) {
