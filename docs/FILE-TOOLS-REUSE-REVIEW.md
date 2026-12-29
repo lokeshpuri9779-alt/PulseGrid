@@ -22,7 +22,7 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.0** as a poss
 
 - VERT's own README describes a WebAssembly-based converter for 250+ formats and explicitly notes that some video conversions use server-side processing. Its licence is AGPL-3.0.
 - VERT's current build configuration uses SvelteKit, Vite, adapter-static, WASM plugins and a large converter dependency set. Its Pages workflow sets a repository base path, so it is not a drop-in script for the existing root-level HTML site.
-- p10node/office-engine v0.23.0 publishes a vanilla `office-viewer` custom element bundle as well as a React API. Its README says DOCX/XLSX/PPTX are editable; PDF is view-only. Its package declares MIT and optional pdf.js peer support.
+- p10node/office-engine v0.23.0 publishes a vanilla `office-viewer` custom element bundle as well as a React API. Its API documents `.file = File`, `load` and `error` events, editable DOCX/XLSX/PPTX, password prompts for encrypted Office files, and PDF as view-only with host-provided pdf.js. Its package declares MIT. The API also documents that the default worker uses a Blob URL and needs `worker-src blob:` under CSP.
 - ranuts/document declares AGPL-3.0 and a Node 24+/pnpm workspace build.
 
 ## Integration gates for office-engine
@@ -31,7 +31,7 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.0** as a poss
 2. Build a separate experimental page; do not replace `file-tools.html` or the existing PDF operations.
 3. Confirm that the viewer works under the PulseGrid GitHub Pages path and that its worker loads correctly.
 4. Test representative DOCX, XLSX and PPTX fixtures on desktop and mobile; edit and export each, then reopen the exported file in an independent office application.
-5. Check unsupported features, formulas, charts, fonts, images, macros, embedded objects, document comments and metadata preservation. Show clear warnings where fidelity is limited.
+5. Check unsupported features, formulas, charts, fonts, images, macros, embedded objects, document comments and metadata preservation. The current API documents limits including some advanced shape effects, OLE fallback rendering and SmartArt without a saved drawing. Also test encrypted inputs: the documented save output is unencrypted.
 6. Verify that selected files remain local, no unexpected requests are made, and the browser can recover gracefully from malformed/oversized files.
 7. Measure compressed bundle size, initial load, memory use and worker behavior on a mid-range phone.
 8. Preserve the MIT licence and notices for the library and all bundled third-party components.
@@ -44,4 +44,4 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.0** as a poss
 - The prototype does not enable PDF viewing because that requires a separately supplied pdf.js module. The existing PDF tools remain unchanged.
 - The prototype uses the exact npm-listed v0.23.0 CDN version. A verified Subresource Integrity hash is still missing; obtain and verify the hash against the exact CDN bytes before production use. This is a remaining supply-chain hardening gate before production use.
 
-**Not yet verified:** live browser initialization, desktop/mobile behavior, worker loading, network requests, bundle size, memory use, and DOCX/XLSX/PPTX round-trip fidelity. The GitHub Pages build and deploy jobs completed successfully, but browser initialization and interactive behavior have not been tested. Do not describe this prototype as tested or production-ready.
+**Not yet verified:** live browser initialization, desktop/mobile behavior, worker loading under the deployed site's policy, network requests, bundle size, memory use, and DOCX/XLSX/PPTX round-trip fidelity. The documented custom-element `.file = File` property and `load` / `error` events match the prototype's integration pattern. The GitHub Pages build and deploy jobs completed successfully, but browser initialization and interactive behavior have not been tested. Do not describe this prototype as tested or production-ready.
