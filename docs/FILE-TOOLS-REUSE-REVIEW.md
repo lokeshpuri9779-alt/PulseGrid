@@ -46,8 +46,8 @@ Run an isolated proof of concept for **p10node/office-engine v0.23.0** as a poss
 
 **PulseGrid validation status:**
 
-- GitHub Pages deployment completed successfully for the experiment and subsequent documentation commits.
-- Automated Playwright browser smoke workflow [run 52478800755](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52478800755) passed on commit `69809beacdf3da6671ddfde130be0134e5df31ba`.
+- GitHub Pages deployment completed successfully for the SRI-protected experiment in [run 52479064489](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52479064489), building commit `98cdab6426b35701514b82fdb2f6f3fa480a77ea`.
+- Automated Playwright browser smoke workflow [run 52479045015](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52479045015) passed on commit `3170acc8e3a58b4a139e33dfa9e979cc61f2d77d`, including explicit assertions for the SRI hash and `crossorigin="anonymous"`.
 - The workflow loaded the published page, confirmed the pinned CDN library registered `office-viewer`, opened minimal generated DOCX, XLSX and PPTX fixtures and observed the expected editor load event for each. It then used the documented headless controller save method, captured each download, reopened it as a ZIP package and verified the expected core XML part and marker remained present. Finally it reloaded at a 390px mobile viewport and found no horizontal overflow.
 - This is a no-edit save integrity check; it does not yet prove user edits survive export or that real-world formatting, formulas, charts, macros or embedded objects are preserved.
 - Upstream v0.23.0 source repository CI at commit `5f007698bad7ca5bf79d8ae23733c9d133247af8` passed all 16 reported checks. This is upstream evidence and is separate from the PulseGrid smoke run.
