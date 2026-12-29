@@ -103,7 +103,7 @@ def main():
             continue
         urls.append(loc)
         lastmod = (entry.findtext("sm:lastmod", default="", namespaces=NS) or "").strip()
-        if lastmod and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", lastmod):
+        if lastmod and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lastmod):
             errors.append(f"{loc}: lastmod must use YYYY-MM-DD")
     duplicates = [url for url, count in Counter(urls).items() if count > 1]
     for url in duplicates:
@@ -161,7 +161,7 @@ def main():
                     errors.append(f"{rel}: missing fragment target {href}")
 
     if errors:
-        print("\\n".join("ERROR: " + item for item in errors))
+        print("\n".join("ERROR: " + item for item in errors))
         print(f"FAILED: {len(errors)} issue(s), {len(urls)} sitemap URLs checked.")
         return 1
     print(f"OK: {len(urls)} unique sitemap URLs; all map to HTML files with matching canonical URLs, titles, descriptions, one H1, and valid internal link targets.")
