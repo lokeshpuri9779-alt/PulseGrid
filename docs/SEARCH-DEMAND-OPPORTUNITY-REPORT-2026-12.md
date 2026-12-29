@@ -410,7 +410,7 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Team recent-result tables now sort future-dated matches first (nearest first), followed by historical results (newest first), and show a concise upcoming/completed summary.
 - Competition centres now default their fixture date to the current UTC date instead of opening on a stale historical sample day. The sample-matchday button remains available for historical checks.
 - Pages deployment for the implementation: [run 52514415939](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514415939) succeeded for commit 8781f251.
-- Browser regression run: [run 52514419200](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514419200) was queued at the time of this documentation update; do not treat its tests as passed until its final conclusion is success.
+- Browser regression run: [run 52514822771](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514822771) succeeded for commit `9e201742`; calculator, SEO, live-score and competition-centre browser checks all passed, including date/status-filtered team fixtures and current-day defaults.
 - Provider source: [SportScore developer API reference](https://sportscore.com/developers/).
 
 ### Next checks
