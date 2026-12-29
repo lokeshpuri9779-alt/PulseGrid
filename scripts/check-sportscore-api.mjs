@@ -36,36 +36,47 @@ function collectObjects(value, path = "root", output = []) {
   return output;
 }
 const competitionChecks = [
-  { sport: "cricket", query: "Indian Premier League", label: "IPL" },
-  { sport: "cricket", query: "Women's Premier League", label: "WPL" },
-  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup" },
-  { sport: "football", query: "Indian Super League", label: "Indian Super League" }
+  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2025-06-03", matchNames: ["indian premier league", "ipl"] },
+  { sport: "cricket", query: "Women's Premier League", label: "WPL", sampleDate: "2025-03-15", matchNames: ["womens premier league", "wpl"] },
+  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2022-12-18", matchNames: ["fifa world cup"] },
+  { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDate: "2025-04-12", matchNames: ["indian super league"] }
 ];
 async function checkCompetition(entry) {
   try {
     const { data: searchData, responseStatus: searchStatus } = await getJson(
-      "/api/v1/search/", { sport: entry.sport, q: entry.query, limit: "10" }, `${entry.label} competition search`
+      "/api/v1/search/", { sport: entry.sport, q: entry.query, limit: "10" }, entry.label + " competition search"
     );
     const candidates = collectObjects(searchData).filter(({ value, path }) => {
       const slug = value.competition_slug || value.slug;
       const type = String(value.type || value.entity_type || value.category || path).toLowerCase();
-      const name = String(value.name || value.competition_name || value.title || value.label || "").toLowerCase();
       return typeof slug === "string" && slug.length > 0 &&
-        (!/team|player/.test(type) || /competition|league|tournament/.test(type)) &&
-        (/competition|league|tournament/.test(type) || name.includes(entry.query.toLowerCase().split(" ")[0]));
-    });
+        (!/team|player/.test(type) || /competition|league|tournament/.test(type));
+    }).map(candidate => {
+      const name = String(candidate.value.name || candidate.value.competition_name || candidate.value.title || candidate.value.label || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const slug = String(candidate.value.competition_slug || candidate.value.slug).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const score = Math.max(...entry.matchNames.map(term => {
+        const normalized = term.replace(/[^a-z0-9]+/g, " ").trim();
+        return (name === normalized ? 100 : name.includes(normalized) ? 80 : 0) +
+          (slug === normalized ? 50 : slug.includes(normalized) ? 30 : 0);
+      }));
+      return { ...candidate, score };
+    }).filter(candidate => candidate.score > 0).sort((a, b) => b.score - a.score);
     const selected = candidates[0];
-    if (!selected) return { label: entry.label, sport: entry.sport, searchStatus, coverage: "no matching competition result" };
+    if (!selected) return {
+      label: entry.label, sport: entry.sport, searchStatus,
+      candidates: collectObjects(searchData).filter(({ value }) => value.slug || value.competition_slug).slice(0, 5).map(({ value }) => ({ name: value.name || value.title || value.competition_name || null, slug: value.slug || value.competition_slug || null })),
+      coverage: "no exact competition match"
+    };
     const slug = selected.value.competition_slug || selected.value.slug;
-    const date = new Date().toISOString().slice(0, 10);
+    const date = entry.sampleDate;
     const { data: fixtureData, responseStatus: fixtureStatus } = await getJson(
       "/api/v1/fixtures/", { sport: entry.sport, date, competition: slug, limit: "5" },
-      `${entry.label} filtered fixtures`
+      entry.label + " historical sample fixtures"
     );
     const fixtureArray = fixtureData.fixtures || fixtureData.matches || fixtureData.events ||
       (fixtureData.data && (fixtureData.data.fixtures || fixtureData.data.matches));
-    assert.ok(Array.isArray(fixtureArray), `${entry.label} fixtures response has no recognized fixture array`);
-    return { label: entry.label, sport: entry.sport, searchStatus, fixtureStatus, slug, fixturesReturned: fixtureArray.length, coverage: "search and fixtures endpoints responded" };
+    assert.ok(Array.isArray(fixtureArray), entry.label + " fixtures response has no recognized fixture array");
+    return { label: entry.label, sport: entry.sport, searchStatus, fixtureStatus, slug, sampleDate: date, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures" };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
