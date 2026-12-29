@@ -63,9 +63,11 @@ class PageParser(HTMLParser):
             self._title_text.append(data)
 
 
-def local_target(href):
-    if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+def local_target(href, current_path):
+    if not href or href.startswith(("mailto:", "tel:", "javascript:", "data:")):
         return None
+    if href.startswith("#"):
+        return current_path, unquote(urlsplit(href).fragment)
     absolute = urljoin(SITE, href)
     parsed = urlsplit(absolute)
     site = urlsplit(SITE)
@@ -143,7 +145,7 @@ def main():
 
     for url, (path, parser) in parsed_pages.items():
         for href in parser.links:
-            result = local_target(href)
+            result = local_target(href, path)
             if result is None:
                 continue
             target, fragment = result
