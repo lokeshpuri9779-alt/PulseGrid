@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Twenty tools run locally in the visitor's browser:
+Twenty-one tools run locally in the visitor's browser:
 
 1. CGPA to percentage converter (editable institution-specific factor)
 2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
@@ -259,3 +259,8 @@ Added a dedicated marks-percentage page for single-subject and multi-subject exa
 ## Exam marks percentage calculator and guide
 
 The marks-percentage calculator supports single and multiple subjects, sums obtained and maximum marks for a weighted overall result, validates score ranges, and explains board-specific exceptions. The companion guide covers the formula, worked examples, unequal subject maxima, and common calculation mistakes.
+
+
+## Attendance calculator
+
+Added a local attendance calculator for current attendance percentage, consecutive classes needed to reach a target, and additional classes that can be missed while remaining at or above the target. It validates whole-number class counts and a target between 0 and 100%. It does not model institutional exemptions, condonation or subject-specific attendance rules.
