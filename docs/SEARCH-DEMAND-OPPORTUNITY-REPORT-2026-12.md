@@ -381,3 +381,22 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - The first test attempt exposed a strict-mode ambiguity in the test's duplicate team-name locator; the test locator was made deterministic and rerun.
 - Full validation: [run 52511968598](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511968598) succeeded, including all calculator, SEO, live-score and competition-centre browser tests.
 - Pages deployment: [run 52511965620](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511965620) succeeded.
+
+
+### Expandable details in team schedules — 29 December 2026
+
+- Team endpoint records expose match URLs even when they omit explicit `id` and `slug` fields. The health audit confirms this for Mumbai Indians, Mohun Bagan Super Giant and Argentina samples.
+- Cricket team match URLs use readable slugs; football team match URLs include opaque match IDs in the final path segment. The existing same-origin URL parser now supports both formats.
+- Added an expandable **Match details** action to each team schedule row when a provider match reference is available. Details are fetched on demand, cached in the row, and rendered with scalar match facts plus nested tables.
+- Fixed the shared detail renderer so venue, teams and other scalar facts remain visible when incidents, statistics, lineups or innings tables are also present.
+- Regression tests cover cricket slug-based and football ID-based team details, facts plus nested incident tables, team schedule filtering and mobile layout.
+- Full validation: [run 52512740495](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52512740495) succeeded.
+- Pages deployment: [run 52512738501](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52512738501) succeeded.
+- Provider team-reference audit: [run 52512252267](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52512252267) succeeded.
+
+### Remaining sports expansion gates
+
+1. Add team-level match details only for rows with verified same-origin references; never synthesize match IDs.
+2. Keep competition/status filters derived from live team data.
+3. Continue tracking WPL and T20 World Cup coverage without publishing empty pages.
+4. Recheck provider rate limits and attribution before increasing automatic refresh or adding more endpoints.
