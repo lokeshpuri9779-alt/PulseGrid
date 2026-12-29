@@ -22,7 +22,8 @@
    - Above ₹12,00,000: marginal relief where the tax exceeds the amount by which taxable income exceeds ₹12,00,000.
 6. Apply new-regime surcharge where taxable income exceeds ₹50 lakh. The implemented bands are 10% above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore, with marginal relief at the thresholds.
 7. Add 4% health and education cess on tax after rebate and surcharge.
-8. Estimate take-home by subtracting annual income tax, employee PF, professional tax and user-entered other payroll deductions from gross salary; divide by 12 for monthly take-home.
+8. Round computed total income and final amount payable to the nearest ₹10 under section 516 (ignore paise first).
+9. Estimate take-home by subtracting annual income tax, employee PF, professional tax and user-entered other payroll deductions from gross salary; divide by 12 for monthly take-home.
 
 ## Important limitations
 
@@ -39,7 +40,7 @@
 
 - Finance Bill 2026 memorandum (Tax Year 2026-27 slabs, surcharge and 4% cess): https://www.indiabudget.gov.in/doc/memo.pdf
 - Income-tax Act, 2025, section 156 (rebate and marginal relief): https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Section-156_2026-04-01_05-11-58_344893_en.pdf
-- Income-tax Act, 2025, section 19 (₹75,000 standard deduction under section 202(1), professional tax): https://wmstatic-prd.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
+- Income-tax Act, 2025, sections 19 and 516 (₹75,000 standard deduction under section 202(1), professional tax, and rounding to the nearest ₹10): https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
 - Official Income Tax Department calculator: https://www.incometax.gov.in/iec/foportal/income-tax-calculator
 
 ## Automated checks
