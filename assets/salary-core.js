@@ -15,6 +15,7 @@
     [Infinity, 0.30]
   ];
   function number(value, label) {
+    if (typeof value === "string" && value.trim() === "") throw new RangeError(label + " is required");
     const result = Number(value);
     if (!Number.isFinite(result) || result < 0) throw new RangeError(label + " must be a non-negative number");
     return result;

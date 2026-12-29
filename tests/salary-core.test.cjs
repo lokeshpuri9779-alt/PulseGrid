@@ -96,3 +96,9 @@ test('rejects invalid salary and deductions exceeding gross salary', () => {
   assert.throws(() => calculateTakeHome({ annualGrossSalary: -1 }), RangeError);
   assert.throws(() => calculateTakeHome({ annualGrossSalary: 100000, employeePfAnnual: 100001 }), /cannot exceed/i);
 });
+
+test('rejects blank numeric values instead of silently interpreting them as zero', () => {
+  assert.throws(() => calculateTakeHome({ annualGrossSalary: '' }), /required/);
+  assert.throws(() => calculateTakeHome({ annualGrossSalary: 100000, employeePfAnnual: '' }), /required/);
+  assert.throws(() => calculateTakeHome({ annualGrossSalary: 100000, professionalTaxAnnual: '   ' }), /required/);
+});

@@ -140,6 +140,8 @@
    if(isCtc){
     ctc=+$("ctc").value;employerPf=+$("employerPf").value;gratuity=+$("gratuity").value;
     otherCtc=+$("otherCtc").value;taxablePerquisites=+$("taxablePerquisites").value;
+    const ctcRaw=["ctc","employerPf","gratuity","otherCtc","taxablePerquisites"].map(id=>$(id).value);
+    if(ctcRaw.some(value=>value.trim()===""))throw Error("Complete all CTC fields. Use 0 where a component is zero.");
     const parts=[employerPf,gratuity,otherCtc,taxablePerquisites];
     if(parts.some(value=>!Number.isFinite(value)||value<0))throw Error("CTC components must be non-negative numbers.");
     if(!Number.isFinite(ctc)||ctc<0||parts.reduce((sum,value)=>sum+value,0)>ctc)throw Error("CTC components cannot exceed annual CTC.");
@@ -148,9 +150,9 @@
    const result=PulseGridSalary.calculateTakeHome({
     annualGrossSalary:cashGross,
     taxablePerquisitesAnnual:taxablePerquisites,
-    employeePfAnnual:+$("pf").value,
-    professionalTaxAnnual:+$("professionalTax").value,
-    otherDeductionsAnnual:+$("other").value,
+    employeePfAnnual:$("pf").value,
+    professionalTaxAnnual:$("professionalTax").value,
+    otherDeductionsAnnual:$("other").value,
     resident:$("resident").value==="yes"
    });
    set("monthlyTakeHome",result.monthlyTakeHome);
