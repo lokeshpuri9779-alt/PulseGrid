@@ -74,7 +74,7 @@ test('Compound interest: worked example totals ₹83,258.53 with month-end depos
 test('Compound interest: rejects a blank duration instead of treating it as zero', () => {
   const app = loadPage('compound-interest-calculator.html', { principal: 10000, rate: 6, years: '', monthly: 1000 });
   app.click();
-  assert.match(app.elements.get('result').textContent, /duration greater than 0/);
+  assert.match(app.elements.get('result').textContent, /duration of at least one month/);
 });
 
 test('Discount: 25% off ₹2,000 saves ₹500 and returns ₹1,500', () => {
