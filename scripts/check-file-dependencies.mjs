@@ -6,7 +6,7 @@ const match = html.match(/const libraryUrls\s*=\s*\{([\s\S]*?)\};/);
 assert.ok(match, "file-tools.html must expose its pinned library URL map");
 
 const urls = [...match[1].matchAll(/["\'](https:\/\/[^"\']+\.js)["\']/g)].map(item => item[1]);
-const workerMatch = html.match(/pdfjsLib\.GlobalWorkerOptions\.workerSrc\s*=\s*["\'](https:\/\/[^"\']+\.js)["\']/);
+const workerMatch = html.match(/const workerUrl\s*=\s*["\'](https:\/\/[^"\']+\.js)["\']/);
 assert.ok(workerMatch, "PDF.js worker URL must be explicitly configured and monitored");
 urls.push(workerMatch[1]);
 const pdfLibraryMatch = match[1].match(/pdfjsLib\s*:\s*["\']https:\/\/[^"\']*pdf\.js\/(\d+\.\d+\.\d+)\//);
