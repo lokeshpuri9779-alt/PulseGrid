@@ -24,9 +24,12 @@ for (const page of pages) {
     for (const [, tag, attrs] of controls) {
       if (/\btype=["'](?:hidden|submit|button|reset|image)["']/i.test(attrs)) continue;
       const id = (attrs.match(/\bid=["']([^"']+)["']/i) || [])[1];
-      const labelFor = id && new RegExp("<label\\b[^>]*\\bfor=[\\"']" + id + "[\\"']", 'i').test(html);
-      const nestedLabel = id && new RegExp("<label\\b[^>]*>(?:(?!<\\/label>)[\\s\\S])*<" + tag + "\\b[^>]*\\bid=[\\"']" + id + "[\\"']", 'i').test(html);
-      const labelled = /\baria-label(?:ledby)?=["'][^"']+["']/i.test(attrs) || labelFor || nestedLabel;
+      const explicitlyLabelled = id && (html.includes('for="' + id + '"') || html.includes("for='" + id + "'"));
+      const controlOffset = html.indexOf(attrs);
+      const preceding = html.slice(0, controlOffset);
+      const nestedLabel = preceding.lastIndexOf('<label') > preceding.lastIndexOf('</label>') &&
+        html.indexOf('</label>', controlOffset) !== -1;
+      const labelled = /\baria-label(?:ledby)?=["'][^"']+["']/i.test(attrs) || explicitlyLabelled || nestedLabel;
       assert.ok(labelled, 'form control ' + (id || tag) + ' must have an accessible label');
     }
   });
