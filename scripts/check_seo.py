@@ -240,9 +240,9 @@ def main():
                     errors.append(f"{rel}: missing fragment target {href}")
 
     if warnings:
-        print("\\n".join("WARNING: " + item for item in warnings))
+        print("\n".join("WARNING: " + item for item in warnings))
     if errors:
-        print("\\n".join("ERROR: " + item for item in errors))
+        print("\n".join("ERROR: " + item for item in errors))
         print(f"FAILED: {len(errors)} issue(s), {len(warnings)} metadata warning(s), {len(urls)} sitemap URLs checked.")
         return 1
     print(f"OK: {len(urls)} unique sitemap URLs; all map to HTML files with matching canonical URLs, titles, descriptions, one H1, and valid internal link targets.")
