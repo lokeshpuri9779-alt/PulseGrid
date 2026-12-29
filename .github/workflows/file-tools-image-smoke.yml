@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "file-tools.html"
+      - "image-compressor.html"
       - "assets/image-target-core.js"
       - "tests/file-tools-image-smoke.mjs"
       - ".github/workflows/file-tools-image-smoke.yml"
