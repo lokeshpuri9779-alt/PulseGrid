@@ -6,6 +6,8 @@ on:
     paths:
       - "assets/salary-core.js"
       - "in-hand-salary-calculator.html"
+      - "index.html"
+      - "finance-calculators.html"
       - "home-loan-affordability-calculator.html"
       - "tests/home-loan-affordability-smoke.mjs"
       - "tests/salary-core.test.cjs"
