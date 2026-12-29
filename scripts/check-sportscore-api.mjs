@@ -142,6 +142,15 @@ async function checkCompetition(entry) {
           );
           const teamRows = teamData.matches || teamData.fixtures || teamData.events ||
             (teamData.data && (teamData.data.matches || teamData.data.fixtures || teamData.data.events));
+          const now = Date.now();
+          const dateRows = Array.isArray(teamRows) ? teamRows.map(row => ({
+            row,
+            dateValue: row.date || row.time || row.start_time || row.kickoff || null,
+            timestamp: Date.parse(row.date || row.time || row.start_time || row.kickoff || "")
+          })) : [];
+          const validDateRows = dateRows.filter(item => Number.isFinite(item.timestamp));
+          const futureDateRows = validDateRows.filter(item => item.timestamp >= now);
+          const upcomingStatusRows = Array.isArray(teamRows) ? teamRows.filter(row => /upcoming|scheduled|not started|fixture/.test(String(row.status || row.status_text || "").toLowerCase())) : [];
           teamSchedule = {
             teamQuery: entry.teamQuery, selectedTeam: selectedTeam.name, slug: selectedTeam.slug,
             searchStatus: teamSearchStatus, responseStatus: teamStatus,
@@ -152,6 +161,18 @@ async function checkCompetition(entry) {
               counts[status] = (counts[status] || 0) + 1;
               return counts;
             }, {}) : {},
+            dateCoverage: {
+              rowsWithParseableDate: validDateRows.length,
+              rowsWithUnparseableOrMissingDate: dateRows.length - validDateRows.length,
+              futureDatedFixturesAtCheckTime: futureDateRows.length,
+              upcomingStatusFixtures: upcomingStatusRows.length,
+              nextFutureFixture: futureDateRows.sort((a, b) => a.timestamp - b.timestamp).slice(0, 1).map(item => ({
+                date: item.dateValue,
+                home: item.row.home || item.row.home_team?.name || null,
+                away: item.row.away || item.row.away_team?.name || null,
+                status: item.row.status || item.row.status_text || null
+              }))[0] || null
+            },
             competitions: Array.isArray(teamRows) ? [...new Set(teamRows.map(row => row.competition || row.league).filter(Boolean))] : [],
             sampleFixtureKeys: Array.isArray(teamRows) && teamRows[0] ? Object.keys(teamRows[0]).slice(0, 35) : [],
             sampleFixtureReferences: Array.isArray(teamRows) ? teamRows.slice(0, 5).map(row => ({
