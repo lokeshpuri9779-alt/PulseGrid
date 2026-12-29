@@ -60,6 +60,8 @@ jobs:
         run: python3 scripts/audit_accessibility.py
       - name: Test SEO path traversal protections
         run: python3 -m unittest discover -s tests -p "test_check_seo.py"
+      - name: Test performance audit path traversal protections
+        run: python3 -m unittest discover -s tests -p "test_audit_performance.py"
       - name: Validate SEO metadata and internal links
         run: python3 scripts/check_seo.py
       - name: Audit static performance budgets for public pages
