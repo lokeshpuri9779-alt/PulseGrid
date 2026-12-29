@@ -450,3 +450,12 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Provider discovery/profile health check: [run 52520244404](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520244404) succeeded.
 - Full validation, including finance calculators, SEO, live scores, competition pages and the new player-profile interaction: [run 52520945468](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520945468) succeeded.
 - Pages deployment: [run 52520943682](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520943682) succeeded for commit `9b837a7ed4a76f6a1ab072ee5bd43cc2855aa584`.
+
+### Squad-linked player profiles — 29 December 2026
+
+- Extended the on-demand player-profile interaction from scorer rankings to team squad tables. When a squad row contains a provider-supplied player_slug or slug that passes the safe identifier check, its player name opens an expandable profile through the existing /api/widget/player/ endpoint.
+- Squad entries without a usable slug remain plain text; the interface does not guess player identifiers or generate broken profile links.
+- The profile is fetched only after a visitor opens it. No mass-generated player landing pages were added, preserving the distinction between useful interactive data and thin SEO pages.
+- Added browser coverage for squad-player profile loading, displayed competition statistics, valid slug handling, and the existing scorer-profile flow.
+- Full validation (tax, SEO, salary and home-loan calculators, sports live scores, competition centres and squad-linked player profiles): [run 52522278047](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52522278047) succeeded.
+- Pages deployment: [run 52522275896](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52522275896) succeeded for commit f96aa0b20ea29570d378cbb9a2d0aaf55fea555a.
