@@ -99,12 +99,12 @@ try {
         await page.keyboard.press("Enter");
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
       } else {
-        const slide = page.locator(".de-slide-frame").nth(1);
+        const slide = page.locator(".de-slide-frame").first();
         await slide.scrollIntoViewIfNeeded();
-        await slide.getByText("Why it is fast", { exact: true }).click();
-        await page.locator(".de-txt-edit").waitFor({ state: "visible", timeout });
-        await page.keyboard.press("ControlOrMeta+a");
-        await page.keyboard.type(editedMarker);
+        await slide.getByText("office-engine", { exact: true }).click();
+        const textEditor = page.locator(".de-txt-edit");
+        await textEditor.waitFor({ state: "visible", timeout });
+        await textEditor.fill(editedMarker);
         await page.keyboard.press("Escape");
         await page.waitForTimeout(300);
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
@@ -116,12 +116,10 @@ try {
       const outputPath = await download.path();
       assert(outputPath, "Editor did not produce a downloadable file for " + fixture.name);
       const outputBytes = fs.readFileSync(outputPath);
-      if (fixture.name.endsWith(".pptx")) fs.writeFileSync("office-editor-debug-pptx.pptx", outputBytes);
       const savedZip = await JSZip.loadAsync(outputBytes);
       assert(savedZip.file(fixture.part), "Saved Office package is missing " + fixture.part);
       const xmlParts = await Promise.all(Object.keys(savedZip.files).filter(name => name.endsWith(".xml")).map(async name => savedZip.file(name).async("string")));
-      if (fixture.name.endsWith(".pptx")) console.log("PPTX_TEXT_XML:", xmlParts.filter(xml => xml.includes("<a:t")).join("\\n").slice(0, 5000));
-      assert(xmlParts.some(xml => xml.includes(editedMarker) || (fixture.name.endsWith(".pptx") && xml.includes(editedMarker.split("").reverse().join("")))), "Saved Office package lost edited content: " + editedMarker);
+      assert(xmlParts.some(xml => xml.includes(editedMarker)), "Saved Office package lost edited content: " + editedMarker);
       console.log("PASS: " + fixture.name + " user edit survives save and Office ZIP inspection");
 
       const previousLoads = await page.evaluate(() => window.__officeLoads);
