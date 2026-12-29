@@ -53,7 +53,42 @@ function renderMatchDetails(data,target){
  if(!fields.length){target.innerHTML='<p class="state-panel">No additional match details were returned.</p>';return;}
  target.innerHTML=facts;
 }
-function renderTables(data,target,empty){const groups=collectTables(data).slice(0,8);if(!groups.length){target.innerHTML='<p class="state-panel">'+esc(empty)+'</p>';return;}target.innerHTML=groups.map(group=>{const columns=group.keys.slice(0,10);const heading=group.path.replace(/^data\s*/,"").replace(/\b\d+\b/g,"").replace(/[_-]/g," ").trim();return '<div class="data-table-wrap"><h3>'+esc(heading||"Competition data")+'</h3><table><thead><tr>'+columns.map(key=>'<th>'+esc(key.replace(/[_-]/g," "))+'</th>').join("")+'</tr></thead><tbody>'+group.rows.slice(0,50).map(row=>'<tr>'+columns.map(key=>'<td>'+esc(asText(row[key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}).join("");}
+function renderPlayerProfile(data,target){
+ const player=data.player&&typeof data.player==="object"?data.player:{},stats=data.stats&&typeof data.stats==="object"?data.stats:{};
+ const fields=Object.entries(stats).filter(([key,value])=>value!==null&&value!==undefined&&["string","number","boolean"].includes(typeof value)&&!/_logo$|^url$|^slug$/.test(key));
+ const identity=[stats.team,stats.competition].filter(Boolean).join(" · ");
+ const facts=fields.length?'<dl class="player-profile-facts">'+fields.map(([key,value])=>'<div><dt>'+esc(key.replace(/[_-]/g," "))+'</dt><dd>'+esc(asText(value))+'</dd></div>').join("")+'</dl>':'<p class="state-panel">No detailed statistics were supplied for this player.</p>';
+ target.innerHTML='<section class="player-profile-card"><h4>'+esc(player.name||"Player profile")+'</h4>'+(identity?'<p>'+esc(identity)+'</p>':"")+facts+'</section>';
+}
+function renderTables(data,target,empty){
+ const groups=collectTables(data).slice(0,8);
+ if(!groups.length){target.innerHTML='<p class="state-panel">'+esc(empty)+'</p>';return;}
+ target.innerHTML=groups.map(group=>{
+  const columns=group.keys.slice(0,10);
+  const heading=group.path.replace(/^data\s*/,"").replace(/\b\d+\b/g,"").replace(/[_-]/g," ").trim();
+  return '<div class="data-table-wrap"><h3>'+esc(heading||"Competition data")+'</h3><table><thead><tr>'+columns.map(key=>'<th>'+esc(key.replace(/[_-]/g," "))+'</th>').join("")+'</tr></thead><tbody>'+
+   group.rows.slice(0,50).map(row=>'<tr>'+columns.map(key=>{
+    const playerSlug=row.player_slug||row.slug;
+    if((key==="player"||key==="player_name")&&typeof playerSlug==="string"&&/^[a-z0-9-]{1,100}$/i.test(playerSlug)){
+     return '<td><button type="button" class="player-profile-button" data-player-profile data-player-slug="'+esc(playerSlug)+'">'+esc(asText(row[key]||row.player_name||playerSlug))+'</button><div class="player-profile-panel" data-player-profile-panel hidden></div></td>';
+    }
+    return '<td>'+esc(asText(row[key]))+'</td>';
+   }).join("")+'</tr>').join("")+'</tbody></table></div>';
+ }).join("");
+ target.querySelectorAll("[data-player-profile]").forEach(button=>button.addEventListener("click",async()=>{
+  const panel=button.parentElement.querySelector("[data-player-profile-panel]");
+  if(!panel)return;
+  if(!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false");return;}
+  panel.hidden=false;
+  if(panel.dataset.loaded==="true"){button.setAttribute("aria-expanded","true");return;}
+  button.disabled=true;panel.innerHTML='<p class="state-panel">Loading player profile…</p>';
+  try{
+   const profile=await getJson("/api/widget/player/",{sport,slug:button.dataset.playerSlug});
+   renderPlayerProfile(profile,panel);panel.dataset.loaded="true";button.setAttribute("aria-expanded","true");
+  }catch(error){panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
+  finally{button.disabled=false;}
+ }));
+}
 
 async function loadTeamFixtures(){const query=$("team-query").value.trim(),target=$("team-search-results");if(!query){target.textContent="Enter a team name first.";return;}target.textContent="Searching teams…";try{const data=await getJson("/api/v1/search/",{sport,q:query,limit:"10"});const items=collectSearchTeams(data);if(!items.length){target.textContent="No team matches found. Try another spelling.";return;}target.innerHTML=items.slice(0,10).map(item=>'<button type="button" data-team-slug="'+esc(item.slug)+'" data-team-name="'+esc(item.name)+'">'+esc(item.name)+'</button>').join("");}catch(error){target.textContent="Team search unavailable: "+error.message;}}
 function collectSearchTeams(data){const seen=new Set();return collectSearchRows(data).filter(item=>{const slug=item.team_slug||item.slug;if(!slug||seen.has(slug)||item.player_slug)return false;seen.add(slug);return true;}).map(item=>({slug:item.team_slug||item.slug,name:item.team_name||item.name||item.title||item.team_slug||item.slug}));}
