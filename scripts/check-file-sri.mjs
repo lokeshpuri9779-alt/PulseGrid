@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const html=await readFile(new URL("../file-tools.html",import.meta.url),"utf8");
+const urls=html.match(/const libraryUrls=\{([^}]+)\}/)?.[1];
+const sri=html.match(/const libraryIntegrity=\{([^}]+)\}/)?.[1];
+assert.ok(urls&&sri,"loader must define URL and SRI maps");
+const names=[...urls.matchAll(/([A-Za-z]+):"https:\/\//g)].map(x=>x[1]);
+const integrityNames=[...sri.matchAll(/([A-Za-z]+):"sha(?:256|384|512)-[A-Za-z0-9+/]+=*"/g)].map(x=>x[1]);
+assert.deepEqual(integrityNames.sort(),names.sort(),"every dynamic library URL must have exactly one valid SRI entry");
+assert.match(html,/s\.integrity=libraryIntegrity\[name\]/,"dynamic scripts must receive their SRI hash");
+assert.match(html,/s\.crossOrigin="anonymous"/,"dynamic scripts must use anonymous CORS");
+assert.match(html,/fetch\(workerUrl,\{mode:"cors",integrity:workerIntegrity\}\)/,"PDF worker must be fetched with browser integrity enforcement");
+assert.match(html,/await window\.pulseGridPreparePdfWorker\(\)/,"PDF preview must await verified worker setup");
+console.log("File-tool SRI regression passed for "+names.length+" dynamic libraries plus the PDF.js worker.");
