@@ -94,10 +94,10 @@ try{
   if(item.sport==="football"){
    await page.locator("#team-results").getByText("Squad (2)").waitFor();
    await page.locator("#team-results").getByText("Squad Player One").waitFor();
-   await page.locator("#team-results .team-profile-summary h3").getByText("Mohun Bagan Super Giant").waitFor();
+   await page.locator("#team-results .team-profile-summary h3").getByText(item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina").waitFor();
    assert.equal(await page.locator("#team-results .team-profile-logo").getAttribute("src"),"https://sportscore.com/assets/sample-team.png");
    await page.locator("#team-results .team-profile-metrics").getByText("Fixtures loaded").waitFor();
-   await page.locator("#team-results .team-profile-metrics").getByText("2",{exact:true}).waitFor();
+   assert.equal(await page.locator("#team-results .team-profile-metrics>div").nth(0).locator("strong").textContent(),"2");
    await page.locator("#team-results .team-profile-metrics").getByText("Upcoming").waitFor();
    await page.locator("#team-results .team-profile-metrics").getByText("Completed").waitFor();
    await page.locator("#team-results").getByText("Forward").waitFor();
