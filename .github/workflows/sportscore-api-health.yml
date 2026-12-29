@@ -1,0 +1,30 @@
+name: SportScore API health check
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/check-sportscore-api.mjs"
+      - ".github/workflows/sportscore-api-health.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sportscore-api-health
+  cancel-in-progress: true
+
+jobs:
+  check-provider:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check SportScore cricket, football, basketball and tennis endpoints
+        run: node scripts/check-sportscore-api.mjs
