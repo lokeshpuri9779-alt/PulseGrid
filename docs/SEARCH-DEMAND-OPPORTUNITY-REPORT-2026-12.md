@@ -232,4 +232,4 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
    - Uses a manual rate rather than a fabricated live feed; links to IBJA indicative rates.
    - Defaults to 3% GST on the total retail jewellery transaction value, following CBIC's sectoral FAQ for finished jewellery sold to an end consumer. Job-work services are explicitly out of scope.
    - Formula, limitations and source links are documented in `docs/GOLD-JEWELLERY-CALCULATOR-ASSUMPTIONS.md`.
-   - Validation is in progress; do not mark the feature shipped until the unit, SEO and Chromium checks pass.
+   - Five unit tests, SEO/sitemap/internal-link checks and Chromium browser smoke passed in [run 52499966830](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52499966830). The browser test verified two sample bills and zero page errors.
