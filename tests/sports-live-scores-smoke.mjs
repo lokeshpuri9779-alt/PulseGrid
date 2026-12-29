@@ -68,7 +68,7 @@ try{
  await page.locator("#leader-competition").selectOption("football|english-premier-league");
  await page.locator("#leader-stat").selectOption("goals");
  await page.locator("#load-leaders").click();
- await page.locator("#leader-results").getByText("Erling Haaland").first().waitFor();
+ try{await page.locator("#leader-results").getByText("Erling Haaland").first().waitFor({timeout:10000});}catch(error){throw new Error("Top scorers render failed: "+error.message+"; results="+await page.locator("#leader-results").innerText()+"; pageErrors="+JSON.stringify(errors));}
  assert.match(await page.locator("#leader-results").innerText(),/18/);
  await page.locator("#leader-competition").selectOption("basketball|national-basketball-association");
  assert.equal(await page.locator("#leader-stat").inputValue(),"leaders");
