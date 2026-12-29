@@ -359,12 +359,28 @@ const results = await Promise.all(sports.map(async sport => {
 }));
 const competitions = [];
 for (const entry of competitionChecks) competitions.push(await checkCompetition(entry));
-const [teamLeaders, player] = await Promise.all([
+const [teamLeaders, playerSearch] = await Promise.all([
   getJson("/api/widget/team-leaders/", { sport: "basketball", slug: "nba", limit: "5" }, "basketball team leaders"),
-  getJson("/api/widget/player/", { sport: "football", slug: "lionel-messi" }, "football player profile")
+  getJson("/api/v1/search/", { sport: "football", q: "Lionel Messi", limit: "10" }, "football player search")
 ]);
 assert.ok(teamLeaders.data && typeof teamLeaders.data === "object", "team-leaders response is missing");
-assert.ok(player.data && typeof player.data === "object", "player response is missing");
+const playerCandidates = collectObjects(playerSearch.data).filter(({ value }) => {
+  const type = String(value.type || value.entity_type || value.category || "").toLowerCase();
+  const slug = value.player_slug || value.slug;
+  const name = String(value.player_name || value.name || value.title || "").toLowerCase();
+  return typeof slug === "string" && slug.length > 0 &&
+    (value.player_slug || /player|athlete/.test(type)) &&
+    (!name || name.includes("messi") || name.includes("lionel"));
+});
+const selectedPlayer = playerCandidates[0]?.value;
+const playerSlug = selectedPlayer?.player_slug || selectedPlayer?.slug || "lionel-messi";
+const { data: playerData, responseStatus: playerStatus } = await getJson(
+  "/api/widget/player/", { sport: "football", slug: playerSlug }, "football player profile"
+);
+assert.ok(playerData && typeof playerData === "object", "player response is missing");
+const profileObjects = collectObjects(playerData);
+const profileFields = [...new Set(profileObjects.flatMap(({ value }) => Object.keys(value)))];
+assert.ok(profileFields.length > 0, "player profile returned no inspectable fields");
 console.log(JSON.stringify({
   provider: "SportScore",
   checkedAt: new Date().toISOString(),
@@ -372,6 +388,22 @@ console.log(JSON.stringify({
   competitions,
   additionalEndpoints: [
     { endpoint: "basketball team leaders", responseStatus: teamLeaders.responseStatus, topLevelKeys: Object.keys(teamLeaders.data).slice(0, 12) },
-    { endpoint: "football player profile", responseStatus: player.responseStatus, topLevelKeys: Object.keys(player.data).slice(0, 12) }
+    {
+      endpoint: "football player discovery",
+      responseStatus: playerSearch.responseStatus,
+      query: "Lionel Messi",
+      candidates: playerCandidates.length,
+      selectedName: selectedPlayer?.player_name || selectedPlayer?.name || selectedPlayer?.title || null,
+      selectedSlug: playerSlug,
+      usedKnownSlugFallback: !selectedPlayer
+    },
+    {
+      endpoint: "football player profile",
+      responseStatus: playerStatus,
+      topLevelKeys: Object.keys(playerData).slice(0, 12),
+      profileFieldCount: profileFields.length,
+      profileFields: profileFields.slice(0, 60),
+      payloadQuality: summarizePayload(playerData)
+    }
   ]
 }, null, 2));
