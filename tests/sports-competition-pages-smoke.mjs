@@ -75,13 +75,13 @@ try{
   assert.ok(await page.locator("#team-slug").inputValue());
   await page.locator("#load-team").click();
   await page.locator("#team-results").getByText("Selected Team").first().waitFor();
-  assert.equal(await page.locator("#team-results tbody tr").count(),2);
+  assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),2);
   await page.locator("#team-competition-filter").selectOption(item.slug);
-  assert.equal(await page.locator("#team-results tbody tr").count(),1);
+  assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),1);
   await page.locator("#team-status-filter").selectOption("upcoming");
-  assert.equal(await page.locator("#team-results tbody tr").count(),0);
+  assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),0);
   await page.locator("#team-competition-filter").selectOption("");
-  assert.equal(await page.locator("#team-results tbody tr").count(),1);
+  assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),1);
   assert.match(await page.locator("#team-results").innerText(),/Second Opponent/);
   await page.locator("#team-status-filter").selectOption("");
   await page.locator("#team-competition-filter").selectOption(item.slug);
