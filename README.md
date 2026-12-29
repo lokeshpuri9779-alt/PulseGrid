@@ -269,3 +269,8 @@ Added a local attendance calculator for current attendance percentage, consecuti
 ## PDF and file tools
 
 The [PDF and file tools page](file-tools.html) links to browser-based projects for PDF editing, image resizing, and Office-to-PDF conversion. These are independently operated projects; review their privacy notices and licences before using them with confidential files. PulseGrid does not host or audit those external tools.
+
+
+## Native browser-based file tools
+
+The [File Tools page](file-tools.html) now includes local browser operations for PDF merge, page extraction and rotation; image resize and conversion to JPEG, PNG or WebP; DOCX plain-text extraction; and XLSX/XLS/CSV worksheet export to CSV. Selected files are processed in the browser and are not uploaded to a PulseGrid application server. PDF, DOCX and spreadsheet engines are loaded from public CDNs. These are first-version utilities: encrypted PDFs, full Word editing, full workbook editing, and complex document-layout conversion are not supported. Large files may exceed browser memory.
