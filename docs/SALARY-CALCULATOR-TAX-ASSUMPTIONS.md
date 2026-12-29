@@ -51,7 +51,7 @@
 
 ## Verified release status
 
-- The calculation engine's 11 unit tests passed.
+- The calculation engine's 12 unit tests passed.
 - SEO/sitemap/internal-link validation passed.
 - The Chromium browser smoke test passed with zero page errors. It verified ₹1,06,250 monthly take-home for a resident individual with ₹12.75 lakh gross salary and zero employee deductions, and ₹62,400 annual tax for the same taxable income when resident-individual rebate eligibility is disabled.
 - GitHub Actions validation: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610
@@ -64,3 +64,6 @@
 - Cash gross salary is CTC less those components. Taxable perquisites are added to taxable salary but are not treated as monthly cash pay.
 - The calculator does not infer employer PF or gratuity amounts. Users must use their salary structure values, enter only non-taxable portions in the PF/gratuity fields, and place any taxable employer contribution/perquisite in the taxable-perquisites field. Never count the same CTC component twice.
 - Employer contribution tax exemptions, perquisite valuation rules and non-standard benefit treatment can be complex; this mode is an estimate, not a payroll engine.
+
+- CTC mode was included in the passing browser run. The smoke test verified a ₹18 lakh CTC example with non-taxable employer components and ₹20,000 taxable perquisites, producing ₹16,48,985 cash gross and a separate taxable-salary figure.
+- Final combined validation run, including salary, home-loan and sports browser tests: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52498947284
