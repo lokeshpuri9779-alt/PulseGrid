@@ -4,7 +4,7 @@ Last updated: 2026-12-29
 
 ## Current release
 
-PulseGrid contains **21 browser-based calculators**, each with a standalone page. Eighteen existing tools use homepage modals; the GPA/CGPA and marks-percentage calculators open as dedicated pages.
+PulseGrid currently presents **28 homepage tool cards**: 21 browser-based calculators plus seven additional destinations covering file utilities, image compression, salary and home-loan estimates, gold-jewellery estimates, sports scores and world time zones. The calculators have standalone pages; the homepage also provides modal access to selected tools.
 
 - Live site: https://lokeshpuri9779-alt.github.io/PulseGrid/
 - Repository: https://github.com/lokeshpuri9779-alt/PulseGrid
@@ -36,13 +36,13 @@ PulseGrid contains **21 browser-based calculators**, each with a standalone page
 
 ## Completed implementation
 
-- 21 homepage cards with search; 18 modal calculators and two direct standalone calculator links.
+- 28 homepage tool cards with search and live result counts; calculator cards link to dedicated tools or open supported modal calculators.
 - 21 standalone calculator pages plus three supporting student guides.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
 - Age calculator expanded for exact age, age on a selected date, days lived and next-birthday countdown searches.
-- Sitemap contains 26 URLs: homepage, privacy page, 20 calculators and three student guides.
+- XML sitemap currently contains 42 URLs across the homepage, calculators, guides, information pages, file utilities, finance tools, sports pages and world clock.
 - Canonical metadata, social metadata, FAQ structured data and breadcrumbs on calculator pages.
 - Related-tool navigation and copy-result controls on standalone pages.
 - Keyboard Enter-to-calculate support on standalone forms.
@@ -55,7 +55,7 @@ PulseGrid contains **21 browser-based calculators**, each with a standalone page
 ## Source-level checks
 
 - All 18 modal tool IDs are unique and have matching modal definitions.
-- All 19 standalone pages are represented in the sitemap.
+- Sitemap-to-file mapping is checked by `scripts/check_seo.py`; current sitemap inventory is 42 URLs.
 - Regression file `tests/standalone-calculators.test.cjs` defines 56 test cases.
 - The recorded in-memory V8 mock-DOM pass covered all 49 existing scenarios with 62 assertions; five GPA/CGPA source checks and two GPA-guide source checks are defined but not executed.
 - The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
@@ -106,9 +106,16 @@ The standalone Word Counter page now targets word count, character count with/wi
 
 ## Deployment
 
-GitHub Pages workflow is the source of deployment status. Latest checked run before this documentation update: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52271747841
+GitHub Pages workflow is the source of deployment status. Latest verified GitHub Pages deployment: successful run https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52546263907 (2026-12-29). The `pulsegrid.runs-at.dev` custom domain remains blocked because the third-party `runs-at.dev` DNS sync workflow failed to establish its PowerDNS WireGuard tunnel; the GitHub Pages URL remains the working public origin.
 
 Do not treat a queued or in-progress workflow as a successful deployment. Verify its final conclusion before describing the newest commit as live.
+
+## Current discovery and monetization gate
+
+- The GitHub Pages origin is deployed; the custom domain is not yet publishing DNS. Do not advertise the custom domain as live until DNS and HTTPS are verified.
+- Search Console and Bing Webmaster Tools ownership verification and sitemap submission remain owner-side tasks.
+- No analytics or ad code is installed. Do not add advertising until an approved publisher account is available and the privacy/cookie disclosures are updated for the selected provider.
+- The homepage has 28 tool cards and the XML sitemap has 42 URLs; run `python3 scripts/check_seo.py` before future sitemap or page-structure changes.
 
 ## Remaining QA
 
