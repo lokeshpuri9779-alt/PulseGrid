@@ -8,8 +8,19 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const externalRequests = [];
   const pageErrors = [];
+  const consoleErrors = [];
+  const failedRequests = [];
   page.on("request", request => {
     if (/^https?:/i.test(request.url()) && new URL(request.url()).origin !== new URL(target).origin) externalRequests.push(request.url());
+  });
+  page.on("requestfailed", request => {
+    failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "unknown" });
+  });
+  page.on("console", message => {
+    if (message.type() === "error") {
+      consoleErrors.push(message.text());
+      console.error("BROWSER_CONSOLE_ERROR:", message.text());
+    }
   });
   page.on("pageerror", error => { pageErrors.push(error.stack || error.message); console.error("PAGE_ERROR_STACK:", error.stack || error.message); });
   await page.addInitScript(() => {
@@ -52,10 +63,12 @@ try {
   assert(path, "PDF save did not produce a downloadable file");
   const bytes = fs.readFileSync(path);
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
-  console.log("Browser errors after export:", pageErrors.length);  await page.setViewportSize({ width: 390, height: 844 });
+  console.log("Browser errors after export:", pageErrors.length);
+  await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
   assert.deepEqual(externalRequests, [], "Local PDF open/save unexpectedly contacted an external origin: " + externalRequests.join(", "));
+  console.log("DIAGNOSTICS:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }));
   console.log("PASS: local PDF opens and renders, page deletion/export work, mobile layout fits, and no external requests occur");
 } finally {
   await browser.close();
