@@ -172,7 +172,7 @@ The first two high-intent tool clusters have moved from research into implementa
 
 3. **Sports and live scores**
    - Dedicated page: `sports-live-scores.html`, linked from the homepage and navigation.
-   - Covers cricket, football, basketball and tennis, with live/upcoming/completed filters and automatic refresh.
+   - Covers cricket, football, basketball and tennis, with live/upcoming/completed filters, automatic refresh and league-standings embeds.
    - Uses SportScore's public, no-key CORS API. Provider terms require a visible "Powered by SportScore" link; the page includes it. The provider documents an approximate 10,000 requests per 24 hours per IP limit, 60-second edge caching and no uptime warranty.
    - Browser smoke tests use mocked provider responses to validate rendering, sport switching, filters, refresh, attribution and mobile layout. They do not prove current upstream API availability or live-score accuracy.
    - Provider documentation: https://sportscore.com/developers/
@@ -241,3 +241,5 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
    - Browser smoke test is included in the finance validation workflow; do not present the estimate as a lender quote.
 
 - Home-loan affordability and prepayment pages both passed Chromium smoke tests, along with the salary/CTC and sports UI checks, in [run 52500603509](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52500603509). SEO validation also passed in that run.
+
+- The standings selector and its embedded provider URLs were verified in Chromium, together with all four sports, filters, refresh and visible attribution, in [run 52500933492](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52500933492). The live API health check remains separately scheduled.
