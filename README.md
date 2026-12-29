@@ -94,13 +94,13 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 56 test cases covering representative calculations across 18 of the 21 standalone calculator pages. Run it from the repository root with:
+Dependency-free Node.js smoke tests now contain 63 cases covering representative calculations across all 21 standalone calculator pages. The original 56-case suite covers 18 pages; seven additional cases cover GPA/CGPA, marks percentage and attendance. Run it from the repository root with:
 
 ```sh
-node --test tests/standalone-calculators.test.cjs
+node --test tests/*.test.cjs
 ```
 
-The tests use Node's built-in test runner and a lightweight DOM mock; they do not add a site build step or CI workflow. All 44 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 56 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
+The tests use Node's built-in test runner and lightweight DOM mocks; they do not add a site build step or CI workflow. All 44 scenarios were also reproduced against the current standalone page scripts in an in-memory V8 mock-DOM harness, with 56 assertions passing. The Node `--test` command itself has not been run in this environment. These checks are not a substitute for real desktop and mobile browser testing.
 
 
 ## Accessibility
