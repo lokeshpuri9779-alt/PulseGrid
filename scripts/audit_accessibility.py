@@ -14,7 +14,7 @@ NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 class AuditParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.ids, self.labels, self.control_ids = set(), set(), set()
+        self.ids, self.labels, self.labelable_ids = set(), set(), set()
         self.empty_aria_labels = 0
         self.id_counts = Counter()
         self.aria_references, self.fragment_links = [], []
@@ -42,7 +42,7 @@ class AuditParser(HTMLParser):
             self._label_depth += 1
             if a.get("for"): self.labels.add(a["for"])
         if tag in ("input", "select", "textarea"):
-            if a.get("id"): self.control_ids.add(a["id"])
+            if a.get("id"): self.labelable_ids.add(a["id"])
             self.controls.append({
                 "tag": tag, "id": a.get("id"),
                 "aria": bool(a.get("aria-label", "").strip() or a.get("aria-labelledby", "").strip()),
@@ -94,7 +94,7 @@ def main():
             "duplicate_ids": any(count > 1 for count in parser.id_counts.values()),
             "broken_aria_references": any(ref not in parser.ids for ref in parser.aria_references),
             "empty_aria_labels": parser.empty_aria_labels > 0,
-            "labels_target_missing_control": any(target not in parser.control_ids for target in parser.labels),
+            "labels_target_missing_control": any(target not in parser.labelable_ids for target in parser.labels),
             "broken_fragment_links": any(ref not in parser.ids for ref in parser.fragment_links),
             "skip_link_target_missing": any(href.startswith("#") and unquote(href[1:]) not in parser.ids for href in parser.skip_links),
             "images_missing_alt": any(img["alt"] is None and img["role"] != "presentation" for img in parser.images),
