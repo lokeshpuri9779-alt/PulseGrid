@@ -233,3 +233,9 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
    - Defaults to 3% GST on the total retail jewellery transaction value, following CBIC's sectoral FAQ for finished jewellery sold to an end consumer. Job-work services are explicitly out of scope.
    - Formula, limitations and source links are documented in `docs/GOLD-JEWELLERY-CALCULATOR-ASSUMPTIONS.md`.
    - Five unit tests, SEO/sitemap/internal-link checks and Chromium browser smoke passed in [run 52499966830](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52499966830). The browser test verified two sample bills and zero page errors.
+
+5. **Home-loan prepayment calculator**
+   - Dedicated page: `home-loan-prepayment-calculator.html`, linked from the homepage and finance hub.
+   - Compares the regular amortisation schedule with extra monthly principal payments or annual lump-sum prepayments; estimates interest and tenure saved.
+   - Assumes the regular EMI stays unchanged, applies extra payments to principal, and uses a constant rate. Fees, lender-specific rules and changing rates are excluded.
+   - Browser smoke test is included in the finance validation workflow; do not present the estimate as a lender quote.
