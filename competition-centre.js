@@ -61,7 +61,19 @@ function renderPlayerProfile(data,target){
  target.innerHTML='<section class="player-profile-card"><h4>'+esc(player.name||"Player profile")+'</h4>'+(identity?'<p>'+esc(identity)+'</p>':"")+facts+'</section>';
 }
 function bindPlayerProfileButtons(target){
- bindPlayerProfileButtons(target);
+ target.querySelectorAll("[data-player-profile]").forEach(button=>button.addEventListener("click",async()=>{
+  const panel=button.parentElement.querySelector("[data-player-profile-panel]");
+  if(!panel)return;
+  if(!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false");return;}
+  panel.hidden=false;
+  if(panel.dataset.loaded==="true"){button.setAttribute("aria-expanded","true");return;}
+  button.disabled=true;panel.innerHTML='<p class="state-panel">Loading player profile…</p>';
+  try{
+   const profile=await getJson("/api/widget/player/",{sport,slug:button.dataset.playerSlug});
+   renderPlayerProfile(profile,panel);panel.dataset.loaded="true";button.setAttribute("aria-expanded","true");
+  }catch(error){panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
+  finally{button.disabled=false;}
+ }));
 }
 function renderTables(data,target,empty){
  const groups=collectTables(data).slice(0,8);
