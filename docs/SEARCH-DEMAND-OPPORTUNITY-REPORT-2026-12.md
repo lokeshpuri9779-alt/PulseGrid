@@ -310,3 +310,22 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Browser tests cover the ID-based detail request, provider attribution, mobile layout and zero uncaught page errors.
 - Latest combined validation: [run 52507396354](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507396354) passed all salary, finance, SEO, sports scoreboard and three competition-page browser tests.
 - Latest Pages deployment: [run 52507394172](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507394172) succeeded.
+
+
+### Live match-detail verification and URL identifier fix — 29 December 2026
+
+- A live provider check confirmed that fixture records frequently omit explicit `id` and `slug` properties while including a relative `url`. The shared competition renderer previously only enabled the details action for explicit IDs/slugs, so some genuine fixtures had no expandable details button.
+- Updated `competition-centre.js` to resolve the final path segment from same-origin SportScore fixture URLs. Opaque alphanumeric segments (for example, football match IDs) are sent as `id`; readable cricket match paths are sent as `slug`. External-origin URLs are rejected for this lookup.
+- Updated the scheduled provider health check to use the same classification and verify actual match-detail endpoint responses.
+- Live API results: IPL match details returned HTTP 200 and exposed innings, incidents and stats fields; FIFA World Cup returned HTTP 200 with referee, incidents, stats and lineups fields; ISL returned HTTP 200 with venue, incidents, stats and lineups fields.
+- WPL still has no exact provider competition result. T20 World Cup search finds a competition entry, but five sampled archive dates returned no fixtures. Neither is being promoted to a dedicated competition page.
+- Browser regression tests now cover both a relative cricket match URL resolved as a slug and an opaque football match URL resolved as an ID.
+- Provider health check: [run 52510276068](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52510276068) succeeded.
+- Full Chromium and SEO validation: [run 52510296218](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52510296218) succeeded, including the live-score and competition-centre smoke tests.
+- Pages deployment: [run 52510294384](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52510294384) succeeded.
+
+### Next verified work
+
+1. Extend the provider health check to test a broader sample of IPL and ISL dates, not just one historical matchday.
+2. Confirm whether the returned cricket innings/incidents and football lineups/stats contain useful rows, not merely keys.
+3. Add date-specific pages only when recurring fixture coverage and useful content justify them. Avoid static pages that become stale after one event.
