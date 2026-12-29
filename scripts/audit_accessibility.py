@@ -29,7 +29,7 @@ class AuditParser(HTMLParser):
         if a.get("id"):
             self.ids.add(a["id"])
             self.id_counts[a["id"]] += 1
-        for attr in ("aria-labelledby", "aria-describedby"):
+        for attr in ("aria-labelledby", "aria-describedby", "aria-controls", "aria-owns", "aria-flowto", "aria-activedescendant"):
             if a.get(attr): self.aria_references.extend(a[attr].split())
         if tag == "a" and a.get("href", "").startswith("#") and len(a["href"]) > 1:
             self.fragment_links.append(unquote(a["href"][1:]))
