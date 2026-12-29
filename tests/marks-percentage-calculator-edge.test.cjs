@@ -8,7 +8,7 @@ function loadMarks(subjects = [{ obtained: 78, maximum: 100 }, { obtained: 85, m
   const html = readFileSync(join(__dirname, '..', 'marks-percentage-calculator.html'), 'utf8');
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script);
-  const make = value => ({ value: String(value ?? ''), textContent: '', disabled: false, listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }, click() { for (const fn of this.listeners.click || []) fn(); } });
+  const make = value => ({ value: String(value ?? ''), textContent: '', disabled: false, listeners: {}, append(child) { this.textContent += child.textContent || ''; }, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }, click() { for (const fn of this.listeners.click || []) fn(); } });
   const rows = subjects.map(subject => ({
     remove: make(),
     querySelector(selector) {
@@ -20,7 +20,7 @@ function loadMarks(subjects = [{ obtained: 78, maximum: 100 }, { obtained: 85, m
   }));
   const container = { children: rows, listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); } };
   const elements = { subjects: container, result: make(), add: make(), calculate: make() };
-  const document = { querySelector(selector) { return elements[selector.replace(/^#/, '')] || null; } };
+  const document = { querySelector(selector) { return elements[selector.replace(/^#/, '')] || null; }, createElement() { return make(); } };
   vm.runInNewContext(script, { document, Number, Math, String });
   return elements;
 }
