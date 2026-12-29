@@ -1,0 +1,63 @@
+name: Build isolated PDF editor experiment
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/pdf-editor/source/**"
+      - ".github/workflows/pdf-editor-build.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pdf-editor-experiment-build
+  cancel-in-progress: true
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/pdf-editor/source/package-lock.json
+      - name: Install pinned dependencies
+        working-directory: tools/pdf-editor/source
+        run: npm ci
+      - name: Run upstream unit tests
+        working-directory: tools/pdf-editor/source
+        run: npm test
+      - name: Build for PulseGrid Pages path
+        working-directory: tools/pdf-editor/source
+        run: npm run build -- --base="/PulseGrid/pdf-editor-experiment/"
+      - name: Install Playwright smoke-test runtime
+        working-directory: tools/pdf-editor/source
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Smoke test built PDF editor
+        working-directory: tools/pdf-editor/source
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/pdf-editor-preview.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:4173/PulseGrid/pdf-editor-experiment/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/pdf-editor-smoke.mjs
+      - name: Publish built static assets into Pages source tree
+        run: |
+          rm -rf pdf-editor-experiment
+          mkdir -p pdf-editor-experiment
+          cp -R tools/pdf-editor/source/dist/. pdf-editor-experiment/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf-editor-experiment
+          if git diff --cached --quiet; then
+            echo "No generated asset changes."
+          else
+            git commit -m "build: publish isolated PDF editor experiment"
+            git push origin HEAD:main
+          fi

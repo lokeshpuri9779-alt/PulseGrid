@@ -1,0 +1,45 @@
+import { chromium } from "playwright";
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const target = process.env.PDF_EDITOR_URL || "http://127.0.0.1:4173/PulseGrid/pdf-editor-experiment/";
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const externalRequests = [];
+  page.on("request", request => {
+    if (/^https?:/i.test(request.url()) && new URL(request.url()).origin !== new URL(target).origin) externalRequests.push(request.url());
+  });
+  page.on("pageerror", error => console.error("PAGE_ERROR:", error.message));
+  const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30000 });
+  assert(response?.ok(), "PDF editor page did not load");
+  assert.equal(await page.title(), "Leafline");
+  assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex,nofollow/);
+  assert.equal(await page.locator('[data-action="open-url"]').count(), 0, "Remote URL import should not be exposed in this local-first build");
+  await page.locator("#fileInput").setInputFiles("public/samples/welcome.pdf");
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) >= 7, null, { timeout: 30000 });
+  await page.locator("#viewer .page canvas").first().waitFor({ state: "visible", timeout: 30000 });
+  assert((await page.locator("#viewer .page").count()) >= 7, "Sample PDF pages did not render");
+  await page.locator("#btnSidebar").click();
+  assert.equal(await page.locator("#sidebar").isVisible(), true, "Pages/outline sidebar did not open");
+  await page.evaluate(() => {
+    Object.defineProperty(window, "showSaveFilePicker", {
+      configurable: true,
+      value: async () => { throw new Error("smoke-test fallback to browser download"); }
+    });
+  });
+  const downloadPromise = page.waitForEvent("download", { timeout: 30000 });
+  await page.locator("#btnSave").click();
+  const download = await downloadPromise;
+  const path = await download.path();
+  assert(path, "PDF save did not produce a downloadable file");
+  const bytes = fs.readFileSync(path);
+  assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
+  assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
+  assert.deepEqual(externalRequests, [], "Local PDF open/save unexpectedly contacted an external origin: " + externalRequests.join(", "));
+  console.log("PASS: local PDF opens and renders all pages, sidebar works, export is a PDF, mobile layout fits, and no external requests occur");
+} finally {
+  await browser.close();
+}
