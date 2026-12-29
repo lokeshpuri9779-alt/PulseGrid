@@ -35,7 +35,7 @@ PulseGrid contains **20 browser-based calculators**, each with a standalone page
 ## Completed implementation
 
 - 20 homepage cards with search; 18 existing modal calculators and one direct standalone GPA/CGPA calculator link.
-- 20 standalone calculator pages plus two supporting student guides.
+- 20 standalone calculator pages plus three supporting student guides.
 - GST calculator now supports intra-state CGST/SGST and inter-state IGST breakdowns, with editable tax rates and common rate suggestions.
 - EMI calculator page expanded for home-loan, car-loan and personal-loan search intent, including formula guidance and examples.
 - Percentage calculator expanded for percentage-of, increase, decrease, change, difference and reverse-percentage search intent.
@@ -141,4 +141,13 @@ A dedicated GPA/CGPA calculator now calculates weighted semester GPA from course
 ## GPA and CGPA guide traffic update
 
 Added a supporting article explaining credit-weighted semester GPA and cumulative CGPA, with worked examples that demonstrate why unequal credit totals change the result. The page includes Article and FAQ structured data, canonical and social metadata, and internal links to the calculator. It is listed in the XML sitemap and linked from the homepage and calculator page. Institutional rules for repeated, failed or excluded courses are explicitly left to the official transcript policy.
-\n\n## Exam marks percentage traffic update\n\nAdded a dedicated exam marks percentage calculator for searches such as marks to percentage, exam percentage, subject-wise marks percentage and total marks percentage. The calculator supports multiple subjects with different maximum marks and calculates the overall result from combined totals. It does not assume board-specific best-of-subject, practical or internal assessment rules. The page includes formula examples, FAQ structured data, canonical/social metadata, related-tool links and a sitemap entry.\n
+
+
+## Exam marks percentage traffic update
+
+Added a dedicated exam marks percentage calculator for searches such as marks to percentage, exam percentage, subject-wise marks percentage and total marks percentage. The calculator supports multiple subjects with different maximum marks and calculates the overall result from combined totals. It does not assume board-specific best-of-subject, practical or internal assessment rules. The page includes formula examples, FAQ structured data, canonical/social metadata, related-tool links and a sitemap entry.
+
+
+## Exam marks percentage guide
+
+A supporting article explains the marks-percentage formula for one subject and combined subject totals, including why unequal maximum marks should be weighted using raw totals rather than averaging percentages. It includes worked examples, common mistakes, FAQ structured data, canonical/social metadata and links to the calculator. The sitemap now uses normal XML line breaks and includes the guide.
