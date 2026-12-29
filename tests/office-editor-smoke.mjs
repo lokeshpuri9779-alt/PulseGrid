@@ -203,12 +203,12 @@ try {
           const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
           for (let node = walker.nextNode(); node; node = walker.nextNode()) {
             if (node.textContent.trim().length < 3 || node.parentElement?.closest("[contenteditable=false]")) continue;
+            root.focus();
             const range = document.createRange();
             range.selectNodeContents(node);
             const selection = getSelection();
             selection.removeAllRanges();
             selection.addRange(range);
-            root.focus();
             return true;
           }
           return false;
