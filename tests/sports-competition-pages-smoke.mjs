@@ -72,8 +72,10 @@ try{
    }
    if(url.pathname==="/api/widget/player/"){
     assert.equal(url.searchParams.get("sport"),"football");
-    assert.equal(url.searchParams.get("slug"),"sample-player");
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({sport:"football",player:{name:"Player One",slug:"sample-player"},stats:{team:"Team A",competition:"Sample Cup",matches:8,goals:6,assists:2,rating:7.8,minutes:720}})});return;
+    const playerSlug=url.searchParams.get("slug");
+    assert.ok(["sample-player","squad-player-one","squad-player-two"].includes(playerSlug));
+    const playerName=playerSlug==="sample-player"?"Player One":playerSlug==="squad-player-one"?"Squad Player One":"Squad Player Two";
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({sport:"football",player:{name:playerName,slug:playerSlug},stats:{team:"Team A",competition:"Sample Cup",matches:8,goals:6,assists:2,rating:7.8,minutes:720}})});return;
    }
    if(url.pathname==="/api/widget/bracket/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({rounds:[{name:"Final",matches:[{home:"Team A",away:"Team B",score:"2-1"}]}]})});return;
@@ -93,6 +95,10 @@ try{
    await page.locator("#team-results").getByText("Squad (2)").waitFor();
    await page.locator("#team-results").getByText("Squad Player One").waitFor();
    await page.locator("#team-results").getByText("Forward").waitFor();
+   await page.locator('#team-results [data-player-profile][data-player-slug="squad-player-one"]').click();
+   await page.locator("#team-results").getByText("Sample Cup",{exact:true}).waitFor();
+   assert.equal(await page.locator('#team-results [data-player-profile][data-player-slug="squad-player-one"]').getAttribute("aria-expanded"),"true");
+   assert.equal(calls.some(url=>url.pathname==="/api/widget/player/"&&url.searchParams.get("slug")==="squad-player-one"),true);
   }else{
    assert.equal(await page.locator("#team-results").getByText(/^Squad \(/).count(),0);
   }
