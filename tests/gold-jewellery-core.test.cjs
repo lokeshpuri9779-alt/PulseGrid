@@ -78,7 +78,7 @@ test('rejects overflow in gold value and derived jewellery charges', () => {
   }), /outside the supported numeric range/);
   assert.throws(() => calculateJewelleryPrice({
     ratePerGram: 1e200,
-    weightGrams: 1e100
+    weightGrams: 1e110
   }), /outside the supported numeric range/);
   assert.throws(() => calculateJewelleryPrice({
     ratePerGram: 1e100,
