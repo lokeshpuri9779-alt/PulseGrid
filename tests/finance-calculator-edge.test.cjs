@@ -100,3 +100,16 @@ test('Discount: reverse calculation detects an overflowing original price', () =
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
+
+test('Compound interest: rejects durations shorter than one month', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: 10000, rate: 6, years: 0.01, monthly: 1000 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /at least one month/);
+});
+
+test('Compound interest: accepts exactly one month at zero interest', () => {
+  const app = loadPage('compound-interest-calculator.html', { principal: 12000, rate: 0, years: 1 / 12, monthly: 0 });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('Estimated future value: ₹12,000.00'));
+  assert.ok(app.elements.get('result').textContent.includes('1 monthly periods'));
+});
