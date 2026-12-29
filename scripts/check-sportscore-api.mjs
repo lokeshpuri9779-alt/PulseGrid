@@ -38,7 +38,7 @@ function collectObjects(value, path = "root", output = []) {
 const competitionChecks = [
   { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2026-05-31", matchNames: ["indian premier league", "ipl"] },
   { sport: "cricket", query: "WPL", searchQueries: ["WPL", "Women’s Premier League", "Womens Premier League", "Women Premier League India"], label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
-  { sport: "cricket", query: "ICC Men T20 World Cup", searchQueries: ["ICC Men T20 World Cup", "Men’s T20 World Cup", "T20 World Cup"], label: "T20 World Cup", sampleDate: "2026-03-08", matchNames: ["icc men t20 world cup", "men s t20 world cup", "t20 world cup"] },
+  { sport: "cricket", query: "ICC Men T20 World Cup", searchQueries: ["ICC Men T20 World Cup", "Men’s T20 World Cup", "T20 World Cup"], label: "T20 World Cup", sampleDates: ["2026-02-07", "2026-02-08", "2026-02-15", "2026-02-22", "2026-03-08"], matchNames: ["icc men t20 world cup", "men s t20 world cup", "t20 world cup"] },
   { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
   { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDate: "2025-04-12", matchNames: ["indian super league"] }
 ];
@@ -76,14 +76,24 @@ async function checkCompetition(entry) {
     };
     const searchStatus = searchResults.find(result => result.query === selected.searchQuery)?.responseStatus ?? searchResults[0].responseStatus;
     const slug = selected.value.competition_slug || selected.value.slug;
-    const date = entry.sampleDate;
-    const { data: fixtureData, responseStatus: fixtureStatus } = await getJson(
-      "/api/v1/fixtures/", { sport: entry.sport, date, competition: slug, limit: "5" },
-      entry.label + " historical sample fixtures"
-    );
-    const fixtureArray = fixtureData.fixtures || fixtureData.matches || fixtureData.events ||
-      (fixtureData.data && (fixtureData.data.fixtures || fixtureData.data.matches));
-    assert.ok(Array.isArray(fixtureArray), entry.label + " fixtures response has no recognized fixture array");
+    const sampleDates = entry.sampleDates || [entry.sampleDate];
+    let date = sampleDates[0];
+    let fixtureData, fixtureStatus, fixtureArray;
+    const attemptedSampleDates = [];
+    for (const candidateDate of sampleDates) {
+      const result = await getJson(
+        "/api/v1/fixtures/", { sport: entry.sport, date: candidateDate, competition: slug, limit: "5" },
+        entry.label + " historical sample fixtures (" + candidateDate + ")"
+      );
+      fixtureData = result.data;
+      fixtureStatus = result.responseStatus;
+      fixtureArray = fixtureData.fixtures || fixtureData.matches || fixtureData.events ||
+        (fixtureData.data && (fixtureData.data.fixtures || fixtureData.data.matches));
+      assert.ok(Array.isArray(fixtureArray), entry.label + " fixtures response has no recognized fixture array");
+      attemptedSampleDates.push(candidateDate);
+      date = candidateDate;
+      if (fixtureArray.length) break;
+    }
     const relatedEndpoints = [];
     if (entry.sport === "football") {
       for (const endpoint of ["/api/widget/standings/", "/api/widget/topscorers/"]) {
@@ -103,7 +113,7 @@ async function checkCompetition(entry) {
         }
       }
     }
-    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", relatedEndpoints };
+    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", relatedEndpoints };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
