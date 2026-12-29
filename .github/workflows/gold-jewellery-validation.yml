@@ -1,0 +1,46 @@
+name: Gold jewellery calculator validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/gold-jewellery-core.js"
+      - "gold-jewellery-calculator.html"
+      - "tests/gold-jewellery-core.test.cjs"
+      - "tests/gold-jewellery-smoke.mjs"
+      - "scripts/check_seo.py"
+      - "sitemap.xml"
+      - "index.html"
+      - "finance-calculators.html"
+      - ".github/workflows/gold-jewellery-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gold-jewellery-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test gold bill calculations
+        run: node --test tests/gold-jewellery-core.test.cjs
+      - name: Validate sitemap, metadata and internal links
+        run: python scripts/check_seo.py
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test gold jewellery calculator in Chromium
+        run: node tests/gold-jewellery-smoke.mjs
