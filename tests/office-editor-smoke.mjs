@@ -242,9 +242,9 @@ try {
       const convertedZip = await JSZip.loadAsync(convertedBytes);
       const convertedXml = await Promise.all(Object.keys(convertedZip.files).filter(name => name.endsWith(".xml")).map(name => convertedZip.file(name).async("string")));
       assert(convertedXml.some(xml => xml.includes(editedMarker)), sample.name + " converted export did not preserve the edited marker");
-      const previousLoads = await page.evaluate(() => window.__officeLoads);
+      const convertedLoadsBeforeReopen = await page.evaluate(() => window.__officeLoads);
       await page.locator("#office-file").setInputFiles({ name: convertedName, mimeType: "application/octet-stream", buffer: convertedBytes });
-      await page.waitForFunction(previous => window.__officeLoads > previous, previousLoads, { timeout });
+      await page.waitForFunction(previous => window.__officeLoads > previous, convertedLoadsBeforeReopen, { timeout });
       if (sample.kind === "docx") {
         await page.locator(".de-pages").waitFor({ state: "visible", timeout });
         assert((await page.locator(".de-pages").innerText()).includes(editedMarker), sample.name + " converted DOCX did not reopen with edited text");
