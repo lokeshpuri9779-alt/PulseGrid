@@ -8,7 +8,8 @@ import { chromium } from "playwright";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
-  const file = path.resolve(root, "." + pathname);
+  const relative = pathname === "/" ? "/index.html" : pathname;
+  const file = path.resolve(root, "." + relative);
   if (!file.startsWith(root + path.sep)) {
     res.writeHead(403).end();
     return;
