@@ -239,3 +239,5 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
    - Compares the regular amortisation schedule with extra monthly principal payments or annual lump-sum prepayments; estimates interest and tenure saved.
    - Assumes the regular EMI stays unchanged, applies extra payments to principal, and uses a constant rate. Fees, lender-specific rules and changing rates are excluded.
    - Browser smoke test is included in the finance validation workflow; do not present the estimate as a lender quote.
+
+- Home-loan affordability and prepayment pages both passed Chromium smoke tests, along with the salary/CTC and sports UI checks, in [run 52500603509](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52500603509). SEO validation also passed in that run.
