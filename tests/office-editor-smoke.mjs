@@ -60,6 +60,7 @@ try {
   console.log("PASS: SRI-protected pinned editor library loads and registers office-viewer");
   await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
   await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", null, { timeout });
+  await page.evaluate(() => { window.__officeLoads = 0; document.getElementById("viewer").addEventListener("load", () => window.__officeLoads++, true); });
 
   for (const fixture of fixtures) {
     const status = page.locator("#status");
@@ -122,15 +123,13 @@ try {
       assert(xmlParts.some(xml => xml.includes(editedMarker)), "Saved Office package lost edited content: " + editedMarker);
       console.log("PASS: " + fixture.name + " user edit survives save and Office ZIP inspection");
 
+      const previousLoads = await page.evaluate(() => window.__officeLoads);
       await page.locator("#office-file").setInputFiles({
         name: fixture.name,
         mimeType: fixture.type,
         buffer: outputBytes
       });
-      await page.waitForFunction((name) => {
-        const statusText = document.getElementById("status").textContent || "";
-        return statusText.includes("Opened locally:") && statusText.includes(name);
-      }, fixture.name, { timeout });
+      await page.waitForFunction((previous) => window.__officeLoads > previous, previousLoads, { timeout });
       if (fixture.name.endsWith(".docx")) {
         await page.waitForFunction((marker) => document.querySelector(".de-pages")?.innerText.includes(marker), editedMarker, { timeout });
       } else if (fixture.name.endsWith(".xlsx")) {
