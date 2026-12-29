@@ -143,3 +143,28 @@ Review at 28-day intervals. Prioritize pages with impressions but weak CTR, posi
 **Immediate focus:** improve India-specific finance calculators and validate the existing PDF/Office tools. These have the strongest combination of repository fit, demonstrated competitor demand and realistic static-site implementation.
 
 **Data dependency:** a Google Keyword Planner export and Search Console access are needed to replace seed keywords with verified keyword volumes and to measure PulseGrid's actual search performance. Do not invent those values or claim AdSense is active.
+
+## Implementation update — 29 December 2026
+
+The first two high-intent tool clusters have moved from research into implementation:
+
+1. **Image compression to a target KB size**
+   - Dedicated page: `image-compressor.html`.
+   - Also integrated into the existing File Tools image panel.
+   - Unit tests and Chromium browser tests passed; the dedicated page and File Tools page both produced a JPG below the 100 KB test limit.
+   - SEO metadata, internal links and sitemap validation passed.
+   - Static Pages deployment succeeded for commit `7451119937517da29803920a7c16f5aedc013a62`.
+
+2. **India in-hand salary calculator**
+   - Dedicated page: `in-hand-salary-calculator.html`.
+   - Scope: salary-only estimate under the new regime for Tax Year 2026-27; standard deduction, section 156 rebate/marginal relief, surcharge, cess, employee PF and professional tax.
+   - It explicitly is not a complete CTC calculator and excludes old-regime comparison, special-rate income and complex perquisites.
+   - 11 unit tests, SEO checks and Chromium browser smoke test passed in [run 52497684610](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610).
+   - Browser example: resident individual, ₹12.75 lakh gross salary, no employee deductions -> estimated ₹1,06,250 monthly take-home; non-resident example -> ₹62,400 annual tax.
+   - Static Pages deployment succeeded in [run 52497683517](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497683517).
+
+### Next build priorities
+- Add a transparent CTC breakdown mode to the salary calculator only after modelling employer PF, gratuity and non-cash benefits as explicit user inputs.
+- Build an old-versus-new regime comparison only when the old-regime exemption/deduction inputs and age categories are fully specified and independently tested.
+- Continue expanding pages only when there is a distinct search intent; avoid thin duplicate landing pages.
+- Obtain Search Console and Keyword Planner data before claiming actual search volume, ranking or revenue.
