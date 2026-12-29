@@ -419,3 +419,14 @@ Do not mass-produce pages for every league. First validate a competition's provi
 1. Confirm the date-filtered team + status=upcoming request against real future match dates for teams whose competitions have an announced schedule.
 2. Keep the no-results state explicit when the provider returns an empty date/team combination; do not invent or extrapolate fixtures.
 3. Track upcoming fixture availability over the scheduled health-check cycle before creating additional team-specific SEO pages.
+
+### Upcoming team fixture endpoint verification — 29 December 2026
+
+- Extended the provider health check to take the next future-dated fixture returned by a team's schedule, request that exact UTC date through `/api/v1/fixtures/` with the team slug and `status=upcoming`, and then request its match detail using the same safe relative-URL ID/slug resolver.
+- The ISL team lookup for Mohun Bagan Super Giant returned 16 fixtures, including one upcoming match against Kerala Blasters FC on 10 January 2027 at 11:30 UTC (17:00 IST).
+- The exact-date team-filtered fixtures endpoint returned that same match (HTTP 200), and the match-detail endpoint also returned HTTP 200 using the opaque ID `ednm9wh58yvvryo`.
+- The upcoming match's incidents and statistics arrays are empty before kick-off; this is expected for a future fixture and is not evidence of missing historical match coverage.
+- Mumbai Indians' sampled 15-match schedule contained no future fixture at check time. Argentina's sampled 15-match schedule also contained no future fixture.
+- Provider check with the next-known-fixture lookup: [run 52516539169](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516539169) succeeded.
+- Full browser/SEO/finance/sports regression validation: [run 52516539081](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516539081) succeeded.
+- Pages deployment for the health-check change: [run 52516538081](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52516538081) succeeded.
