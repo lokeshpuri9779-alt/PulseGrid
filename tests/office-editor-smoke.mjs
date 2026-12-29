@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import JSZip from "jszip";
+import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const TARGET = process.env.OFFICE_EDITOR_URL || "https://lokeshpuri9779-alt.github.io/PulseGrid/office-editor-experiment.html";
@@ -40,9 +41,9 @@ async function pptxFixture() {
 }
 
 const fixtures = [
-  { name: "pulsegrid-smoke.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", data: await docxFixture() },
-  { name: "pulsegrid-smoke.xlsx", type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", data: await xlsxFixture() },
-  { name: "pulsegrid-smoke.pptx", type: "application/vnd.openxmlformats-officedocument.presentationml.presentation", data: await pptxFixture() }
+  { name: "pulsegrid-smoke.docx", type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", part: "word/document.xml", marker: "PulseGrid DOCX smoke test", data: await docxFixture() },
+  { name: "pulsegrid-smoke.xlsx", type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", part: "xl/workbook.xml", marker: "Smoke", data: await xlsxFixture() },
+  { name: "pulsegrid-smoke.pptx", type: "application/vnd.openxmlformats-officedocument.presentationml.presentation", part: "ppt/presentation.xml", marker: "presentation", data: await pptxFixture() }
 ];
 
 const browser = await chromium.launch({ headless: true });
@@ -55,6 +56,8 @@ try {
   assert(response && response.ok(), "Editor page returned " + (response && response.status()));
   await page.getByText("Editor ready.", { exact: false }).waitFor({ state: "visible", timeout });
   console.log("PASS: pinned editor library loads and registers office-viewer");
+  await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
+  await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", { timeout });
 
   for (const fixture of fixtures) {
     const status = page.locator("#status");
@@ -66,6 +69,16 @@ try {
     try {
       await status.filter({ hasText: "Opened locally:" }).waitFor({ state: "visible", timeout });
       console.log("PASS: " + fixture.name + " opens and emits the editor load event");
+      const downloadPromise = page.waitForEvent("download", { timeout });
+      await page.evaluate(() => document.getElementById("viewer").controller.save());
+      const download = await downloadPromise;
+      const outputPath = await download.path();
+      assert(outputPath, "Editor did not produce a downloadable file for " + fixture.name);
+      const savedZip = await JSZip.loadAsync(fs.readFileSync(outputPath));
+      assert(savedZip.file(fixture.part), "Saved Office package is missing " + fixture.part);
+      const savedXml = await savedZip.file(fixture.part).async("string");
+      assert(savedXml.includes(fixture.marker), "Saved Office package lost its expected marker: " + fixture.marker);
+      console.log("PASS: " + fixture.name + " saves as a readable Office ZIP with its core content preserved");
     } catch (error) {
       failures++;
       console.error("FAIL: " + fixture.name + " did not open. Current status: " + await status.textContent());
