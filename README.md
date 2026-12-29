@@ -66,7 +66,7 @@ Each calculator is linked from its homepage tool card and included in the XML si
 
 ## Experimental Office editor
 
-A separate, noindex proof of concept is available at [office-editor-experiment.html](office-editor-experiment.html). It tests the MIT-licensed `@p10node/office-engine` v0.23.1 browser embed for Office documents. It is not linked from the production File Tools page or sitemap and has not passed full browser, privacy, performance or round-trip testing. The existing File Tools page remains the supported production implementation. See [the reuse review](docs/FILE-TOOLS-REUSE-REVIEW.md) for the evaluation and remaining release gates.
+A separate, noindex proof of concept is available at [office-editor-experiment.html](office-editor-experiment.html). It tests the MIT-licensed `@p10node/office-engine` v0.23.0 browser embed for Office documents. An automated Playwright workflow has successfully verified library initialization, opening minimal DOCX/XLSX/PPTX fixtures, and mobile viewport layout. This is a smoke test, not round-trip/export or fidelity verification. The page is not linked from the production File Tools page or sitemap; the existing File Tools page remains the supported production implementation. See [the reuse review](docs/FILE-TOOLS-REUSE-REVIEW.md) for the evaluation and remaining release gates.
 
 ## Run locally
 
