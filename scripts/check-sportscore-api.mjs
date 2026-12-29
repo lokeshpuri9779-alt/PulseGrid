@@ -51,11 +51,11 @@ function summarizePayload(value) {
   return { objectCount: objects.length, arrays: arrays.slice(0, 20), sampleObjectKeys: objects.slice(0, 5).map(item => ({ path: item.path, keys: Object.keys(item.value).slice(0, 20) })) };
 }
 const competitionChecks = [
-  { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDates: ["2026-04-12", "2026-04-26", "2026-05-10", "2026-05-24", "2026-05-31"], matchNames: ["indian premier league", "ipl"] },
+  { sport: "cricket", query: "Indian Premier League", label: "IPL", teamQuery: "Mumbai Indians", sampleDates: ["2026-04-12", "2026-04-26", "2026-05-10", "2026-05-24", "2026-05-31"], matchNames: ["indian premier league", "ipl"] },
   { sport: "cricket", query: "WPL", searchQueries: ["WPL", "Women’s Premier League", "Womens Premier League", "Women Premier League India"], label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
   { sport: "cricket", query: "ICC Men T20 World Cup", searchQueries: ["ICC Men T20 World Cup", "Men’s T20 World Cup", "T20 World Cup"], label: "T20 World Cup", sampleDates: ["2026-02-07", "2026-02-08", "2026-02-15", "2026-02-22", "2026-03-08"], matchNames: ["icc men t20 world cup", "men s t20 world cup", "t20 world cup"] },
-  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
-  { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDates: ["2025-02-15", "2025-03-15", "2025-04-12", "2025-04-26"], matchNames: ["indian super league"] }
+  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", teamQuery: "Argentina", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
+  { sport: "football", query: "Indian Super League", label: "Indian Super League", teamQuery: "Mohun Bagan", sampleDates: ["2025-02-15", "2025-03-15", "2025-04-12", "2025-04-26"], matchNames: ["indian super league"] }
 ];
 async function checkCompetition(entry) {
   try {
@@ -115,6 +115,53 @@ async function checkCompetition(entry) {
       }
     }
     const relatedEndpoints = [];
+    let teamSchedule = { coverage: "not checked" };
+    if (entry.teamQuery) {
+      try {
+        const { data: teamSearchData, responseStatus: teamSearchStatus } = await getJson(
+          "/api/v1/search/", { sport: entry.sport, q: entry.teamQuery, limit: "10" },
+          entry.label + " team search (" + entry.teamQuery + ")"
+        );
+        const teamCandidates = collectObjects(teamSearchData).filter(({ value }) => {
+          const slug = value.team_slug || value.slug;
+          const type = String(value.type || value.entity_type || value.category || "").toLowerCase();
+          return typeof slug === "string" && slug.length > 0 && !/player|competition|league|tournament/.test(type) &&
+            (value.team_slug || !type || /team|club|national/.test(type));
+        }).map(({ value }) => {
+          const name = String(value.team_name || value.name || value.title || "").trim();
+          const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+          return { name, slug: value.team_slug || value.slug, score: normalize(name) === normalize(entry.teamQuery) ? 100 : normalize(name).includes(normalize(entry.teamQuery)) ? 80 : normalize(entry.teamQuery).includes(normalize(name)) ? 60 : 0 };
+        }).filter(item => item.score > 0).sort((a,b) => b.score-a.score);
+        const selectedTeam = teamCandidates[0];
+        if (!selectedTeam) {
+          teamSchedule = { teamQuery: entry.teamQuery, searchStatus: teamSearchStatus, coverage: "no exact team result", candidates: teamCandidates.slice(0,5) };
+        } else {
+          const { data: teamData, responseStatus: teamStatus } = await getJson(
+            "/api/widget/team/", { sport: entry.sport, slug: selectedTeam.slug, limit: "10" },
+            entry.label + " team schedule (" + selectedTeam.name + ")"
+          );
+          const teamRows = teamData.matches || teamData.fixtures || teamData.events ||
+            (teamData.data && (teamData.data.matches || teamData.data.fixtures || teamData.data.events));
+          teamSchedule = {
+            teamQuery: entry.teamQuery, selectedTeam: selectedTeam.name, slug: selectedTeam.slug,
+            searchStatus: teamSearchStatus, responseStatus: teamStatus,
+            topLevelKeys: Object.keys(teamData).slice(0, 15),
+            fixturesReturned: Array.isArray(teamRows) ? teamRows.length : null,
+            sampleFixtures: Array.isArray(teamRows) ? teamRows.slice(0, 5).map(row => ({
+              date: row.date || row.time || row.start_time || null,
+              home: row.home || row.home_team?.name || null,
+              away: row.away || row.away_team?.name || null,
+              status: row.status || row.status_text || null,
+              competition: row.competition || row.league || null
+            })) : [],
+            payloadQuality: summarizePayload(teamData),
+            coverage: Array.isArray(teamRows) && teamRows.length ? "team schedule returned" : "team endpoint responded without recognized fixture rows"
+          };
+        }
+      } catch (error) {
+        teamSchedule = { teamQuery: entry.teamQuery, coverage: "team schedule unavailable", detail: error.message };
+      }
+    }
     let matchDetail = { coverage: "no sample fixture available" };
     if (fixtureArray.length) {
       const sampleFixture = fixtureArray[0];
@@ -166,7 +213,7 @@ async function checkCompetition(entry) {
         }
       }
     }
-    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixtureCoverage, fixturesReturned: fixtureArray.length, totalFixturesAcrossSamples: fixtureCoverage.reduce((sum, item) => sum + item.fixturesReturned, 0), coverage: fixtureCoverage.some(item => item.fixturesReturned) ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", matchDetail, relatedEndpoints };
+    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixtureCoverage, fixturesReturned: fixtureArray.length, totalFixturesAcrossSamples: fixtureCoverage.reduce((sum, item) => sum + item.fixturesReturned, 0), coverage: fixtureCoverage.some(item => item.fixturesReturned) ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", teamSchedule, matchDetail, relatedEndpoints };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
