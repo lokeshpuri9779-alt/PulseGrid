@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
+const server=http.createServer((req,res)=>{const pathname=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);const file=path.resolve(root,"."+pathname);if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}fs.readFile(file,(e,d)=>{if(e){res.writeHead(404).end();return;}res.writeHead(200,{"content-type":path.extname(file)===".html"?"text/html":"application/octet-stream"});res.end(d);});});
+await new Promise(resolve=>server.listen(4182,"127.0.0.1",resolve));
+const browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:390,height:844}});
+ const errors=[];let apiCalls=0;
+ page.on("pageerror",e=>errors.push(e.message));
+ await page.route("**/*",async route=>{
+  const u=new URL(route.request().url());
+  if(u.hostname==="sportscore.com"){
+   apiCalls++;
+   const sport=u.searchParams.get("sport");
+   const matches=sport==="football"?[
+    {id:"f1",league:"Premier League",home:{name:"Arsenal"},away:{name:"Chelsea"},home_score:"2",away_score:"1",status:"live",status_text:"LIVE"},
+    {id:"f2",league:"Premier League",home:{name:"Liverpool"},away:{name:"Everton"},status:"upcoming",status_text:"Scheduled",start_time:"2027-01-01T15:00:00Z"}
+   ]:[
+    {id:"c1",league:"International",home:{name:"India"},away:{name:"Australia"},home_score:"150/3 (18.2)",away_score:"",status:"live",status_text:"LIVE"},
+    {id:"c2",league:"Domestic",home:{name:"Team A"},away:{name:"Team B"},status:"upcoming",status_text:"Scheduled",start_time:"2027-01-01T15:00:00Z"}
+   ];
+   await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches})});return;
+  }
+  if(u.hostname==="127.0.0.1"||u.hostname==="localhost"){await route.continue();return;}
+  await route.abort();
+ });
+ await page.goto("http://127.0.0.1:4182/sports-live-scores.html",{waitUntil:"domcontentloaded"});
+ await page.locator(".match-card").first().waitFor();
+ assert.match(await page.locator("#matches").innerText(),/India/);
+ assert.match(await page.locator("#matches").innerText(),/Australia/);
+ await page.locator('[data-filter="live"]').click();
+ assert.equal(await page.locator(".match-card").count(),1);
+ await page.locator('[data-filter="upcoming"]').click();
+ assert.match(await page.locator("#matches").innerText(),/Team A/);
+ await page.locator('[data-sport="football"]').click();
+ await page.locator(".match-card").first().waitFor();
+ assert.match(await page.locator("#matches").innerText(),/Arsenal/);
+ await page.locator('[data-filter="live"]').click();
+ assert.equal(await page.locator(".match-card").count(),1);
+ await page.locator("#refresh").click();
+ assert.ok(apiCalls>=3);
+ assert.equal(await page.locator('a[href="https://sportscore.com/"]').count(),1);
+ const box=await page.locator("body").evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
+ assert.ok(box.scroll<=box.client+1,"mobile page has horizontal overflow");
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,mobileOverflow:false,pageErrors:0,apiCalls}));
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
