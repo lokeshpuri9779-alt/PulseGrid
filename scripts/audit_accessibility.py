@@ -15,6 +15,8 @@ class AuditParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.ids, self.labels = set(), set()
+        self.id_counts = Counter()
+        self.aria_references, self.fragment_links = [], []
         self.controls, self.images = [], []
         self.skip_links = []
         self.lang = self.viewport = False
@@ -24,7 +26,13 @@ class AuditParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if a.get("id"): self.ids.add(a["id"])
+        if a.get("id"):
+            self.ids.add(a["id"])
+            self.id_counts[a["id"]] += 1
+        for attr in ("aria-labelledby", "aria-describedby"):
+            if a.get(attr): self.aria_references.extend(a[attr].split())
+        if tag == "a" and a.get("href", "").startswith("#") and len(a["href"]) > 1:
+            self.fragment_links.append(unquote(a["href"][1:]))
         if tag == "html": self.lang = bool(a.get("lang", "").strip())
         if tag == "meta" and a.get("name", "").lower() == "viewport": self.viewport = True
         if tag == "label":
@@ -79,6 +87,9 @@ def main():
             "h1_count_not_one": parser.h1_count != 1,
             "missing_skip_link": len(parser.skip_links) == 0,
             "duplicate_skip_links": len(parser.skip_links) > 1,
+            "duplicate_ids": any(count > 1 for count in parser.id_counts.values()),
+            "broken_aria_references": any(ref not in parser.ids for ref in parser.aria_references),
+            "broken_fragment_links": any(ref not in parser.ids for ref in parser.fragment_links),
             "skip_link_target_missing": any(href.startswith("#") and unquote(href[1:]) not in parser.ids for href in parser.skip_links),
             "images_missing_alt": any(img["alt"] is None and img["role"] != "presentation" for img in parser.images),
             "controls_missing_labels": any(
