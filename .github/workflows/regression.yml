@@ -1,11 +1,16 @@
-name: PulseGrid image compression unit tests
+name: PulseGrid utility regression tests
 
 on:
   push:
     branches: [main]
     paths:
       - "assets/image-target-core.js"
+      - "assets/world-clock-core.mjs"
       - "tests/image-target-core.test.cjs"
+      - "tests/world-clock-core.test.mjs"
+      - "world-clock-time-zone-converter.html"
+      - "index.html"
+      - "sitemap.xml"
       - ".github/workflows/regression.yml"
   workflow_dispatch:
 
@@ -13,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pulsegrid-image-compression-tests-${{ github.ref }}
+  group: pulsegrid-utility-regression-tests-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -27,3 +32,5 @@ jobs:
           node-version: 22
       - name: Test target-size search and fallback behaviour
         run: node --test tests/image-target-core.test.cjs
+      - name: Test world clock and time-zone conversion
+        run: node --test tests/world-clock-core.test.mjs
