@@ -39,8 +39,22 @@ try {
   await page.locator("#resident").selectOption("no");
   await page.locator("#calculate").click();
   assert.match(await page.locator("#annualTaxOut").innerText(), /₹62,400/);
+
+  await page.locator("#salaryMode").selectOption("ctc");
+  await page.locator("#ctc").fill("1800000");
+  await page.locator("#employerPf").fill("86400");
+  await page.locator("#gratuity").fill("34615");
+  await page.locator("#otherCtc").fill("10000");
+  await page.locator("#taxablePerquisites").fill("20000");
+  await page.locator("#calculate").click();
+  assert.equal(await page.locator("#ctcResultRow").isHidden(), false);
+  assert.match(await page.locator("#ctcOut").innerText(), /₹18,00,000/);
+  assert.match(await page.locator("#grossOut").innerText(), /₹16,48,985/);
+  assert.match(await page.locator("#taxableSalaryOut").innerText(), /₹16,68,985/);
+  assert.match(await page.locator("#perquisitesOut").innerText(), /₹20,000/);
+
   assert.deepEqual(errors, [], "browser page errors were reported");
-  console.log(JSON.stringify({ test: "salary calculator browser smoke", residentMonthlyNet: "₹1,06,250", nonResidentAnnualTax: "₹62,400", pageErrors: errors.length }));
+  console.log(JSON.stringify({ test: "salary calculator browser smoke", residentMonthlyNet: "₹1,06,250", nonResidentAnnualTax: "₹62,400", ctcCashGross: "₹16,48,985", pageErrors: errors.length }));
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
