@@ -26,6 +26,7 @@ class MockElement {
   }
   append(child) {
     this.children.push(child);
+    this.textContent += child.textContent || '';
   }
   querySelector() {
     return null;
