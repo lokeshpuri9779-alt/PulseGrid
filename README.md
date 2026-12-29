@@ -130,7 +130,7 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy, About, Contact and Terms pages, all 21 calculator pages, four guides and the file-tools page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The XML sitemap currently lists 42 URLs across the homepage, calculator pages, supporting guides, information pages, file utilities, sports pages, finance tools and the world-clock page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
