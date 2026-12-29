@@ -1,0 +1,37 @@
+name: PulseGrid regression tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/image-target-core.js"
+      - "tests/image-target-core.test.cjs"
+      - "tests/**"
+      - "scripts/test-all.sh"
+      - "file-tools.html"
+      - ".github/workflows/regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulsegrid-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Node regression suite
+        run: TZ=America/New_York node --test tests/*.test.cjs
+      - name: Run Python regression suite
+        run: python -m unittest discover -s tests -p 'test_*.py'
