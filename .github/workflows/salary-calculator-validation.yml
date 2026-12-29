@@ -1,0 +1,44 @@
+name: Salary calculator validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/salary-core.js"
+      - "in-hand-salary-calculator.html"
+      - "tests/salary-core.test.cjs"
+      - "tests/salary-calculator-smoke.mjs"
+      - "scripts/check_seo.py"
+      - "sitemap.xml"
+      - ".github/workflows/salary-calculator-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: salary-calculator-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test salary and tax calculation edge cases
+        run: node --test tests/salary-core.test.cjs
+      - name: Validate sitemap, metadata and internal links
+        run: python scripts/check_seo.py
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test salary calculator in Chromium
+        run: node tests/salary-calculator-smoke.mjs
