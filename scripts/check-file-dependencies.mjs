@@ -9,6 +9,10 @@ const urls = [...match[1].matchAll(/["\'](https:\/\/[^"\']+\.js)["\']/g)].map(it
 const workerMatch = html.match(/pdfjsLib\.GlobalWorkerOptions\.workerSrc\s*=\s*["\'](https:\/\/[^"\']+\.js)["\']/);
 assert.ok(workerMatch, "PDF.js worker URL must be explicitly configured and monitored");
 urls.push(workerMatch[1]);
+const pdfLibraryMatch = match[1].match(/pdfjsLib\s*:\s*["\']https:\/\/[^"\']*pdf\.js\/(\d+\.\d+\.\d+)\//);
+const workerVersionMatch = workerMatch[1].match(/pdf\.js\/(\d+\.\d+\.\d+)\//);
+assert.ok(pdfLibraryMatch && workerVersionMatch, "PDF.js library and worker versions must be detectable");
+assert.equal(workerVersionMatch[1], pdfLibraryMatch[1], "PDF.js worker and main library must use the same version");
 assert.ok(urls.length >= 7, `expected at least six libraries plus the PDF.js worker, found ${urls.length}`);
 for (const url of urls) {
   const parsed = new URL(url);
