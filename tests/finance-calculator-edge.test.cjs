@@ -205,3 +205,22 @@ test('Compound interest: zero-rate contributions do not create false negative gr
   assert.ok(output.includes('Illustrative growth: ₹0.00'));
   assert.doesNotMatch(output, /Illustrative growth: ₹-/);
 });
+
+
+test('Discount: displayed savings and sale price reconcile to the original price', () => {
+  const app = loadPage('discount-calculator.html', { mode: 'sale', price: 0.05, discount: 10 });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('You save: ₹0.01 · Sale price: ₹0.05'));
+});
+
+test('GST: odd-paise intrastate tax allocates the remainder so CGST and SGST reconcile', () => {
+  const app = loadPage('gst-calculator.html', { amount: 0.03, rate: 10, mode: 'add', supply: 'intra' });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('CGST: ₹0.00 · SGST: ₹0.01 · Total GST: ₹0.01 · Invoice total: ₹0.04'));
+});
+
+test('GST: displayed taxable value and tax reconcile to the invoice total', () => {
+  const app = loadPage('gst-calculator.html', { amount: 0.05, rate: 18, mode: 'add', supply: 'inter' });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('Taxable value: ₹0.05 · IGST: ₹0.01 · Invoice total: ₹0.06'));
+});

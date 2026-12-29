@@ -28,6 +28,7 @@
  const result=document.querySelector("#result");
  const calculate=document.querySelector("#calculate");
  if(!mode||!price||!discount||!result||!calculate)return;
+ const round2=value=>Math.round((value+Number.EPSILON)*100)/100;
  const fmt=value=>"₹"+value.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
  const updateMode=()=>{
    const reverse=mode.value==="reverse";
@@ -44,11 +45,11 @@
    if(rawPrice===""||rawDiscount===""||![p,d].every(Number.isFinite)||p<0||d<0||d>100)out="Enter a valid price and a discount from 0% to 100%.";
    else if(mode.value==="reverse"&&d===100)out="A 100% discount cannot be reversed because the original price cannot be determined from a zero sale price.";
    else if(mode.value==="reverse"){
-     const original=p/(1-d/100);
+     const original=round2(p/(1-d/100));
      if(!Number.isFinite(original))out="The estimated original price is outside the supported numeric range.";
-     else out="Estimated original price: "+fmt(original)+" · Discount amount: "+fmt(original-p);
+     else out="Estimated original price: "+fmt(original)+" · Discount amount: "+fmt(round2(original-p));
    }else{
-     const savings=p*(d/100),sale=p-savings;
+     const sale=round2(p*(1-d/100)),savings=round2(p-sale);
      if(!Number.isFinite(savings)||!Number.isFinite(sale))out="The result is outside the supported numeric range.";
      else out="You save: "+fmt(savings)+" · Sale price: "+fmt(sale);
    }
