@@ -237,7 +237,7 @@ try {
       assert(convertedPath, sample.name + " did not export a converted Office file");
       const convertedBytes = fs.readFileSync(convertedPath);
       const convertedExt = sample.kind === "docx" ? "docx" : sample.kind === "xlsx" ? "xlsx" : "pptx";
-      const convertedName = "converted-" + sample.name.replace(/\.[^.]+$/, "") + "." + convertedExt;
+      const convertedName = "converted-" + sample.name.replace(/\./g, "-") + "." + convertedExt;
       fs.writeFileSync("office-editor-exports/" + convertedName, convertedBytes);
       const convertedZip = await JSZip.loadAsync(convertedBytes);
       const convertedXml = await Promise.all(Object.keys(convertedZip.files).filter(name => name.endsWith(".xml")).map(name => convertedZip.file(name).async("string")));
