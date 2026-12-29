@@ -147,6 +147,12 @@ async function checkCompetition(entry) {
             searchStatus: teamSearchStatus, responseStatus: teamStatus,
             topLevelKeys: Object.keys(teamData).slice(0, 15),
             fixturesReturned: Array.isArray(teamRows) ? teamRows.length : null,
+            statusCounts: Array.isArray(teamRows) ? teamRows.reduce((counts, row) => {
+              const status = String(row.status || row.status_text || "unknown").toLowerCase();
+              counts[status] = (counts[status] || 0) + 1;
+              return counts;
+            }, {}) : {},
+            competitions: Array.isArray(teamRows) ? [...new Set(teamRows.map(row => row.competition || row.league).filter(Boolean))] : [],
             sampleFixtures: Array.isArray(teamRows) ? teamRows.slice(0, 5).map(row => ({
               date: row.date || row.time || row.start_time || null,
               home: row.home || row.home_team?.name || null,
