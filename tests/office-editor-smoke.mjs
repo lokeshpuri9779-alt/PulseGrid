@@ -100,11 +100,12 @@ try {
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
       } else {
         const slide = page.locator(".de-slide-frame").first();
-        await slide.getByText("office-engine", { exact: true }).click();
+        await slide.getByText("Progressive Office viewer for the browser", { exact: true }).click();
         await page.locator(".de-txt-edit").waitFor({ state: "visible", timeout });
         await page.keyboard.press("ControlOrMeta+a");
         await page.keyboard.type(editedMarker);
         await page.keyboard.press("Escape");
+        await page.waitForTimeout(300);
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
       }
 
