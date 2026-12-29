@@ -10,7 +10,7 @@ assert.ok(urls.length >= 6, `expected at least six pinned file-tool libraries, f
 for (const url of urls) {
   const parsed = new URL(url);
   assert.equal(parsed.protocol, "https:", `dependency must use HTTPS: ${url}`);
-  assert.match(parsed.pathname, /\/@?\d+\.\d+\.\d+|\/\d+\.\d+\.\d+\//,
+  assert.ok(/@\d+\.\d+\.\d+/.test(parsed.pathname) || /\/\d+\.\d+\.\d+\//.test(parsed.pathname),
     `dependency URL should pin an explicit version: ${url}`);
 }
 
