@@ -68,6 +68,22 @@ try {
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 13, null, { timeout: 30000 });
   await page.locator("#viewer .page canvas").first().waitFor({ state: "visible", timeout: 30000 });
   console.log("Browser errors after merge:", pageErrors.length);
+
+  // Create a real free-text annotation, commit it, save, then reopen the saved PDF.
+  await page.locator('.tool[data-tool="freetext"]').click();
+  await page.locator("#editorBar").waitFor({ state: "visible", timeout: 10000 });
+  const firstCanvas = page.locator("#viewer .page canvas").first();
+  const canvasBox = await firstCanvas.boundingBox();
+  assert(canvasBox, "First PDF page canvas has no visible bounds");
+  await page.mouse.click(canvasBox.x + Math.min(130, canvasBox.width / 3), canvasBox.y + Math.min(140, canvasBox.height / 3));
+  const freeTextInput = page.locator('.annotationEditorLayer [contenteditable="true"]').first();
+  await freeTextInput.waitFor({ state: "visible", timeout: 15000 });
+  await freeTextInput.fill("PULSEGRID ANNOTATION TEST");
+  await page.locator("#btnEditorDone").click();
+  await page.waitForFunction(() => {
+    const layers = [...document.querySelectorAll(".annotationEditorLayer, .annotationLayer")];
+    return layers.some(layer => layer.textContent?.includes("PULSEGRID ANNOTATION TEST"));
+  }, null, { timeout: 15000 });
   await page.evaluate(() => {
     Object.defineProperty(window, "showSaveFilePicker", {
       configurable: true,
@@ -81,6 +97,14 @@ try {
   assert(path, "PDF save did not produce a downloadable file");
   const bytes = fs.readFileSync(path);
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
+
+  await page.locator("#fileInput").setInputFiles(path);
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 13, null, { timeout: 30000 });
+  await page.waitForFunction(() => {
+    const layers = [...document.querySelectorAll(".annotationEditorLayer, .annotationLayer")];
+    return layers.some(layer => layer.textContent?.includes("PULSEGRID ANNOTATION TEST"));
+  }, null, { timeout: 30000 });
+  console.log("Browser errors after annotation save/reopen:", pageErrors.length);
   console.log("Browser errors after export:", pageErrors.length);
   assert.deepEqual(pageErrors, [], "PDF editor raised browser errors: " + pageErrors.join("; "));
   assert.deepEqual(consoleErrors, [], "PDF editor logged console errors: " + consoleErrors.join("; "));
@@ -90,7 +114,7 @@ try {
   assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
   assert.deepEqual(externalRequests, [], "Local PDF open/save unexpectedly contacted an external origin: " + externalRequests.join(", "));
   console.log("DIAGNOSTICS:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }));
-  console.log("PASS: local PDF open/render, rotate, extract, delete, merge, export, mobile layout, zero browser errors, and no external requests");
+  console.log("PASS: local PDF open/render, rotate, extract, delete, merge, free-text annotation save/reopen, mobile layout, zero browser errors, and no external requests");
 } finally {
   await browser.close();
 }
