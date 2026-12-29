@@ -35,6 +35,7 @@ No account, analytics, database, paid API, or server-side calculator processing 
 - [How to calculate GPA and CGPA with credits](how-to-calculate-gpa-cgpa.html)
 - [CGPA conversion guide](cgpa-to-percentage-guide.html)
 - [Exam marks percentage guide](marks-percentage-guide.html)
+- [Attendance planning guide: how many classes can I miss?](attendance-calculator-guide.html)
 
 - [CGPA to percentage](cgpa-percentage-converter.html)
 - [Time duration](time-duration-calculator.html)
