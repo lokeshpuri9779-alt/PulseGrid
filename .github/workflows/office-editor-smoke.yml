@@ -32,6 +32,14 @@ jobs:
         run: npm install --no-save --no-package-lock playwright jszip
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Calculate pinned CDN Subresource Integrity hash
+        run: |
+          asset="https://cdn.jsdelivr.net/npm/@p10node/office-engine@0.23.0/dist/office-engine.embed.js"
+          curl --fail --silent --show-error "$asset" -o /tmp/office-engine.embed.js
+          printf "sha384-"
+          openssl dgst -sha384 -binary /tmp/office-engine.embed.js | openssl base64 -A
+          echo
+          curl --silent --show-error --head "$asset" | grep -i "^access-control-allow-origin:" || true
       - name: Wait for Pages deployment
         run: |
           for attempt in $(seq 1 18); do
