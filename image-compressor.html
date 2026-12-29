@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compress JPG and WebP photos to a target KB size for online forms, exams and applications. Free image compressor that works in your browser.">
+<meta name="theme-color" content="#101827">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/image-compressor.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/image-compressor.html">
+<meta property="og:title" content="Compress Image to 20KB, 50KB or 100KB | PulseGrid">
+<meta property="og:description" content="Reduce JPG and WebP photo size to a target KB limit. Free, browser-based and no account required.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Compress Image to a Target KB Size | PulseGrid">
+<meta name="twitter:description" content="Compress photos for exam forms and online applications in your browser.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Compress Image to a Target KB Size","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/image-compressor.html","description":"Browser-based JPEG and WebP target-size image compressor."}</script>
+<title>Compress Image to 20KB, 50KB or 100KB | PulseGrid</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.image-main{max-width:850px;margin:auto;padding:54px 24px 80px}.image-main h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}.image-main .intro{max-width:680px;color:var(--muted)}.compress-card{margin:26px 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}.field{display:flex;flex-direction:column;gap:7px;font-size:14px}.field input,.field select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:var(--text);font:inherit}.go{min-height:44px;padding:10px 16px;border:0;border-radius:8px;background:var(--lime);color:#101827;font:inherit;font-weight:800;cursor:pointer}.go:disabled{opacity:.55;cursor:wait}.preview{display:block;max-width:100%;max-height:360px;margin:16px auto;border-radius:10px}.status{min-height:26px;margin-top:12px;color:var(--text)}.privacy{margin:18px 0;padding:14px;border:1px solid #547b66;background:#142a2a;border-radius:10px;font-size:13px}.faq{margin-top:34px}.faq h2{margin-top:28px}.hint{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="file-tools.html">All file tools</a></nav></header>
+<main class="image-main" id="main">
+<div class="eyebrow">FREE BROWSER-BASED IMAGE TOOL</div>
+<h1>Compress an image to a target KB size</h1>
+<p class="intro">Reduce a JPG or WebP photo to fit an upload limit such as 20 KB, 50 KB, 100 KB or another size. The compressor searches for the highest usable quality, then reduces dimensions only when needed.</p>
+<div class="privacy"><strong>Private by design:</strong> your selected image is processed in this browser tab. The image file is not uploaded to a PulseGrid server.</div>
+<section class="compress-card" aria-labelledby="compressTitle">
+<h2 id="compressTitle">Image compressor</h2>
+<div class="fields">
+<label class="field">Choose an image<input id="imageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label class="field">Maximum file size (KB)<input id="targetKb" type="number" min="1" max="5000" value="100"></label>
+<label class="field">Output format<select id="format"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></label>
+<label class="field">Maximum width (px)<input id="maxWidth" type="number" min="1" max="12000" value="1600"></label>
+<label class="field">Maximum height (px)<input id="maxHeight" type="number" min="1" max="12000" value="1600"></label>
+</div>
+<img id="preview" class="preview" alt="Selected image preview" hidden>
+<p id="dimensions" class="hint" aria-live="polite">Choose a JPG, PNG or WebP image to begin.</p>
+<button id="compress" class="go" disabled>Compress and download</button>
+<p id="result" class="status" role="status" aria-live="polite"></p>
+<p class="hint">The target is a maximum size, not an exact byte count. Very small limits may require smaller dimensions or may not be achievable without unacceptable quality loss. PNG is accepted as input but the compressed output is JPG or WebP.</p>
+</section>
+<section class="faq">
+<h2>How to compress a photo to 20 KB, 50 KB or 100 KB</h2>
+<ol>
+<li>Select the image you need to upload.</li>
+<li>Enter the maximum file size required by the form.</li>
+<li>Choose JPG or WebP and set maximum dimensions if the form specifies them.</li>
+<li>Press Compress and download. The result tells you whether it met the limit.</li>
+</ol>
+<h2>Frequently asked questions</h2>
+<h3>Can I compress an image to exactly 20 KB?</h3>
+<p>This tool treats the entered size as a maximum, so the result may be smaller than 20 KB. Exact byte sizes depend on the image content and encoder; no exact-size guarantee is made.</p>
+<h3>Can I use this for exam photos and signatures?</h3>
+<p>Yes. Set the maximum file size and the width and height limits specified by your exam, recruitment or application form. Always follow that form's own photo dimensions, aspect ratio and file-size rules.</p>
+<h3>Are my photos uploaded?</h3>
+<p>No. Image decoding, resizing and encoding run locally in your browser. The page loads from the public website, but the selected image bytes are not sent to PulseGrid.</p>
+<h3>Which formats are supported?</h3>
+<p>JPG, PNG and WebP can be selected as input. You can export JPG or WebP. Transparent areas are flattened onto a white background.</p>
+<p>Need more file operations? Open <a href="file-tools.html">PulseGrid PDF and file tools</a>.</p>
+</section>
+<p><a href="./">← Back to PulseGrid</a></p>
+</main>
+<footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><nav aria-label="Footer"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></nav></footer>
+<script src="./assets/image-target-core.js"></script>
+<script>
+(()=> {
+  const $=id=>document.getElementById(id);
+  let imageUrl=null, selectedImage=null;
+  const button=$("compress");
+  $("imageFile").addEventListener("change",()=>{
+    const file=$("imageFile").files[0];
+    selectedImage=null;button.disabled=true;
+    if(imageUrl)URL.revokeObjectURL(imageUrl);
+    if(!file){$("preview").hidden=true;$("dimensions").textContent="Choose a JPG, PNG or WebP image to begin.";return}
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)){$("result").textContent="Choose a JPG, PNG or WebP image.";return}
+    imageUrl=URL.createObjectURL(file);
+    const preview=$("preview");
+    preview.onload=()=>{
+      selectedImage=file;button.disabled=false;
+      $("maxWidth").value=preview.naturalWidth;$("maxHeight").value=preview.naturalHeight;
+      $("dimensions").textContent="Original: "+preview.naturalWidth+" × "+preview.naturalHeight+" px · "+(file.size/1024).toFixed(1)+" KB";
+    };
+    preview.onerror=()=>{$("result").textContent="Could not read this image.";};
+    preview.src=imageUrl;preview.hidden=false;$("result").textContent="";
+  });
+  button.addEventListener("click",async()=>{
+    try{
+      if(!selectedImage)throw Error("Choose an image first.");
+      if(!window.PulseGridImageTarget)throw Error("Compression engine is unavailable. Refresh and retry.");
+      const targetKb=+$("targetKb").value,maxWidth=+$("maxWidth").value,maxHeight=+$("maxHeight").value,type=$("format").value;
+      if(!Number.isInteger(targetKb)||targetKb<1||targetKb>5000)throw Error("Enter a maximum size from 1 to 5,000 KB.");
+      if(!Number.isInteger(maxWidth)||!Number.isInteger(maxHeight)||maxWidth<1||maxHeight<1||maxWidth>12000||maxHeight>12000)throw Error("Maximum dimensions must be 1–12,000 px.");
+      button.disabled=true;$("result").textContent="Searching for the best quality and dimensions…";
+      const preview=$("preview"),scale=Math.min(1,maxWidth/preview.naturalWidth,maxHeight/preview.naturalHeight);
+      const startWidth=Math.max(1,Math.round(preview.naturalWidth*scale)),startHeight=Math.max(1,Math.round(preview.naturalHeight*scale));
+      const result=await PulseGridImageTarget.findUnderTarget(async(quality,factor)=>{
+        const width=Math.max(1,Math.round(startWidth*factor)),height=Math.max(1,Math.round(startHeight*factor)),canvas=document.createElement("canvas");
+        canvas.width=width;canvas.height=height;const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,width,height);ctx.drawImage(preview,0,0,width,height);
+        return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("The browser could not encode this image.")),type,quality));
+      },targetKb*1024);
+      const ext=type==="image/webp"?"webp":"jpg",width=Math.max(1,Math.round(startWidth*result.scale)),height=Math.max(1,Math.round(startHeight*result.scale)),url=URL.createObjectURL(result.blob),a=document.createElement("a");
+      a.href=url;a.download=selectedImage.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      const actual=(result.blob.size/1024).toFixed(1);
+      $("result").textContent=(result.withinTarget?"Target met: ":"Target not reached: ")+actual+" KB / "+targetKb+" KB · "+width+" × "+height+" px · "+Math.round(result.quality*100)+"% quality. "+(result.withinTarget?"Download started.":"Downloaded the smallest result found; try a larger limit.");
+    }catch(error){$("result").textContent=error.message||"Could not compress this image."}
+    finally{button.disabled=false}
+  });
+})();
+</script>
+</body>
+</html>
