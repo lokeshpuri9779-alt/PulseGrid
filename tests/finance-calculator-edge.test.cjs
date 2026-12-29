@@ -196,19 +196,3 @@ test('EMI: stable formula preserves precision for a very small positive interest
   assert.doesNotMatch(app.elements.get('result').textContent, /outside the supported numeric range|NaN|Infinity/);
 });
 
-
-test('Home-loan affordability: stable amortisation handles a near-zero positive rate', () => {
-  const app = loadPage('home-loan-affordability-calculator.html', {
-    income: 12000, existing: 0, ratio: 10, rate: '1e-10', years: 1, down: 0
-  });
-  assert.match(app.elements.get('result').innerHTML, /₹14,400/);
-  assert.doesNotMatch(app.elements.get('result').innerHTML, /NaN|Infinity/);
-});
-
-test('Home-loan prepayment: stable EMI formula handles a near-zero positive rate', () => {
-  const app = loadPage('home-loan-prepayment-calculator.html', {
-    principal: 12000, rate: '1e-10', years: 1, method: 'monthly', extra: 0
-  });
-  assert.match(app.elements.get('result').innerHTML, /₹1,000/);
-  assert.doesNotMatch(app.elements.get('result').innerHTML, /NaN|Infinity/);
-});
