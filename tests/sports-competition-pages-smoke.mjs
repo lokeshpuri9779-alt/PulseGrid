@@ -91,7 +91,7 @@ try{
   assert.match(await page.locator("#team-day-results").innerText(),/Upcoming Opponent/);
   assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),2);
   assert.match(await page.locator("#team-results").innerText(),/1 upcoming · 1 completed/);
-  assert.match(await page.locator("#team-results tbody tr").first().innerText(),/2026-12-30/);
+  assert.match(await page.locator("#team-results tbody tr").first().innerText(),/Dec 30, 2026/);
   await page.locator("#team-competition-filter").selectOption(item.slug);
   assert.equal(await page.locator("#team-results tbody tr:not(.team-detail-row)").count(),1);
   await page.locator("#team-status-filter").selectOption("upcoming");
