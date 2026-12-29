@@ -96,11 +96,11 @@ def main():
         errors.append("robots.txt is missing")
     else:
         robots_text = robots_path.read_text(encoding="utf-8")
-        if not re.search(r"(?im)^\\s*User-agent:\\s*\\*\\s*$", robots_text):
+        if not re.search(r"(?im)^\s*User-agent:\s*\*\s*$", robots_text):
             errors.append("robots.txt must contain a wildcard User-agent group")
-        if not re.search(r"(?im)^\\s*Allow:\\s*/\\s*$", robots_text):
+        if not re.search(r"(?im)^\s*Allow:\s*/\s*$", robots_text):
             errors.append("robots.txt must explicitly allow crawling")
-        sitemap_directives = re.findall(r"(?im)^\\s*Sitemap:\\s*(\\S+)\\s*$", robots_text)
+        sitemap_directives = re.findall(r"(?im)^\s*Sitemap:\s*(\S+)\s*$", robots_text)
         if SITE + "sitemap.xml" not in sitemap_directives:
             errors.append("robots.txt must declare the production sitemap URL")
 
