@@ -56,6 +56,8 @@ jobs:
         run: node --test tests/gpa-cgpa-calculator-edge.test.cjs
       - name: Test marks percentage calculator boundaries
         run: node --test tests/marks-percentage-calculator-edge.test.cjs
+      - name: Test accessibility audit parser edge cases
+        run: python3 -m unittest discover -s tests -p "test_audit_accessibility.py"
       - name: Audit every sitemap page for accessibility baseline
         run: python3 scripts/audit_accessibility.py
       - name: Test SEO path traversal protections
