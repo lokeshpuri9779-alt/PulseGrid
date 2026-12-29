@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Validate PulseGrid's public sitemap, canonical metadata, and internal links.
+
+Run from any directory with: python3 scripts/check_seo.py
+Uses only the Python standard library and reads files; it makes no network requests.
+"""
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, unquote
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = "https://lokeshpuri9779-alt.github.io/PulseGrid/"
+NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+errors = []
+warnings = []
+
+
+class PageParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.ids = set()
+        self.links = []
+        self.canonicals = []
+        self.titles = []
+        self.descriptions = []
+        self.h1_count = 0
+        self._title_depth = 0
+        self._h1_depth = 0
+        self._title_text = []
+        self._description_seen = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.add(a["id"])
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"].strip())
+        if tag == "link" and "canonical" in a.get("rel", "").lower().split():
+            self.canonicals.append(a.get("href", "").strip())
+        if tag == "meta" and a.get("name", "").lower() == "description":
+            self.descriptions.append(a.get("content", "").strip())
+        if tag == "title":
+            self._title_depth += 1
+        if tag == "h1":
+            self.h1_count += 1
+            self._h1_depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == "title" and self._title_depth:
+            self._title_depth -= 1
+            if self._title_text:
+                self.titles.append("".join(self._title_text).strip())
+                self._title_text = []
+        if tag == "h1" and self._h1_depth:
+            self._h1_depth -= 1
+
+    def handle_data(self, data):
+        if self._title_depth:
+            self._title_text.append(data)
+
+
+def local_target(href):
+    if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+        return None
+    absolute = urljoin(SITE, href)
+    parsed = urlsplit(absolute)
+    site = urlsplit(SITE)
+    if parsed.scheme not in ("http", "https") or parsed.netloc != site.netloc:
+        return None
+    base_path = site.path.rstrip("/") + "/"
+    if not parsed.path.startswith(base_path):
+        return None
+    relative = unquote(parsed.path[len(base_path):])
+    target = (ROOT / relative) if relative else (ROOT / "index.html")
+    if target.is_dir():
+        target = target / "index.html"
+    return target, unquote(parsed.fragment)
+
+
+def main():
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.is_file():
+        print("ERROR: sitemap.xml is missing")
+        return 1
+    try:
+        tree = ET.parse(sitemap)
+    except ET.ParseError as exc:
+        print(f"ERROR: sitemap.xml is invalid XML: {exc}")
+        return 1
+
+    entries = tree.findall(".//sm:url", NS)
+    urls = []
+    for entry in entries:
+        loc = (entry.findtext("sm:loc", default="", namespaces=NS) or "").strip()
+        if not loc:
+            errors.append("sitemap entry has no <loc>")
+            continue
+        urls.append(loc)
+        lastmod = (entry.findtext("sm:lastmod", default="", namespaces=NS) or "").strip()
+        if lastmod and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", lastmod):
+            errors.append(f"{loc}: lastmod must use YYYY-MM-DD")
+    duplicates = [url for url, count in Counter(urls).items() if count > 1]
+    for url in duplicates:
+        errors.append(f"sitemap contains duplicate URL: {url}")
+
+    parsed_pages = {}
+    for url in urls:
+        parsed = urlsplit(url)
+        site = urlsplit(SITE)
+        prefix = site.path.rstrip("/") + "/"
+        if parsed.scheme != "https" or parsed.netloc != site.netloc or not parsed.path.startswith(prefix):
+            errors.append(f"sitemap URL is outside the production HTTPS site: {url}")
+            continue
+        relative = unquote(parsed.path[len(prefix):])
+        path = ROOT / relative if relative else ROOT / "index.html"
+        if not path.is_file() or path.suffix.lower() != ".html":
+            errors.append(f"sitemap URL has no matching HTML file: {url}")
+            continue
+        source = path.read_text(encoding="utf-8")
+        parser = PageParser()
+        try:
+            parser.feed(source)
+            parser.close()
+        except Exception as exc:
+            errors.append(f"{path.relative_to(ROOT)}: HTML parsing failed: {exc}")
+            continue
+        parsed_pages[url] = (path, parser)
+        expected = url
+        if len(parser.canonicals) != 1:
+            errors.append(f"{path.relative_to(ROOT)}: expected exactly one canonical link, found {len(parser.canonicals)}")
+        elif parser.canonicals[0] != expected:
+            errors.append(f"{path.relative_to(ROOT)}: canonical mismatch ({parser.canonicals[0]})")
+        if len(parser.titles) != 1 or not parser.titles[0]:
+            errors.append(f"{path.relative_to(ROOT)}: missing or duplicate page title")
+        if len(parser.descriptions) != 1 or not parser.descriptions[0]:
+            errors.append(f"{path.relative_to(ROOT)}: missing or duplicate meta description")
+        if parser.h1_count != 1:
+            errors.append(f"{path.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
+
+    for url, (path, parser) in parsed_pages.items():
+        for href in parser.links:
+            result = local_target(href)
+            if result is None:
+                continue
+            target, fragment = result
+            rel = path.relative_to(ROOT)
+            if not target.is_file():
+                errors.append(f"{rel}: broken internal link {href}")
+            elif fragment:
+                target_parser = parsed_pages.get(urljoin(SITE, href), (None, None))[1]
+                if target_parser is None and target.suffix.lower() == ".html":
+                    target_parser = PageParser()
+                    target_parser.feed(target.read_text(encoding="utf-8"))
+                if target_parser is not None and fragment not in target_parser.ids:
+                    errors.append(f"{rel}: missing fragment target {href}")
+
+    if errors:
+        print("\\n".join("ERROR: " + item for item in errors))
+        print(f"FAILED: {len(errors)} issue(s), {len(urls)} sitemap URLs checked.")
+        return 1
+    print(f"OK: {len(urls)} unique sitemap URLs; all map to HTML files with matching canonical URLs, titles, descriptions, one H1, and valid internal link targets.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
