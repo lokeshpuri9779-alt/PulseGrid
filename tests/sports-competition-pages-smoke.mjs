@@ -28,12 +28,14 @@ try{
     assert.equal(url.searchParams.get("competition"),item.slug);
     const fixture={competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue"};
     if(item.slug==="indian-premier-league")fixture.url="/cricket/match/sample-ipl-match/";
+    else if(item.slug==="fifa-world-cup")fixture.url="/football/match/spain-vs-argentina/965mkyhko89wr1g/";
     else fixture.id="sample-match";
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
    }
    if(url.pathname==="/api/widget/match/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
     if(item.slug==="indian-premier-league")assert.equal(url.searchParams.get("slug"),"sample-ipl-match");
+    else if(item.slug==="fifa-world-cup")assert.equal(url.searchParams.get("id"),"965mkyhko89wr1g");
     else assert.equal(url.searchParams.get("id"),"sample-match");
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"Sample Home",away:"Sample Away",venue:"Sample Stadium",referee:"Referee One",result_text:"Sample result"}})});return;
    }
