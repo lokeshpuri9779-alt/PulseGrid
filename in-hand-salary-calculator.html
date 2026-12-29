@@ -37,10 +37,10 @@
 </div>
 <div id="ctcFields" class="fields" hidden>
 <label class="field">Annual CTC (₹)<input id="ctc" type="number" min="0" max="100000000" step="1000" value="1800000"></label>
-<label class="field">Employer PF included in CTC (₹/year)<input id="employerPf" type="number" min="0" step="100" value="0"></label>
-<label class="field">Gratuity provision included in CTC (₹/year)<input id="gratuity" type="number" min="0" step="100" value="0"></label>
-<label class="field">Other non-taxable benefits included in CTC (₹/year)<input id="otherCtc" type="number" min="0" step="100" value="0"></label>
-<label class="field">Taxable non-cash perquisites included in CTC (₹/year)<input id="taxablePerquisites" type="number" min="0" step="100" value="0"></label>
+<label class="field">Employer PF included in CTC — non-taxable part (₹/year)<input id="employerPf" type="number" min="0" step="100" value="0"></label>
+<label class="field">Gratuity provision — non-taxable part (₹/year)<input id="gratuity" type="number" min="0" step="100" value="0"></label>
+<label class="field">Other non-taxable benefits (₹/year)<input id="otherCtc" type="number" min="0" step="100" value="0"></label>
+<label class="field">Taxable non-cash perquisites, separate from other components (₹/year)<input id="taxablePerquisites" type="number" min="0" step="100" value="0"></label>
 </div>
 <div class="fields">
 <label class="field">Employee PF withheld per year (₹)<input id="pf" type="number" min="0" step="100" value="0"></label>
@@ -48,7 +48,7 @@
 <label class="field">Other annual deductions excluding TDS (₹)<input id="other" type="number" min="0" step="100" value="0"></label>
 <label class="field">Are you a resident individual for tax purposes?<select id="resident"><option value="yes">Yes</option><option value="no">No</option></select></label>
 </div>
-<p class="hint">Gross mode: enter cash gross salary before employee-side deductions. CTC mode: enter employer PF, gratuity and benefits as annual CTC components. Taxable perquisites are excluded from cash pay but added to taxable salary. If employer contributions exceed tax-exempt limits, enter the taxable portion as perquisites. Do not double-count components.</p>
+<p class="hint">Gross mode: enter cash gross salary before employee-side deductions. CTC mode: enter only non-taxable employer PF, gratuity and benefits in those fields. Enter taxable non-cash components separately as perquisites. If employer contributions exceed tax-exempt limits, put only the taxable excess in perquisites and only the non-taxable part in employer PF. Never count the same amount in two fields.</p>
 <button id="calculate" class="go">Calculate in-hand salary</button>
 <p id="error" class="hint" role="alert"></p>
 </section>
