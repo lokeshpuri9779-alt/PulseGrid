@@ -113,3 +113,24 @@ test('Compound interest: accepts exactly one month at zero interest', () => {
   assert.ok(app.elements.get('result').textContent.includes('Estimated future value: ₹12,000.00'));
   assert.ok(app.elements.get('result').textContent.includes('1 monthly periods'));
 });
+
+test('GST: zero-rate inclusive price has no tax and preserves the total', () => {
+  const app = loadPage('gst-calculator.html', { amount: 1234.56, rate: 0, mode: 'remove', supply: 'inter' });
+  app.click();
+  assert.ok(app.elements.get('result').textContent.includes('Taxable value: ₹1,234.56 · IGST: ₹0.00 · Invoice total: ₹1,234.56'));
+});
+
+test('GST: rejects a negative amount and rates above 100%', () => {
+  const negative = loadPage('gst-calculator.html', { amount: -1, rate: 18, mode: 'add', supply: 'intra' });
+  negative.click();
+  assert.match(negative.elements.get('result').textContent, /non-negative amount/);
+  const highRate = loadPage('gst-calculator.html', { amount: 100, rate: 100.01, mode: 'add', supply: 'inter' });
+  highRate.click();
+  assert.match(highRate.elements.get('result').textContent, /rate from 0% to 100%/);
+});
+
+test('EMI: rejects blank rate instead of silently treating it as zero', () => {
+  const app = loadPage('emi-calculator.html', { p: 100000, rate: '', months: 12 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /positive loan amount/);
+});
