@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Loan Eligibility & Affordability Calculator India | PulseGrid</title>
+<meta name="description" content="Estimate an affordable home loan amount in India using monthly income, existing EMIs, interest rate, tenure and down payment. Free browser-based calculator.">
+<link rel="canonical" href="https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-affordability-calculator.html">
+<meta name="theme-color" content="#101827"><meta property="og:type" content="website"><meta property="og:title" content="Home Loan Affordability Calculator India | PulseGrid"><meta property="og:description" content="Estimate a possible home-loan budget from household income, existing debt, interest rate and tenure."><meta property="og:url" content="https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-affordability-calculator.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Home Loan Affordability Calculator India","url":"https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-affordability-calculator.html","description":"Estimate a potential home-loan EMI capacity and loan principal using household income, existing EMIs, an assumed obligation ratio, interest rate and tenure."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this calculator determine bank loan eligibility?","acceptedAnswer":{"@type":"Answer","text":"No. It provides an illustrative affordability estimate using the assumptions entered. Lenders use their own underwriting rules, income verification, credit assessment, property valuation and other criteria."}},{"@type":"Question","name":"What is the obligation ratio?","acceptedAnswer":{"@type":"Answer","text":"It is the share of monthly income assumed available for all loan instalments. The suitable ratio varies by lender, income, existing obligations and borrower circumstances."}},{"@type":"Question","name":"Does the estimate include the down payment?","acceptedAnswer":{"@type":"Answer","text":"The calculator estimates a property budget by adding the entered down payment to the estimated loan amount. Stamp duty, registration, taxes, fees and other costs are not included."}},{"@type":"Question","name":"Can interest-rate changes affect affordability?","acceptedAnswer":{"@type":"Answer","text":"Yes. A higher interest rate reduces the principal supported by the same monthly EMI and tenure. Use the calculator to compare different rate assumptions."}}]}]}</script>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="styles.css">
+<style>.tool-page{max-width:900px;margin:auto;padding:58px 28px 90px}.tool-page h1{font-size:clamp(36px,6vw,58px);line-height:1.05;letter-spacing:-.05em}.tool-page .lead{font-size:18px;color:var(--muted);max-width:760px}.calculator-panel{max-width:650px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin:28px 0}.tool-page h2{margin-top:40px}.tool-page p,.tool-page li{color:var(--muted)}.tool-page details{border-bottom:1px solid var(--line);padding:14px 0}.tool-page summary{cursor:pointer;font-weight:700}.field-hint{display:block;color:var(--muted);font-size:13px;margin-top:5px}.result{line-height:1.65;white-space:normal}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:16px}.result-card{border:1px solid var(--line);border-radius:10px;padding:14px}.result-card strong{display:block;font-size:21px;margin-top:5px}.sensitivity{width:100%;border-collapse:collapse;margin-top:16px}.sensitivity td,.sensitivity th{padding:9px;border-bottom:1px solid var(--line);text-align:left}.sensitivity td:last-child,.sensitivity th:last-child{text-align:right}@media(max-width:560px){.tool-page{padding:38px 18px 70px}.calculator-panel{padding:18px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/"},{"@type":"ListItem","position":2,"name":"Finance calculators","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/finance-calculators.html"},{"@type":"ListItem","position":3,"name":"Home loan affordability calculator","item":"https://lokeshpuri9779-alt.github.io/PulseGrid/home-loan-affordability-calculator.html"}]}</script>
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="top"><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><nav aria-label="Main navigation"><a href="finance-calculators.html">Finance</a><a href="file-tools.html">File tools</a></nav></header>
+<main id="main" class="tool-page">
+<div class="eyebrow">FREE INDIA FINANCE TOOL · NO SIGN-UP</div>
+<h1>Home loan affordability calculator</h1>
+<p class="lead">Estimate a possible home-loan amount from household take-home income, existing monthly EMIs, an assumed instalment-to-income ratio, interest rate and repayment tenure.</p>
+<div class="calculator-panel">
+<div class="eyebrow">YOUR HOUSEHOLD DETAILS</div>
+<label class="field">Monthly household take-home income (₹)<input id="income" type="number" min="1" max="100000000" step="1000" value="100000" inputmode="decimal"></label>
+<label class="field">Existing monthly loan EMIs (₹)<input id="existing" type="number" min="0" max="100000000" step="500" value="10000" inputmode="decimal"></label>
+<label class="field">Maximum total EMI as share of income (%)<input id="ratio" type="number" min="10" max="80" step="1" value="50" inputmode="numeric"><span class="field-hint">Illustrative assumption only. Adjust it to test a more conservative or aggressive budget.</span></label>
+<label class="field">Annual home-loan interest rate (%)<input id="rate" type="number" min="0" max="40" step="0.05" value="8.5" inputmode="decimal"></label>
+<label class="field">Loan tenure (years)<input id="years" type="number" min="1" max="40" step="1" value="20" inputmode="numeric"></label>
+<label class="field">Available down payment (₹)<input id="down" type="number" min="0" max="1000000000" step="10000" value="1000000" inputmode="decimal"></label>
+<button class="action" id="calculate" type="button">Estimate affordability</button>
+<div class="result" id="result" aria-live="polite">Your affordability estimate will appear here.</div>
+<button class="action copy-result" type="button" id="copy-result">Copy result</button><span class="copy-status" id="copy-status" aria-live="polite"></span>
+</div>
+<h2>How the estimate works</h2>
+<p>First, the selected obligation ratio is applied to monthly household take-home income. Existing EMIs are subtracted to estimate the monthly EMI capacity available for a new home loan. That EMI is converted to a principal using the standard reducing-balance loan formula. The entered down payment is then added to estimate a basic property budget.</p>
+<p><strong>Loan principal:</strong> EMI × ((1 + r)<sup>n</sup> − 1) ÷ (r × (1 + r)<sup>n</sup>), where r is the monthly interest rate and n is the number of monthly payments. At 0% interest, principal = EMI × n.</p>
+<h2>Important limitations</h2>
+<ul><li>This is not a bank eligibility result, loan offer, credit assessment or financial recommendation.</li><li>Lenders may use gross or net income, apply different obligation ratios, and consider credit history, age, employment, co-applicants and property details.</li><li>Property budget excludes stamp duty, registration, taxes, insurance, processing fees, maintenance and furnishing costs.</li><li>Actual EMI and outstanding balance can differ because of rate resets, lender rounding, payment dates and fees.</li></ul>
+<h2>Frequently asked questions</h2>
+<details><summary>Does this tell me how much a bank will approve?</summary><p>No. It gives an illustrative estimate only. A lender's final decision depends on its underwriting rules, verified income, credit profile, existing obligations and property assessment.</p></details>
+<details><summary>What obligation ratio should I use?</summary><p>There is no universal ratio that applies to every borrower or lender. Test a few assumptions and leave room for household expenses, emergency savings and future rate changes.</p></details>
+<details><summary>Does the property budget include all buying costs?</summary><p>No. It adds the down payment to the estimated loan principal. Stamp duty, registration, taxes, legal charges, furnishing and other transaction costs need separate budgeting.</p></details>
+<details><summary>How can I test a higher interest rate?</summary><p>Change the annual interest-rate input and calculate again. The same EMI capacity supports a smaller loan principal at a higher rate.</p></details>
+<p><strong>Related calculators:</strong> <a href="emi-calculator.html">EMI calculator</a> · <a href="in-hand-salary-calculator.html">In-hand salary calculator</a> · <a href="finance-calculators.html">All finance calculators</a></p>
+</main><footer><span>© 2026 PulseGrid</span><a href="privacy.html">Privacy</a></footer>
+<script>
+(()=>{'use strict';
+const ids=['income','existing','ratio','rate','years','down'];
+const el=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n);
+function calc(v){
+ const {income,existing,ratio,rate,years,down}=v;
+ if(!Number.isFinite(income)||income<=0||!Number.isFinite(existing)||existing<0||!Number.isFinite(ratio)||ratio<10||ratio>80||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(down)||down<0) throw new Error('Enter valid values within the stated limits.');
+ const n=Math.round(years*12), cap=income*ratio/100, emi=Math.max(0,cap-existing), r=rate/1200;
+ const principal=r===0?emi*n:emi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));
+ const total=emi*n, interest=Math.max(0,total-principal);
+ return {cap,emi,principal,total,interest,property:principal+down,n};
+}
+function values(){return Object.fromEntries(ids.map(id=>[id,Number(el(id).value)]));}
+function render(){
+ const result=el('result');
+ try{
+  const v=values(),a=calc(v),fmt=money;
+  const scenarios=[v.rate,v.rate+1,v.rate+2].map(rate=>{const r=rate/1200,n=a.n;const p=a.emi===0?0:r===0?a.emi*n:a.emi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));return {rate,p};});
+  result.innerHTML='<div class="result-grid"><div class="result-card">Estimated new-loan EMI capacity<strong>'+fmt(a.emi)+'/month</strong></div><div class="result-card">Illustrative loan amount<strong>'+fmt(a.principal)+'</strong></div><div class="result-card">Loan + down payment<strong>'+fmt(a.property)+'</strong></div><div class="result-card">Estimated interest<strong>'+fmt(a.interest)+'</strong></div></div><p>All-loan EMI ceiling: '+fmt(a.cap)+' / month. Existing EMIs: '+fmt(v.existing)+' / month. Assumed new-loan tenure: '+a.n+' months.</p><h3>Interest-rate sensitivity</h3><table class="sensitivity"><thead><tr><th>Annual rate</th><th>Loan supported by same EMI</th></tr></thead><tbody>'+scenarios.map(s=>'<tr><td>'+s.rate.toFixed(2)+'%</td><td>'+fmt(s.p)+'</td></tr>').join('')+'</tbody></table><p class="field-hint">The rate scenarios hold your estimated EMI capacity and tenure constant. They are comparisons, not lender quotes.</p>';
+  result.dataset.copy='Home loan affordability estimate\nMonthly EMI capacity: '+fmt(a.emi)+'\nEstimated loan: '+fmt(a.principal)+'\nLoan plus down payment: '+fmt(a.property)+'\nEstimated interest: '+fmt(a.interest)+'\nAssumptions: income '+fmt(v.income)+', existing EMIs '+fmt(v.existing)+', obligation ratio '+v.ratio+'%, annual rate '+v.rate+'%, tenure '+v.years+' years.';
+ }catch(e){result.textContent=e.message;delete result.dataset.copy;}
+}
+el('calculate').addEventListener('click',render);
+el('copy-result').addEventListener('click',async()=>{const status=el('copy-status'),text=el('result').dataset.copy;if(!text){status.textContent='Calculate a valid estimate first.';return;}try{await navigator.clipboard.writeText(text);status.textContent='Result copied.';}catch{status.textContent='Copy is unavailable in this browser.';}});
+ids.forEach(id=>el(id).addEventListener('input',()=>{if(el('result').dataset.copy)render();}));
+render();
+})();
+</script>
+</body></html>
