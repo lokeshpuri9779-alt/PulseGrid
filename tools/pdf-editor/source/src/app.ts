@@ -1,7 +1,7 @@
 // Leafline application: wires the PDF.js viewer, sidebar, editing tools, page operations, and I/O.
 import * as pdfjs from "pdfjs-dist";
 import type { PDFDocumentProxy } from "pdfjs-dist";
-import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+import workerUrl from "./pdf.worker.ts?worker&url";
 import { PDFViewer, EventBus, PDFLinkService, PDFFindController, PDFHistory, ScrollMode, SpreadMode, FindState, LinkTarget } from "pdfjs-dist/web/pdf_viewer.mjs";
 import * as ops from "./pageops";
 import { Thumbnails } from "./thumbnails";
