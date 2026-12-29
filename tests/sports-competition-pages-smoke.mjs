@@ -39,6 +39,16 @@ try{
     else assert.equal(url.searchParams.get("id"),"sample-match");
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"Sample Home",away:"Sample Away",venue:"Sample Stadium",referee:"Referee One",result_text:"Sample result"}})});return;
    }
+   if(url.pathname==="/api/v1/search/"){
+    const name=item.slug==="indian-premier-league"?"Mumbai Indians":item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina";
+    const slug=item.slug==="indian-premier-league"?"mumbai-indians":item.slug==="indian-super-league"?"mohun-bagan-super-giant":"argentina";
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[{name,slug,type:"team"}]})});return;
+   }
+   if(url.pathname==="/api/widget/team/"){
+    assert.equal(url.searchParams.get("sport"),item.sport);
+    assert.ok(["mumbai-indians","mohun-bagan-super-giant","argentina"].includes(url.searchParams.get("slug")));
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Selected Team",away:"Opponent",status:"upcoming",competition:item.slug}]})});return;
+   }
    if(url.pathname==="/api/widget/standings/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
    }
@@ -52,6 +62,13 @@ try{
   });
   await page.goto("http://127.0.0.1:4183/"+item.file);
   await page.locator("#fixture-results").getByText("Sample Home").waitFor();
+  await page.locator("#team-query").fill("sample team");
+  await page.locator("#search-team").click();
+  await page.locator("#team-search-results button").first().waitFor();
+  await page.locator("#team-search-results button").first().click();
+  assert.ok(await page.locator("#team-slug").inputValue());
+  await page.locator("#load-team").click();
+  await page.locator("#team-results").getByText("Selected Team").waitFor();
   assert.equal(await page.locator("#match-date").inputValue(),item.sample);
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
   await page.locator("#fixture-results [data-match-detail]").click();
@@ -72,5 +89,5 @@ try{
   assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
   await page.close();
  }
- console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, expandable match details, available stats, attribution, no page errors and mobile layout.");
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search and schedules, expandable match details, available stats, attribution, no page errors and mobile layout.");
 }finally{await browser.close();server.close();}
