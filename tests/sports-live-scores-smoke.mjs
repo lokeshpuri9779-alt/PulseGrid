@@ -66,12 +66,12 @@ try{
  await page.locator("#leader-competition").selectOption("football|english-premier-league");
  await page.locator("#leader-stat").selectOption("goals");
  await page.locator("#load-leaders").click();
- await page.locator("#leader-results").getByText("Erling Haaland").waitFor();
+ await page.locator("#leader-results").getByText("Erling Haaland").first().waitFor();
  assert.match(await page.locator("#leader-results").innerText(),/18/);
  await page.locator("#leader-competition").selectOption("basketball|national-basketball-association");
  assert.equal(await page.locator("#leader-stat").inputValue(),"leaders");
  await page.locator("#load-leaders").click();
- await page.locator("#leader-results").getByText("Player A").waitFor();
+ await page.locator("#leader-results").getByText("Player A").first().waitFor();
  assert.match(await page.locator("#leader-results").innerText(),/12.4/);
  await page.locator("#team-sport").selectOption("football");
  await page.locator("#team-query").fill("Arsenal");
@@ -80,7 +80,7 @@ try{
  await page.locator("#team-search-results button").click();
  assert.equal(await page.locator("#team-slug").inputValue(),"arsenal");
  await page.locator("#load-team").click();
- await page.locator("#team-results").getByText("Chelsea").waitFor();
+ await page.locator("#team-results").getByText("Chelsea").first().waitFor();
  assert.match(await page.locator("#team-results").innerText(),/Liverpool/);
  await page.locator("#standings-select").selectOption("basketball|national-basketball-association");
  assert.equal(await page.locator("#standings-frame").getAttribute("src"),"https://sportscore.com/embed/standings/basketball/national-basketball-association/");
