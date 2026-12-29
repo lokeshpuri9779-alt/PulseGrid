@@ -70,7 +70,44 @@ try {
   assert.match(download.suggestedFilename(), /target-100kb\.jpg$/);
   assert.match(await page.locator("#imgOut").innerText(), /Target met:/);
   assert.deepEqual(errors, [], "browser page errors were reported");
-  console.log(JSON.stringify({ test: "target-KB image compression", bytes: stat.size, filename: download.suggestedFilename(), pageErrors: errors.length }));
+  console.log(JSON.stringify({ test: "File Tools target-KB image compression", bytes: stat.size, filename: download.suggestedFilename(), pageErrors: errors.length }));
+
+  await page.goto("http://127.0.0.1:4179/image-compressor.html", { waitUntil: "domcontentloaded" });
+  const standaloneData = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 900; canvas.height = 700;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(canvas.width, canvas.height);
+    let seed = 20261229;
+    for (let i = 0; i < image.data.length; i += 4) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const value = seed >>> 24;
+      image.data[i] = value;
+      image.data[i + 1] = (value * 3) % 256;
+      image.data[i + 2] = (value * 7) % 256;
+      image.data[i + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  await page.locator("#imageFile").setInputFiles({
+    name: "standalone-photo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(standaloneData, "base64")
+  });
+  await page.waitForFunction(() => document.querySelector("#preview")?.naturalWidth === 900);
+  await page.locator("#targetKb").fill("100");
+  const standaloneDownloadPromise = page.waitForEvent("download");
+  await page.locator("#compress").click();
+  const standaloneDownload = await standaloneDownloadPromise;
+  const standalonePath = await standaloneDownload.path();
+  const standaloneStat = fs.statSync(standalonePath);
+  assert.ok(standaloneStat.size > 0, "standalone compressor produced an empty file");
+  assert.ok(standaloneStat.size <= 100 * 1024, `standalone target size exceeded: ${standaloneStat.size} bytes`);
+  assert.match(standaloneDownload.suggestedFilename(), /-compressed\.jpg$/);
+  assert.match(await page.locator("#result").innerText(), /Target met:/);
+  assert.deepEqual(errors, [], "browser page errors were reported");
+  console.log(JSON.stringify({ test: "standalone image compressor", bytes: standaloneStat.size, filename: standaloneDownload.suggestedFilename(), pageErrors: errors.length }));
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));
