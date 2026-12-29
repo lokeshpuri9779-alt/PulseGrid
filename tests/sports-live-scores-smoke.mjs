@@ -22,7 +22,9 @@ try{
    }
    if(u.pathname==="/api/widget/topscorers/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({topscorers:[{rank:1,player:"Erling Haaland",team:"Manchester City",goals:18,matches:20},{rank:2,player:"Mohamed Salah",team:"Liverpool",goals:16,matches:19}]})});return;}
    if(u.pathname==="/api/widget/leaders/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({leaders:{points:[{rank:1,player:"Player A",team:"Team A",ppg:31.2}],rebounds:[{rank:1,player:"Player B",team:"Team B",rpg:12.4}]}})});return;}
-   if(u.pathname==="/api/v1/search/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[{name:"Arsenal",slug:"arsenal",type:"team"}]})});return;}
+   if(u.pathname==="/api/v1/search/"){const q=(u.searchParams.get("q")||"").toLowerCase();const item=q.includes("chelsea")?{name:"Chelsea",slug:"chelsea",type:"team"}:{name:"Arsenal",slug:"arsenal",type:"team"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[item]})});return;}
+   if(u.pathname==="/api/v1/h2h/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({summary:{team1_wins:4,draws:2,team2_wins:3},meetings:[{date:"2026-12-01",home:"Arsenal",away:"Chelsea",score:"2-1",competition:"Premier League"},{date:"2026-10-01",home:"Chelsea",away:"Arsenal",score:"1-1",competition:"Premier League"}]})});return;}
+   if(u.pathname==="/api/widget/bracket/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({bracket:{rounds:[{name:"Semi-finals",number:1,nodes:[{slots:[{participant:{name:"Arsenal"},score:"2"},{participant:{name:"Chelsea"},score:"1"}],events:[{date:"2026-12-20",home_result:2,away_result:1}],winner:{name:"Arsenal"}}]},{name:"Final",number:2,nodes:[{slots:[{participant:{name:"Arsenal"}},{participant:{name:"TBD"}}]}]}]}})});return;}
    if(u.pathname==="/api/widget/team/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Arsenal",away:"Chelsea",status:"upcoming",competition:"Premier League"},{date:"2026-12-27",home:"Arsenal",away:"Liverpool",status:"finished",result:"2-1"}]})});return;}
    const sport=u.searchParams.get("sport");
    const matches=sport==="football"?[
@@ -82,6 +84,23 @@ try{
  await page.locator("#load-team").click();
  await page.locator("#team-results").getByText("Chelsea").first().waitFor();
  assert.match(await page.locator("#team-results").innerText(),/Liverpool/);
+ await page.locator("#h2h-team1-query").fill("Arsenal");
+ await page.locator("#h2h-search1").click();
+ await page.locator("#h2h-search-results1 button").click();
+ assert.equal(await page.locator("#h2h-team1-slug").inputValue(),"arsenal");
+ await page.locator("#h2h-team2-query").fill("Chelsea");
+ await page.locator("#h2h-search2").click();
+ await page.locator("#h2h-search-results2 button").click();
+ assert.equal(await page.locator("#h2h-team2-slug").inputValue(),"chelsea");
+ await page.locator("#load-h2h").click();
+ await page.locator("#h2h-results").getByText("Arsenal").first().waitFor();
+ assert.match(await page.locator("#h2h-results").innerText(),/team1 wins/i);
+ assert.match(await page.locator("#h2h-results").innerText(),/2-1/);
+ await page.locator("#bracket-slug").fill("uefa-champions-league");
+ await page.locator("#load-bracket").click();
+ await page.locator("#bracket-results").getByText("Semi-finals").waitFor();
+ assert.match(await page.locator("#bracket-results").innerText(),/Arsenal/);
+ assert.match(await page.locator("#bracket-results").innerText(),/Final/);
  await page.locator("#standings-select").selectOption("basketball|national-basketball-association");
  assert.equal(await page.locator("#standings-frame").getAttribute("src"),"https://sportscore.com/embed/standings/basketball/national-basketball-association/");
  assert.equal(await page.locator("#standings-frame").getAttribute("title"),"NBA standings");
