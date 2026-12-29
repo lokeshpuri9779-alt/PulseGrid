@@ -52,7 +52,7 @@ jobs:
           done
           echo "Published editor page did not reach the expected version in time."
           exit 1
-      - name: Run DOCX, XLSX, PPTX and mobile smoke tests
+      - name: Run Office, OpenDocument, RTF and mobile smoke tests
         run: node tests/office-editor-smoke.mjs
       - name: Upload exported Office documents
         if: success()
@@ -92,4 +92,10 @@ jobs:
             timeout 90s libreoffice --headless --convert-to pdf --outdir "/tmp/libreoffice-output/$ext" "office-editor-exports/pulsegrid-smoke.$ext"
             test -s "/tmp/libreoffice-output/$ext/pulsegrid-smoke.pdf"
             echo "PASS: LibreOffice opened pulsegrid-smoke.$ext and exported a non-empty PDF"
+          done
+          for ext in odt ods odp rtf; do
+            mkdir -p "/tmp/libreoffice-output/source-$ext"
+            timeout 90s libreoffice --headless --convert-to pdf --outdir "/tmp/libreoffice-output/source-$ext" "office-editor-exports/source-samples/sample.$ext"
+            test -s "/tmp/libreoffice-output/source-$ext/sample.pdf"
+            echo "PASS: LibreOffice opened original sample.$ext and exported a non-empty PDF"
           done
