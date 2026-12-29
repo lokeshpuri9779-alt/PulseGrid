@@ -126,12 +126,12 @@ Standalone calculator pages include relevant links to related tools. The sitemap
 
 ## Calculator validation
 
-The age input is capped at the current local date, and EMI tenure exposes its 1,200-month limit in the form. All calculator scripts and embedded JSON-LD were source-checked for syntax. Run the regression suite locally with `node --test tests/standalone-calculators.test.cjs`; it has not yet been executed in this environment.
+The age input is capped at the current local date, and EMI tenure exposes its 1,200-month limit in the form. Calculator scripts and embedded JSON-LD have been source-checked for syntax. Run the full local regression suite with `sh scripts/test-all.sh`.
 
 
 ## Latest regression smoke check
 
-Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. They are not a substitute for running the complete 44-case Node suite or testing in real browsers.
+Focused in-memory mock-DOM checks have been run for the Average, Date Difference, Volume, Area, Fuel Economy and Speed calculators. These checks cover representative conversions, date boundaries, invalid inputs and numeric overflow. These focused checks are not a substitute for running the complete local regression suite or testing in real browsers.
 
 
 ## Copy results
@@ -154,7 +154,7 @@ The homepage calculator dialog isolates background page content while open, lock
 
 ## Unit converter input boundaries
 
-Negative values are rejected for length and weight conversions because those quantities cannot be negative in this tool's supported use cases. Negative Celsius/Fahrenheit temperatures remain valid. Two regression cases cover both behaviors; run the Node.js suite with `node --test tests/standalone-calculators.test.cjs`.
+Negative values are rejected for length and weight conversions because those quantities cannot be negative in this tool's supported use cases. Negative Celsius/Fahrenheit temperatures remain valid. Two regression cases cover both behaviors; run the Node.js suite with `node --test tests/*.test.cjs`.
 
 
 ## Unit converter numeric range
