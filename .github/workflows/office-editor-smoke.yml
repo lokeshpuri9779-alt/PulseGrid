@@ -59,6 +59,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: office-editor-smoke-failures
-          path: office-editor-*.png
+          path: |
+            office-editor-*.png
+            office-editor-debug-*.pptx
           if-no-files-found: ignore
           retention-days: 7
