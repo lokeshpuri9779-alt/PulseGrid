@@ -28,7 +28,7 @@
      const fRaw=feet.value,iRaw=inches.value;
      const f=Number(fRaw),i=Number(iRaw);
      metres=(f*12+i)*0.0254;
-     if(fRaw===""||iRaw===""||!Number.isFinite(f)||!Number.isFinite(i)||f<0||i<0||i>=12)metres=NaN;
+     if(fRaw===""||iRaw===""||!Number.isFinite(f)||!Number.isFinite(i)||!Number.isInteger(f)||f<0||i<0||i>=12)metres=NaN;
      kg=w*0.45359237;
    }
    let out;
