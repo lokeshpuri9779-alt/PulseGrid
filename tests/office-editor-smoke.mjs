@@ -27,7 +27,7 @@ async function xlsxFixture() {
     "_rels/.rels": rootRels("xl/workbook.xml", "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"),
     "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Smoke" sheetId="1" r:id="rId1"/></sheets></workbook>',
     "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
-    "xl/worksheets/sheet1.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>PulseGrid XLSX smoke test</t></is></c></row></sheetData></worksheet>'
+    "xl/worksheets/sheet1.xml": '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>PulseGrid XLSX smoke test</t></is></c><c r="B1"><f>SUM(2,3)</f><v>5</v></c></row></sheetData></worksheet>'
   });
 }
 async function pptxFixture() {
@@ -123,6 +123,11 @@ try {
       assert(savedZip.file(fixture.part), "Saved Office package is missing " + fixture.part);
       const xmlParts = await Promise.all(Object.keys(savedZip.files).filter(name => name.endsWith(".xml")).map(async name => savedZip.file(name).async("string")));
       assert(xmlParts.some(xml => xml.includes(editedMarker)), "Saved Office package lost edited content: " + editedMarker);
+      if (fixture.name.endsWith(".xlsx")) {
+        const sheetXml = await savedZip.file("xl/worksheets/sheet1.xml").async("string");
+        assert(/<f>SUM\(2,3\)<\/f>/.test(sheetXml) && /<v>5<\/v>/.test(sheetXml), "XLSX formula or cached result was not preserved");
+        console.log("PASS: XLSX formula and cached result survive the edit/export round-trip");
+      }
       console.log("PASS: " + fixture.name + " user edit survives save and Office ZIP inspection");
 
       const previousLoads = await page.evaluate(() => window.__officeLoads);
