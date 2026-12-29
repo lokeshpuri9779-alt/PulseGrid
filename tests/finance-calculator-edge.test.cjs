@@ -177,3 +177,13 @@ test('Attendance: rejects a missed-class estimate beyond safe integer precision'
   app.click();
   assert.match(app.elements.get('result').textContent, /additional classes is outside the supported range/);
 });
+
+test('Attendance: rejects a future class total beyond safe integer precision', () => {
+  const app = loadPage('attendance-calculator.html', {
+    attended: Number.MAX_SAFE_INTEGER,
+    held: Number.MAX_SAFE_INTEGER,
+    target: 99
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /additional classes is outside the supported range/);
+});
