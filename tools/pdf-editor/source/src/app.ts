@@ -1,4 +1,5 @@
 // Leafline application: wires the PDF.js viewer, sidebar, editing tools, page operations, and I/O.
+import "./math-sum-precise";
 import * as pdfjs from "pdfjs-dist";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import workerUrl from "./pdf.worker.ts?worker&url";
