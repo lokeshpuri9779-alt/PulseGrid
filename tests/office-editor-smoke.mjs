@@ -57,7 +57,7 @@ try {
   await page.getByText("Editor ready.", { exact: false }).waitFor({ state: "visible", timeout });
   console.log("PASS: pinned editor library loads and registers office-viewer");
   await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
-  await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", { timeout });
+  await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", null, { timeout });
 
   for (const fixture of fixtures) {
     const status = page.locator("#status");
