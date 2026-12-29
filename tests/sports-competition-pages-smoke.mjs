@@ -27,7 +27,7 @@ try{
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.equal(url.searchParams.get("competition"),item.slug);
     const fixture={competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue"};
-    if(item.slug==="indian-premier-league")fixture.url="https://sportscore.com/cricket/match/sample-ipl-match";
+    if(item.slug==="indian-premier-league")fixture.url="/cricket/match/sample-ipl-match/";
     else fixture.id="sample-match";
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
    }
