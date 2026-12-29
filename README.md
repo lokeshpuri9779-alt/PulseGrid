@@ -274,3 +274,8 @@ The [PDF and file tools page](file-tools.html) links to browser-based projects f
 ## Native browser-based file tools
 
 The [File Tools page](file-tools.html) now includes local browser operations for PDF merge, page extraction and rotation; image resize and conversion to JPEG, PNG or WebP; DOCX plain-text extraction; and XLSX/XLS/CSV worksheet export to CSV. Selected files are processed in the browser and are not uploaded to a PulseGrid application server. PDF, DOCX and spreadsheet engines are loaded from public CDNs. These are first-version utilities: encrypted PDFs, full Word editing, full workbook editing, and complex document-layout conversion are not supported. Large files may exceed browser memory.
+
+
+### Additional document editing capabilities
+
+The File Tools page also provides PDF page scaling to common paper sizes (A4, A5, Letter and Legal), text watermarking, plain-text extraction and editing from DOCX with export to a new text-only DOCX, and CSV-based worksheet editing with export to CSV or a new XLSX workbook. DOCX and spreadsheet exports are simplified rebuilds; they do not preserve original document formatting, macros, formulas or embedded objects.
