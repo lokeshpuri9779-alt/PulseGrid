@@ -4,7 +4,7 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 
 const TARGET = process.env.OFFICE_EDITOR_URL || "https://lokeshpuri9779-alt.github.io/PulseGrid/office-editor-experiment.html";
-const timeout = 90000;
+const timeout = 30000;
 
 async function makeZip(entries) {
   const zip = new JSZip();
