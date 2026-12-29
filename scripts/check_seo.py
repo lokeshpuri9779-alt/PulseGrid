@@ -192,6 +192,9 @@ def main():
                     errors.append(f"{label} is missing @context")
                 if "@type" not in item and "@graph" not in item:
                     errors.append(f"{label} is missing @type or @graph")
+                structured_url = item.get("url")
+                if isinstance(structured_url, str) and structured_url != expected:
+                    errors.append(f"{label} URL does not match canonical URL ({structured_url})")
 
     for url, (path, parser) in parsed_pages.items():
         for href in parser.links:
