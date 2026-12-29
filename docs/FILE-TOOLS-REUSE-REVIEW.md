@@ -103,7 +103,7 @@ The Office engine is not a PDF editor. Keep the existing PDF utilities and evalu
 - PNG is accepted as input but target-size output is limited to JPEG/WebP because Canvas quality settings do not control PNG encoding.
 - The reusable search helper has no runtime dependencies. Its four unit tests passed in [run 52496236147](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496236147).
 - The File Tools page passed a Chromium smoke test in [run 52496295521](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496295521): a synthetic image was compressed to 100 KB maximum and produced a 100,531-byte JPG with zero browser page errors.
-- A second browser check for the dedicated `image-compressor.html` landing page is in progress. Do not mark that page's browser validation complete until its own run passes.
+- The dedicated `image-compressor.html` landing page also passed the same Chromium smoke test in [run 52496613253](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52496613253): it produced a 100,531-byte JPG under the 100 KB maximum with zero page errors.
 
 ### Deployment and promotion
 - The PDF editor and target-KB image compressor are separate from the existing File Tools production workflow. Keep the PDF editor noindex and unlinked until its feature matrix and accessibility/performance testing are complete.
