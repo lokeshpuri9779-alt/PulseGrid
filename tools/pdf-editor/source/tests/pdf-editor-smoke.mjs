@@ -24,7 +24,7 @@ try {
   await page.locator("#btnSidebar").click();
   assert.equal(await page.locator("#sidebar").isVisible(), true, "Pages/outline sidebar did not open");
   await page.locator("#thumbnails .thumb").first().waitFor({ state: "visible", timeout: 30000 });
-  await page.locator("#thumbnails .thumb-check").first().check({ force: true });
+  await page.locator("#thumbnails .thumb").first().click({ modifiers: ["Control"] });
   await page.locator("#pagesSelectionBar").waitFor({ state: "visible", timeout: 10000 });
   await page.locator("#pgDelete").click();
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 6, null, { timeout: 30000 });
