@@ -286,4 +286,4 @@ The File Tools page can extract text from standard PPTX slide XML and export a p
 
 ### PDF preview and page removal
 
-The PDF tools now include an in-browser page preview with previous/next navigation and a single-page removal action that exports a new PDF. Previewing uses PDF.js in the browser.
+The PDF tools now include an in-browser page preview with previous/next navigation, single-page rotation and removal actions that export new PDFs. Previewing uses PDF.js in the browser.
