@@ -4,7 +4,14 @@
   if (root) root.PulseGridGold = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   function round2(value) {
-    return Math.round((value + Number.EPSILON) * 100) / 100;
+    if (!Number.isFinite(value) || !Number.isFinite(value * 100)) {
+      throw new RangeError("Calculated amount is outside the supported numeric range");
+    }
+    const rounded = Math.round((value + Number.EPSILON) * 100) / 100;
+    if (!Number.isFinite(rounded)) {
+      throw new RangeError("Calculated amount is outside the supported numeric range");
+    }
+    return rounded;
   }
 
   function amount(value, label, allowZero = true) {

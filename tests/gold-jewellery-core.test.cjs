@@ -70,3 +70,26 @@ test('rejects invalid amounts, percentages and making mode', () => {
   assert.throws(() => calculateJewelleryPrice({ ratePerGram: 100, weightGrams: 1, discountPercent: 101 }), RangeError);
   assert.throws(() => calculateJewelleryPrice({ ratePerGram: 100, weightGrams: 1, makingMode: 'unknown' }), /Choose/);
 });
+
+test('rejects overflow in gold value and derived jewellery charges', () => {
+  assert.throws(() => calculateJewelleryPrice({
+    ratePerGram: 1e308,
+    weightGrams: 10
+  }), /outside the supported numeric range/);
+  assert.throws(() => calculateJewelleryPrice({
+    ratePerGram: 1e200,
+    weightGrams: 1e100
+  }), /outside the supported numeric range/);
+  assert.throws(() => calculateJewelleryPrice({
+    ratePerGram: 1e100,
+    weightGrams: 1,
+    makingRate: 1e200
+  }), /outside the supported numeric range/);
+});
+
+test('rejects overflow when rounding a large but finite amount to paise', () => {
+  assert.throws(() => calculateJewelleryPrice({
+    ratePerGram: 1e306,
+    weightGrams: 1
+  }), /outside the supported numeric range/);
+});
