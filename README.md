@@ -84,6 +84,13 @@ Hosted on GitHub Pages from the `main` branch and repository root.
 - The current site has no analytics scripts or ad trackers. Search Console and Bing Webmaster Tools provide search-performance reporting; they do not provide a complete count of all site visits.
 - No search-engine indexing, ranking or traffic volume is guaranteed.
 
+## Site information and feedback
+
+- [About PulseGrid](about.html)
+- [Contact and feedback](contact.html) (public GitHub issue tracker)
+- [Terms of Use](terms.html)
+- [Privacy](privacy.html)
+
 ## Privacy
 
 Inputs are processed locally in the browser. The compound-interest tool provides an estimate, not a guaranteed return. BMI is a screening measure, not a diagnosis. See [privacy.html](privacy.html).
@@ -117,7 +124,7 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page, all 21 calculator pages, three guides and the file-tools page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy, About, Contact and Terms pages, all 21 calculator pages, four guides and the file-tools page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
