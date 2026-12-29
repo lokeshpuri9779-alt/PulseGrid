@@ -7,6 +7,9 @@ const pages = [
   'sports-live-scores.html',
   'finance-calculators.html',
   'world-clock-time-zone-converter.html',
+  'image-compressor.html',
+  'in-hand-salary-calculator.html',
+  'gold-jewellery-calculator.html',
 ];
 
 for (const page of pages) {
