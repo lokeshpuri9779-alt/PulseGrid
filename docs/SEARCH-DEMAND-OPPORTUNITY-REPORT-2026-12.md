@@ -459,3 +459,13 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Added browser coverage for squad-player profile loading, displayed competition statistics, valid slug handling, and the existing scorer-profile flow.
 - Full validation (tax, SEO, salary and home-loan calculators, sports live scores, competition centres and squad-linked player profiles): [run 52522278047](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52522278047) succeeded.
 - Pages deployment: [run 52522275896](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52522275896) succeeded for commit f96aa0b20ea29570d378cbb9a2d0aaf55fea555a.
+
+### Team overview data coverage and UI — 29 December 2026
+
+- Added a health-check audit of the live team payload's profile fields and squad coverage. The three sampled team objects expose the same limited identity schema: name, logo, slug, country, country_logo and URL. The endpoint does not supply biographies, stadiums, managers, honours or historical team-stat summaries in these samples.
+- Sampled squad coverage varied: Mumbai Indians returned 0 players, Argentina returned 20 and Mohun Bagan Super Giant returned 30. All 20 Argentina and 30 Mohun Bagan squad entries in those responses had a valid player-profile slug; empty squads are not treated as provider errors.
+- Because the provider's team profile object is identity-only, no standalone SEO team-profile landing pages were created. Instead, the existing interactive team panel now displays the provider's team identity/logo and derived counts for fixtures loaded, upcoming fixtures, completed fixtures and squad players. These counts are calculated from the current response, not invented provider statistics.
+- The overview panel is responsive; browser coverage verifies the team name, HTTPS logo, metrics, squad-linked player profile, empty-squad state and existing fixture/profile interactions across IPL, FIFA World Cup and ISL centres.
+- Team payload field/squad coverage audit: [run 52530644658](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52530644658) succeeded.
+- Full regression validation including sports competition page browser tests: [run 52531095619](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52531095619) succeeded.
+- Pages deployment: [run 52531093305](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52531093305) succeeded for commit 75722cc6dff81e9f678e015eabc6ef319936ae15.
