@@ -10,6 +10,7 @@ on:
       - "file-tools.html"
       - "scripts/check-file-dependencies.mjs"
       - "scripts/fetch-file-sri.mjs"
+      - "scripts/check-file-sri.mjs"
       - ".github/workflows/file-dependency-health.yml"
 
 permissions:
@@ -32,3 +33,5 @@ jobs:
         run: node scripts/check-file-dependencies.mjs
       - name: Retrieve provider-published SRI hashes
         run: node scripts/fetch-file-sri.mjs
+      - name: Check dynamic loader SRI enforcement
+        run: node scripts/check-file-sri.mjs
