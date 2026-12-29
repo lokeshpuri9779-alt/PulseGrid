@@ -243,3 +243,10 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
 - Home-loan affordability and prepayment pages both passed Chromium smoke tests, along with the salary/CTC and sports UI checks, in [run 52500603509](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52500603509). SEO validation also passed in that run.
 
 - The standings selector and its embedded provider URLs were verified in Chromium, together with all four sports, filters, refresh and visible attribution, in [run 52500933492](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52500933492). The live API health check remains separately scheduled.
+
+## Latest combined validation and deployment
+
+- [Salary / finance / sports validation run 52501217752](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501217752) passed: 12 salary/tax unit tests, SEO checks, salary/CTC, home-loan affordability, home-loan prepayment and sports browser tests. All browser tests reported zero page errors; mobile overflow checks passed.
+- [Gold calculator validation run 52501198457](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501198457) passed: five calculation tests, SEO checks and two Chromium jewellery-bill examples.
+- [Latest static Pages deployment 52501216181](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501216181) completed successfully.
+- The public GitHub Pages URL is the deployment target. The web preview tool could not fetch the Pages host, so the successful Pages deployment workflow—not a live preview fetch—is the verification source for publication.
