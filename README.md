@@ -249,4 +249,13 @@ The age calculator supports exact calendar age in years, months and days, age on
 ## GPA and CGPA search guide
 
 The student guide explains credit-weighted semester GPA and cumulative CGPA, includes worked examples with unequal course and semester credits, and clarifies why a simple average can differ. It also explains that grade-point scales and policies for failed or repeated courses vary by institution. The guide links directly to the calculator and is included in the XML sitemap.
-\n\n## Exam marks percentage calculator\n\nAdded a dedicated marks-percentage page for single-subject and multi-subject exam calculations. It sums obtained marks and maximum marks before calculating the overall percentage, so subjects with different maximum marks are weighted correctly. Input validation prevents negative marks, zero maximums and obtained marks above the maximum. Board-specific exclusions and special weighting remain subject to official rules.\n
+
+
+## Exam marks percentage calculator
+
+Added a dedicated marks-percentage page for single-subject and multi-subject exam calculations. It sums obtained marks and maximum marks before calculating the overall percentage, so subjects with different maximum marks are weighted correctly. Input validation prevents negative marks, zero maximums and obtained marks above the maximum. Board-specific exclusions and special weighting remain subject to official rules.
+
+
+## Exam marks percentage calculator and guide
+
+The marks-percentage calculator supports single and multiple subjects, sums obtained and maximum marks for a weighted overall result, validates score ranges, and explains board-specific exceptions. The companion guide covers the formula, worked examples, unequal subject maxima, and common calculation mistakes.
