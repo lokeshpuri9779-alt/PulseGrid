@@ -13,6 +13,8 @@ TZ=America/New_York node --test \
   tests/listings-ui.test.cjs \
   tests/telemetry.test.cjs \
   tests/pdf-tools.test.cjs \
+  tests/standalone-calculators.test.cjs \
+  tests/new-calculators.test.cjs \
   tests/trend-visibility.test.cjs \
   tests/service-worker.test.cjs \
   tests/release-preflight.test.cjs \
