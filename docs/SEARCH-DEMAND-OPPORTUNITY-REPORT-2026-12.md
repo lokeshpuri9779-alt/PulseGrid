@@ -302,3 +302,11 @@ Validation: [run 52507038419](https://github.com/lokeshpuri9779-alt/PulseGrid/ac
 ### Next decision gate
 
 Do not mass-produce pages for every league. First validate a competition's provider slug, a known sample fixture, and the availability of distinct stats or editorial utility. Publish only when the page offers more than a changed title and the same generic scoreboard.
+
+### Match-detail expansion — 29 December 2026
+
+- Competition fixture cards now expose an on-demand **Match details** action when the fixture includes a provider match ID or slug.
+- The detail request is made only when a visitor opens a card, uses the existing `/api/widget/match/` endpoint, and renders returned scalar facts or nested stat tables. Closing the panel does not discard the loaded result.
+- Browser tests cover the ID-based detail request, provider attribution, mobile layout and zero uncaught page errors.
+- Latest combined validation: [run 52507396354](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507396354) passed all salary, finance, SEO, sports scoreboard and three competition-page browser tests.
+- Latest Pages deployment: [run 52507394172](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507394172) succeeded.
