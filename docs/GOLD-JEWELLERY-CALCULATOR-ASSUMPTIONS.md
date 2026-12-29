@@ -11,7 +11,7 @@
 - Other included charges are user-entered.
 - Discount is applied to gold value + wastage + making charges + other included charges.
 - GST is applied to the resulting taxable transaction value using the rate entered by the user (default 3%).
-- Total = taxable transaction value + GST.
+- Total = taxable transaction value + GST. Currency components are rounded to two decimal places (paise).
 
 ## GST scope
 
