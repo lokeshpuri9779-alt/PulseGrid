@@ -400,3 +400,21 @@ Do not mass-produce pages for every league. First validate a competition's provi
 2. Keep competition/status filters derived from live team data.
 3. Continue tracking WPL and T20 World Cup coverage without publishing empty pages.
 4. Recheck provider rate limits and attribution before increasing automatic refresh or adding more endpoints.
+
+
+### Date-aware team fixtures and current-day competition defaults — 29 December 2026
+
+- Live team-endpoint audit: Mumbai Indians returned 15 rows (14 finished, 1 abandoned), all dated in the past; Argentina returned 15 finished rows, all dated in the past. The team endpoint was therefore useful for recent results but did not provide future fixtures for these two sampled teams at audit time.
+- SportScore's official developer documentation describes the team endpoint as recent + upcoming fixtures and documents the daily fixtures endpoint as filterable by team and status. The latter accepts team=<team-slug> and status=live|upcoming|finished.
+- Added a date-specific team-fixture search to the IPL, ISL and FIFA World Cup centres. Visitors select a provider-resolved team, UTC match date and status; PulseGrid sends one team-filtered daily fixtures request and renders the returned match cards and available details.
+- Team recent-result tables now sort future-dated matches first (nearest first), followed by historical results (newest first), and show a concise upcoming/completed summary.
+- Competition centres now default their fixture date to the current UTC date instead of opening on a stale historical sample day. The sample-matchday button remains available for historical checks.
+- Pages deployment for the implementation: [run 52514415939](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514415939) succeeded for commit 8781f251.
+- Browser regression run: [run 52514419200](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52514419200) was queued at the time of this documentation update; do not treat its tests as passed until its final conclusion is success.
+- Provider source: [SportScore developer API reference](https://sportscore.com/developers/).
+
+### Next checks
+
+1. Confirm the date-filtered team + status=upcoming request against real future match dates for teams whose competitions have an announced schedule.
+2. Keep the no-results state explicit when the provider returns an empty date/team combination; do not invent or extrapolate fixtures.
+3. Track upcoming fixture availability over the scheduled health-check cycle before creating additional team-specific SEO pages.
