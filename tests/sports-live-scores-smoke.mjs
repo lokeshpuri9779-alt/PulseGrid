@@ -25,8 +25,8 @@ try{
    if(u.pathname==="/api/widget/team-leaders/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({team_leaders:{points:[{rank:1,team:"Boston Celtics",ppg:120.5},{rank:2,team:"Denver Nuggets",ppg:118.2}],rebounds:[{rank:1,team:"Denver Nuggets",rpg:45.1}]}})});return;}
    if(u.pathname==="/api/widget/player/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({player:{name:"Lionel Messi",team:"Inter Miami",nationality:"Argentina",position:"Forward",age:39,season_averages:{goals:12,assists:8}}})});return;}
 
-   if(u.pathname==="/api/v1/search/"){const q=(u.searchParams.get("q")||"").toLowerCase();const item=q.includes("chelsea")?{name:"Chelsea",slug:"chelsea",type:"team"}:q.includes("messi")?{name:"Lionel Messi",player_slug:"lionel-messi",type:"player"}:{name:"Arsenal",slug:"arsenal",type:"team"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[item]})});return;}
-   if(u.pathname==="/api/v1/h2h/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({summary:{team1_wins:4,draws:2,team2_wins:3},meetings:[{date:"2026-12-01",home:"Arsenal",away:"Chelsea",score:"2-1",competition:"Premier League"},{date:"2026-10-01",home:"Chelsea",away:"Arsenal",score:"1-1",competition:"Premier League"}]})});return;}
+   if(u.pathname==="/api/v1/search/"){const q=(u.searchParams.get("q")||"").toLowerCase();const item=q.includes("premier")?{name:"Indian Premier League",slug:"indian-premier-league",type:"competition"}:q.includes("chelsea")?{name:"Chelsea",slug:"chelsea",type:"team"}:q.includes("messi")?{name:"Lionel Messi",player_slug:"lionel-messi",type:"player"}:{name:"Arsenal",slug:"arsenal",type:"team"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[item]})});return;}
+   if(u.pathname==="/api/v1/fixtures/"){assert.equal(u.searchParams.get("date"),"2026-12-29");assert.equal(u.searchParams.get("competition"),"indian-premier-league");assert.equal(u.searchParams.get("status"),"live");await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[{id:"ipl1",competition:"Indian Premier League",home:"Mumbai Indians",away:"Chennai Super Kings",home_score:"165/4",away_score:"150/8",status:"live",time:"2026-12-29T12:00:00Z"}]})});return;}if(u.pathname==="/api/v1/h2h/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({summary:{team1_wins:4,draws:2,team2_wins:3},meetings:[{date:"2026-12-01",home:"Arsenal",away:"Chelsea",score:"2-1",competition:"Premier League"},{date:"2026-10-01",home:"Chelsea",away:"Arsenal",score:"1-1",competition:"Premier League"}]})});return;}
    if(u.pathname==="/api/widget/bracket/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({bracket:{rounds:[{name:"Semi-finals",number:1,nodes:[{slots:[{participant:{name:"Arsenal"},score:"2"},{participant:{name:"Chelsea"},score:"1"}],events:[{date:"2026-12-20",home_result:2,away_result:1}],winner:{name:"Arsenal"}}]},{name:"Final",number:2,nodes:[{slots:[{participant:{name:"Arsenal"}},{participant:{name:"TBD"}}]}]}]}})});return;}
    if(u.pathname==="/api/widget/team/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Arsenal",away:"Chelsea",status:"upcoming",competition:"Premier League"},{date:"2026-12-27",home:"Arsenal",away:"Liverpool",status:"finished",result:"2-1"}]})});return;}
    const sport=u.searchParams.get("sport");
@@ -90,6 +90,16 @@ try{
  await page.locator("#player-profile-results").getByText("Inter Miami").waitFor();
  assert.match(await page.locator("#player-profile-results").innerText(),/Argentina/);
  assert.match(await page.locator("#player-profile-results").innerText(),/Assists/);
+ await page.locator("#fixture-date").fill("2026-12-29");
+ await page.locator("#fixture-status").selectOption("live");
+ await page.locator("#fixture-competition-query").fill("Indian Premier League");
+ await page.locator("#search-competition").click();
+ await page.locator("#fixture-competition-results").getByText("Indian Premier League").waitFor();
+ await page.locator("#fixture-competition-results button").click();
+ assert.equal(await page.locator("#fixture-competition-slug").inputValue(),"indian-premier-league");
+ await page.locator("#load-date-fixtures").click();
+ await page.locator("#date-fixture-results").getByText("Mumbai Indians").waitFor();
+ assert.match(await page.locator("#date-fixture-results").innerText(),/Chennai Super Kings/);
  await page.locator("#team-sport").selectOption("football");
  await page.locator("#team-query").fill("Arsenal");
  await page.locator("#search-team").click();
@@ -126,5 +136,5 @@ try{
  const box=await page.locator("body").evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
  assert.ok(box.scroll<=box.client+1,"mobile page has horizontal overflow");
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,matchDetails:true,standingsSwitch:true,mobileOverflow:false,pageErrors:0,apiCalls}));
+ console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,matchDetails:true,standingsSwitch:true,dateCompetitionFixtures:true,mobileOverflow:false,pageErrors:0,apiCalls}));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
