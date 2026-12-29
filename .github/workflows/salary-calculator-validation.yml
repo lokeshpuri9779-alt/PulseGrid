@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: salary-calculator-validation-${{ github.ref }}
+  group: salary-calculator-validation-v2-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
