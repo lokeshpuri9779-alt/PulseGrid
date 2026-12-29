@@ -9,14 +9,19 @@ const root = join(__dirname, '..');
 
 function loadPage(file, values) {
   const html = readFileSync(join(root, file), 'utf8');
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
   assert.equal(scripts.length, 1, file + ' should contain one inline script');
   const elements = new Map();
-  for (const [, id] of html.matchAll(/\\bid="([^"]+)"/g)) {
-    if (!elements.has(id)) elements.set(id, { value: '', textContent: '', listeners: {}, addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }, click() { for (const callback of this.listeners.click || []) callback(); } });
+  const makeElement = id => ({
+    id, value: '', textContent: '', listeners: {},
+    addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); },
+    click() { for (const callback of this.listeners.click || []) callback(); },
+  });
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
+    if (!elements.has(id)) elements.set(id, makeElement(id));
   }
   for (const [id, value] of Object.entries(values)) {
-    if (!elements.has(id)) elements.set(id, { value: '', textContent: '', listeners: {}, addEventListener(type, callback) { (this.listeners[type] ||= []).push(callback); }, click() { for (const callback of this.listeners.click || []) callback(); } });
+    if (!elements.has(id)) elements.set(id, makeElement(id));
     elements.get(id).value = String(value);
   }
   const document = {
@@ -30,7 +35,7 @@ function loadPage(file, values) {
 test('EMI: zero-interest loan divides principal evenly across instalments', () => {
   const app = loadPage('emi-calculator.html', { p: 12000, rate: 0, months: 12 });
   app.click();
-  assert.match(app.elements.get('result').textContent, /Monthly EMI: ₹1,000\\.00/);
+  assert.ok(app.elements.get('result').textContent.includes('Monthly EMI: ₹1,000.00'));
 });
 
 test('EMI: rejects an overflowing high-rate estimate instead of displaying NaN', () => {
@@ -42,13 +47,13 @@ test('EMI: rejects an overflowing high-rate estimate instead of displaying NaN',
 test('GST: adds 18% and splits intra-state tax equally', () => {
   const app = loadPage('gst-calculator.html', { amount: 1000, rate: 18, mode: 'add', supply: 'intra' });
   app.click();
-  assert.match(app.elements.get('result').textContent, /CGST: ₹90\\.00 · SGST: ₹90\\.00 · Total GST: ₹180\\.00 · Invoice total: ₹1,180\\.00/);
+  assert.ok(app.elements.get('result').textContent.includes('CGST: ₹90.00 · SGST: ₹90.00 · Total GST: ₹180.00 · Invoice total: ₹1,180.00'));
 });
 
 test('GST: removes 18% from an inclusive inter-state price', () => {
   const app = loadPage('gst-calculator.html', { amount: 1180, rate: 18, mode: 'remove', supply: 'inter' });
   app.click();
-  assert.match(app.elements.get('result').textContent, /Taxable value: ₹1,000\\.00 · IGST: ₹180\\.00 · Invoice total: ₹1,180\\.00/);
+  assert.ok(app.elements.get('result').textContent.includes('Taxable value: ₹1,000.00 · IGST: ₹180.00 · Invoice total: ₹1,180.00'));
 });
 
 test('GST: rejects arithmetic overflow instead of displaying Infinity', () => {

@@ -9,6 +9,7 @@ on:
       - "tests/image-target-core.test.cjs"
       - "tests/world-clock-core.test.mjs"
       - "tests/accessibility-smoke.test.mjs"
+      - "tests/finance-calculator-edge.test.cjs"
       - "file-tools.html"
       - "sports-live-scores.html"
       - "finance-calculators.html"
@@ -45,6 +46,8 @@ jobs:
         run: node --test tests/world-clock-core.test.mjs
       - name: Test keyboard navigation and accessible controls
         run: node --test tests/accessibility-smoke.test.mjs
+      - name: Test finance calculator numeric edge cases
+        run: node --test tests/finance-calculator-edge.test.cjs
       - name: Audit every sitemap page for accessibility baseline
         run: python3 scripts/audit_accessibility.py
       - name: Validate SEO metadata and internal links
