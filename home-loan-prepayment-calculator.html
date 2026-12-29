@@ -61,7 +61,7 @@ function calculate(v){
  const {principal,rate,years,method,extra}=v;
  if(!Number.isFinite(principal)||principal<=0||principal>1e9||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(extra)||extra<0||extra>1e8)throw new Error('Enter valid values within the stated limits.');
  const n=Math.round(years*12),r=rate/1200;
- const emi=r===0?principal/n:principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ const emi=r===0?principal/n:principal*r/(-Math.expm1(-n*Math.log1p(r)));
  const base=simulate(principal,rate,years,emi,'none',0);
  const accelerated=simulate(principal,rate,years,emi,method,extra);
  return {emi,base,accelerated,interestSaved:Math.max(0,base.interest-accelerated.interest),monthsSaved:Math.max(0,base.months-accelerated.months),extraPaid:accelerated.extraPaid};

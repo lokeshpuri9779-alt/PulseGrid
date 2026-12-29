@@ -52,7 +52,7 @@ function calc(v){
  const {income,existing,ratio,rate,years,down}=v;
  if(!Number.isFinite(income)||income<=0||!Number.isFinite(existing)||existing<0||!Number.isFinite(ratio)||ratio<10||ratio>80||!Number.isFinite(rate)||rate<0||rate>40||!Number.isFinite(years)||years<1||years>40||!Number.isFinite(down)||down<0) throw new Error('Enter valid values within the stated limits.');
  const n=Math.round(years*12), cap=income*ratio/100, emi=Math.max(0,cap-existing), r=rate/1200;
- const principal=r===0?emi*n:emi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));
+ const principal=r===0?emi*n:emi*(-Math.expm1(-n*Math.log1p(r)))/r;
  const total=emi*n, interest=Math.max(0,total-principal), property=principal+down;
  if(![cap,emi,principal,total,interest,property].every(Number.isFinite)) throw new Error("The estimate exceeds the supported numeric range. Try smaller values.");
  return {cap,emi,principal,total,interest,property,n};
@@ -62,7 +62,7 @@ function render(){
  const result=el('result');
  try{
   const v=values(),a=calc(v),fmt=money;
-  const scenarios=[v.rate,v.rate+1,v.rate+2].map(rate=>{const r=rate/1200,n=a.n;const p=a.emi===0?0:r===0?a.emi*n:a.emi*(Math.pow(1+r,n)-1)/(r*Math.pow(1+r,n));if(!Number.isFinite(p))throw new Error("The sensitivity estimate exceeds the supported numeric range.");return {rate,p};});
+  const scenarios=[v.rate,v.rate+1,v.rate+2].map(rate=>{const r=rate/1200,n=a.n;const p=a.emi===0?0:r===0?a.emi*n:a.emi*(-Math.expm1(-n*Math.log1p(r)))/r;if(!Number.isFinite(p))throw new Error("The sensitivity estimate exceeds the supported numeric range.");return {rate,p};});
   result.innerHTML='<div class="result-grid"><div class="result-card">Estimated new-loan EMI capacity<strong>'+fmt(a.emi)+'/month</strong></div><div class="result-card">Illustrative loan amount<strong>'+fmt(a.principal)+'</strong></div><div class="result-card">Loan + down payment<strong>'+fmt(a.property)+'</strong></div><div class="result-card">Estimated interest<strong>'+fmt(a.interest)+'</strong></div></div><p>All-loan EMI ceiling: '+fmt(a.cap)+' / month. Existing EMIs: '+fmt(v.existing)+' / month. Assumed new-loan tenure: '+a.n+' months.</p><h3>Interest-rate sensitivity</h3><table class="sensitivity"><thead><tr><th>Annual rate</th><th>Loan supported by same EMI</th></tr></thead><tbody>'+scenarios.map(s=>'<tr><td>'+s.rate.toFixed(2)+'%</td><td>'+fmt(s.p)+'</td></tr>').join('')+'</tbody></table><p class="field-hint">The rate scenarios hold your estimated EMI capacity and tenure constant. They are comparisons, not lender quotes.</p>';
   result.dataset.copy='Home loan affordability estimate\nMonthly EMI capacity: '+fmt(a.emi)+'\nEstimated loan: '+fmt(a.principal)+'\nLoan plus down payment: '+fmt(a.property)+'\nEstimated interest: '+fmt(a.interest)+'\nAssumptions: income '+fmt(v.income)+', existing EMIs '+fmt(v.existing)+', obligation ratio '+v.ratio+'%, annual rate '+v.rate+'%, tenure '+v.years+' years.';
  }catch(e){result.textContent=e.message;delete result.dataset.copy;}
