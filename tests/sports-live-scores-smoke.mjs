@@ -44,10 +44,15 @@ try{
  await page.locator('[data-filter="live"]').click();
  assert.equal(await page.locator(".match-card").count(),1);
  await page.locator("#refresh").click();
+ await page.locator("#standings-select").selectOption("basketball|national-basketball-association");
+ assert.equal(await page.locator("#standings-frame").getAttribute("src"),"https://sportscore.com/embed/standings/basketball/national-basketball-association/");
+ assert.equal(await page.locator("#standings-frame").getAttribute("title"),"NBA standings");
+ await page.locator("#standings-select").selectOption("football|indian-super-league");
+ assert.equal(await page.locator("#standings-frame").getAttribute("src"),"https://sportscore.com/embed/standings/football/indian-super-league/");
  assert.ok(apiCalls>=3);
  assert.equal(await page.locator('a[href="https://sportscore.com/"]').count(),1);
  const box=await page.locator("body").evaluate(el=>({scroll:el.scrollWidth,client:document.documentElement.clientWidth}));
  assert.ok(box.scroll<=box.client+1,"mobile page has horizontal overflow");
  assert.deepEqual(errors,[]);
- console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,mobileOverflow:false,pageErrors:0,apiCalls}));
+ console.log(JSON.stringify({test:"sports live scores browser smoke",sportSwitch:true,liveUpcomingFilters:true,refresh:true,providerAttribution:true,standingsSwitch:true,mobileOverflow:false,pageErrors:0,apiCalls}));
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
