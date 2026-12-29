@@ -63,27 +63,86 @@ try {
 
   for (const fixture of fixtures) {
     const status = page.locator("#status");
-    await page.locator("#office-file").setInputFiles({
-      name: fixture.name,
-      mimeType: fixture.type,
-      buffer: fixture.data
-    });
     try {
+      await page.locator("#office-file").setInputFiles({
+        name: fixture.name,
+        mimeType: fixture.type,
+        buffer: fixture.data
+      });
       await status.filter({ hasText: "Opened locally:" }).waitFor({ state: "visible", timeout });
       console.log("PASS: " + fixture.name + " opens and emits the editor load event");
+      await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
+      const editedMarker = "PulseGrid EDITED " + fixture.name.toUpperCase();
+
+      if (fixture.name.endsWith(".docx")) {
+        const selected = await page.locator(".de-pages").evaluate((root, marker) => {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            const at = node.textContent.indexOf("PulseGrid DOCX smoke test");
+            if (at < 0 || node.parentElement?.closest("[contenteditable=false]")) continue;
+            root.focus();
+            const range = document.createRange();
+            range.setStart(node, at);
+            range.setEnd(node, at + "PulseGrid DOCX smoke test".length);
+            const selection = getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            return true;
+          }
+          return false;
+        });
+        assert(selected, "Could not select DOCX fixture text");
+        await page.keyboard.type(editedMarker);
+        await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
+      } else if (fixture.name.endsWith(".xlsx")) {
+        const cell = page.locator(".de-grid .de-cell").first();
+        await cell.click();
+        await page.keyboard.type(editedMarker);
+        await page.keyboard.press("Enter");
+        await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
+      } else {
+        const slide = page.locator(".de-slide-frame").first();
+        await slide.getByText("PulseGrid PPTX smoke test", { exact: true }).click();
+        await page.locator(".de-txt-edit").waitFor({ state: "visible", timeout });
+        await page.keyboard.press("ControlOrMeta+a");
+        await page.keyboard.type(editedMarker);
+        await page.keyboard.press("Escape");
+        await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
+      }
+
       const downloadPromise = page.waitForEvent("download", { timeout });
       await page.evaluate(() => document.getElementById("viewer").controller.save());
       const download = await downloadPromise;
       const outputPath = await download.path();
       assert(outputPath, "Editor did not produce a downloadable file for " + fixture.name);
-      const savedZip = await JSZip.loadAsync(fs.readFileSync(outputPath));
+      const outputBytes = fs.readFileSync(outputPath);
+      const savedZip = await JSZip.loadAsync(outputBytes);
       assert(savedZip.file(fixture.part), "Saved Office package is missing " + fixture.part);
-      const savedXml = await savedZip.file(fixture.part).async("string");
-      assert(savedXml.includes(fixture.marker), "Saved Office package lost its expected marker: " + fixture.marker);
-      console.log("PASS: " + fixture.name + " saves as a readable Office ZIP with its core content preserved");
+      const xmlParts = await Promise.all(Object.keys(savedZip.files).filter(name => name.endsWith(".xml")).map(async name => savedZip.file(name).async("string")));
+      assert(xmlParts.some(xml => xml.includes(editedMarker)), "Saved Office package lost edited content: " + editedMarker);
+      console.log("PASS: " + fixture.name + " user edit survives save and Office ZIP inspection");
+
+      await page.locator("#office-file").setInputFiles({
+        name: fixture.name,
+        mimeType: fixture.type,
+        buffer: outputBytes
+      });
+      await page.waitForFunction((name) => {
+        const statusText = document.getElementById("status").textContent || "";
+        return statusText.includes("Opened locally:") && statusText.includes(name);
+      }, fixture.name, { timeout });
+      if (fixture.name.endsWith(".docx")) {
+        await page.waitForFunction((marker) => document.querySelector(".de-pages")?.innerText.includes(marker), editedMarker, { timeout });
+      } else if (fixture.name.endsWith(".xlsx")) {
+        await page.waitForFunction((marker) => [...document.querySelectorAll(".de-cell")].some(cell => cell.innerText.includes(marker)), editedMarker, { timeout });
+      } else {
+        await page.waitForFunction((marker) => document.querySelector(".de-slide-frame")?.innerText.includes(marker), editedMarker, { timeout });
+      }
+      console.log("PASS: " + fixture.name + " exported file reopens with edited content visible");
     } catch (error) {
       failures++;
-      console.error("FAIL: " + fixture.name + " did not open. Current status: " + await status.textContent());
+      console.error("FAIL: " + fixture.name + " edit/save/reopen. Current status: " + await status.textContent());
+      console.error(error.stack || error.message);
       await page.screenshot({ path: "office-editor-" + fixture.name + ".png", fullPage: true }).catch(() => {});
     }
   }
