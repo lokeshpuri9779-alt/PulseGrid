@@ -12,6 +12,13 @@ try {
     if (/^https?:/i.test(request.url()) && new URL(request.url()).origin !== new URL(target).origin) externalRequests.push(request.url());
   });
   page.on("pageerror", error => { pageErrors.push(error.stack || error.message); console.error("PAGE_ERROR_STACK:", error.stack || error.message); });
+  await page.addInitScript(() => {
+    window.addEventListener("error", event => console.error("WINDOW_ERROR_META:", JSON.stringify({
+      message: event.message, filename: event.filename, line: event.lineno, column: event.colno,
+      stack: event.error?.stack || null
+    })));
+    window.addEventListener("unhandledrejection", event => console.error("UNHANDLED_REJECTION_META:", String(event.reason), event.reason?.stack || ""));
+  });
   const response = await page.goto(target, { waitUntil: "domcontentloaded", timeout: 30000 });
   assert(response?.ok(), "PDF editor page did not load");
   assert.equal(await page.title(), "Leafline");
@@ -22,10 +29,12 @@ try {
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) >= 7, null, { timeout: 30000 });
   await page.locator("#viewer .page canvas").first().waitFor({ state: "visible", timeout: 30000 });
   assert((await page.locator("#viewer .page").count()) >= 7, "Sample PDF pages did not render");
+  console.log("Browser errors after open:", pageErrors.length);
   await page.locator("#btnSidebar").click();
   assert.equal(await page.locator("#sidebar").isVisible(), true, "Pages/outline sidebar did not open");
   await page.locator("#thumbnails .thumb").first().waitFor({ state: "visible", timeout: 30000 });
   await page.locator("#thumbnails .thumb").first().click({ modifiers: ["Control"] });
+  console.log("Browser errors after selection:", pageErrors.length);
   await page.locator("#pagesSelectionBar").waitFor({ state: "visible", timeout: 10000 });
   await page.locator("#pgDelete").click();
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 6, null, { timeout: 30000 });
