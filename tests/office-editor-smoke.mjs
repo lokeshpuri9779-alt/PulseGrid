@@ -195,6 +195,10 @@ try {
       const state = await page.evaluate(() => document.getElementById("viewer").controller.snapshot());
       assert.equal(state.kind, sample.kind, sample.name + " converted to unexpected editor kind");
       assert.equal(state.canEdit, true, sample.name + " did not open in an editable mode");
+      if (sample.kind === "docx") {
+        await page.waitForFunction(() => (document.querySelector(".de-pages")?.innerText.trim().length ?? 0) > 0, null, { timeout });
+        await page.locator(".de-page-inner").first().waitFor({ state: "visible", timeout });
+      }
       await page.evaluate(() => document.getElementById("viewer").controller.setEditing(true));
       assert.equal(await page.evaluate(() => document.getElementById("viewer").controller.snapshot().editing), true, sample.name + " could not enter editing mode");
       const editedMarker = "PULSEGRID_CONVERTED_" + sample.name.toUpperCase().replace(/[^A-Z0-9]/g, "_");
