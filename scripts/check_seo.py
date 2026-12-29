@@ -8,6 +8,7 @@ from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -28,6 +29,9 @@ class PageParser(HTMLParser):
         self.titles = []
         self.descriptions = []
         self.robots = []
+        self.structured_data = []
+        self._jsonld_depth = 0
+        self._jsonld_text = []
         self.h1_count = 0
         self._title_depth = 0
         self._h1_depth = 0
@@ -46,6 +50,9 @@ class PageParser(HTMLParser):
             self.descriptions.append(a.get("content", "").strip())
         if tag == "meta" and a.get("name", "").lower() == "robots":
             self.robots.append(a.get("content", "").strip().lower())
+        if tag == "script" and a.get("type", "").lower() == "application/ld+json":
+            self._jsonld_depth += 1
+            self._jsonld_text = []
         if tag == "title":
             self._title_depth += 1
         if tag == "h1":
@@ -53,6 +60,10 @@ class PageParser(HTMLParser):
             self._h1_depth += 1
 
     def handle_endtag(self, tag):
+        if tag == "script" and self._jsonld_depth:
+            self._jsonld_depth -= 1
+            self.structured_data.append("".join(self._jsonld_text).strip())
+            self._jsonld_text = []
         if tag == "title" and self._title_depth:
             self._title_depth -= 1
             if self._title_text:
@@ -62,6 +73,8 @@ class PageParser(HTMLParser):
             self._h1_depth -= 1
 
     def handle_data(self, data):
+        if self._jsonld_depth:
+            self._jsonld_text.append(data)
         if self._title_depth:
             self._title_text.append(data)
 
@@ -160,6 +173,25 @@ def main():
             errors.append(f"{path.relative_to(ROOT)}: noindex page must not be included in sitemap")
         if parser.h1_count != 1:
             errors.append(f"{path.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
+        for index, raw_jsonld in enumerate(parser.structured_data, start=1):
+            label = f"{path.relative_to(ROOT)}: JSON-LD block {index}"
+            try:
+                data = json.loads(raw_jsonld)
+            except json.JSONDecodeError as exc:
+                errors.append(f"{label} is invalid JSON: {exc}")
+                continue
+            if not isinstance(data, (dict, list)):
+                errors.append(f"{label} must contain a JSON object or array")
+                continue
+            objects = data if isinstance(data, list) else [data]
+            for item in objects:
+                if not isinstance(item, dict):
+                    errors.append(f"{label} contains a non-object item")
+                    continue
+                if "@context" not in item:
+                    errors.append(f"{label} is missing @context")
+                if "@type" not in item and "@graph" not in item:
+                    errors.append(f"{label} is missing @type or @graph")
 
     for url, (path, parser) in parsed_pages.items():
         for href in parser.links:
