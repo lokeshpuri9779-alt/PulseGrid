@@ -172,7 +172,7 @@ The first two high-intent tool clusters have moved from research into implementa
 
 3. **Sports and live scores**
    - Dedicated page: `sports-live-scores.html`, linked from the homepage and navigation.
-   - Covers cricket, football, basketball and tennis, with live/upcoming/completed filters, automatic refresh and league-standings embeds.
+   - Covers cricket, football, basketball and tennis, with live/upcoming/completed filters, automatic refresh, expandable match details/scorecards and league-standings embeds.
    - Uses SportScore's public, no-key CORS API. Provider terms require a visible "Powered by SportScore" link; the page includes it. The provider documents an approximate 10,000 requests per 24 hours per IP limit, 60-second edge caching and no uptime warranty.
    - Browser smoke tests use mocked provider responses to validate rendering, sport switching, filters, refresh, attribution and mobile layout. They do not prove current upstream API availability or live-score accuracy.
    - Provider documentation: https://sportscore.com/developers/
@@ -250,3 +250,5 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
 - [Gold calculator validation run 52501198457](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501198457) passed: five calculation tests, SEO checks and two Chromium jewellery-bill examples.
 - [Latest static Pages deployment 52501216181](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501216181) completed successfully.
 - The public GitHub Pages URL is the deployment target. The web preview tool could not fetch the Pages host, so the successful Pages deployment workflow—not a live preview fetch—is the verification source for publication.
+
+- The expanded match-details endpoint is tested with a cached open/close interaction; the combined salary/finance/sports browser suite passed in [run 52501489284](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501489284), including match detail loading, standings switching, mobile layout and zero page errors.
