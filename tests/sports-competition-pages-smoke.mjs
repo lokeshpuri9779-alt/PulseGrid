@@ -68,7 +68,12 @@ try{
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
    }
    if(url.pathname==="/api/widget/topscorers/"){
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({scorers:[{rank:1,player:"Player One",team:"Team A",goals:6}]})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({scorers:[{rank:1,player:"Player One",player_slug:"sample-player",team:"Team A",goals:6}]})});return;
+   }
+   if(url.pathname==="/api/widget/player/"){
+    assert.equal(url.searchParams.get("sport"),"football");
+    assert.equal(url.searchParams.get("slug"),"sample-player");
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({sport:"football",player:{name:"Player One",slug:"sample-player"},stats:{team:"Team A",competition:"Sample Cup",matches:8,goals:6,assists:2,rating:7.8,minutes:720}})});return;
    }
    if(url.pathname==="/api/widget/bracket/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({rounds:[{name:"Final",matches:[{home:"Team A",away:"Team B",score:"2-1"}]}]})});return;
