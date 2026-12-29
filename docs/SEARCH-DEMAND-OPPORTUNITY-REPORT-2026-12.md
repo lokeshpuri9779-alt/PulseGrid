@@ -438,3 +438,15 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Extended competition-centre browser tests to verify roster rows appear when present and the squad section is omitted for an empty roster. The first test attempt exposed an overly broad test selector that counted roster rows as match rows; the selector was narrowed to the schedule container and the full suite then passed.
 - Full validation, including the roster UI tests, SEO, salary/tax and home-loan regressions, live scores and all three competition centres: [run 52517068613](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52517068613) succeeded.
 - Pages deployment: [run 52517066768](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52517066768) succeeded.
+
+
+### Scorer-linked player profiles — 29 December 2026
+
+- Player discovery through the general search endpoint returned HTTP 200 but no usable candidate for the "Lionel Messi" query in this audit. The profile lookup using the known slug returned only identity fields, so this route was not treated as sufficient for publishing player pages.
+- The FIFA World Cup top-scorer endpoint returned 10 rows with provider-supplied `player_slug` values and per-competition fields including rank, player, team, goals, assists, matches, rating and minutes.
+- A profile request using the actual scorer slug `kylian-mbappe` returned HTTP 200 and a populated stats object with team, competition, matches, goals, assists, minutes, rating, yellow/red cards, shots, shots on target, passes, pass accuracy, tackles, interceptions, dribbles and key passes.
+- Added on-demand expandable player-stat panels to the FIFA World Cup and ISL scorer tables. The page requests a player profile only when a visitor opens a scorer; it does not generate thin, static player landing pages. Profile panels render the supplied scalar stats and clearly show an empty-data state when the provider has no detailed stats.
+- Added browser coverage for scorer slug links, profile requests, displayed competition and rating values, plus existing mobile overflow and page-error checks.
+- Provider discovery/profile health check: [run 52520244404](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520244404) succeeded.
+- Full validation, including finance calculators, SEO, live scores, competition pages and the new player-profile interaction: [run 52520945468](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520945468) succeeded.
+- Pages deployment: [run 52520943682](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52520943682) succeeded for commit `9b837a7ed4a76f6a1ab072ee5bd43cc2855aa584`.
