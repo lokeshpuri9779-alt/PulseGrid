@@ -225,3 +225,11 @@ There is no single universally accepted "most searched" ranking; keyword databas
 ### What this means for PulseGrid
 
 Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on enormous network effects, proprietary distribution and scale. PulseGrid's rational route is to own smaller, specific search intents: salary/CTC, home-loan affordability, GST, EMI, exam photo compression, PDF tasks and useful live sports pages. Measure organic clicks and page-level RPM before expanding. A high search count alone does not guarantee ad revenue; publisher RPM and advertiser CPC are different metrics.
+
+4. **Gold jewellery price calculator**
+   - Dedicated page: `gold-jewellery-calculator.html`, linked from the homepage and finance hub.
+   - Estimates gold value, wastage, making charges, discount, GST and total bill for user-entered 24K/22K/18K/14K rates and weight.
+   - Uses a manual rate rather than a fabricated live feed; links to IBJA indicative rates.
+   - Defaults to 3% GST on the total retail jewellery transaction value, following CBIC's sectoral FAQ for finished jewellery sold to an end consumer. Job-work services are explicitly out of scope.
+   - Formula, limitations and source links are documented in `docs/GOLD-JEWELLERY-CALCULATOR-ASSUMPTIONS.md`.
+   - Validation is in progress; do not mark the feature shipped until the unit, SEO and Chromium checks pass.
