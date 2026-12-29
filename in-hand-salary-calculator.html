@@ -136,6 +136,7 @@
  $("calculate").addEventListener("click",()=>{
   try{
    const isCtc=$("salaryMode").value==="ctc";
+   if(!isCtc && $("gross").value.trim()==="")throw Error("Enter annual gross salary. Use 0 only if the salary amount is genuinely zero.");
    let cashGross=+$("gross").value,ctc=0,employerPf=0,gratuity=0,otherCtc=0,taxablePerquisites=0;
    if(isCtc){
     ctc=+$("ctc").value;employerPf=+$("employerPf").value;gratuity=+$("gratuity").value;
