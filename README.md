@@ -131,7 +131,7 @@ Each standalone calculator page includes canonical metadata, FAQ structured data
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 27 site URLs (homepage, privacy page, 21 calculators, three guides and the file-tools page) with last-modified dates. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap currently lists 31 URLs: the homepage, privacy page, About, Contact, Terms, 21 calculator pages, four guides and the file-tools page. The manual `python3 scripts/check_seo.py` preflight checks sitemap-to-file mapping, canonical URLs, titles, descriptions, one H1 per indexed page, and local link/fragment targets. It does not perform an HTTP crawl or browser-based checks.
 
 
 ## Calculator validation
@@ -289,7 +289,7 @@ Added a local attendance calculator for current attendance percentage, consecuti
 
 ## PDF and file tools
 
-The [PDF and file tools page](file-tools.html) links to browser-based projects for PDF editing, image resizing, and Office-to-PDF conversion. These are independently operated projects; review their privacy notices and licences before using them with confidential files. PulseGrid does not host or audit those external tools.
+The [PDF and file tools page](file-tools.html) provides browser-side PDF operations (merge, page extraction, rotation, reordering, preview, page removal, crop margins, paper-size resizing and text watermarks), image resizing and format conversion, batch ZIP processing, DOCX plain-text extraction/editing, spreadsheet data editing/export, and PPTX slide-text extraction. Selected files are processed in the browser rather than uploaded to a PulseGrid application server. PDF, Office and ZIP libraries load from public CDNs, so ordinary network metadata may be visible to those providers. DOCX and spreadsheet exports are simplified rebuilds and do not preserve all formatting, formulas, macros or embedded objects; PPTX is text extraction only. PDF crop margins do not securely redact hidden content. Avoid using the tools with confidential files unless these limitations and third-party library loading are acceptable.
 
 
 ## Native browser-based file tools
