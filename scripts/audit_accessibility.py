@@ -93,8 +93,8 @@ def main():
                 examples.setdefault(key, []).append(rel)
     report = {"pages_in_sitemap": len(paths), "pages_checked": checked, "issue_pages": dict(issues), "examples": examples}
     print(json.dumps(report, indent=2, sort_keys=True))
-    # Baseline is informational; the dedicated smoke test remains the strict gate for four key pages.
-    return 0
+    # Fail regression if any sitemap page violates the accessibility baseline.
+    return 1 if issues or checked != len(paths) else 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
