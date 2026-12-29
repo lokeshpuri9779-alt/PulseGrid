@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
 const cdnjs = [
   ["pdf-lib", "1.17.1", "pdf-lib.min.js"],
@@ -32,4 +33,25 @@ assert.ok(file && /^sha(?:256|384|512)-[A-Za-z0-9+/]+=*$/.test(file.integrity ||
   "UNPKG did not publish a valid integrity hash for docx@8.5.0/build/index.umd.js");
 results.push({ url: unpkgUrl, integrity: file.integrity, source: metadataUrl });
 
-console.log(JSON.stringify({ verifiedCount: results.length, results }, null, 2));
+const html = await readFile(new URL("../file-tools.html", import.meta.url), "utf8");
+const integrityBlock = html.match(/const libraryIntegrity\s*=\s*\{([^}]+)\}/);
+assert.ok(integrityBlock, "file-tools.html must define the dynamic library SRI map");
+const embedded = Object.fromEntries([...integrityBlock[1].matchAll(/([A-Za-z]+):"((?:sha256|sha384|sha512)-[A-Za-z0-9+/]+=*)"/g)].map(match => [match[1], match[2]]));
+const names = ["PDFLib", "pdfjsLib", "mammoth", "docx", "XLSX", "JSZip"];
+assert.deepEqual(Object.keys(embedded).sort(), names.sort(), "SRI map must contain exactly one entry for each dynamic library");
+const keyByUrl = new Map([
+  ["pdf-lib", "PDFLib"], ["pdf.js", "pdfjsLib"], ["mammoth", "mammoth"],
+  ["xlsx", "XLSX"], ["jszip", "JSZip"]
+]);
+for (const result of results) {
+  const library = result.url.includes("unpkg.com/docx@") ? "docx" : result.url.split("/ajax/libs/")[1].split("/")[0];
+  if (library === "pdf.js" && result.url.endsWith("/pdf.worker.min.js")) {
+    assert.equal(html.match(/const workerIntegrity\s*=\s*"([^"]+)"/)?.[1], result.integrity,
+      "embedded PDF.js worker SRI must match CDNJS provider metadata");
+  } else {
+    const key = library === "docx" ? "docx" : keyByUrl.get(library);
+    assert.ok(key, `unexpected CDNJS library in SRI metadata: ${library}`);
+    assert.equal(embedded[key], result.integrity, `embedded SRI for ${key} must match provider metadata`);
+  }
+}
+console.log(JSON.stringify({ verifiedCount: results.length, embeddedHashesMatched: results.length, results }, null, 2));
