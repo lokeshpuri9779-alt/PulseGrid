@@ -20,6 +20,10 @@ try{
     detailCalls++;
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"India",away:"Australia",home_score:"200/5",away_score:"180/9",status:"finished",time:"2026-12-28T09:00:00Z",competition:"Test Series",venue:"Mumbai",result_text:"India won by 20 runs",home_innings:[{runs:200,wickets:5,overs:"20"}],away_innings:[{runs:180,wickets:9,overs:"20"}],incidents:[{time:18,type:"Wicket",player:"Batter X"}],lineups:{home_xi:[{number:1,name:"Player One",position:"Batter"}]}}})});return;
    }
+   if(u.pathname==="/api/widget/topscorers/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({topscorers:[{rank:1,player:"Erling Haaland",team:"Manchester City",goals:18,matches:20},{rank:2,player:"Mohamed Salah",team:"Liverpool",goals:16,matches:19}]})});return;}
+   if(u.pathname==="/api/widget/leaders/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({leaders:{points:[{rank:1,player:"Player A",team:"Team A",ppg:31.2}],rebounds:[{rank:1,player:"Player B",team:"Team B",rpg:12.4}]}})});return;}
+   if(u.pathname==="/api/v1/search/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({results:[{name:"Arsenal",slug:"arsenal",type:"team"}]})});return;}
+   if(u.pathname==="/api/widget/team/"){await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Arsenal",away:"Chelsea",status:"upcoming",competition:"Premier League"},{date:"2026-12-27",home:"Arsenal",away:"Liverpool",status:"finished",result:"2-1"}]})});return;}
    const sport=u.searchParams.get("sport");
    const matches=sport==="football"?[
     {id:"f1",competition:"Premier League",home:"Arsenal",away:"Chelsea",home_score:"2",away_score:"1",status:"live",time:"2026-12-29T12:00:00Z"},
@@ -59,6 +63,25 @@ try{
  await page.locator('[data-filter="live"]').click();
  assert.equal(await page.locator(".match-card").count(),1);
  await page.locator("#refresh").click();
+ await page.locator("#leader-competition").selectOption("football|english-premier-league");
+ await page.locator("#leader-stat").selectOption("goals");
+ await page.locator("#load-leaders").click();
+ await page.locator("#leader-results").getByText("Erling Haaland").waitFor();
+ assert.match(await page.locator("#leader-results").innerText(),/18/);
+ await page.locator("#leader-competition").selectOption("basketball|national-basketball-association");
+ assert.equal(await page.locator("#leader-stat").inputValue(),"leaders");
+ await page.locator("#load-leaders").click();
+ await page.locator("#leader-results").getByText("Player A").waitFor();
+ assert.match(await page.locator("#leader-results").innerText(),/12.4/);
+ await page.locator("#team-sport").selectOption("football");
+ await page.locator("#team-query").fill("Arsenal");
+ await page.locator("#search-team").click();
+ await page.locator("#team-search-results").getByText("Arsenal").waitFor();
+ await page.locator("#team-search-results button").click();
+ assert.equal(await page.locator("#team-slug").inputValue(),"arsenal");
+ await page.locator("#load-team").click();
+ await page.locator("#team-results").getByText("Chelsea").waitFor();
+ assert.match(await page.locator("#team-results").innerText(),/Liverpool/);
  await page.locator("#standings-select").selectOption("basketball|national-basketball-association");
  assert.equal(await page.locator("#standings-frame").getAttribute("src"),"https://sportscore.com/embed/standings/basketball/national-basketball-association/");
  assert.equal(await page.locator("#standings-frame").getAttribute("title"),"NBA standings");
