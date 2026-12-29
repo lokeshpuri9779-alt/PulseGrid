@@ -57,7 +57,7 @@ jobs:
       - name: Smoke test built PDF editor
         working-directory: tools/pdf-editor/source
         run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/pdf-editor-preview.log 2>&1 &
+          node tests/static-server.mjs > /tmp/pdf-editor-preview.log 2>&1 &
           for i in $(seq 1 30); do
             if curl --silent --fail http://127.0.0.1:4173/PulseGrid/pdf-editor-experiment/ >/dev/null; then break; fi
             sleep 1
