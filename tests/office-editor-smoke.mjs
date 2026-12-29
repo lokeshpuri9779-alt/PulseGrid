@@ -58,6 +58,7 @@ try {
   await page.locator("#viewer").evaluate(el => el.setAttribute("headless", ""));
   await page.waitForFunction(() => typeof document.getElementById("viewer")?.controller?.save === "function", null, { timeout });
   await page.evaluate(() => { window.__officeLoads = 0; document.getElementById("viewer").addEventListener("load", () => window.__officeLoads++, true); });
+  fs.mkdirSync("office-editor-exports", { recursive: true });
 
   for (const fixture of fixtures) {
     const status = page.locator("#status");
@@ -117,6 +118,7 @@ try {
       const outputPath = await download.path();
       assert(outputPath, "Editor did not produce a downloadable file for " + fixture.name);
       const outputBytes = fs.readFileSync(outputPath);
+      fs.writeFileSync("office-editor-exports/" + fixture.name, outputBytes);
       const savedZip = await JSZip.loadAsync(outputBytes);
       assert(savedZip.file(fixture.part), "Saved Office package is missing " + fixture.part);
       const xmlParts = await Promise.all(Object.keys(savedZip.files).filter(name => name.endsWith(".xml")).map(async name => savedZip.file(name).async("string")));
