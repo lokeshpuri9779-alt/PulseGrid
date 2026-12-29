@@ -10,6 +10,7 @@ on:
       - "tests/world-clock-core.test.mjs"
       - "tests/accessibility-smoke.test.mjs"
       - "tests/finance-calculator-edge.test.cjs"
+      - "tests/**.cjs"
       - "file-tools.html"
       - "sports-live-scores.html"
       - "finance-calculators.html"
