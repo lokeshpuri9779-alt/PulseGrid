@@ -76,3 +76,14 @@ The Office engine is not a PDF editor. Keep the existing PDF utilities and evalu
 
 **Decision:** Leafline is the preferred first candidate for an isolated PDF-editor proof of concept because its MIT licence, two-dependency core, vanilla TypeScript architecture and static deployment fit PulseGrid's no-server constraint. Do not iframe the third-party hosted demo or link it from production. First import a pinned source revision into an isolated subdirectory, preserve all MIT/third-party notices, build locally in CI, and add PulseGrid Playwright tests for annotations, forms, page operations, encrypted-file behavior, local-only processing, mobile layout and export/reopen. Compare its page operations with existing File Tools before exposing overlapping controls. The existing File Tools page remains the production PDF path until those gates pass.
 
+
+## PDF editor experiment: imported and deployed
+
+- Imported [GreatOSS/pdf-fable](https://github.com/GreatOSS/pdf-fable) at pinned upstream commit `81b871537c9b47208bebfaa7b1e2b6b8e096aaa9` into `tools/pdf-editor/source/`; MIT licence and third-party notices are preserved.
+- The isolated static build is served at `/PulseGrid/pdf-editor-experiment/`. It is marked `noindex,nofollow`, is not linked from production File Tools, removes external URL import controls, and rejects cross-origin URL loads. The existing File Tools page remains the production PDF entry point.
+- Build output after disabling public source maps: approximately 6.9 MB across 293 files. Main app bundle is about 1.07 MB (371 KB gzip); PDF.js worker is about 1.27 MB. CMaps, fonts, wasm and other PDF.js assets are hosted locally.
+- Build workflow [run 52492157404](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52492157404) passed upstream unit tests, Vite build, production dependency audit and Playwright smoke test. The workflow applied compatible npm security updates and the post-fix full audit reported zero vulnerabilities. The lockfile updates are committed with generated assets.
+- Playwright verified opening/rendering the seven-page local sample, opening the pages sidebar, deleting one page (seven to six), exporting a valid PDF, fitting a 390 px mobile viewport, and making no external HTTP/HTTPS requests during the tested local workflow.
+- **Outstanding runtime warning:** four uncaught browser errors with the minified message `le` were observed during the page-deletion operation, even though the page count changed and the exported PDF was valid. The workflow currently records these errors rather than failing on them. Do not mark the editor production-ready until their source is identified and the annotation, form, rotation, reorder, encrypted-file and larger-document flows receive separate validation.
+- GitHub Pages deployment [run 52492257084](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52492257084) succeeded for the generated static build.
+
