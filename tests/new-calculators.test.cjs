@@ -151,3 +151,27 @@ test('Attendance calculator: explains why a missed class prevents reaching 100%'
   app.elements.get('calculate').click();
   assert.match(app.elements.get('result').textContent, /100% target cannot be reached/);
 });
+
+
+function loadPercentage(mode, x, y) {
+  const html = readFileSync(join(root, 'percentage-calculator.html'), 'utf8');
+  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+  assert.ok(script);
+  const elements = new Map();
+  for (const id of ['mode', 'x', 'y', 'calculate', 'result']) elements.set(id, new MockElement(id));
+  elements.get('mode').value = mode;
+  elements.get('x').value = String(x);
+  elements.get('y').value = String(y);
+  const document = { querySelector(selector) { return elements.get(selector.replace(/^#/, '')) || null; }, querySelectorAll() { return []; } };
+  vm.runInNewContext(script, { document, Number, Math, String, navigator: {} });
+  elements.get('calculate').click();
+  return elements.get('result').textContent;
+}
+
+test('Percentage calculator: percentage-of calculation avoids avoidable intermediate underflow', () => {
+  assert.equal(loadPercentage('of', 1e-320, 1e308), '0.000000');
+});
+
+test('Percentage calculator: percentage difference avoids overflow for opposite-sign large values', () => {
+  assert.match(loadPercentage('difference', 1e308, -1e308), /^200\.0000% difference$/);
+});
