@@ -62,7 +62,7 @@ try{
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.ok(["mumbai-indians","mohun-bagan-super-giant","argentina"].includes(url.searchParams.get("slug")));
     const firstUrl=item.sport==="cricket"?"/cricket/match/sample-team-match/":"/football/match/home-vs-away/123456789012345/";
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({team:{name:item.slug==="indian-premier-league"?"Mumbai Indians":item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina",country:"Sample Country"},squad:item.sport==="football"?[{name:"Squad Player One",position:"Forward",country:"Country A",age:25,height_cm:180,slug:"squad-player-one"},{name:"Squad Player Two",position:"Goalkeeper",country:"Country B",age:29,height_cm:190,slug:"squad-player-two"}]:[],matches:[{date:"2026-12-30",home:"Selected Team",away:"Opponent",status:"finished",competition:item.slug,url:firstUrl},{date:"2027-01-02",home:"Selected Team",away:"Second Opponent",status:"upcoming",competition:"Other Competition",url:"/football/match/home-vs-second-opponent/987654321098765/"}]})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({team:{name:item.slug==="indian-premier-league"?"Mumbai Indians":item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina",country:"Sample Country",logo:"https://sportscore.com/assets/sample-team.png"},squad:item.sport==="football"?[{name:"Squad Player One",position:"Forward",country:"Country A",age:25,height_cm:180,slug:"squad-player-one"},{name:"Squad Player Two",position:"Goalkeeper",country:"Country B",age:29,height_cm:190,slug:"squad-player-two"}]:[],matches:[{date:"2026-12-30",home:"Selected Team",away:"Opponent",status:"finished",competition:item.slug,url:firstUrl},{date:"2027-01-02",home:"Selected Team",away:"Second Opponent",status:"upcoming",competition:"Other Competition",url:"/football/match/home-vs-second-opponent/987654321098765/"}]})});return;
    }
    if(url.pathname==="/api/widget/standings/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
@@ -94,6 +94,12 @@ try{
   if(item.sport==="football"){
    await page.locator("#team-results").getByText("Squad (2)").waitFor();
    await page.locator("#team-results").getByText("Squad Player One").waitFor();
+   await page.locator("#team-results .team-profile-summary h3").getByText("Mohun Bagan Super Giant").waitFor();
+   assert.equal(await page.locator("#team-results .team-profile-logo").getAttribute("src"),"https://sportscore.com/assets/sample-team.png");
+   await page.locator("#team-results .team-profile-metrics").getByText("Fixtures loaded").waitFor();
+   await page.locator("#team-results .team-profile-metrics").getByText("2",{exact:true}).waitFor();
+   await page.locator("#team-results .team-profile-metrics").getByText("Upcoming").waitFor();
+   await page.locator("#team-results .team-profile-metrics").getByText("Completed").waitFor();
    await page.locator("#team-results").getByText("Forward").waitFor();
    await page.locator('#team-results [data-player-profile][data-player-slug="squad-player-one"]').click();
    await page.locator("#team-results").getByText("Sample Cup",{exact:true}).waitFor();
