@@ -35,6 +35,17 @@ try{
  await page.locator("#calculate").click();
  assert.match(await result.innerText(),/Enter valid values/);
  await page.locator("#ratio").fill("50");
+ await page.locator("#income").fill("1e308");
+ await page.locator("#existing").fill("0");
+ await page.locator("#rate").fill("0");
+ await page.locator("#years").fill("40");
+ await page.locator("#down").fill("0");
+ await page.locator("#calculate").click();
+ assert.match(await result.innerText(),/supported numeric range/);
+ await page.locator("#income").fill("100000");
+ await page.locator("#rate").fill("8.5");
+ await page.locator("#years").fill("20");
+ await page.locator("#ratio").fill("50");
  await page.locator("#existing").fill("10000");
  await page.locator("#rate").fill("8.5");
  await page.locator("#calculate").click();
