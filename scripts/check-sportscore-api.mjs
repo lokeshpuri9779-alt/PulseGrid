@@ -38,7 +38,7 @@ function collectObjects(value, path = "root", output = []) {
 const competitionChecks = [
   { sport: "cricket", query: "Indian Premier League", label: "IPL", sampleDate: "2026-05-31", matchNames: ["indian premier league", "ipl"] },
   { sport: "cricket", query: "WPL", label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
-  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2022-12-18", matchNames: ["fifa world cup"] },
+  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
   { sport: "football", query: "Indian Super League", label: "Indian Super League", sampleDate: "2025-04-12", matchNames: ["indian super league"] }
 ];
 async function checkCompetition(entry) {
@@ -76,7 +76,26 @@ async function checkCompetition(entry) {
     const fixtureArray = fixtureData.fixtures || fixtureData.matches || fixtureData.events ||
       (fixtureData.data && (fixtureData.data.fixtures || fixtureData.data.matches));
     assert.ok(Array.isArray(fixtureArray), entry.label + " fixtures response has no recognized fixture array");
-    return { label: entry.label, sport: entry.sport, searchStatus, fixtureStatus, slug, sampleDate: date, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures" };
+    const relatedEndpoints = [];
+    if (entry.sport === "football") {
+      for (const endpoint of ["/api/widget/standings/", "/api/widget/topscorers/"]) {
+        try {
+          const { data, responseStatus } = await getJson(endpoint, { sport: entry.sport, slug, limit: "10" }, entry.label + " " + endpoint);
+          relatedEndpoints.push({ endpoint, responseStatus, topLevelKeys: Object.keys(data).slice(0, 10) });
+        } catch (error) {
+          relatedEndpoints.push({ endpoint, coverage: "unavailable", detail: error.message });
+        }
+      }
+      if (entry.label === "FIFA World Cup") {
+        try {
+          const { data, responseStatus } = await getJson("/api/widget/bracket/", { sport: entry.sport, slug }, "FIFA World Cup bracket");
+          relatedEndpoints.push({ endpoint: "/api/widget/bracket/", responseStatus, topLevelKeys: Object.keys(data).slice(0, 10) });
+        } catch (error) {
+          relatedEndpoints.push({ endpoint: "/api/widget/bracket/", coverage: "unavailable", detail: error.message });
+        }
+      }
+    }
+    return { label: entry.label, sport: entry.sport, searchStatus, fixtureStatus, slug, sampleDate: date, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", relatedEndpoints };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
