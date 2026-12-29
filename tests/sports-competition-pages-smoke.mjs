@@ -62,7 +62,7 @@ try{
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.ok(["mumbai-indians","mohun-bagan-super-giant","argentina"].includes(url.searchParams.get("slug")));
     const firstUrl=item.sport==="cricket"?"/cricket/match/sample-team-match/":"/football/match/home-vs-away/123456789012345/";
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches:[{date:"2026-12-30",home:"Selected Team",away:"Opponent",status:"finished",competition:item.slug,url:firstUrl},{date:"2027-01-02",home:"Selected Team",away:"Second Opponent",status:"upcoming",competition:"Other Competition",url:"/football/match/home-vs-second-opponent/987654321098765/"}]})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({team:{name:item.slug==="indian-premier-league"?"Mumbai Indians":item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina",country:"Sample Country"},squad:item.sport==="football"?[{name:"Squad Player One",position:"Forward",country:"Country A",age:25,height_cm:180,slug:"squad-player-one"},{name:"Squad Player Two",position:"Goalkeeper",country:"Country B",age:29,height_cm:190,slug:"squad-player-two"}]:[],matches:[{date:"2026-12-30",home:"Selected Team",away:"Opponent",status:"finished",competition:item.slug,url:firstUrl},{date:"2027-01-02",home:"Selected Team",away:"Second Opponent",status:"upcoming",competition:"Other Competition",url:"/football/match/home-vs-second-opponent/987654321098765/"}]})});return;
    }
    if(url.pathname==="/api/widget/standings/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
@@ -84,6 +84,13 @@ try{
   assert.ok(await page.locator("#team-slug").inputValue());
   await page.locator("#load-team").click();
   await page.locator("#team-results").getByText("Selected Team").first().waitFor();
+  if(item.sport==="football"){
+   await page.locator("#team-results").getByText("Squad (2)").waitFor();
+   await page.locator("#team-results").getByText("Squad Player One").waitFor();
+   await page.locator("#team-results").getByText("Forward").waitFor();
+  }else{
+   assert.equal(await page.locator("#team-results").getByText(/^Squad \(/).count(),0);
+  }
   await page.locator("#team-fixture-date").fill("2026-12-30");
   await page.locator("#team-fixture-status").selectOption("upcoming");
   await page.locator("#find-team-date").click();
@@ -127,5 +134,5 @@ try{
   assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
   await page.close();
  }
- console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, recent schedules, date/status-filtered fixtures, competition/status filters and expandable team match details, available stats, attribution, no page errors and mobile layout.");
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, team search, squad display, recent schedules, date/status-filtered fixtures, competition/status filters and expandable team match details, available stats, attribution, no page errors and mobile layout.");
 }finally{await browser.close();server.close();}
