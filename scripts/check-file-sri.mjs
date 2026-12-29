@@ -9,6 +9,7 @@ const integrityNames=[...sri.matchAll(/([A-Za-z]+):"sha(?:256|384|512)-[A-Za-z0-
 assert.deepEqual(integrityNames.sort(),names.sort(),"every dynamic library URL must have exactly one valid SRI entry");
 assert.match(html,/s\.integrity=libraryIntegrity\[name\]/,"dynamic scripts must receive their SRI hash");
 assert.match(html,/s\.crossOrigin="anonymous"/,"dynamic scripts must use anonymous CORS");
+assert.match(html,/s\.onload=\(\)=>\{if\(window\[name\]\)resolve\(window\[name\]\);else\{pending\.delete\(name\);reject\(/,"failed library initialisation must clear the pending cache so a later retry can work");
 assert.match(html,/fetch\(workerUrl,\{mode:"cors",integrity:workerIntegrity\}\)/,"PDF worker must be fetched with browser integrity enforcement");
 assert.match(html,/await window\.pulseGridPreparePdfWorker\(\)/,"PDF preview must await verified worker setup");
 console.log("File-tool SRI regression passed for "+names.length+" dynamic libraries plus the PDF.js worker.");
