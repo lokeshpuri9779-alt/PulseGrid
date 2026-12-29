@@ -46,11 +46,12 @@ function renderFixtures(data,target){
 function collectTables(node,path="data",out=[],depth=0){if(depth>7||node===null||node===undefined)return out;if(Array.isArray(node)){const rows=node.filter(item=>item&&typeof item==="object"&&!Array.isArray(item));if(rows.length&&rows.length===node.length){const keys=[...new Set(rows.flatMap(row=>Object.keys(row).filter(key=>row[key]===null||["string","number","boolean"].includes(typeof row[key]))))];if(keys.length>=2)out.push({path,rows,keys});}node.forEach((item,index)=>collectTables(item,path+" "+(index+1),out,depth+1));}else if(typeof node==="object"){for(const [key,value] of Object.entries(node))if(value&&typeof value==="object")collectTables(value,path+" "+key,out,depth+1);}return out;}
 function renderMatchDetails(data,target){
  const groups=collectTables(data);
- if(groups.length){renderTables(data,target,"No additional match details were returned.");return;}
  const object=data.match||data.fixture||data;
  const fields=Object.entries(object).filter(([,value])=>value===null||["string","number","boolean"].includes(typeof value));
+ const facts=fields.length?'<dl class="match-detail-facts">'+fields.slice(0,24).map(([key,value])=>'<div><dt>'+esc(key.replace(/[_-]/g," "))+'</dt><dd>'+esc(asText(value))+'</dd></div>').join("")+'</dl>':"";
+ if(groups.length){target.innerHTML=facts+'<div class="match-detail-tables"></div>';renderTables(data,target.querySelector(".match-detail-tables"),"No additional match details were returned.");return;}
  if(!fields.length){target.innerHTML='<p class="state-panel">No additional match details were returned.</p>';return;}
- target.innerHTML='<dl class="match-detail-facts">'+fields.slice(0,24).map(([key,value])=>'<div><dt>'+esc(key.replace(/[_-]/g," "))+'</dt><dd>'+esc(asText(value))+'</dd></div>').join("")+'</dl>';
+ target.innerHTML=facts;
 }
 function renderTables(data,target,empty){const groups=collectTables(data).slice(0,8);if(!groups.length){target.innerHTML='<p class="state-panel">'+esc(empty)+'</p>';return;}target.innerHTML=groups.map(group=>{const columns=group.keys.slice(0,10);const heading=group.path.replace(/^data\s*/,"").replace(/\b\d+\b/g,"").replace(/[_-]/g," ").trim();return '<div class="data-table-wrap"><h3>'+esc(heading||"Competition data")+'</h3><table><thead><tr>'+columns.map(key=>'<th>'+esc(key.replace(/[_-]/g," "))+'</th>').join("")+'</tr></thead><tbody>'+group.rows.slice(0,50).map(row=>'<tr>'+columns.map(key=>'<td>'+esc(asText(row[key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>';}).join("");}
 
