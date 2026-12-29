@@ -252,3 +252,25 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
 - The public GitHub Pages URL is the deployment target. The web preview tool could not fetch the Pages host, so the successful Pages deployment workflow—not a live preview fetch—is the verification source for publication.
 
 - The expanded match-details endpoint is tested with a cached open/close interaction; the combined salary/finance/sports browser suite passed in [run 52501489284](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52501489284), including match detail loading, standings switching, mobile layout and zero page errors.
+
+## Sports search cluster update — 29 December 2026
+
+### Evidence and prioritisation
+
+- Google's 2026 India Year in Search coverage placed IPL, WPL, FIFA World Cup, T20 World Cup and Indian Super League among the top trending sports events. India vs New Zealand led the reported sports-match list. These are **rising-interest rankings**, not monthly search-volume estimates. Sources: [Google Year in Search India 2026](https://trends.withgoogle.com/year-in-search/2026/in/) and [reported sports-event and match rankings](https://www.moneycontrol.com/technology/news/google-year-in-search-2026-gold-rate-ipl-and-claude-among-indias-top-trending-searches-article-14099839.html).
+- Google's May 2026 IPL search analysis reported an 80% rise in global IPL-related queries over the prior 60 days and highlighted team/player discovery and explanatory questions as fan search behaviours. Source: [Google India — 4 ways fans are searching IPL 2026](https://blog.google/intl/en-in/products/4-ways-fans-are-searching-ipl-2026/).
+- A 23 December 2026 Google Trends snapshot reported sharp short-term spikes for Abhishek Sharma, Goa vs Mohun Bagan, Inter vs Lazio and Warriors vs Mavericks. These event spikes are volatile and should inform timely coverage, not permanent thin pages. Source: [Financial Express — Google Trends sports snapshot](https://www.financialexpress.com/sports/google-trends-why-are-abhishek-sharma-and-goa-vs-mohun-bagan-dominating-search-in-india/4417488/).
+
+### Implementation completed
+
+- Expanded `sports-live-scores.html` with date-based fixtures using SportScore's `/api/v1/fixtures/` endpoint.
+- Users can choose a UTC date, filter by live/upcoming/finished status, search a competition by name, select the returned provider slug and load its fixtures.
+- Competition slugs are discovered at runtime instead of hardcoding unverified IPL/WPL/FIFA/ISL identifiers.
+- Added browser coverage for competition search, slug selection, date/status parameters and fixture rendering.
+- Validation: [run 52505801273](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52505801273) passed, including the sports browser smoke test and SEO checks. [Pages deployment run 52505798447](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52505798447) succeeded.
+
+### Next sports backlog
+
+1. Use provider search results to confirm actual competition slugs and data coverage before creating any dedicated IPL, WPL, T20 World Cup, FIFA World Cup or ISL landing page.
+2. Build only pages with distinct useful data (fixtures, standings where supported, player leaders, scorecards and evergreen explainers); avoid duplicate keyword doorway pages.
+3. Track Search Console impressions/clicks and page-level ad RPM once the property and publisher account are configured. Do not infer exact search volume or revenue from trend rankings.
