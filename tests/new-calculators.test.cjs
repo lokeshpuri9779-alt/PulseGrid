@@ -78,6 +78,10 @@ function loadPage(file, containerIds) {
   for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
     if (!elements.has(id)) elements.set(id, new MockElement(id));
   }
+  for (const match of html.matchAll(/<input\b[^>]*\bid="([^"]+)"[^>]*>/g)) {
+    const input = elements.get(match[1]);
+    input.value = match[0].match(/\bvalue="([^"]*)"/)?.[1] || '';
+  }
   for (const id of containerIds) {
     const container = elements.get(id);
     const rowClass = { courses: 'course-row', semesters: 'semester-row', subjects: 'subject' }[id];
