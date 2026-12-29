@@ -99,8 +99,9 @@ try {
         await page.keyboard.press("Enter");
         await page.waitForFunction(() => document.getElementById("viewer").controller.snapshot().dirty, null, { timeout });
       } else {
-        const slide = page.locator(".de-slide-frame").first();
-        await slide.getByText("office-engine", { exact: true }).click();
+        const slide = page.locator(".de-slide-frame").nth(1);
+        await slide.scrollIntoViewIfNeeded();
+        await slide.getByText("Why it is fast", { exact: true }).click();
         await page.locator(".de-txt-edit").waitFor({ state: "visible", timeout });
         await page.keyboard.press("ControlOrMeta+a");
         await page.keyboard.type(editedMarker);
