@@ -1,0 +1,147 @@
+// Run with: node --test tests/*.test.cjs
+// Focused regression coverage for the three calculator pages added after the
+// original standalone calculator smoke suite.
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const root = join(__dirname, '..');
+
+class MockElement {
+  constructor(id = '') {
+    this.id = id;
+    this.value = '';
+    this.textContent = '';
+    this.disabled = false;
+    this.children = [];
+    this.listeners = {};
+  }
+  addEventListener(type, callback) {
+    (this.listeners[type] ||= []).push(callback);
+  }
+  click() {
+    for (const callback of this.listeners.click || []) callback({ target: this });
+  }
+  append(child) {
+    this.children.push(child);
+  }
+  querySelector() {
+    return null;
+  }
+}
+
+class MockRow extends MockElement {
+  constructor(className, html = '') {
+    super();
+    this.className = className;
+    this.fields = {};
+    this.parent = null;
+    if (html) this.parse(html);
+  }
+  parse(html) {
+    this.fields = {};
+    for (const match of html.matchAll(/<input\b[^>]*>/g)) {
+      const tag = match[0];
+      const className = tag.match(/\bclass="([^"]+)"/)?.[1];
+      if (!className) continue;
+      const field = new MockElement();
+      field.value = tag.match(/\bvalue="([^"]*)"/)?.[1] || '';
+      this.fields[className] = field;
+    }
+    if (/<button\b[^>]*class="[^"]*remove/.test(html)) {
+      const button = new MockElement();
+      button.disabled = /\bdisabled(?:\s|>)/.test(html);
+      this.fields.remove = button;
+    }
+  }
+  querySelector(selector) {
+    return this.fields[selector.replace(/^\./, '')] || null;
+  }
+  remove() {
+    if (this.parent) this.parent.children = this.parent.children.filter(row => row !== this);
+  }
+  closest() {
+    return this;
+  }
+  set innerHTML(html) {
+    this.parse(html);
+  }
+}
+
+function loadPage(file, containerIds) {
+  const html = readFileSync(join(root, file), 'utf8');
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+  assert.equal(scripts.length, 1, file + ' should contain one inline calculator script');
+  const elements = new Map();
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
+    if (!elements.has(id)) elements.set(id, new MockElement(id));
+  }
+  for (const id of containerIds) {
+    const container = elements.get(id);
+    const rowPattern = /<div class="(course-row|semester-row|subject)">([\s\S]*?)<\/div>/g;
+    for (const match of html.matchAll(rowPattern)) {
+      const row = new MockRow(match[1], match[2]);
+      row.parent = container;
+      container.children.push(row);
+    }
+  }
+  const document = {
+    querySelector(selector) {
+      return elements.get(selector.replace(/^#/, '')) || null;
+    },
+    createElement(tag) {
+      return tag === 'div' ? new MockRow('') : new MockElement();
+    },
+  };
+  vm.runInNewContext(scripts[0], { document, Number, Math, Date, String });
+  return { elements };
+}
+
+test('GPA calculator: calculates credit-weighted semester GPA', () => {
+  const app = loadPage('gpa-cgpa-calculator.html', ['courses', 'semesters']);
+  app.elements.get('calc-gpa').click();
+  assert.match(app.elements.get('gpa-result').textContent, /^Semester GPA: 8\.5714/);
+});
+
+test('GPA calculator: calculates credit-weighted cumulative CGPA', () => {
+  const app = loadPage('gpa-cgpa-calculator.html', ['courses', 'semesters']);
+  app.elements.get('calc-cgpa').click();
+  assert.match(app.elements.get('cgpa-result').textContent, /^Cumulative CGPA: 8\.7619/);
+});
+
+test('GPA calculator: rejects grade points above the selected scale', () => {
+  const app = loadPage('gpa-cgpa-calculator.html', ['courses', 'semesters']);
+  app.elements.get('courses').children[0].querySelector('.points').value = '11';
+  app.elements.get('calc-gpa').click();
+  assert.match(app.elements.get('gpa-result').textContent, /grade points must be between 0 and the selected scale/);
+});
+
+test('Marks calculator: weights subjects by their maximum marks', () => {
+  const app = loadPage('marks-percentage-calculator.html', ['subjects']);
+  app.elements.get('calculate').click();
+  assert.match(app.elements.get('result').textContent, /^Overall percentage: 81\.50%/);
+});
+
+test('Marks calculator: rejects obtained marks above a subject maximum', () => {
+  const app = loadPage('marks-percentage-calculator.html', ['subjects']);
+  app.elements.get('subjects').children[0].querySelector('.obtained').value = '101';
+  app.elements.get('calculate').click();
+  assert.match(app.elements.get('result').textContent, /cannot exceed a positive maximum/);
+});
+
+test('Attendance calculator: calculates current attendance and missed-class allowance', () => {
+  const app = loadPage('attendance-calculator.html', []);
+  app.elements.get('calculate').click();
+  const output = app.elements.get('result').textContent;
+  assert.match(output, /^Current attendance: 84\.00%/);
+  assert.match(output, /miss up to 6 additional classes/);
+});
+
+test('Attendance calculator: explains why a missed class prevents reaching 100%', () => {
+  const app = loadPage('attendance-calculator.html', []);
+  app.elements.get('target').value = '100';
+  app.elements.get('calculate').click();
+  assert.match(app.elements.get('result').textContent, /100% target cannot be reached/);
+});
