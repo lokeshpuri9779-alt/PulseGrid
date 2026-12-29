@@ -34,6 +34,15 @@ test('non-residents do not receive the section 156 resident-individual rebate', 
   assert.equal(result.annualTax, 62400);
 });
 
+test('taxable non-cash perquisites increase taxable salary but not cash take-home', () => {
+  const base = calculateTakeHome({ annualGrossSalary: 1800000 });
+  const withPerquisites = calculateTakeHome({ annualGrossSalary: 1800000, taxablePerquisitesAnnual: 300000 });
+  assert.equal(withPerquisites.annualGrossSalary, base.annualGrossSalary);
+  assert.equal(withPerquisites.annualTaxableSalary, base.annualTaxableSalary + 300000);
+  assert.equal(withPerquisites.taxableIncome, base.taxableIncome + 300000);
+  assert.equal(withPerquisites.annualTakeHome, base.annualTakeHome - (withPerquisites.annualTax - base.annualTax));
+});
+
 test('employee PF reduces take-home but is not deducted from taxable income in this new-regime estimate', () => {
   const noPf = calculateTakeHome({ annualGrossSalary: 1800000 });
   const withPf = calculateTakeHome({ annualGrossSalary: 1800000, employeePfAnnual: 90000 });
