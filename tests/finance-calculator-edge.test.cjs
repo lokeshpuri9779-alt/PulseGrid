@@ -167,3 +167,13 @@ test('Compound interest: rejects numeric overflow from an extreme principal', ()
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
+
+test('Attendance: rejects a missed-class estimate beyond safe integer precision', () => {
+  const app = loadPage('attendance-calculator.html', {
+    attended: Number.MAX_SAFE_INTEGER,
+    held: Number.MAX_SAFE_INTEGER,
+    target: 0.01
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /additional classes is outside the supported range/);
+});
