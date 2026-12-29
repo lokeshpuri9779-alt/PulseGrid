@@ -268,10 +268,28 @@ test('GST: adding 18% to ₹1,000 returns ₹1,180', () => {
   assert.match(app.elements.get('result').textContent, /Total: ₹1,180\.00/);
 });
 
+test('GST: removing 18% from ₹1,180 returns ₹1,000 taxable value', () => {
+  const app = loadPage('gst-calculator.html', { amount: 1180, rate: 18, mode: 'remove', supply: 'inter' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Taxable value: ₹1,000\.00 · IGST: ₹180\.00 · Invoice total: ₹1,180\.00/);
+});
+
+test('GST: rejects arithmetic overflow instead of displaying Infinity', () => {
+  const app = loadPage('gst-calculator.html', { amount: '1e308', rate: 100, mode: 'add', supply: 'inter' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
+});
+
 test('EMI: zero-interest ₹12,000 over 12 months returns ₹1,000', () => {
   const app = loadPage('emi-calculator.html', { p: 12000, rate: 0, months: 12 });
   app.click();
   assert.match(app.elements.get('result').textContent, /Monthly EMI: ₹1,000\.00/);
+});
+
+test('EMI: rejects an overflowing high-rate estimate instead of displaying NaN', () => {
+  const app = loadPage('emi-calculator.html', { p: 100000, rate: '1e308', months: 1200 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
 
 test('word counter: counts words and characters including newline', () => {
