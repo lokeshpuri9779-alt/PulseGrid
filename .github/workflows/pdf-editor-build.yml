@@ -75,5 +75,7 @@ jobs:
             echo "No generated asset changes."
           else
             git commit -m "build: publish isolated PDF editor experiment"
+            git fetch origin main
+            git rebase origin/main
             git push origin HEAD:main
           fi
