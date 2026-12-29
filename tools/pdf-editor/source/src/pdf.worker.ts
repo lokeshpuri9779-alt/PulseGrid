@@ -1,6 +1,6 @@
 // PDF.js worker bootstrap. The worker runs in a separate global from index.html,
 // so it needs its own Map.getOrInsertComputed compatibility polyfill.
-if (typeof Map.prototype.getOrInsertComputed !== "function") {
+if (typeof (Map.prototype as any).getOrInsertComputed !== "function") {
   Object.defineProperty(Map.prototype, "getOrInsertComputed", {
     configurable: true,
     writable: true,
