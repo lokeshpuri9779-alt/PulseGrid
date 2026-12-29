@@ -64,6 +64,7 @@ try {
   const bytes = fs.readFileSync(path);
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
   console.log("Browser errors after export:", pageErrors.length);
+  assert.deepEqual(pageErrors, [], "PDF editor raised browser errors: " + pageErrors.join("; "));
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
