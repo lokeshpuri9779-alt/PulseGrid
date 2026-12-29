@@ -1,0 +1,68 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { calculateTakeHome } = require('../assets/salary-core.js');
+
+test('TY 2026-27 new-regime standard deduction and section 156 rebate produce zero tax at ₹12.75 lakh salary', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 1275000 });
+  assert.equal(result.standardDeduction, 75000);
+  assert.equal(result.taxableIncome, 1200000);
+  assert.equal(result.taxBeforeRebate, 60000);
+  assert.equal(result.rebate, 60000);
+  assert.equal(result.annualTax, 0);
+});
+
+test('section 156 marginal relief caps tax at income above ₹12 lakh', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 1300000 });
+  assert.equal(result.taxableIncome, 1225000);
+  assert.equal(result.taxBeforeRebate, 63750);
+  assert.equal(result.rebate, 38750);
+  assert.equal(result.taxAfterRebate, 25000);
+  assert.equal(result.annualTax, 26000);
+});
+
+test('resident salary up to ₹12 lakh taxable income receives the full applicable rebate', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 1000000 });
+  assert.equal(result.taxBeforeRebate, 32500);
+  assert.equal(result.rebate, 32500);
+  assert.equal(result.annualTax, 0);
+});
+
+test('non-residents do not receive the section 156 resident-individual rebate', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 1275000, resident: false });
+  assert.equal(result.taxBeforeRebate, 60000);
+  assert.equal(result.rebate, 0);
+  assert.equal(result.annualTax, 62400);
+});
+
+test('employee PF reduces take-home but is not deducted from taxable income in this new-regime estimate', () => {
+  const noPf = calculateTakeHome({ annualGrossSalary: 1800000 });
+  const withPf = calculateTakeHome({ annualGrossSalary: 1800000, employeePfAnnual: 90000 });
+  assert.equal(withPf.taxableIncome, noPf.taxableIncome);
+  assert.equal(withPf.annualTax, noPf.annualTax);
+  assert.equal(withPf.annualTakeHome, noPf.annualTakeHome - 90000);
+});
+
+test('professional tax reduces salary income and is also deducted from take-home', () => {
+  const noPt = calculateTakeHome({ annualGrossSalary: 1800000 });
+  const withPt = calculateTakeHome({ annualGrossSalary: 1800000, professionalTaxAnnual: 2500 });
+  assert.equal(withPt.taxableIncome, noPt.taxableIncome - 2500);
+  assert.equal(withPt.annualTakeHome, noPt.annualTakeHome - 2500 + (noPt.annualTax - withPt.annualTax));
+});
+
+test('surcharge marginal relief applies immediately above the ₹50 lakh threshold', () => {
+  const atThreshold = calculateTakeHome({ annualGrossSalary: 5075000 });
+  const aboveThreshold = calculateTakeHome({ annualGrossSalary: 5175000 });
+  assert.equal(atThreshold.surchargeRate, 0);
+  assert.equal(aboveThreshold.surchargeRate, 0.10);
+  assert.ok(aboveThreshold.marginalRelief > 0);
+});
+
+test('new-regime surcharge is capped at 25% above ₹2 crore', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 25000000 });
+  assert.equal(result.surchargeRate, 0.25);
+});
+
+test('rejects invalid salary and deductions exceeding gross salary', () => {
+  assert.throws(() => calculateTakeHome({ annualGrossSalary: -1 }), RangeError);
+  assert.throws(() => calculateTakeHome({ annualGrossSalary: 100000, employeePfAnnual: 100001 }), /cannot exceed/i);
+});
