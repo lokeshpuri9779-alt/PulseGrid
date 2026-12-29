@@ -219,6 +219,78 @@ async function checkCompetition(entry) {
           }
           teamSchedule.dateFilteredUpcomingChecks = dateFilteredUpcomingChecks;
           teamSchedule.upcomingFixturesAcrossCheckedDates = dateFilteredUpcomingChecks.reduce((sum, item) => sum + item.fixturesReturned, 0);
+          const nextTeamFixture = teamSchedule.dateCoverage.nextFutureFixture;
+          if (nextTeamFixture?.date) {
+            const nextDate = new Date(nextTeamFixture.date).toISOString().slice(0, 10);
+            const { data: nextDayData, responseStatus: nextDayStatus } = await getJson(
+              "/api/v1/fixtures/",
+              { sport: entry.sport, date: nextDate, team: selectedTeam.slug, status: "upcoming", limit: "10" },
+              entry.label + " next known upcoming team fixture (" + selectedTeam.name + ", " + nextDate + ")"
+            );
+            const nextDayRows = nextDayData.fixtures || nextDayData.matches || nextDayData.events ||
+              (nextDayData.data && (nextDayData.data.fixtures || nextDayData.data.matches || nextDayData.data.events));
+            assert.ok(Array.isArray(nextDayRows), entry.label + " next-known-date response has no recognized fixture array");
+            const matchingNextFixture = nextDayRows.find(row => {
+              const home = String(row.home || row.home_team?.name || "").toLowerCase();
+              const away = String(row.away || row.away_team?.name || "").toLowerCase();
+              return home.includes(selectedTeam.name.toLowerCase()) || away.includes(selectedTeam.name.toLowerCase());
+            }) || nextDayRows[0] || null;
+            let nextFixtureDetail = { coverage: "no fixture returned for the next known team date" };
+            if (matchingNextFixture) {
+              const parsedUrl = (() => {
+                try {
+                  const parsed = new URL(matchingNextFixture.url || "", "https://sportscore.com");
+                  if (parsed.origin !== "https://sportscore.com") return { id: "", slug: "" };
+                  const last = parsed.pathname.split("/").filter(Boolean).at(-1) || "";
+                  return /^[a-z0-9]{12,}$/i.test(last) ? { id: last, slug: "" } : { id: "", slug: last };
+                } catch { return { id: "", slug: "" }; }
+              })();
+              const id = matchingNextFixture.id || matchingNextFixture.match_id || parsedUrl.id;
+              const matchSlug = matchingNextFixture.slug || matchingNextFixture.match_slug || parsedUrl.slug;
+              if (id || matchSlug) {
+                try {
+                  const params = { sport: entry.sport };
+                  if (id) params.id = String(id); else params.slug = String(matchSlug);
+                  const { data: detailData, responseStatus: detailStatus } = await getJson(
+                    "/api/widget/match/", params, entry.label + " next upcoming match details"
+                  );
+                  const detailObject = detailData.match || detailData.fixture || detailData;
+                  nextFixtureDetail = {
+                    responseStatus: detailStatus,
+                    identifierType: id ? "id" : "slug",
+                    fixture: {
+                      date: matchingNextFixture.date || matchingNextFixture.time || matchingNextFixture.start_time || null,
+                      home: matchingNextFixture.home || matchingNextFixture.home_team?.name || null,
+                      away: matchingNextFixture.away || matchingNextFixture.away_team?.name || null,
+                      status: matchingNextFixture.status || matchingNextFixture.status_text || null,
+                      competition: matchingNextFixture.competition || matchingNextFixture.league || null
+                    },
+                    payloadQuality: summarizePayload(detailObject),
+                    coverage: "upcoming match detail endpoint responded"
+                  };
+                } catch (error) {
+                  nextFixtureDetail = { coverage: "upcoming match detail unavailable", detail: error.message };
+                }
+              } else {
+                nextFixtureDetail = { coverage: "daily fixture has no match ID or slug", fixtureKeys: Object.keys(matchingNextFixture).slice(0, 25), url: matchingNextFixture.url || null };
+              }
+            }
+            teamSchedule.nextKnownFixtureDateCheck = {
+              date: nextDate,
+              responseStatus: nextDayStatus,
+              fixturesReturned: nextDayRows.length,
+              matchingTeamFixtureFound: Boolean(matchingNextFixture),
+              sampleFixtures: nextDayRows.slice(0, 3).map(row => ({
+                date: row.date || row.time || row.start_time || null,
+                home: row.home || row.home_team?.name || null,
+                away: row.away || row.away_team?.name || null,
+                status: row.status || row.status_text || null,
+                competition: row.competition || row.league || null,
+                url: row.url || null
+              })),
+              matchDetail: nextFixtureDetail
+            };
+          }
         }
       } catch (error) {
         teamSchedule = { teamQuery: entry.teamQuery, coverage: "team schedule unavailable", detail: error.message };
