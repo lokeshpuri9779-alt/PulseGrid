@@ -26,7 +26,12 @@ try{
    if(url.pathname==="/api/v1/fixtures/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.equal(url.searchParams.get("competition"),item.slug);
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[{competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue"}]})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[{competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue",id:"sample-match"}]})});return;
+   }
+   if(url.pathname==="/api/widget/match/"){
+    assert.equal(url.searchParams.get("sport"),item.sport);
+    assert.equal(url.searchParams.get("id"),"sample-match");
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"Sample Home",away:"Sample Away",venue:"Sample Stadium",referee:"Referee One",result_text:"Sample result"}})});return;
    }
    if(url.pathname==="/api/widget/standings/"){
     await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({tables:[{name:"Group A",rows:[{position:1,team:"Team A",points:9},{position:2,team:"Team B",points:6}]}]})});return;
@@ -43,6 +48,9 @@ try{
   await page.locator("#fixture-results").getByText("Sample Home").waitFor();
   assert.equal(await page.locator("#match-date").inputValue(),item.sample);
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
+  await page.locator("#fixture-results [data-match-detail]").click();
+  await page.locator("#fixture-results").getByText("Sample Stadium").waitFor();
+  assert.equal(await page.locator("#fixture-results [data-match-detail]").innerText(),"Hide details");
   assert.equal(await page.locator(".provider-credit").innerText(),"Powered by SportScore");
   if(item.stats){
    await page.locator("#standings-results").getByText("Team A").waitFor();
@@ -58,5 +66,5 @@ try{
   assert.ok(calls.every(url=>url.searchParams.get("src")==="pulsegrid"));
   await page.close();
  }
- console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, available stats, attribution, no page errors and mobile layout.");
+ console.log("Competition page smoke tests passed: IPL, FIFA World Cup and ISL; fixture params, expandable match details, available stats, attribution, no page errors and mobile layout.");
 }finally{await browser.close();server.close();}
