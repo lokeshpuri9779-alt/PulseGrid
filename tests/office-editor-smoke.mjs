@@ -131,11 +131,17 @@ try {
       });
       await page.waitForFunction((previous) => window.__officeLoads > previous, previousLoads, { timeout });
       if (fixture.name.endsWith(".docx")) {
-        await page.waitForFunction((marker) => document.querySelector(".de-pages")?.innerText.includes(marker), editedMarker, { timeout });
+        const pages = page.locator(".de-pages");
+        await pages.waitFor({ state: "visible", timeout });
+        assert((await pages.innerText()).includes(editedMarker), "Reopened DOCX does not display edited text");
       } else if (fixture.name.endsWith(".xlsx")) {
-        await page.waitForFunction((marker) => [...document.querySelectorAll(".de-cell")].some(cell => cell.innerText.includes(marker)), editedMarker, { timeout });
+        await page.locator(".de-grid .de-cell").first().waitFor({ state: "visible", timeout });
+        const cells = await page.locator(".de-cell").allInnerTexts();
+        assert(cells.some(value => value.includes(editedMarker)), "Reopened XLSX does not display edited cell");
       } else {
-        await page.waitForFunction((marker) => document.querySelector(".de-slide-frame")?.innerText.includes(marker), editedMarker, { timeout });
+        const slide = page.locator(".de-slide-frame").first();
+        await slide.waitFor({ state: "visible", timeout });
+        assert((await slide.innerText()).includes(editedMarker), "Reopened PPTX does not display edited slide text");
       }
       console.log("PASS: " + fixture.name + " exported file reopens with edited content visible");
     } catch (error) {
