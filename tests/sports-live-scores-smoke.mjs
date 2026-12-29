@@ -41,7 +41,7 @@ try{
   await route.abort();
  });
  await page.goto("http://127.0.0.1:4182/sports-live-scores.html",{waitUntil:"domcontentloaded"});
- await page.locator(".match-card").first().waitFor();
+ try{await page.locator(".match-card").first().waitFor({timeout:10000});}catch(error){throw new Error("Initial match cards failed: "+error.message+"; pageErrors="+JSON.stringify(errors)+"; updated="+await page.locator("#updated").innerText()+"; matches="+await page.locator("#matches").innerText());}
  await page.locator('[data-match-detail]').first().click();
  await page.locator(".match-detail").first().getByText("India won by 20 runs").waitFor();
  assert.match(await page.locator(".match-detail").first().innerText(),/Mumbai/);
