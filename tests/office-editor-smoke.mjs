@@ -49,7 +49,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   page.setDefaultTimeout(timeout);
   const documentNetworkRequests = [];
-  page.on("request", request => documentNetworkRequests.push(request.url()));
+  page.on("request", request => { if (/^https?:\/\//i.test(request.url())) documentNetworkRequests.push(request.url()); });
   page.on("pageerror", error => console.error("PAGE_ERROR:", error.message));
   const response = await page.goto(TARGET, { waitUntil: "domcontentloaded", timeout });
   assert(response && response.ok(), "Editor page returned " + (response && response.status()));
