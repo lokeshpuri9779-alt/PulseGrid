@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build-and-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -27,17 +27,30 @@ jobs:
       - name: Install pinned dependencies
         working-directory: tools/pdf-editor/source
         run: npm ci
+      - name: Audit production dependencies
+        working-directory: tools/pdf-editor/source
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Record full dependency audit
+        working-directory: tools/pdf-editor/source
+        run: |
+          npm audit --json > /tmp/pdf-editor-npm-audit.json || true
+          node -e 'const a=require("/tmp/pdf-editor-npm-audit.json"); console.log("Full dependency audit:", JSON.stringify(a.metadata?.vulnerabilities ?? {})); for (const [name,v] of Object.entries(a.vulnerabilities ?? {})) console.log(name, v.severity, JSON.stringify(v.via));'
       - name: Run upstream unit tests
         working-directory: tools/pdf-editor/source
         run: npm test
       - name: Build for PulseGrid Pages path
         working-directory: tools/pdf-editor/source
-        run: npm run build -- --base="/PulseGrid/pdf-editor-experiment/"
-      - name: Install Playwright smoke-test runtime
+        run: |
+          npm run build -- --base="/PulseGrid/pdf-editor-experiment/"
+          du -sh dist
+          find dist -type f | wc -l
+      - name: Install isolated Playwright smoke-test runtime
         working-directory: tools/pdf-editor/source
         run: |
-          npm install --no-save --package-lock=false playwright@1.57.0
-          npx playwright install --with-deps chromium
+          mkdir -p /tmp/pdf-smoke
+          npm install --prefix /tmp/pdf-smoke --no-save --package-lock=false playwright@1.57.0
+          ln -s /tmp/pdf-smoke/node_modules/playwright node_modules/playwright
+          /tmp/pdf-smoke/node_modules/.bin/playwright install --with-deps chromium
       - name: Smoke test built PDF editor
         working-directory: tools/pdf-editor/source
         run: |
