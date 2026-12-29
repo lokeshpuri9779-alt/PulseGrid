@@ -95,6 +95,36 @@ async function checkCompetition(entry) {
       if (fixtureArray.length) break;
     }
     const relatedEndpoints = [];
+    let matchDetail = { coverage: "no sample fixture available" };
+    if (fixtureArray.length) {
+      const sampleFixture = fixtureArray[0];
+      const fixtureKeys = Object.keys(sampleFixture || {}).slice(0, 30);
+      const matchId = sampleFixture?.id || sampleFixture?.match_id || "";
+      const matchSlug = sampleFixture?.slug || sampleFixture?.match_slug || "";
+      matchDetail = { fixtureKeys, identifierType: matchId ? "id" : matchSlug ? "slug" : "missing" };
+      if (matchId || matchSlug) {
+        try {
+          const detailParams = { sport: entry.sport };
+          if (matchId) detailParams.id = String(matchId);
+          else detailParams.slug = String(matchSlug);
+          const { data, responseStatus } = await getJson(
+            "/api/widget/match/", detailParams, entry.label + " sample match details"
+          );
+          const detailObject = data.match || data.fixture || data;
+          matchDetail = {
+            ...matchDetail,
+            responseStatus,
+            topLevelKeys: Object.keys(data).slice(0, 20),
+            detailKeys: detailObject && typeof detailObject === "object" ? Object.keys(detailObject).slice(0, 30) : [],
+            coverage: "match detail endpoint responded"
+          };
+        } catch (error) {
+          matchDetail = { ...matchDetail, coverage: "match detail unavailable", detail: error.message };
+        }
+      } else {
+        matchDetail.coverage = "fixture has no id or slug for detail lookup";
+      }
+    }
     if (entry.sport === "football") {
       for (const endpoint of ["/api/widget/standings/", "/api/widget/topscorers/"]) {
         try {
@@ -113,7 +143,7 @@ async function checkCompetition(entry) {
         }
       }
     }
-    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", relatedEndpoints };
+    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixturesReturned: fixtureArray.length, coverage: fixtureArray.length ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", matchDetail, relatedEndpoints };
   } catch (error) {
     return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
   }
