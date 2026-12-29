@@ -370,3 +370,14 @@ Do not mass-produce pages for every league. First validate a competition's provi
 - Use the team endpoint's competition labels to add optional competition filtering to team schedules, so an IPL franchise's domestic-team fixtures can be separated from its IPL fixtures.
 - Confirm how the provider handles empty future schedules and stale team data before adding auto-refresh to the team panel.
 - Do not create separate team SEO pages until the provider supplies sufficiently distinct team data and stable fixtures.
+
+
+### Team schedule filters — 29 December 2026
+
+- Added client-side competition and match-status filters to the team schedule panels on IPL, ISL and FIFA World Cup centres.
+- Filter options are derived from the selected team's returned fixtures; no league or status inventory is hardcoded.
+- The filters work independently, support the all-competition/all-status states and show a clear empty result when a combination has no matching fixtures.
+- Browser regression coverage includes a mixed two-competition/two-status team feed, competition-only filtering, status-only filtering and the empty intersection case.
+- The first test attempt exposed a strict-mode ambiguity in the test's duplicate team-name locator; the test locator was made deterministic and rerun.
+- Full validation: [run 52511968598](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511968598) succeeded, including all calculator, SEO, live-score and competition-centre browser tests.
+- Pages deployment: [run 52511965620](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511965620) succeeded.
