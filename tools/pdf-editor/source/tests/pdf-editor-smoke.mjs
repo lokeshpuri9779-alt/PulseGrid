@@ -83,12 +83,14 @@ try {
   assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-", "Export is not a PDF");
   console.log("Browser errors after export:", pageErrors.length);
   assert.deepEqual(pageErrors, [], "PDF editor raised browser errors: " + pageErrors.join("; "));
+  assert.deepEqual(consoleErrors, [], "PDF editor logged console errors: " + consoleErrors.join("; "));
+  assert.deepEqual(failedRequests, [], "PDF editor had failed requests: " + JSON.stringify(failedRequests));
   await page.setViewportSize({ width: 390, height: 844 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 2);
   assert.equal(overflow, false, "Mobile layout has horizontal page overflow");
   assert.deepEqual(externalRequests, [], "Local PDF open/save unexpectedly contacted an external origin: " + externalRequests.join(", "));
   console.log("DIAGNOSTICS:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }));
-  console.log("PASS: local PDF opens and renders, page deletion/export work, mobile layout fits, and no external requests occur");
+  console.log("PASS: local PDF open/render, rotate, extract, delete, merge, export, mobile layout, zero browser errors, and no external requests");
 } finally {
   await browser.close();
 }
