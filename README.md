@@ -25,19 +25,22 @@ Twenty-one tools run locally in the visitor's browser:
 17. Compound interest estimator (monthly compounding and recurring deposits)
 18. Time duration calculator (overnight shifts and unpaid breaks)
 19. GPA and CGPA calculator (credit-weighted semester GPA and cumulative CGPA)
+20. Exam marks percentage calculator (weighted multi-subject marks)
+21. Attendance calculator (current attendance and target planning)
 
 No account, analytics, database, paid API, or server-side calculator processing is required.
 
-## Dedicated calculator pages
+## Dedicated calculator pages and guides
 
 - [How to calculate GPA and CGPA with credits](how-to-calculate-gpa-cgpa.html)
+- [CGPA conversion guide](cgpa-to-percentage-guide.html)
+- [Exam marks percentage guide](marks-percentage-guide.html)
 
 - [CGPA to percentage](cgpa-percentage-converter.html)
-- [CGPA conversion guide](cgpa-to-percentage-guide.html)
 - [Time duration](time-duration-calculator.html)
 - [GPA and CGPA](gpa-cgpa-calculator.html)
 
-All nineteen tools have standalone pages with dedicated calculator forms, explanations and FAQs:
+The remaining 18 calculator pages have dedicated forms, explanations and FAQs:
 
 - [Date difference](date-difference-calculator.html)
 - [Average](average-calculator.html)
@@ -55,8 +58,10 @@ All nineteen tools have standalone pages with dedicated calculator forms, explan
 - [Fuel economy](fuel-economy-converter.html)
 - [Speed converter](speed-converter.html)
 - [Compound interest](compound-interest-calculator.html)
+- [Exam marks percentage](marks-percentage-calculator.html)
+- [Attendance](attendance-calculator.html)
 
-Each is linked from its homepage tool card and included in the XML sitemap.
+Each calculator is linked from its homepage tool card and included in the XML sitemap.
 
 ## Run locally
 
@@ -89,7 +94,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-A dependency-free Node.js smoke suite contains 49 cases covering representative calculations across all eighteen standalone pages. Run it from the repository root with:
+A dependency-free Node.js smoke suite contains 56 test cases covering representative calculations across 18 of the 21 standalone calculator pages. Run it from the repository root with:
 
 ```sh
 node --test tests/standalone-calculators.test.cjs
@@ -105,12 +110,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page and all eighteen calculators. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The sitemap lists the homepage, privacy page, all 21 calculator pages, three guides and the file-tools page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap lists all 21 site URLs (homepage, privacy page, 18 calculators and the CGPA conversion guide) with a last-modified date. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
+Standalone calculator pages include relevant links to related tools. The sitemap lists all 27 site URLs (homepage, privacy page, 21 calculators, three guides and the file-tools page) with last-modified dates. Source-level anchor checks found no missing in-page targets; automated HTTP crawling and browser-based checks remain separate release tasks.
 
 
 ## Calculator validation
