@@ -4,7 +4,7 @@ A lightweight, zero-cost-first collection of everyday browser tools.
 
 ## Current toolkit
 
-Nineteen tools run locally in the visitor's browser:
+Twenty tools run locally in the visitor's browser:
 
 1. CGPA to percentage converter (editable institution-specific factor)
 2. Date difference calculator (calendar duration, elapsed days, weeks and weekdays)
@@ -249,3 +249,4 @@ The age calculator supports exact calendar age in years, months and days, age on
 ## GPA and CGPA search guide
 
 The student guide explains credit-weighted semester GPA and cumulative CGPA, includes worked examples with unequal course and semester credits, and clarifies why a simple average can differ. It also explains that grade-point scales and policies for failed or repeated courses vary by institution. The guide links directly to the calculator and is included in the XML sitemap.
+\n\n## Exam marks percentage calculator\n\nAdded a dedicated marks-percentage page for single-subject and multi-subject exam calculations. It sums obtained marks and maximum marks before calculating the overall percentage, so subjects with different maximum marks are weighted correctly. Input validation prevents negative marks, zero maximums and obtained marks above the maximum. Board-specific exclusions and special weighting remain subject to official rules.\n
