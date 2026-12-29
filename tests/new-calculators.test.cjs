@@ -175,3 +175,12 @@ test('Percentage calculator: percentage-of calculation avoids avoidable intermed
 test('Percentage calculator: percentage difference avoids overflow for opposite-sign large values', () => {
   assert.match(loadPercentage('difference', 1e308, -1e308), /^200\.0000% difference$/);
 });
+
+
+test('Percentage calculator: percentage change avoids overflow when values have opposite extreme signs', () => {
+  assert.match(loadPercentage('change', 1e308, -1e308), /^-200\\.0000% change$/);
+});
+
+test('Percentage calculator: percentage change reports unsupported range when true result overflows', () => {
+  assert.equal(loadPercentage('change', 1e-308, 1e308), 'The result is outside the supported numeric range.');
+});
