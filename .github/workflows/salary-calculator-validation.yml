@@ -19,6 +19,7 @@ on:
       - "fifa-world-cup-live-scores.html"
       - "indian-super-league-live-scores.html"
       - "tests/sports-competition-pages-smoke.mjs"
+      - "scripts/check-sportscore-api.mjs"
       - "tests/home-loan-affordability-smoke.mjs"
       - "tests/salary-core.test.cjs"
       - "tests/salary-calculator-smoke.mjs"
