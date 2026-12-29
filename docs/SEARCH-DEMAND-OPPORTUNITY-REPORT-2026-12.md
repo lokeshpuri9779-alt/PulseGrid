@@ -329,3 +329,25 @@ Do not mass-produce pages for every league. First validate a competition's provi
 1. Extend the provider health check to test a broader sample of IPL and ISL dates, not just one historical matchday.
 2. Confirm whether the returned cricket innings/incidents and football lineups/stats contain useful rows, not merely keys.
 3. Add date-specific pages only when recurring fixture coverage and useful content justify them. Avoid static pages that become stale after one event.
+
+
+### Multi-date coverage audit and team schedule lookup — 29 December 2026
+
+- Expanded the scheduled SportScore audit to sample five IPL dates (12 April, 26 April, 10 May, 24 May and 31 May 2026) and four ISL dates (15 February, 15 March, 12 April and 26 April 2025). All sampled fixture requests returned HTTP 200.
+- IPL returned fixtures on all five sampled dates: 9 total fixtures across the five requests (the provider request is capped at five fixtures per date).
+- ISL returned fixtures on two of four sampled dates: 3 total fixtures across the four requests. Coverage is less consistent than IPL.
+- The audit now inspects nested payload structure and row counts rather than treating HTTP 200 or field names as proof of useful data.
+- The sampled IPL match detail contained home/away innings, over-by-over cricket worm/manhattan data and commentary structures. The sampled ISL match detail contained 2 statistics rows and lineups; the sampled FIFA World Cup match contained 19 incidents, 3 statistics rows, 11 starters and 15 substitutes per side.
+- Added team search and team fixtures panels to the IPL, ISL and FIFA World Cup centres. Visitors can search within the relevant sport, select a provider-returned team slug and load that team's schedule through the existing team endpoint. No team slug is hardcoded.
+- Expanded competition-page browser tests to verify team search, team schedule rendering, cricket innings tables, football statistics, lineup rows, provider attribution and mobile layout.
+- SportScore multi-date health check: [run 52510791579](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52510791579) succeeded.
+- Full validation, including all calculator checks, SEO, live scores and competition-page browser tests: [run 52511088033](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511088033) succeeded.
+- Pages deployment: [run 52511086864](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52511086864) succeeded.
+- WPL remains without an exact provider competition result. The T20 World Cup competition search result still has no fixtures across the five sampled dates. No dedicated pages are being created for either until data is available.
+
+### Next validation priorities
+
+1. Verify current-day and future-day team schedules for IPL and ISL, separately from historical archives.
+2. Confirm the team endpoint's response shape for cricket and football teams, including match IDs/URLs and dates.
+3. Consider team-specific landing pages only after stable future fixtures and enough distinct information are confirmed.
+4. Monitor SportScore's rate limits and attribution requirements before increasing refresh frequency or adding more pages.
