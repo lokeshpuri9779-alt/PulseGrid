@@ -16,6 +16,7 @@ try {
   assert.equal(await page.title(), "Leafline");
   assert.match(await page.locator('meta[name="robots"]').getAttribute("content"), /noindex,nofollow/);
   assert.equal(await page.locator('[data-action="open-url"]').count(), 0, "Remote URL import should not be exposed in this local-first build");
+  await page.waitForFunction(() => Boolean(window.leafline), null, { timeout: 30000 });
   await page.locator("#fileInput").setInputFiles("public/samples/welcome.pdf");
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) >= 7, null, { timeout: 30000 });
   await page.locator("#viewer .page canvas").first().waitFor({ state: "visible", timeout: 30000 });
