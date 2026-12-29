@@ -178,7 +178,7 @@ test('Percentage calculator: percentage difference avoids overflow for opposite-
 
 
 test('Percentage calculator: percentage change avoids overflow when values have opposite extreme signs', () => {
-  assert.match(loadPercentage('change', 1e308, -1e308), /^-200\\.0000% change$/);
+  assert.match(loadPercentage('change', 1e308, -1e308), /^-200\.0000% change$/);
 });
 
 test('Percentage calculator: percentage change reports unsupported range when true result overflows', () => {

@@ -49,7 +49,7 @@
      if(!Number.isFinite(original))out="The estimated original price is outside the supported numeric range.";
      else out="Estimated original price: "+fmt(original)+" · Discount amount: "+fmt(round2(original-p));
    }else{
-     const sale=round2(p*(1-d/100)),savings=round2(p-sale);
+     const savings=round2(p*d/100),sale=round2(p-savings);
      if(!Number.isFinite(savings)||!Number.isFinite(sale))out="The result is outside the supported numeric range.";
      else out="You save: "+fmt(savings)+" · Sale price: "+fmt(sale);
    }
