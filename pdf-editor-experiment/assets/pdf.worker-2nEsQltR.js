@@ -1,1 +1,0 @@
-typeof Map.prototype.getOrInsertComputed!=`function`&&Object.defineProperty(Map.prototype,"getOrInsertComputed",{configurable:!0,writable:!0,value:function(e,t){if(this.has(e))return this.get(e);let n=t(e);return this.set(e,n),n}}),await import(`./pdf.worker.min-BQGfztHu.js`);
