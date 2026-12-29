@@ -264,3 +264,8 @@ The marks-percentage calculator supports single and multiple subjects, sums obta
 ## Attendance calculator
 
 Added a local attendance calculator for current attendance percentage, consecutive classes needed to reach a target, and additional classes that can be missed while remaining at or above the target. It validates whole-number class counts and a target between 0 and 100%. It does not model institutional exemptions, condonation or subject-specific attendance rules.
+
+
+## PDF and file tools
+
+The [PDF and file tools page](file-tools.html) links to browser-based projects for PDF editing, image resizing, and Office-to-PDF conversion. These are independently operated projects; review their privacy notices and licences before using them with confidential files. PulseGrid does not host or audit those external tools.
