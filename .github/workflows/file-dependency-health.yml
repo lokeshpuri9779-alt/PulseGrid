@@ -9,6 +9,7 @@ on:
     paths:
       - "file-tools.html"
       - "scripts/check-file-dependencies.mjs"
+      - "scripts/fetch-file-sri.mjs"
       - ".github/workflows/file-dependency-health.yml"
 
 permissions:
@@ -29,3 +30,5 @@ jobs:
           node-version: 22
       - name: Check pinned file-processing CDN libraries
         run: node scripts/check-file-dependencies.mjs
+      - name: Retrieve provider-published SRI hashes
+        run: node scripts/fetch-file-sri.mjs
