@@ -274,3 +274,31 @@ Do not copy Google, YouTube or Facebook. Their traffic and ad revenue depend on 
 1. Use provider search results to confirm actual competition slugs and data coverage before creating any dedicated IPL, WPL, T20 World Cup, FIFA World Cup or ISL landing page.
 2. Build only pages with distinct useful data (fixtures, standings where supported, player leaders, scorecards and evergreen explainers); avoid duplicate keyword doorway pages.
 3. Track Search Console impressions/clicks and page-level ad RPM once the property and publisher account are configured. Do not infer exact search volume or revenue from trend rankings.
+
+## Verified competition centres — 29 December 2026
+
+### Provider coverage check
+
+The scheduled GitHub Actions check queried SportScore's live API, discovered competition slugs, and tested dated fixture responses. It also tested optional football standings, top-scorer and bracket endpoints. This is stronger evidence than mocked browser fixtures, but it does not guarantee future uptime or complete match coverage.
+
+- **IPL:** Search returned `indian-premier-league`; one fixture was returned for 31 May 2026.
+- **FIFA World Cup:** Search returned `fifa-world-cup`; one fixture was returned for 19 July 2026. Standings, top-scorer and bracket endpoints each responded HTTP 200.
+- **Indian Super League:** Search returned `indian-super-league`; one fixture was returned for 12 April 2025. Standings and top-scorer endpoints each responded HTTP 200.
+- **WPL:** Provider search did not return an exact WPL competition entry. PulseGrid deliberately did not publish a WPL-specific page. Recheck provider search before revisiting this decision.
+
+The cricket API documentation says its date-based archive begins in April 2026 and that cricket points tables, rankings and player averages are not included. Accordingly, the IPL page focuses on fixtures and results and does not invent a points table. Source: [SportScore cricket API documentation](https://sportscore.com/developers/cricket-api/).
+
+### Pages and tests added
+
+- `ipl-live-scores.html`: date-based IPL fixtures and results, with explicit cricket data limitations.
+- `fifa-world-cup-live-scores.html`: date-based results, group standings, top scorers and knockout bracket.
+- `indian-super-league-live-scores.html`: date-based results, standings and top scorers.
+- Shared browser-only renderer: `competition-centre.js`.
+- Competition pages linked from the Sports Centre and included in `sitemap.xml`.
+- Browser test: `tests/sports-competition-pages-smoke.mjs`, checking endpoint parameters, fixture rendering, stats sections, provider attribution, mobile overflow and page errors.
+
+Validation: [run 52507038419](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507038419) passed, including SEO validation and Chromium tests for all three competition pages. Deployment: [run 52507034354](https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52507034354) — check final status before describing the pages as live.
+
+### Next decision gate
+
+Do not mass-produce pages for every league. First validate a competition's provider slug, a known sample fixture, and the availability of distinct stats or editorial utility. Publish only when the page offers more than a changed title and the same generic scoreboard.
