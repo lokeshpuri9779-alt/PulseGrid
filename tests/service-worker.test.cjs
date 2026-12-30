@@ -488,7 +488,7 @@ test('Cache-Control no-store request header bypasses service-worker interception
 
 test('Cache-Control no-cache and max-age=0 request headers force network revalidation',async()=>{
  for(const directive of ['no-cache','max-age=0']){
-  const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh')});
+  const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh',{headers:{'content-type':'text/javascript'}})});
   const response=await dispatchFetch(h,'https://pulsegrid.example/assets/header-revalidate.js',{headers:{'cache-control':directive}});
   assert.equal(await response.text(),'fresh',directive);
   await Promise.all(h.background);

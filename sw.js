@@ -120,33 +120,34 @@ self.addEventListener('fetch', event => {
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/tools/')||url.pathname.startsWith('/categories/')||url.pathname.startsWith('/guides/')||url.pathname==='/data/tools.json'||url.pathname==='/manifest.webmanifest'){
     if(request.cache==='force-cache'&&!requestNeedsRevalidation){
-      const forcePromise=caches.open(CACHE).then(async cache=>{
-        const cached=await cache.match(request);
-        if(cached)return cached;
-        const response=await fetch(request);
-        await updateCacheEntry(cache,request,response,{request});
-        return response;
-      }).catch(()=>new Response('Offline',{status:503,statusText:'Offline'}));
+      const forcePromise=(async()=>{
+        let cache=null;
+        try{cache=await caches.open(CACHE);const cached=await cache.match(request);if(cached)return cached}catch{}
+        try{
+          const response=await fetch(request);
+          if(cache)await updateCacheEntry(cache,request,response,{request});
+          return response;
+        }catch{return new Response('Offline',{status:503,statusText:'Offline'})}
+      })();
       event.respondWith(forcePromise);
       return;
     }
     if(requestNeedsRevalidation){
       const refreshPromise=fetch(request).then(async response=>{
-        const cache=await caches.open(CACHE);
-        await updateCacheEntry(cache,request,response,{request});
+        try{const cache=await caches.open(CACHE);await updateCacheEntry(cache,request,response,{request})}catch{}
         return response;
       });
       event.waitUntil(refreshPromise.then(()=>undefined,()=>undefined));
       event.respondWith(refreshPromise);
       return;
     }
-    const cachePromise=caches.open(CACHE);
-    const cachedPromise=cachePromise.then(cache=>cache.match(request));
+    const cachePromise=caches.open(CACHE).catch(()=>null);
+    const cachedPromise=cachePromise.then(cache=>cache?cache.match(request).catch(()=>null):null);
     const networkPromise=cachedPromise.then(async()=>{
       const cache=await cachePromise;
       try{
         const response=await fetch(request);
-        await updateCacheEntry(cache,request,response,{request});
+        if(cache)try{await updateCacheEntry(cache,request,response,{request})}catch{}
         return response;
       }catch{return null}
     });
