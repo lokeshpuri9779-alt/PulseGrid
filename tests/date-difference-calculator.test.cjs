@@ -93,3 +93,22 @@ test('end dates before start dates are rejected', () => {
   assert.equal(out.result, 'End date must be on or after the start date.');
   assert.equal(out.stats, '');
 });
+
+test('accepts and calculates dates in years 0001 through 0099', () => {
+  const out = calculate('0001-01-01', '0001-01-02');
+  assert.equal(out.result, '0 years · 0 months · 1 days');
+  assert.match(out.stats, /Total days<\\/small><strong>1/);
+  assert.match(out.stats, /Business days<\\/small><strong>1/);
+});
+
+test('clamps early-year month ends without JavaScript Date.UTC year remapping', () => {
+  const out = calculate('0099-01-31', '0099-02-28');
+  assert.equal(out.result, '0 years · 1 months · 0 days');
+  assert.match(out.stats, /Total days<\\/small><strong>28/);
+});
+
+test('calculates elapsed days across the year 0099 to 0100 boundary', () => {
+  const out = calculate('0099-12-31', '0100-01-01');
+  assert.equal(out.result, '0 years · 0 months · 1 days');
+  assert.match(out.stats, /Total days<\\/small><strong>1/);
+});
