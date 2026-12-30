@@ -5,12 +5,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const html = readFileSync(join(__dirname, '..', 'home-loan-affordability-calculator.html'), 'utf8');
-const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(m => m[1]);
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 assert.equal(script.length, 1);
 
 function load(values = {}) {
   const elements = new Map();
-  for (const [, id] of html.matchAll(/\\bid="([^"]+)"/g)) {
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
     if (!elements.has(id)) elements.set(id, {
       id, value: '', textContent: '', innerHTML: '', dataset: {}, listeners: {},
       addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
@@ -35,7 +35,7 @@ test('standard affordability example calculates EMI capacity and property budget
 
 test('zero-interest loan uses the linear principal formula', () => {
   const app = load({ income: 100000, existing: 10000, ratio: 50, rate: 0, years: 20, down: 0 });
-  assert.match(app.elements.get('result').innerHTML, /₹96,000,000/);
+  assert.match(app.elements.get('result').innerHTML, /₹96,00,000/);
 });
 
 test('existing EMIs at or above the ceiling leave no new EMI capacity', () => {
@@ -46,9 +46,9 @@ test('existing EMIs at or above the ceiling leave no new EMI capacity', () => {
 
 test('higher interest-rate scenarios support a smaller loan principal', () => {
   const app = load({ income: 100000, existing: 0, ratio: 50, rate: 8, years: 20, down: 0 });
-  const rows = [...app.elements.get('result').innerHTML.matchAll(/<tr><td>([\\d.]+)%<\\/td><td>([^<]+)<\\/td><\\/tr>/g)];
+  const rows = [...app.elements.get('result').innerHTML.matchAll(/<tr><td>([\d.]+)%<\/td><td>([^<]+)<\/td><\/tr>/g)];
   assert.equal(rows.length, 3);
-  const values = rows.map(row => Number(row[2].replace(/[^\\d.]/g, '')));
+  const values = rows.map(row => Number(row[2].replace(/[^\d.]/g, '')));
   assert.ok(values[0] > values[1] && values[1] > values[2]);
 });
 
