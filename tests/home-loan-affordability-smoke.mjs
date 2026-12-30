@@ -41,7 +41,7 @@ try{
  await page.locator("#years").fill("40");
  await page.locator("#down").fill("0");
  await page.locator("#calculate").click();
- assert.match(await result.innerText(),/supported numeric range/);
+ assert.match(await result.innerText(),/Enter valid values within the stated limits/);
  await page.locator("#income").fill("100000");
  await page.locator("#rate").fill("8.5");
  await page.locator("#years").fill("20");
