@@ -85,7 +85,7 @@ try{
    await route.fulfill({status:404,contentType:"application/json",body:JSON.stringify({error:"unexpected endpoint"})});
   });
   await page.goto("http://127.0.0.1:4183/"+item.file);
-  await page.locator("#fixture-results").getByText("Sample Home").waitFor();
+  try{await page.locator("#fixture-results").getByText("Sample Home").waitFor({timeout:10000});}catch(error){throw new Error("Initial competition fixtures failed for "+item.file+": "+error.message+"; pageErrors="+JSON.stringify(errors)+"; fixtureStatus="+JSON.stringify(await page.locator("#fixture-updated").innerText())+"; fixtureResults="+JSON.stringify(await page.locator("#fixture-results").innerText())+"; interceptedApiCalls="+JSON.stringify(calls.map(url=>url.href)));}
   await page.locator("#team-query").fill("sample team");
   await page.locator("#search-team").click();
   await page.locator("#team-search-results button").first().waitFor();
