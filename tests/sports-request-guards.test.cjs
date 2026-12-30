@@ -72,3 +72,8 @@ test("sports provider payloads are validated before rendering", () => {
   assert.match(centre, /Array\.isArray\(value\)\?value\.filter\(item=>item&&typeof item==="object"&&!Array\.isArray\(item\)\)/);
   assert.match(centre, /rowsRaw\.filter\(row=>row&&typeof row==="object"&&!Array\.isArray\(row\)\)/);
 });
+
+test("competition-centre date filters accept valid ISO dates", () => {
+  const validDatePattern = "if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))";
+  assert.equal(centre.split(validDatePattern).length - 1, 2, "both fixture date inputs must use a digit matcher, not a literal backslash");
+});
