@@ -126,7 +126,7 @@ test("main sports scoreboard escapes provider text and rejects executable logo U
     away: { name: "Safe Away", logo: "https://cdn.example/team.png", score: 1 }
   };
   const html = vm.runInContext("card(payload)", Object.assign(context, { payload }));
-  assert.equal((html.match(/<img\\b/g) || []).length, 1, "only the trusted HTTPS team logo should produce an image element");
+  assert.equal((html.match(/<img\b/g) || []).length, 1, "only the trusted HTTPS team logo should produce an image element");
   assert.equal(html.includes('src="javascript:'), false);
   assert.match(html, /&lt;img src=x onerror=window\.__pulseGridXss=1&gt;/);
   assert.match(html, /&lt;svg onload=window\.__pulseGridXss=1&gt;/);
