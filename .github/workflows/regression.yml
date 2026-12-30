@@ -70,6 +70,8 @@ jobs:
         run: node --test tests/finance-calculator-edge.test.cjs
       - name: Test home loan prepayment amortisation and validation
         run: node --test tests/home-loan-prepayment.test.cjs
+      - name: Test home loan affordability boundaries and rate sensitivity
+        run: node --test tests/home-loan-affordability.test.cjs
       - name: Test BMI calculator input boundaries
         run: node --test tests/bmi-calculator-edge.test.cjs
       - name: Test GPA and CGPA calculator boundaries
