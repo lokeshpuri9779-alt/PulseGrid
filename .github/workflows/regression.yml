@@ -54,6 +54,8 @@ jobs:
         run: node --test tests/unit-converter.test.cjs
       - name: Test date difference calculator calendar and boundary cases
         run: node --test tests/date-difference-calculator.test.cjs
+      - name: Test percentage and discount calculator calculation modes
+        run: node --test tests/percentage-discount-calculators.test.cjs
       - name: Test service-worker cache and offline behaviour
         run: node --test tests/service-worker.test.cjs
       - name: Test target-size search and fallback behaviour
