@@ -90,3 +90,15 @@ test("sports provider team logos reject non-HTTP URL schemes", () => {
   assert.ok(source.includes("url.protocol==='https:'||url.protocol==='http:'"));
   assert.ok(source.includes("safeImageUrl(obj.logo||obj.image||obj.crest||'')"));
 });
+
+test("sports provider logo URL sanitizer rejects executable and data URLs", () => {
+  const match = source.match(/function safeImageUrl\(value\)\{[^}]+\}/);
+  assert.ok(match, "logo URL sanitizer should be present");
+  const context = { URL, location: { href: "https://lokeshpuri9779-alt.github.io/PulseGrid/" } };
+  vm.createContext(context);
+  vm.runInContext(match[0], context);
+  assert.equal(vm.runInContext("safeImageUrl('javascript:alert(1)')", context), "");
+  assert.equal(vm.runInContext("safeImageUrl('data:image/svg+xml,<svg onload=alert(1)>')", context), "");
+  assert.equal(vm.runInContext("safeImageUrl('https://cdn.example/logo.png')", context), "https://cdn.example/logo.png");
+  assert.equal(vm.runInContext("safeImageUrl('/assets/team.png')", context), "https://lokeshpuri9779-alt.github.io/assets/team.png");
+});
