@@ -114,7 +114,7 @@ Do not treat a queued or in-progress workflow as a successful deployment. Verify
 
 - The GitHub Pages origin is deployed; the custom domain is not yet publishing DNS. Do not advertise the custom domain as live until DNS and HTTPS are verified.
 - Search Console and Bing Webmaster Tools ownership verification and sitemap submission remain owner-side tasks.
-- No analytics or ad code is installed. Do not add advertising until an approved publisher account is available and the privacy/cookie disclosures are updated for the selected provider.
+- The AdSense loader is installed, but publisher review is pending. Do not claim approval or live ad delivery; confirm privacy/cookie disclosures and consent requirements before enabling ad units.
 - The homepage has 28 tool cards and the XML sitemap has 42 URLs; run `python3 scripts/check_seo.py` before future sitemap or page-structure changes.
 
 ## Remaining QA
