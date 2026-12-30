@@ -37,3 +37,48 @@ test('BMI: rejects 12 inches and missing imperial height components', () => {
   missing.calculate.click();
   assert.match(missing.result.textContent, /valid height/);
 });
+
+test('BMI: rejects blank, zero and negative metric measurements', () => {
+  for (const values of [{ weight: '', height: 175 }, { weight: 70, height: '' }, { weight: 0, height: 175 }, { weight: 70, height: 0 }, { weight: -1, height: 175 }, { weight: 70, height: -1 }]) {
+    const el = loadBMI(values);
+    el.calculate.click();
+    assert.match(el.result.textContent, /positive weight and a valid height/);
+  }
+});
+
+test('BMI: classifies values at standard adult screening boundaries', () => {
+  const cases = [
+    { weight: 18.5 * 1.75 * 1.75, height: 175, expected: 'Standard adult range' },
+    { weight: 25 * 1.75 * 1.75, height: 175, expected: 'Above standard adult range' },
+    { weight: 30 * 1.75 * 1.75, height: 175, expected: 'High adult BMI range' },
+  ];
+  for (const item of cases) {
+    const el = loadBMI({ weight: item.weight, height: item.height });
+    el.calculate.click();
+    assert.match(el.result.textContent, new RegExp(item.expected));
+  }
+});
+
+test('BMI: imperial pounds and feet/inches match the equivalent metric result', () => {
+  const metric = loadBMI({ units: 'metric', weight: 70, height: 175 });
+  metric.calculate.click();
+  const imperial = loadBMI({ units: 'imperial', weight: 70 / 0.45359237, feet: 5, inches: 8.89763779527559 });
+  imperial.calculate.click();
+  assert.match(metric.result.textContent, /BMI: 22\.9/);
+  assert.match(imperial.result.textContent, /BMI: 22\.9/);
+});
+
+test('BMI: rejects an imperial negative weight and negative inches', () => {
+  const negativeWeight = loadBMI({ units: 'imperial', weight: -150, feet: 5, inches: 9 });
+  negativeWeight.calculate.click();
+  assert.match(negativeWeight.result.textContent, /positive weight and a valid height/);
+  const negativeInches = loadBMI({ units: 'imperial', weight: 150, feet: 5, inches: -1 });
+  negativeInches.calculate.click();
+  assert.match(negativeInches.result.textContent, /positive weight and a valid height/);
+});
+
+test('BMI: reports numeric underflow instead of misclassifying a zero result', () => {
+  const el = loadBMI({ weight: 70, height: '1e200' });
+  el.calculate.click();
+  assert.match(el.result.textContent, /outside the supported numeric range/);
+});
