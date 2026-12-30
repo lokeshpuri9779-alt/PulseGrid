@@ -130,7 +130,7 @@ test('request cache no-store bypasses the service-worker runtime cache',()=>{
 });
 
 test('request cache reload bypasses cached content and refreshes the runtime cache',async()=>{
- const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('reloaded')});
+ const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('reloaded',{headers:{'content-type':'text/javascript'}})});
  const response=await dispatchFetch(h,'https://pulsegrid.example/assets/reload.js',{cache:'reload'});
  assert.equal(await response.text(),'reloaded');
  assert.equal(h.background.length,1);
@@ -139,7 +139,7 @@ test('request cache reload bypasses cached content and refreshes the runtime cac
 });
 
 test('request cache no-cache bypasses cached content and re-fetches',async()=>{
- const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('revalidated')});
+ const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('revalidated',{headers:{'content-type':'text/javascript'}})});
  const response=await dispatchFetch(h,'https://pulsegrid.example/assets/no-cache.js',{cache:'no-cache'});
  assert.equal(await response.text(),'revalidated');
  await Promise.all(h.background);
