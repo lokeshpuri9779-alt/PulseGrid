@@ -14,10 +14,10 @@ class Element {
 
 function loadConverter(file, values) {
   const html = readFileSync(join(root, file), 'utf8');
-  const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];
+  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length, 1, file + ' should have one executable inline script');
   const elements = new Map();
-  for (const [, id] of html.matchAll(/\\bid="([^"]+)"/g)) {
+  for (const [, id] of html.matchAll(/\bid="([^"]+)"/g)) {
     if (!elements.has(id)) elements.set(id, new Element(id));
   }
   for (const [id, value] of Object.entries(values)) elements.get(id).value = String(value);
