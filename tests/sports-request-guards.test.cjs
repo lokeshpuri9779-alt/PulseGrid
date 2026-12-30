@@ -16,3 +16,29 @@ test("sports search and profile requests have independent stale-response guards"
   ];
   for (const [name, pattern] of checks) assert.match(source, pattern, name + " must ignore stale success and error responses");
 });
+
+const centre = fs.readFileSync(path.join(__dirname, "..", "competition-centre.js"), "utf8");
+
+test("sports competition filters, fixture lists and leaderboards ignore stale responses", () => {
+  const checks = [
+    ["competition search", /requestId=\+\+requestTokens\.competitionSearch[\s\S]*?if\(requestId!==requestTokens\.competitionSearch\)return;[\s\S]*?if\(requestId===requestTokens\.competitionSearch\)/],
+    ["date fixtures", /requestId=\+\+requestTokens\.dateFixtures[\s\S]*?if\(requestId!==requestTokens\.dateFixtures\)return;[\s\S]*?if\(requestId===requestTokens\.dateFixtures\)/],
+    ["player leaderboard", /requestId=\+\+requestTokens\.leaders[\s\S]*?if\(requestId!==requestTokens\.leaders\)return;[\s\S]*?if\(requestId===requestTokens\.leaders\)/],
+    ["team leaderboard", /requestId=\+\+requestTokens\.teamLeaders[\s\S]*?if\(requestId!==requestTokens\.teamLeaders\)return;[\s\S]*?if\(requestId===requestTokens\.teamLeaders\)/],
+    ["team fixtures", /requestId=\+\+requestTokens\.teamFixtures[\s\S]*?if\(requestId!==requestTokens\.teamFixtures\)return;[\s\S]*?if\(requestId===requestTokens\.teamFixtures\)/],
+    ["knockout bracket", /requestId=\+\+requestTokens\.bracket[\s\S]*?if\(requestId!==requestTokens\.bracket\)return;[\s\S]*?if\(requestId===requestTokens\.bracket\)/]
+  ];
+  for (const [name, pattern] of checks) assert.match(source, pattern, name + " must ignore stale success and error responses");
+  assert.match(source, /if\(requestId!==requestTokens\.h2h\)return/);
+  assert.match(source, /requestTokens\.h2h\+\+/);
+  assert.match(source, /Unexpected match details response/);
+});
+
+test("competition-centre stats and profile requests are guarded", () => {
+  assert.match(centre, /const statsRequests=Object\.create\(null\)/);
+  assert.match(centre, /if\(requestId!==statsRequests\[targetId\]\)return/);
+  assert.match(centre, /if\(requestId===statsRequests\[targetId\]\)/);
+  assert.match(centre, /const requestId=Number\(panel\.dataset\.requestId\|\|0\)\+1/);
+  assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
+  assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
+});
