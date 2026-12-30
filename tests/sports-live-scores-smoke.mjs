@@ -36,7 +36,9 @@ try{
    ]:[
     {id:"c1",competition:"International",home:"India",away:"Australia",home_score:"150/3 (18.2)",away_score:"",status:"live",time:"2026-12-29T12:00:00Z"},
     {id:"c2",competition:"Domestic",home:"Team A",away:"Team B",status:"upcoming",status_text:"Scheduled",time:"2027-01-01T15:00:00Z"},
-    {id:"c3",competition:"Test Series",home:"India",away:"Australia",home_score:"200",away_score:"180",status:"finished",result_text:"India won by 20 runs",time:"2026-12-28T09:00:00Z"}
+    {id:"c3",competition:"Test Series",home:"India",away:"Australia",home_score:"200",away_score:"180",status:"finished",result_text:"India won by 20 runs",time:"2026-12-28T09:00:00Z"},
+    {id:"c4",competition:"Delayed Series",home:"Team C",away:"Team D",time:"2026-12-28T09:00:00Z"},
+    {id:"c5",competition:"Knockout Cup",home:"Team E",away:"Team F",status:"Semi-final",time:"2026-12-28T09:00:00Z"}
    ];
    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({matches})});return;
   }
@@ -61,6 +63,12 @@ try{
  assert.equal(await page.locator(".match-card").count(),1);
  await page.locator('[data-filter="upcoming"]').click();
  assert.match(await page.locator("#matches").innerText(),/Team A/);
+ await page.locator('[data-filter="completed"]').click();
+ assert.equal(await page.locator(".match-card").count(),1,"only explicitly completed matches should appear as results");
+ await page.locator('[data-filter="unknown"]').click();
+ assert.equal(await page.locator(".match-card").count(),2,"past matches without explicit completion status must remain unknown");
+ assert.match(await page.locator("#matches").innerText(),/Team C/);
+ assert.match(await page.locator("#matches").innerText(),/Team E/);
  await page.locator('[data-sport="football"]').click();
  await page.locator('[data-filter="all"]').click();
  await page.locator(".match-card").first().waitFor();
