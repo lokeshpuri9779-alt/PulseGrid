@@ -61,3 +61,12 @@ test("sports page and competition-centre JavaScript parse without syntax errors"
   assert.doesNotThrow(() => new vm.Script(scripts[scripts.length - 1]), "sports live scores inline script");
   assert.doesNotThrow(() => new vm.Script(centre), "competition-centre.js");
 });
+
+test("sports provider payloads are validated before rendering", () => {
+  assert.match(source, /matches=data\.matches\.filter\(m=>m&&typeof m==='object'&&!Array\.isArray\(m\)\)/);
+  assert.match(source, /Unexpected sports data response/);
+  assert.match(source, /roundsRaw\?\.filter/);
+  assert.match(source, /nodes\)\?nodes\.filter\(node=>node&&typeof node==='object'&&!Array\.isArray\(node\)\)/);
+  assert.match(centre, /Array\.isArray\(value\)\?value\.filter\(item=>item&&typeof item==="object"&&!Array\.isArray\(item\)\)/);
+  assert.match(centre, /rowsRaw\.filter\(row=>row&&typeof row==="object"&&!Array\.isArray\(row\)\)/);
+});
