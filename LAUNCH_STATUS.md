@@ -68,7 +68,7 @@ PulseGrid currently presents **28 homepage tool cards**: 21 browser-based calcul
 
 - Homepage title, description and primary heading explicitly target the broad "free online calculators" search intent.
 - Google Search Console and Bing Webmaster Tools setup remains an owner-verification task; submit the XML sitemap after verification.
-- Search-performance reporting is not the same as full visitor analytics. No analytics or advertising code is installed, and no ad revenue is being claimed.
+- Search-performance reporting is not the same as full visitor analytics. No separate analytics tracker is installed. The AdSense loader is present and publisher review is pending; approval, ad delivery and revenue are not confirmed.
 - Next measurement milestones: verified search properties, first indexed calculator URLs, query/impression data, then page-level click-through and traffic growth.
 - Advertising monetization should be added only after the owner has an approved publisher account and a privacy/cookie disclosure appropriate to the chosen ad provider.
 
