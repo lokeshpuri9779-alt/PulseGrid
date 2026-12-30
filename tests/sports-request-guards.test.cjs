@@ -84,3 +84,9 @@ test("competition-centre date filters accept valid ISO dates", () => {
   const validDatePattern = "if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))";
   assert.equal(centre.split(validDatePattern).length - 1, 2, "both fixture date inputs must use a digit matcher, not a literal backslash");
 });
+
+test("sports provider team logos reject non-HTTP URL schemes", () => {
+  assert.match(source, /function safeImageUrl\\(value\\)/);
+  assert.match(source, /url\\.protocol==='https:'\\|\\|url\\.protocol==='http:'/);
+  assert.match(source, /const logo=typeof obj==='object'\\?safeImageUrl\\(obj\\.logo\\|\\|obj\\.image\\|\\|obj\\.crest\\|\\|' '\)/);
+});
