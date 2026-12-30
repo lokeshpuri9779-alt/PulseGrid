@@ -42,6 +42,7 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /const requestId=Number\(panel\.dataset\.requestId\|\|0\)\+1/);
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
+  assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
 });
 
 test("changing search inputs and filters invalidates pending sports requests", () => {
