@@ -68,17 +68,17 @@ function bindPlayerProfileButtons(target){
  target.querySelectorAll("[data-player-profile]").forEach(button=>button.addEventListener("click",async()=>{
   const panel=button.parentElement.querySelector("[data-player-profile-panel]");
   if(!panel)return;
-  if(!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false");return;}
+  if(!panel.hidden){panel.hidden=true;panel.dataset.requestId=String(Number(panel.dataset.requestId||0)+1);button.setAttribute("aria-expanded","false");button.disabled=false;return;}
   panel.hidden=false;
   if(panel.dataset.loaded==="true"){button.setAttribute("aria-expanded","true");return;}
   button.disabled=true;panel.innerHTML='<p class="state-panel">Loading player profile…</p>';
   const requestId=Number(panel.dataset.requestId||0)+1;panel.dataset.requestId=String(requestId);
   try{
    const profile=await getJson("/api/widget/player/",{sport,slug:button.dataset.playerSlug});
-   if(requestId!==Number(panel.dataset.requestId))return;
+   if(requestId!==Number(panel.dataset.requestId)||panel.hidden||!panel.isConnected)return;
    renderPlayerProfile(profile,panel);panel.dataset.loaded="true";button.setAttribute("aria-expanded","true");
-  }catch(error){if(requestId===Number(panel.dataset.requestId))panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
-  finally{button.disabled=false;}
+  }catch(error){if(requestId===Number(panel.dataset.requestId)&&!panel.hidden&&panel.isConnected)panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
+  finally{if(requestId===Number(panel.dataset.requestId))button.disabled=false;}
  }));
 }
 function renderTables(data,target,empty){
