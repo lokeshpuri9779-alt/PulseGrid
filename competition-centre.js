@@ -96,21 +96,7 @@ function renderTables(data,target,empty){
     return '<td>'+esc(asText(row[key]))+'</td>';
    }).join("")+'</tr>').join("")+'</tbody></table></div>';
  }).join("");
- target.querySelectorAll("[data-player-profile]").forEach(button=>button.addEventListener("click",async()=>{
-  const panel=button.parentElement.querySelector("[data-player-profile-panel]");
-  if(!panel)return;
-  if(!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false");return;}
-  panel.hidden=false;
-  if(panel.dataset.loaded==="true"){button.setAttribute("aria-expanded","true");return;}
-  button.disabled=true;panel.innerHTML='<p class="state-panel">Loading player profile…</p>';
-  const requestId=Number(panel.dataset.requestId||0)+1;panel.dataset.requestId=String(requestId);
-  try{
-   const profile=await getJson("/api/widget/player/",{sport,slug:button.dataset.playerSlug});
-   if(requestId!==Number(panel.dataset.requestId))return;
-   renderPlayerProfile(profile,panel);panel.dataset.loaded="true";button.setAttribute("aria-expanded","true");
-  }catch(error){if(requestId===Number(panel.dataset.requestId))panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
-  finally{button.disabled=false;}
- }));
+ bindPlayerProfileButtons(target);
 }
 
 async function loadTeamFixtures(){const requestId=++teamSearchRequest,query=$("team-query").value.trim(),target=$("team-search-results");if(!query){target.textContent="Enter a team name first.";return;}target.textContent="Searching teams…";try{const data=await getJson("/api/v1/search/",{sport,q:query,limit:"10"});if(requestId!==teamSearchRequest)return;const items=collectSearchTeams(data);if(!items.length){target.textContent="No team matches found. Try another spelling.";return;}target.innerHTML=items.slice(0,10).map(item=>'<button type="button" data-team-slug="'+esc(item.slug)+'" data-team-name="'+esc(item.name)+'">'+esc(item.name)+'</button>').join("");}catch(error){if(requestId===teamSearchRequest)target.textContent="Team search unavailable: "+error.message;}}
