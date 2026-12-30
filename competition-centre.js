@@ -27,13 +27,13 @@ function renderFixtures(data,target){
   const urlReference=matchReferenceFromUrl(match.url);
   const matchId=match.id||match.match_id||urlReference.id||"";
   const matchSlug=match.slug||match.match_slug||urlReference.slug||"";
-  const detailButton=(matchId||matchSlug)?'<button type="button" class="match-detail-button" data-match-detail data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'">Match details</button>':"";
+  const detailButton=(matchId||matchSlug)?'<button type="button" class="match-detail-button" aria-expanded="false" data-match-detail data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'">Match details</button>':"";
   return '<article class="fixture-card"><div class="fixture-meta"><span>'+esc(competition)+'</span><span>'+esc(status)+'</span></div><div class="fixture-teams"><strong>'+esc(home)+'</strong><span class="fixture-score">'+esc(homeScore||"—")+'</span></div><div class="fixture-teams"><strong>'+esc(away)+'</strong><span class="fixture-score">'+esc(awayScore||"—")+'</span></div><div class="fixture-meta"><span>'+esc(dateLabel(time))+'</span><span>'+esc(venue)+'</span></div>'+detailButton+'<div class="fixture-detail" data-detail-panel hidden></div></article>';
  }).join("");
  target.querySelectorAll("[data-match-detail]").forEach(button=>button.addEventListener("click",async()=>{
   const card=button.closest(".fixture-card"),panel=card.querySelector("[data-detail-panel]");
-  if(!panel.hidden){panel.hidden=true;button.textContent="Match details";return;}
-  panel.hidden=false;
+  if(!panel.hidden){panel.hidden=true;button.setAttribute("aria-expanded","false");button.textContent="Match details";return;}
+  panel.hidden=false;button.setAttribute("aria-expanded","true");
   if(panel.dataset.loaded==="true"){button.textContent="Hide details";return;}
   button.disabled=true;button.textContent="Loading details…";panel.innerHTML='<p class="state-panel">Loading match details…</p>';
   try{
@@ -91,7 +91,7 @@ function renderTables(data,target,empty){
    group.rows.slice(0,50).map(row=>'<tr>'+columns.map(key=>{
     const playerSlug=row.player_slug||row.slug;
     if((key==="player"||key==="player_name")&&typeof playerSlug==="string"&&/^[a-z0-9-]{1,100}$/i.test(playerSlug)){
-     return '<td><button type="button" class="player-profile-button" data-player-profile data-player-slug="'+esc(playerSlug)+'">'+esc(asText(row[key]||row.player_name||playerSlug))+'</button><div class="player-profile-panel" data-player-profile-panel hidden></div></td>';
+     return '<td><button type="button" class="player-profile-button" data-player-profile aria-expanded="false" data-player-slug="'+esc(playerSlug)+'">'+esc(asText(row[key]||row.player_name||playerSlug))+'</button><div class="player-profile-panel" data-player-profile-panel hidden></div></td>';
     }
     return '<td>'+esc(asText(row[key]))+'</td>';
    }).join("")+'</tr>').join("")+'</tbody></table></div>';
