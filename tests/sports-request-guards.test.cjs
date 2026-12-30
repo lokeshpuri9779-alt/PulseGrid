@@ -92,7 +92,7 @@ test("sports provider team logos reject non-HTTP URL schemes", () => {
 });
 
 test("sports provider logo URL sanitizer rejects executable and data URLs", () => {
-  const match = source.match(/function safeImageUrl\(value\)\{[^}]+\}/);
+  const match = source.match(/function safeImageUrl\(value\)\{[\s\S]*?(?=\nfunction textScore)/);
   assert.ok(match, "logo URL sanitizer should be present");
   const context = { URL, location: { href: "https://lokeshpuri9779-alt.github.io/PulseGrid/" } };
   vm.createContext(context);
