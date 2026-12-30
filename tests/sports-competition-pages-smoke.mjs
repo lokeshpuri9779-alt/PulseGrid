@@ -37,7 +37,7 @@ try{
    if(url.pathname==="/api/v1/fixtures/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
     assert.equal(url.searchParams.get("competition"),item.slug);
-    const fixture={competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"Sample venue"};
+    const fixture={competition:item.slug,home:"Sample Home",away:"Sample Away",home_score:"2",away_score:"1",status:"finished",time:item.sample+"T12:00:00Z",venue:"<img src=x onerror=window.__pulseGridXss=1>"};
     if(item.slug==="indian-premier-league")fixture.url="/cricket/match/sample-ipl-match/";
     else if(item.slug==="fifa-world-cup")fixture.url="/football/match/spain-vs-argentina/965mkyhko89wr1g/";
     else fixture.id="sample-match";
@@ -53,7 +53,7 @@ try{
     if(item.slug==="indian-premier-league")assert.equal(url.searchParams.get("slug"),"sample-ipl-match");
     else if(item.slug==="fifa-world-cup")assert.equal(url.searchParams.get("id"),"965mkyhko89wr1g");
     else assert.equal(url.searchParams.get("id"),"sample-match");
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"Sample Home",away:"Sample Away",venue:"Sample Stadium",referee:"Referee One",result_text:"Sample result"}})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({match:{home:"Sample Home",away:"Sample Away",venue:"Sample Stadium",referee:"<img src=x onerror=window.__pulseGridXss=1>",result_text:"Sample result"}})});return;
    }
    if(url.pathname==="/api/v1/search/"){
     const name=item.slug==="indian-premier-league"?"Mumbai Indians":item.slug==="indian-super-league"?"Mohun Bagan Super Giant":"Argentina";
@@ -86,6 +86,9 @@ try{
   });
   await page.goto("http://127.0.0.1:4183/"+item.file);
   try{await page.locator("#fixture-results").getByText("Sample Home").waitFor({timeout:10000});}catch(error){throw new Error("Initial competition fixtures failed for "+item.file+": "+error.message+"; pageErrors="+JSON.stringify(errors)+"; fixtureStatus="+JSON.stringify(await page.locator("#fixture-updated").innerText())+"; fixtureResults="+JSON.stringify(await page.locator("#fixture-results").innerText())+"; interceptedApiCalls="+JSON.stringify(calls.map(url=>url.href)));}
+  assert.equal(await page.locator("#fixture-results img").count(),0,item.file+" must render provider fixture fields as text");
+  assert.equal(await page.evaluate(()=>window.__pulseGridXss),undefined,item.file+" must not execute provider HTML");
+  assert.match(await page.locator("#fixture-results").innerText(),/<img src=x onerror=window\.__pulseGridXss=1>/);
   await page.locator("#team-query").fill("sample team");
   await page.locator("#search-team").click();
   await page.locator("#team-search-results button").first().waitFor();
@@ -134,6 +137,8 @@ try{
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
   await page.locator("#fixture-results [data-match-detail]").click();
   await page.locator("#fixture-results").getByText("Sample Stadium").waitFor();
+  assert.equal(await page.locator("#fixture-results img").count(),0,item.file+" must render provider match details as text");
+  assert.equal(await page.evaluate(()=>window.__pulseGridXss),undefined,item.file+" must not execute HTML from match details");
   assert.equal(await page.locator("#fixture-results [data-match-detail]").innerText(),"Hide details");
   await page.locator("#sample-date").click();
   assert.equal(await page.locator("#match-date").inputValue(),item.sample);
