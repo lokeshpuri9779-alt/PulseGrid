@@ -18,8 +18,9 @@
 <script>
 const startInput=document.querySelector("#start-date"),endInput=document.querySelector("#end-date");
 const dayMs=86400000;
-const parseDate=raw=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return null;const [y,m,d]=raw.split("-").map(Number),date=new Date(Date.UTC(y,m-1,d));return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date:null;};
-const addMonths=(date,months)=>{const y=date.getUTCFullYear(),m=date.getUTCMonth()+months,day=date.getUTCDate(),first=new Date(Date.UTC(y,m,1));return new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),Math.min(day,new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate())));};
+const makeUTCDate=(year,month,day)=>{const date=new Date(0);date.setUTCHours(0,0,0,0);date.setUTCFullYear(year,month,day);return date;};
+const parseDate=raw=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return null;const [y,m,d]=raw.split("-").map(Number),date=makeUTCDate(y,m-1,d);return date.getUTCFullYear()===y&&date.getUTCMonth()===m-1&&date.getUTCDate()===d?date:null;};
+const addMonths=(date,months)=>{const y=date.getUTCFullYear(),m=date.getUTCMonth()+months,day=date.getUTCDate(),first=makeUTCDate(y,m,1);return makeUTCDate(first.getUTCFullYear(),first.getUTCMonth(),Math.min(day,makeUTCDate(first.getUTCFullYear(),first.getUTCMonth()+1,0).getUTCDate()));};
 const format=n=>n.toLocaleString();
 function calculate(){
  const start=parseDate(startInput.value),end=parseDate(endInput.value),result=document.querySelector("#result"),stats=document.querySelector("#stats");
