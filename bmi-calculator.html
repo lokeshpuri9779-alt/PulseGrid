@@ -35,7 +35,7 @@
    if(wRaw===""||!Number.isFinite(kg)||kg<=0||!Number.isFinite(metres)||metres<=0)out="Enter a positive weight and a valid height in the selected units.";
    else{
      const bmi=kg/(metres*metres);
-     if(!Number.isFinite(bmi))out="The result is outside the supported numeric range.";
+     if(!Number.isFinite(bmi)||bmi<=0)out="The result is outside the supported numeric range.";
      else{
        const category=bmi<18.5?"Below standard adult range":bmi<25?"Standard adult range":bmi<30?"Above standard adult range":"High adult BMI range";
        out="BMI: "+bmi.toFixed(1)+" · "+category+". BMI is a screening measure, not a diagnosis.";
