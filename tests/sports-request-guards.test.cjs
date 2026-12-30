@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const vm = require("node:vm");
 
 const source = fs.readFileSync(path.join(__dirname, "..", "sports-live-scores.html"), "utf8");
 
@@ -52,4 +53,11 @@ test("changing search inputs and filters invalidates pending sports requests", (
   assert.match(source, /leader-competition[^\n]*requestTokens\.leaders\+\+/);
   assert.match(source, /bracket-slug[^\n]*requestTokens\.bracket\+\+/);
   assert.match(centre, /teamLoadRequest\+\+;teamDateRequest\+\+;\$\("team-slug"\)/);
+});
+
+test("sports page and competition-centre JavaScript parse without syntax errors", () => {
+  const scripts = [...source.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(text => text.trim());
+  assert.ok(scripts.length, "sports page should contain an inline script");
+  assert.doesNotThrow(() => new vm.Script(scripts[scripts.length - 1]), "sports live scores inline script");
+  assert.doesNotThrow(() => new vm.Script(centre), "competition-centre.js");
 });
