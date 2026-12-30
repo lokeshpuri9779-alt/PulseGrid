@@ -34,7 +34,7 @@ test('precache manifest includes the complete first-party app runtime contract',
 test('static asset refresh registers its lifetime promise synchronously and serves cache first',async()=>{
  const cached=new Response('cached asset');
  let fetched=0;
- const h=harness({cachedAsset:cached,fetchImpl:async()=>{fetched++;return new Response('fresh asset')}});
+ const h=harness({cachedAsset:cached,fetchImpl:async()=>{fetched++;return new Response('fresh asset',{headers:{'content-type':'text/css'}})}});
  const responsePromise=dispatchFetch(h,'https://pulsegrid.example/assets/styles.css');
  assert.equal(h.background.length,1,'waitUntil must be registered during fetch dispatch');
  const response=await responsePromise;
@@ -45,7 +45,7 @@ test('static asset refresh registers its lifetime promise synchronously and serv
 });
 
 test('runtime cache prunes oldest entries when the bounded cache limit is exceeded',async()=>{
- const h=harness({fetchImpl:async()=>new Response('asset')});
+ const h=harness({fetchImpl:async()=>new Response('asset',{headers:{'content-type':'text/javascript'}})});
  let install;
  h.listeners.install({waitUntil(p){install=p}});
  await install;
@@ -497,7 +497,7 @@ test('Cache-Control no-cache and max-age=0 request headers force network revalid
 });
 
 test('Pragma no-cache request header forces network revalidation',async()=>{
- const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh')});
+ const h=harness({cachedAsset:new Response('stale'),fetchImpl:async()=>new Response('fresh',{headers:{'content-type':'text/javascript'}})});
  const response=await dispatchFetch(h,'https://pulsegrid.example/assets/pragma-revalidate.js',{headers:{pragma:'no-cache'}});
  assert.equal(await response.text(),'fresh');
  await Promise.all(h.background);
