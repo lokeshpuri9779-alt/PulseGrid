@@ -30,11 +30,11 @@ function calculate(dob, asOf) {
 
 test('calculates exact age and days lived on a normal birthday',()=>{
   assert.equal(calculate('2000-01-15','2025-01-15'),
-    '25 years · 0 months · 0 days\n9,132 days lived\nNext birthday: 2026-01-15 (365 days away)');
+    '25 years · 0 months · 0 days\n9,132 days lived\nNext birthday: 2025-01-15 (today)');
 });
 test('same-day birth and calculation date returns zero age and days lived',()=>{
   assert.equal(calculate('2026-12-30','2026-12-30'),
-    '0 years · 0 months · 0 days\n0 days lived\nNext birthday: 2027-12-30 (365 days away)');
+    '0 years · 0 months · 0 days\n0 days lived\nNext birthday: 2026-12-30 (today)');
 });
 test('rejects invalid calendar dates and a birth date after the calculation date',()=>{
   assert.equal(calculate('2025-02-29','2025-03-01'),'Enter valid dates for both fields.');
@@ -46,7 +46,7 @@ test('handles February 29 birthdays in non-leap years',()=>{
 });
 test('handles month-end dates without negative remaining days',()=>{
   assert.equal(calculate('2000-01-31','2000-03-01'),
-    '0 years · 1 months · 1 days\n30 days lived\nNext birthday: 2001-01-31 (336 days away)');
+    '0 years · 1 months · 1 day\n30 days lived\nNext birthday: 2001-01-31 (336 days away)');
 });
 test('supports age calculations on a future selected date',()=>{
   assert.equal(calculate('2000-06-15','2030-06-16'),
