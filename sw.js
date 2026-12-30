@@ -146,7 +146,7 @@ self.addEventListener('fetch', event => {
       const cache=await cachePromise;
       try{
         const response=await fetch(request);
-        await updateCacheEntry(cache,request,response);
+        await updateCacheEntry(cache,request,response,{request});
         return response;
       }catch{return null}
     });

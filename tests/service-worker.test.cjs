@@ -385,6 +385,19 @@ test('navigation requests with Cache-Control no-store bypass service-worker inte
 });
 
 
+test('cache-first asset refresh validates response MIME type against requested extension',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('not JavaScript',{headers:{'content-type':'text/plain'}})});
+ const response=await dispatchFetch(h,'https://pulsegrid.example/assets/mismatched-cache-first.js');
+ assert.equal(response.status,200);
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/mismatched-cache-first.js'));
+});
+test('cache-first unknown asset extensions are never persisted',async()=>{
+ const h=harness({fetchImpl:async()=>new Response('unclassified',{headers:{'content-type':'text/plain'}})});
+ await dispatchFetch(h,'https://pulsegrid.example/assets/cache-first-unknown.unknown');
+ await Promise.all(h.background);
+ assert.ok(!h.stored.includes('/assets/cache-first-unknown.unknown'));
+});
 test('unknown asset extensions are not cached by default',async()=>{
  const h=harness({fetchImpl:async()=>new Response('unclassified',{headers:{'content-type':'text/plain'}})});
  await dispatchFetch(h,'https://pulsegrid.example/assets/unclassified.unknown');
