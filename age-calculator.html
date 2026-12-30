@@ -28,7 +28,7 @@ document.querySelector("#calculate")?.addEventListener("click",()=>{
   let next=Date.UTC(nextYear,birth.m-1,nextDay);
   if(next<asOf.t){nextYear++;nextDay=Math.min(birth.d,monthDays(nextYear,birth.m));next=Date.UTC(nextYear,birth.m-1,nextDay);}
   const until=Math.round((next-asOf.t)/86400000),nextLabel=nextYear+"-"+pad(birth.m)+"-"+pad(nextDay);
-  out=years+" years · "+months+" months · "+days+" "+dayWord(days)+"\\n"+lived.toLocaleString()+" "+dayWord(lived)+" lived\\nNext birthday: "+nextLabel+" ("+(until===0?"today":until+" "+dayWord(until)+" away")+")";
+  out=years+" years · "+months+" months · "+days+" "+dayWord(days)+"\n"+lived.toLocaleString()+" "+dayWord(lived)+" lived\nNext birthday: "+nextLabel+" ("+(until===0?"today":until+" "+dayWord(until)+" away")+")";
  }
  document.querySelector("#result").textContent=out;
 });
