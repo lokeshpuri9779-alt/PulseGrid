@@ -247,8 +247,26 @@ try {
         const reopenedState = await page.evaluate(() => document.getElementById("viewer").controller.snapshot());
         assert.equal(reopenedState.kind, "docx", sample.name + " converted DOCX did not reopen as DOCX");
       } else if (sample.kind === "xlsx") {
+        await page.waitForFunction(() => {
+          const state = document.getElementById("viewer").controller.snapshot();
+          return state.kind === "xlsx" && !state.loading;
+        }, null, { timeout });
         await page.locator(".de-grid .de-cell").first().waitFor({ state: "visible", timeout });
-        assert((await page.locator(".de-grid").innerText()).includes(editedMarker), sample.name + " converted XLSX did not reopen with edited cell");
+        // The spreadsheet grid is virtualized; rendered text is not a stable
+        // DOM assertion across engine/browser builds. Re-save the reopened
+        // workbook and inspect its package to verify the edited cell survived.
+        const reopenedDownloadPromise = page.waitForEvent("download", { timeout });
+        await page.evaluate(() => document.getElementById("viewer").controller.save());
+        const reopenedDownload = await reopenedDownloadPromise;
+        const reopenedPath = await reopenedDownload.path();
+        assert(reopenedPath, sample.name + " reopened workbook did not export");
+        const reopenedBytes = fs.readFileSync(reopenedPath);
+        const reopenedZip = await JSZip.loadAsync(reopenedBytes);
+        const reopenedXml = await Promise.all(Object.keys(reopenedZip.files)
+          .filter(name => name.endsWith(".xml"))
+          .map(name => reopenedZip.file(name).async("string")));
+        assert(reopenedXml.some(xml => xml.includes(editedMarker)),
+          sample.name + " reopened XLSX package lost the edited cell");
       } else {
         const reopenedState = await page.evaluate(() => document.getElementById("viewer").controller.snapshot());
         assert.equal(reopenedState.kind, "pptx", "Converted presentation did not reopen as PPTX");
