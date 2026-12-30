@@ -42,6 +42,8 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /const requestId=Number\(panel\.dataset\.requestId\|\|0\)\+1/);
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
+  assert.match(centre, /panel\.hidden\|\|!panel\.isConnected/);
+  assert.match(centre, /panel\.dataset\.requestId=String\(Number\(panel\.dataset\.requestId\|\|0\)\+1\)/);
   assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
   assert.match(centre, /team-query[^\n]*addEventListener\("input",\(\)=>\{teamSearchRequest\+\+/);
   assert.match(centre, /match-date[^\n]*addEventListener\("change",\(\)=>fixturesRequest\+\+/);
