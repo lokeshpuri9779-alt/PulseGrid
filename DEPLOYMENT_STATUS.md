@@ -33,8 +33,10 @@ Subsequent documentation commits trigger a new Pages workflow. Verify the newest
 
 ## Monetization
 
-- No analytics or advertising code is currently installed.
-- Add advertising only after an approved publisher account is available and the privacy/cookie disclosures are updated for the chosen provider.
+- The Google AdSense loader is present in the homepage source and the site has been submitted for publisher review.
+- Publisher approval is pending; do not claim ads are approved, configured, or being served, and do not claim ad revenue.
+- The presence of the AdSense loader is not visitor analytics. No separate analytics tracker is installed.
+- Recheck the privacy/cookie disclosures and consent requirements before enabling ad units or serving ads.
 - Keep the project zero-cost-first; do not enable paid infrastructure or APIs without explicit approval.
 
 ## Quality and limitations
