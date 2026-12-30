@@ -144,5 +144,5 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /class="match-detail-button" aria-expanded="false" data-match-detail/);
   assert.match(centre, /button\.setAttribute\("aria-expanded","false"\)/);
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
-  assert.match(centre, /class="player-profile-button" data-player-profile aria-expanded="false"/);
+  assert.equal((centre.match(/class="player-profile-button" data-player-profile aria-expanded="false"/g) || []).length, 2, "squad and leaderboard player buttons should both expose collapsed state");
 });
