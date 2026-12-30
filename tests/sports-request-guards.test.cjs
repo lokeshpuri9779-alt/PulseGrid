@@ -42,3 +42,14 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
 });
+
+test("changing search inputs and filters invalidates pending sports requests", () => {
+  assert.match(source, /fixture-date[^\n]*addEventListener\('change',\(\)=>requestTokens\.dateFixtures\+\+\)/);
+  assert.match(source, /player-query[^\n]*addEventListener\('input',\(\)=>\{requestTokens\.playerSearch\+\+/);
+  assert.match(source, /player-sport[^\n]*addEventListener\('change',\(\)=>\{requestTokens\.playerSearch\+\+;requestTokens\.playerProfile\+\+/);
+  assert.match(source, /team-query[^\n]*addEventListener\('input',\(\)=>\{requestTokens\.teamSearch\+\+/);
+  assert.match(source, /h2h-team1-query[^\n]*addEventListener\('input',\(\)=>\{requestTokens\.h2hSearch1\+\+;requestTokens\.h2h\+\+/);
+  assert.match(source, /leader-competition[^\n]*requestTokens\.leaders\+\+/);
+  assert.match(source, /bracket-slug[^\n]*requestTokens\.bracket\+\+/);
+  assert.match(centre, /teamLoadRequest\+\+;teamDateRequest\+\+;\$\("team-slug"\)/);
+});
