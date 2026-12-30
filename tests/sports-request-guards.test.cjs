@@ -131,3 +131,10 @@ test("main sports scoreboard escapes provider text and rejects executable logo U
   assert.match(html, /&lt;svg onload=window\.__pulseGridXss=1&gt;/);
   assert.match(html, /https:\/\/cdn\.example\/team\.png/);
 });
+
+
+test("match detail buttons expose their expanded state to assistive technology", () => {
+  assert.match(source, /class="detail-btn" aria-expanded="false"/);
+  assert.match(source, /btn\.setAttribute\('aria-expanded',String\(!panel\.hidden\)\)/);
+  assert.match(source, /btn\.setAttribute\('aria-expanded','true'\)/);
+});
