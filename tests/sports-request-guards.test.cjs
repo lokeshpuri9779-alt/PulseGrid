@@ -102,3 +102,33 @@ test("sports provider logo URL sanitizer rejects executable and data URLs", () =
   assert.equal(vm.runInContext("safeImageUrl('https://cdn.example/logo.png')", context), "https://cdn.example/logo.png");
   assert.equal(vm.runInContext("safeImageUrl('/assets/team.png')", context), "https://lokeshpuri9779-alt.github.io/assets/team.png");
 });
+
+
+test("main sports scoreboard escapes provider text and rejects executable logo URLs", () => {
+  const start = source.indexOf("const esc=s=>");
+  const end = source.indexOf("function render(){", start);
+  assert.ok(start >= 0 && end > start, "scoreboard rendering helpers should be present");
+  const helpers = source.slice(start, end);
+  const context = {
+    URL,
+    Date,
+    location: { href: "https://lokeshpuri9779-alt.github.io/PulseGrid/sports-live-scores.html" },
+    sport: "cricket",
+    sportNames: { cricket: "Cricket", football: "Football", basketball: "Basketball", tennis: "Tennis" }
+  };
+  vm.createContext(context);
+  vm.runInContext(helpers, context);
+  const payload = {
+    status: "LIVE",
+    status_text: '<img src=x onerror=window.__pulseGridXss=1>',
+    venue: '<svg onload=window.__pulseGridXss=1>',
+    home: { name: '<img src=x onerror=window.__pulseGridXss=1>', logo: "javascript:alert(1)", score: 2 },
+    away: { name: "Safe Away", logo: "https://cdn.example/team.png", score: 1 }
+  };
+  const html = vm.runInContext("card(payload)", Object.assign(context, { payload }));
+  assert.equal((html.match(/<img\\b/g) || []).length, 1, "only the trusted HTTPS team logo should produce an image element");
+  assert.equal(html.includes('src="javascript:'), false);
+  assert.match(html, /&lt;img src=x onerror=window\.__pulseGridXss=1&gt;/);
+  assert.match(html, /&lt;svg onload=window\.__pulseGridXss=1&gt;/);
+  assert.match(html, /https:\/\/cdn\.example\/team\.png/);
+});
