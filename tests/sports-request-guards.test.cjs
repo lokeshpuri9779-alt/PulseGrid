@@ -43,6 +43,10 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
   assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
+  assert.match(centre, /team-query[^\n]*addEventListener\("input",\(\)=>\{teamSearchRequest\+\+/);
+  assert.match(centre, /match-date[^\n]*addEventListener\("change",\(\)=>fixturesRequest\+\+/);
+  assert.match(centre, /team-fixture-date[^\n]*addEventListener\("change",\(\)=>teamDateRequest\+\+/);
+  assert.match(centre, /team-fixture-status[^\n]*addEventListener\("change",\(\)=>teamDateRequest\+\+/);
 });
 
 test("changing search inputs and filters invalidates pending sports requests", () => {
