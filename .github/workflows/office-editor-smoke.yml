@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: 22
       - name: Install browser test dependencies
-        run: npm install --no-save --no-package-lock playwright jszip
+        run: npm install --no-save --no-package-lock playwright@1.57.0 jszip@3.10.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Calculate pinned CDN Subresource Integrity hash
