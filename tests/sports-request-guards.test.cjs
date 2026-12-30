@@ -56,7 +56,7 @@ test("changing search inputs and filters invalidates pending sports requests", (
 });
 
 test("sports page and competition-centre JavaScript parse without syntax errors", () => {
-  const scripts = [...source.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(text => text.trim());
+  const scripts = source.split("<script").slice(1).map(part => part.slice(part.indexOf(">") + 1, part.indexOf("</script>"))).filter(text => text.trim());
   assert.ok(scripts.length, "sports page should contain an inline script");
   assert.doesNotThrow(() => new vm.Script(scripts[scripts.length - 1]), "sports live scores inline script");
   assert.doesNotThrow(() => new vm.Script(centre), "competition-centre.js");
