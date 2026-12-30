@@ -65,9 +65,10 @@ test('rejects blank fields and values outside documented limits', () => {
   assert.match(invalid.elements.get('result').textContent, /Enter valid values/);
 });
 
-test('rejects a loan schedule that cannot amortise within the selected tenure', () => {
+test('maximum supported principal and rate still amortise within the selected tenure', () => {
   const app = load({ principal: 1000000000, rate: 40, years: 1, method: 'monthly', extra: 0 });
-  assert.match(app.elements.get('result').textContent, /did not amortise within the selected tenure/);
+  assert.match(app.elements.get('result').innerHTML, /Tenure without prepayment<strong>1 years 0 months/);
+  assert.match(app.elements.get('result').innerHTML, /Estimated interest saved<strong>₹0/);
 });
 
 test('changing an input refreshes the estimate and clears stale invalid output', () => {
