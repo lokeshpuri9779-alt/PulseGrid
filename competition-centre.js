@@ -4,7 +4,7 @@ const sport=d.sport,slug=d.competitionSlug,sampleDate=d.sampleDate;
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
 const api="https://sportscore.com";
-let fixturesRequest=0,teamSearchRequest=0,teamLoadRequest=0,teamDateRequest=0,playerProfileRequest=0;
+let fixturesRequest=0,teamSearchRequest=0,teamLoadRequest=0,teamDateRequest=0;
 const statsRequests=Object.create(null);
 function asText(value){if(value===null||value===undefined)return "";if(typeof value==="object")return JSON.stringify(value);return String(value);}
 function dateLabel(value){if(!value)return "";const date=new Date(value);return Number.isNaN(date.getTime())?String(value):date.toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"})+" UTC";}
@@ -72,12 +72,12 @@ function bindPlayerProfileButtons(target){
   panel.hidden=false;
   if(panel.dataset.loaded==="true"){button.setAttribute("aria-expanded","true");return;}
   button.disabled=true;panel.innerHTML='<p class="state-panel">Loading player profile…</p>';
+  const requestId=Number(panel.dataset.requestId||0)+1;panel.dataset.requestId=String(requestId);
   try{
-   const requestId=++playerProfileRequest;panel.dataset.requestId=String(requestId);
    const profile=await getJson("/api/widget/player/",{sport,slug:button.dataset.playerSlug});
-   if(requestId!==playerProfileRequest||requestId!==Number(panel.dataset.requestId))return;
+   if(requestId!==Number(panel.dataset.requestId))return;
    renderPlayerProfile(profile,panel);panel.dataset.loaded="true";button.setAttribute("aria-expanded","true");
-  }catch(error){if(requestId===playerProfileRequest&&requestId===Number(panel.dataset.requestId))panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
+  }catch(error){if(requestId===Number(panel.dataset.requestId))panel.innerHTML='<p class="state-panel">Player profile unavailable: '+esc(error.message)+'</p>';}
   finally{button.disabled=false;}
  }));
 }
