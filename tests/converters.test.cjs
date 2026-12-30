@@ -50,7 +50,7 @@ test('speed converter: blank and non-finite inputs are rejected', () => {
 });
 
 test('speed converter: overflow is reported rather than displaying Infinity', () => {
-  assert.match(convert('speed-converter.html', 'kmh', 'mph', '1e308'), /outside the supported numeric range/);
+  assert.match(convert('speed-converter.html', 'mph', 'kmh', '1e308'), /outside the supported numeric range/);
 });
 
 test('area converter: acre to square metres uses the exact international factor', () => {
