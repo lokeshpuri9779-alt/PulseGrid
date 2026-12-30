@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "assets/image-target-core.js"
+      - "assets/telemetry.js"
+      - "sw.js"
       - "assets/world-clock-core.mjs"
       - "tests/image-target-core.test.cjs"
       - "tests/world-clock-core.test.mjs"
@@ -42,6 +44,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
+      - name: Test opt-in local telemetry privacy and retention
+        run: node --test tests/telemetry.test.cjs
+      - name: Test service-worker cache and offline behaviour
+        run: node --test tests/service-worker.test.cjs
       - name: Test target-size search and fallback behaviour
         run: node --test tests/image-target-core.test.cjs
       - name: Test world clock and time-zone conversion
