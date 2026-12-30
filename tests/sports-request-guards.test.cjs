@@ -138,3 +138,11 @@ test("match detail buttons expose their expanded state to assistive technology",
   assert.match(source, /btn\.setAttribute\('aria-expanded',String\(!panel\.hidden\)\)/);
   assert.match(source, /btn\.setAttribute\('aria-expanded','true'\)/);
 });
+
+
+test("competition-centre match and player detail controls expose expanded state", () => {
+  assert.match(centre, /class="match-detail-button" aria-expanded="false" data-match-detail/);
+  assert.match(centre, /button\.setAttribute\("aria-expanded","false"\)/);
+  assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
+  assert.match(centre, /class="player-profile-button" data-player-profile aria-expanded="false"/);
+});
