@@ -87,7 +87,7 @@ Run the static sitemap and internal-link audit from the repository root with `py
 - The homepage and all calculator pages have canonical URLs; calculator pages also include FAQ and breadcrumb structured data.
 - After verifying the site in [Google Search Console](https://search.google.com/search-console/about), submit `https://lokeshpuri9779-alt.github.io/PulseGrid/sitemap.xml` and monitor indexed pages, impressions, clicks, queries and average position.
 - Add the site to [Bing Webmaster Tools](https://www.bing.com/webmasters/about) and submit the same sitemap.
-- The current site has no analytics scripts or ad trackers. Search Console and Bing Webmaster Tools provide search-performance reporting; they do not provide a complete count of all site visits.
+- The site does not use a third-party web-analytics tracker. The AdSense loader is included for publisher review; this does not mean ads are approved, ad units are configured, or ads are being served. Search Console and Bing Webmaster Tools provide search-performance reporting; they do not provide a complete count of all site visits.
 - No search-engine indexing, ranking or traffic volume is guaranteed.
 
 ## Site information and feedback
