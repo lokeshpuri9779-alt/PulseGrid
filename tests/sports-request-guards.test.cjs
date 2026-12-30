@@ -86,7 +86,7 @@ test("competition-centre date filters accept valid ISO dates", () => {
 });
 
 test("sports provider team logos reject non-HTTP URL schemes", () => {
-  assert.match(source, /function safeImageUrl\\(value\\)/);
-  assert.match(source, /url\\.protocol==='https:'\\|\\|url\\.protocol==='http:'/);
-  assert.match(source, /const logo=typeof obj==='object'\\?safeImageUrl\\(obj\\.logo\\|\\|obj\\.image\\|\\|obj\\.crest\\|\\|' '\)/);
+  assert.ok(source.includes("function safeImageUrl(value)"));
+  assert.ok(source.includes("url.protocol==='https:'||url.protocol==='http:'"));
+  assert.ok(source.includes("safeImageUrl(obj.logo||obj.image||obj.crest||'')"));
 });
