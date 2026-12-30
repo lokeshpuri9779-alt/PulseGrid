@@ -67,6 +67,8 @@ test("sports provider payloads are validated before rendering", () => {
   assert.match(source, /Unexpected sports data response/);
   assert.match(source, /roundsRaw\?\.filter/);
   assert.match(source, /nodes\)\?nodes\.filter\(node=>node&&typeof node==='object'&&!Array\.isArray\(node\)\)/);
+  assert.match(source, /slots\.filter\(slot=>slot&&typeof slot==='object'&&!Array\.isArray\(slot\)\)/);
+  assert.match(source, /events\.filter\(ev=>ev&&typeof ev==='object'&&!Array\.isArray\(ev\)\)/);
   assert.match(centre, /Array\.isArray\(value\)\?value\.filter\(item=>item&&typeof item==="object"&&!Array\.isArray\(item\)\)/);
   assert.match(centre, /rowsRaw\.filter\(row=>row&&typeof row==="object"&&!Array\.isArray\(row\)\)/);
 });
