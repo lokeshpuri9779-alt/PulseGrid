@@ -49,7 +49,7 @@ test('same date returns zero elapsed, business and weekend days', () => {
 test('one calendar day across a weekday counts one business day', () => {
   const out = calculate('2026-12-28', '2026-12-29');
   assert.equal(out.result, '0 years · 0 months · 1 days');
-  assert.match(out.stats, /Business days<\/small><strong>1/);
+  assert.ok(out.stats.includes('Business days</small><strong>1'));
 });
 
 test('weekend-only interval has zero business days', () => {
@@ -61,7 +61,7 @@ test('weekend-only interval has zero business days', () => {
 
 test('business-day counting excludes the start and includes the end', () => {
   const out = calculate('2026-12-25', '2026-12-28');
-  assert.match(out.stats, /Business days<\/small><strong>1/);
+  assert.ok(out.stats.includes('Business days</small><strong>1'));
   assert.match(out.stats, /Weekend days<\/small><strong>2/);
 });
 
@@ -74,7 +74,7 @@ test('leap-day interval counts both elapsed calendar days', () => {
 test('calendar month duration clamps at the last valid day of shorter months', () => {
   const out = calculate('2025-01-31', '2025-02-28');
   assert.equal(out.result, '0 years · 1 months · 0 days');
-  assert.match(out.stats, /Total days<\/small><strong>28/);
+  assert.ok(out.stats.includes('Total days</small><strong>28'));
 });
 
 test('calendar year duration crosses leap day correctly', () => {
@@ -97,18 +97,18 @@ test('end dates before start dates are rejected', () => {
 test('accepts and calculates dates in years 0001 through 0099', () => {
   const out = calculate('0001-01-01', '0001-01-02');
   assert.equal(out.result, '0 years · 0 months · 1 days');
-  assert.match(out.stats, /Total days<\\/small><strong>1/);
-  assert.match(out.stats, /Business days<\\/small><strong>1/);
+  assert.ok(out.stats.includes('Total days</small><strong>1'));
+  assert.ok(out.stats.includes('Business days</small><strong>1'));
 });
 
 test('clamps early-year month ends without JavaScript Date.UTC year remapping', () => {
   const out = calculate('0099-01-31', '0099-02-28');
   assert.equal(out.result, '0 years · 1 months · 0 days');
-  assert.match(out.stats, /Total days<\\/small><strong>28/);
+  assert.ok(out.stats.includes('Total days</small><strong>28'));
 });
 
 test('calculates elapsed days across the year 0099 to 0100 boundary', () => {
   const out = calculate('0099-12-31', '0100-01-01');
   assert.equal(out.result, '0 years · 0 months · 1 days');
-  assert.match(out.stats, /Total days<\\/small><strong>1/);
+  assert.ok(out.stats.includes('Total days</small><strong>1'));
 });
