@@ -8,6 +8,8 @@ on:
       - "competition-centre.js"
       - "assets/**"
       - "cloudflare/**"
+      - "scripts/**"
+      - ".github/workflows/**"
       - "*.js"
       - "*.mjs"
       - "*.css"
