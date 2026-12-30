@@ -119,8 +119,7 @@ test("main sports scoreboard escapes provider text and rejects executable logo U
   vm.createContext(context);
   vm.runInContext(helpers, context);
   const payload = {
-    status: "LIVE",
-    status_text: '<img src=x onerror=window.__pulseGridXss=1>',
+    status: '<img src=x onerror=window.__pulseGridXss=1>',
     venue: '<svg onload=window.__pulseGridXss=1>',
     home: { name: '<img src=x onerror=window.__pulseGridXss=1>', logo: "javascript:alert(1)", score: 2 },
     away: { name: "Safe Away", logo: "https://cdn.example/team.png", score: 1 }
