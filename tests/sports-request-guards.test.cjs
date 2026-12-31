@@ -214,7 +214,7 @@ test("scoreboard failure clears stale scores and keeps a retry path", async () =
   vm.createContext(context);
   vm.runInContext(loadSource[0] + "globalThis.inspect=()=>matches;", context);
   await vm.runInContext("load()", context);
-  assert.equal(context.inspect().length, 1, "internal prior array remains but must not be presented as current");
+  assert.equal(context.inspect().length, 0, "failed refresh must discard stale scores from memory");
   assert.match(elements.matches.innerHTML, /temporarily unavailable/);
   assert.match(elements.matches.innerHTML, /temporary outage/);
   assert.equal(elements.refresh.disabled, false, "refresh control must be re-enabled after failure");
