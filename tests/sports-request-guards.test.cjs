@@ -510,10 +510,10 @@ test("team schedule filtering aborts detail requests from rows being replaced", 
     },
     innerHTML: ""
   };
-  const context = { Date, abortRequest: key => aborted.push(key) };
+  const context = { Date, abortRequest: key => aborted.push(key), target };
   vm.createContext(context);
   vm.runInContext(centre.slice(start, end), context);
-  vm.runInContext("renderTeamScheduleRows([], target)", vm.createContext({ ...context, target }));
+  vm.runInContext("renderTeamScheduleRows([], target)", context);
   assert.deepEqual(aborted, panels.map(panel => panel.dataset.requestKey));
   assert.match(target.innerHTML, /No team fixtures match these filters/);
 });
