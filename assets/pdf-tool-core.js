@@ -72,7 +72,7 @@
     if (!bytes || !bytes.length) invalid('The output document is empty.');
     const blob = new Blob([bytes], { type: 'application/pdf' });
     const url = URL.createObjectURL(blob), link = document.createElement('a');
-    link.href = url; link.download = filename; link.style.display = 'none';
+    link.href = url; link.download = filename; link.hidden = true;
     document.body.appendChild(link);
     try { link.click(); } finally { link.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
   }
