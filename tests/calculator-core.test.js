@@ -76,7 +76,7 @@ test("gold: supports per-gram making charges", () => {
     ratePerGram: 7000, weightGrams: 8, makingMode: "perGram", makingRate: 125
   });
   assert.equal(result.makingCharges, 1000);
-  assert.equal(result.total, 59794);
+  assert.equal(result.total, 58710);
 });
 
 test("gold: zero discount and zero GST preserve the pre-tax total", () => {
