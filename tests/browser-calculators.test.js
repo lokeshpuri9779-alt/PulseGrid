@@ -48,7 +48,7 @@ function loadCalculator(file, initial = {}) {
 test("EMI: standard reducing-balance loan matches the published example", () => {
   const app = loadCalculator("emi-calculator.html", { p: "500000", rate: "10", months: "60" });
   app.calculate();
-  assert.match(app.get("result").textContent, /Monthly EMI: ₹10,624/);
+  assert.match(app.get("result").textContent, /Monthly EMI: ₹10,623\.52\/);
   assert.match(app.get("result").textContent, /Total interest:/);
 });
 
