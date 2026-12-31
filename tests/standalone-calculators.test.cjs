@@ -525,3 +525,12 @@ test('BMI calculator: changing measurements invalidates the previous result', ()
   app.elements.get('w').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('Age calculator: changing either date invalidates the previous result', () => {
+  const app = loadPage('age-calculator.html', { dob: '1999-02-06', 'as-of': '2026-12-31' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /years · .*months · .*days/);
+  app.elements.get('dob').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Dates changed. Calculate again.');
+});
