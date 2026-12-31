@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 test('file-tools image selection ignores stale preview callbacks', () => {
   const html = fs.readFileSync(new URL('../file-tools.html', 'file://' + __filename), 'utf8');
-  assert.match(html, /imageSelectionVersion\+\+/);
+  assert.match(html, /\\+\\+imageSelectionVersion/);
   assert.match(html, /if\(version!==imageSelectionVersion\)return/);
 });
 
