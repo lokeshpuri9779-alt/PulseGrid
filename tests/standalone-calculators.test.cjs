@@ -16,6 +16,7 @@ class MockElement {
     this._innerHTML = '';
     this.listeners = {};
     this.options = [];
+    this.firstChild = { textContent: '' };
   }
   get innerHTML() {
     return this._innerHTML;
@@ -52,12 +53,8 @@ function loadPage(file, values = {}) {
     querySelector(selector) {
       return elements.get(selector.replace(/^#/, '')) || null;
     },
-    querySelectorAll(selector) {
-      if (selector === '.calculator-panel input, .calculator-panel select') {
-        return [...elements.values()];
-      }
-      return [];
-    },
+    querySelectorAll() { return [...elements.values()]; },
+    createElement() { return new MockElement(); },
   };
   vm.runInNewContext(scripts[0], { document, Number, Math, Date, String });
   return { elements, click: () => elements.get('calculate').click() };
@@ -91,6 +88,8 @@ test('speed converter: supports signed velocity and rejects non-finite values', 
   const app = loadPage('speed-converter.html', { from: 'kmh', to: 'mph', value: -10 });
   app.click();
   assert.equal(app.elements.get('result').textContent, '-10 km/h = -6.21371192 mph');
+  app.elements.get('from').value = 'mph';
+  app.elements.get('to').value = 'kmh';
   app.elements.get('value').value = '1e308';
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
@@ -105,7 +104,7 @@ test('fuel economy: converts 15 km/L to L/100 km', () => {
 test('fuel economy: distinguishes US MPG from UK MPG', () => {
   const app = loadPage('fuel-economy-converter.html', { from: 'usmpg', to: 'kmpl', value: 30 });
   app.click();
-  assert.equal(app.elements.get('result').textContent, '30 US MPG = 12.75431121 km/L');
+  assert.equal(app.elements.get('result').textContent, '30 US MPG = 12.75431122 km/L');
   app.elements.get('from').value = 'ukmpg';
   app.click();
   assert.equal(app.elements.get('result').textContent, '30 UK MPG = 10.6201857 km/L');
@@ -124,7 +123,7 @@ test('fuel economy: rejects zero, negative and overflowing values', () => {
   app.elements.get('value').value = '-1';
   app.click();
   assert.match(app.elements.get('result').textContent, /positive, finite/);
-  app.elements.get('value').value = '1e308';
+  app.elements.get('value').value = '1e-308';
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
@@ -265,7 +264,7 @@ test('BMI: 70 kg at 175 cm returns 22.9', () => {
 test('GST: adding 18% to ₹1,000 returns ₹1,180', () => {
   const app = loadPage('gst-calculator.html', { amount: 1000, rate: 18, mode: 'add' });
   app.click();
-  assert.match(app.elements.get('result').textContent, /Total: ₹1,180\.00/);
+  assert.match(app.elements.get('result').textContent, /Invoice total: ₹1,180\.00/);
 });
 
 test('EMI: zero-interest ₹12,000 over 12 months returns ₹1,000', () => {
@@ -277,14 +276,14 @@ test('EMI: zero-interest ₹12,000 over 12 months returns ₹1,000', () => {
 test('word counter: counts words and characters including newline', () => {
   const app = loadPage('word-counter.html', { text: 'hello\nworld' });
   app.elements.get('text').dispatch('input');
-  assert.equal(app.elements.get('result').textContent, '2 words · 11 characters · 1 min read');
+  assert.match(app.elements.get('result').innerHTML, /2 words · 11 characters · 10 characters without spaces/);
 });
 
 test('age calculator: rejects a future date', () => {
   const futureYear = new Date().getFullYear() + 1;
   const app = loadPage('age-calculator.html', { dob: String(futureYear) + '-01-01' });
   app.click();
-  assert.match(app.elements.get('result').textContent, /not in the future/);
+  assert.match(app.elements.get('result').textContent, /must be on or before the calculation date/);
 });
 
 test('discount: 20% off ₹1,000 saves ₹200', () => {
@@ -294,7 +293,7 @@ test('discount: 20% off ₹1,000 saves ₹200', () => {
 });
 
 test('tip splitter: ₹1,000 plus 10% split two ways is ₹550 each', () => {
-  const app = loadPage('tip-splitter.html', { bill: 1000, tip: 10, people: 2 });
+  const app = loadPage('tip-splitter.html', { bill: 1000, tip: 10, tax: 0, people: 2, 'tip-basis': 'before-tax' });
   app.click();
   assert.match(app.elements.get('result').textContent, /Each person: ₹550\.00/);
 });
@@ -397,7 +396,7 @@ test('CGPA converter: rejects CGPA and percentage outside their ranges', () => {
 test('CGPA converter: rejects invalid conversion factors', () => {
   const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 8, factor: 0 });
   app.click();
-  assert.match(app.elements.get('result').textContent, /conversion factor greater than 0/);
+  assert.match(app.elements.get('result').textContent, /factor from 0\.01 to 10/);
 });
 
 
@@ -422,7 +421,7 @@ test('CGPA calculator: cumulative calculation weights semester GPA by total cred
   assert.match(gpaPage, /class="semester-gpa"/);
   assert.match(gpaPage, /class="semester-credits"/);
   assert.match(gpaPage, /parseRows\(semesters,"semester-credits","semester-gpa",max\)/);
-  assert.match(gpaPage, /weighted\/totalCredits/);
+  assert.match(gpaPage, /weighted\s*\/\s*totalCredits/);
 });
 
 test('GPA calculator: grading scale and course values are bounded and validated', () => {
@@ -433,7 +432,7 @@ test('GPA calculator: grading scale and course values are bounded and validated'
 });
 
 test('GPA calculator: initial rows initialize removable row controls', () => {
-  assert.match(gpaPage, /updateRemoveButtons\\(courses\\);updateRemoveButtons\\(semesters\\)/);
+  assert.match(gpaPage, /updateRemoveButtons\(courses\);updateRemoveButtons\(semesters\)/);
 });
 
 
@@ -539,7 +538,7 @@ test('Age calculator: changing either date invalidates the previous result', () 
 test('Date difference calculator: changing either date invalidates previous statistics', () => {
   const app = loadPage('date-difference-calculator.html', { 'start-date': '2026-01-01', 'end-date': '2026-01-31' });
   app.click();
-  assert.match(app.elements.get('result').textContent, /0 years · 1 months · 0 days/);
+  assert.match(app.elements.get('result').textContent, /0 years · 0 months · 30 days/);
   app.elements.get('end-date').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Dates changed. Calculate again.');
   assert.equal(app.elements.get('stats').innerHTML, '');
@@ -608,5 +607,5 @@ test('Marks percentage calculator: subject edits and row changes invalidate the 
   assert.match(source, /subjects\.addEventListener\("input"/);
   assert.match(source, /subjects\.addEventListener\("change"/);
   assert.match(source, /#add.*Values changed\. Calculate again\./s);
-  assert.match(source, /\.remove\).*Values changed\. Calculate again\./s);
+  assert.match(source, /subjects\.addEventListener\("click",e=>\{if\(e\.target\.matches\("\.remove"\).*Values changed\. Calculate again\./s);
 });

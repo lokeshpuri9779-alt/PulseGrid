@@ -37,12 +37,12 @@
       if (!match) invalid('Use page numbers or ranges such as 1-3,5.');
       const first = Number(match[1]), last = match[2] === undefined ? first : Number(match[2]);
       if (!Number.isSafeInteger(first) || !Number.isSafeInteger(last) || first < 1 || last < 1 || first > count || last > count)
-        invalid(\`Choose pages between 1 and \${count}.\`);
+        invalid(`Choose pages between 1 and ${count}.`);
       const direction = first <= last ? 1 : -1;
-      if (Math.abs(last - first) + 1 > MAX_PAGES) invalid(\`Select no more than \${MAX_PAGES} pages.\`);
+      if (Math.abs(last - first) + 1 > MAX_PAGES) invalid(`Select no more than ${MAX_PAGES} pages.`);
       for (let p = first; ; p += direction) {
         if (!seen.has(p)) { seen.add(p); output.push(p - 1); }
-        if (output.length > MAX_PAGES) invalid(\`Select no more than \${MAX_PAGES} pages.\`);
+        if (output.length > MAX_PAGES) invalid(`Select no more than ${MAX_PAGES} pages.`);
         if (p === last) break;
       }
     }
@@ -51,7 +51,7 @@
   async function validateFiles(files, kind = 'pdf', min = 1) {
     const chosen = Array.from(files || []);
     if (chosen.length < min) invalid(kind === 'image' ? 'Choose one or more PNG/JPEG images.' : min > 1 ? 'Choose at least two PDFs.' : 'Choose a PDF.');
-    if (chosen.length > MAX_FILES) invalid(\`Choose no more than \${MAX_FILES} files at a time.\`);
+    if (chosen.length > MAX_FILES) invalid(`Choose no more than ${MAX_FILES} files at a time.`);
     if (chosen.some(f => !Number.isFinite(f.size) || f.size < 1 || f.size > MAX_FILE_BYTES))
       invalid('Each file must be non-empty and at most 40 MB.');
     if (chosen.reduce((sum, f) => sum + f.size, 0) > MAX_TOTAL_BYTES) invalid('Combined file size must be at most 80 MB.');

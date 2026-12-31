@@ -188,14 +188,14 @@ test('Percentage calculator: percentage change reports unsupported range when tr
 
 function convertCgpaPercentage(mode, value, factor) {
   const html = readFileSync(join(root, 'cgpa-percentage-converter.html'), 'utf8');
-  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script);
   const elements = new Map();
   for (const id of ['mode', 'value', 'factor', 'calculate', 'result']) elements.set(id, new MockElement(id));
   elements.get('mode').value = mode;
   elements.get('value').value = String(value);
   elements.get('factor').value = String(factor);
-  const document = { querySelector(selector) { return elements.get(selector.replace(/^#/, '')) || null; }, querySelectorAll() { return []; } };
+  const document = { querySelector(selector) { return elements.get(selector.replace(/^#/, '')) || null; }, querySelectorAll() { return [...elements.values()]; } };
   vm.runInNewContext(script, { document, Number, Math, String, navigator: {} });
   elements.get('calculate').click();
   return elements.get('result').textContent;

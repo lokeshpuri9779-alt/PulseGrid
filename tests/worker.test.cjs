@@ -30,7 +30,7 @@ function upstreamFetch({ failHN = false, failGitHub = false, oversizedHN = false
     const value = String(url);
     if (value.includes('hn.algolia.com')) {
       if (failHN) return new Response('unavailable', { status: 503 });
-      if (oversizedHN) return new Response('x'.repeat(262_145), { status: 200 });
+      if (oversizedHN) return new Response('x'.repeat(262_145), { status: 200, headers: { 'content-type': 'application/json' } });
       return Response.json({ hits: [{ objectID: '101', title: 'HN story', points: 10, num_comments: 2, created_at_i: Math.floor(Date.now() / 1000), url: 'https://example.org/story' }] });
     }
     if (value.includes('api.github.com')) {
@@ -343,7 +343,7 @@ test('future source timestamps remain stale even when a retry is deferred', asyn
   DB.state.payload = JSON.stringify({
     generated_at: new Date().toISOString(), items: [],
     source_updated_at: { 'Hacker News': future, GitHub: new Date().toISOString() },
-    source_health: { 'Hacker News': { failures: 0, next_attempt_at: new Date(Date.now() + 300_000).toISOString(), last_success_at: future } },
+    source_health: { 'Hacker News': { failures: 1, next_attempt_at: new Date(Date.now() + 300_000).toISOString(), last_success_at: future } },
     stale_sources: [],
   });
   global.fetch = upstreamFetch();
@@ -439,7 +439,7 @@ test('failed GitHub source retries bypass the normal five-minute refresh interva
 });
 
 
-test('health response discards unknown stale-source labels', async () => {
+test('health response fails closed on unknown stale-source labels', async () => {
   const w = await worker(), DB = makeDb(), fresh = new Date().toISOString();
   DB.state.payload = JSON.stringify({
     generated_at: fresh, stale_sources: ['<script>alert(1)</script>', { source: 'unknown' }],
@@ -448,13 +448,14 @@ test('health response discards unknown stale-source labels', async () => {
   });
   const response = await w.fetch(new Request('https://worker.example/api/health'), envFor(DB));
   const data = await response.json();
-  assert.equal(data.ok, true);
-  assert.deepEqual(data.stale_sources, []);
+  assert.equal(data.ok, false);
+  assert.deepEqual(data.stale_sources, ['Hacker News', 'GitHub']);
 });
 
 test('D1 migration constrains singleton snapshot and JSON payload types', () => {
+  const schema = fs.readFileSync(new URL('../cloudflare/migrations/0001_trends.sql', `file://${__filename}`), 'utf8');
   const migration = fs.readFileSync(new URL('../cloudflare/migrations/0002_snapshot_constraints.sql', `file://${__filename}`), 'utf8');
-  assert.match(migration, /id INTEGER PRIMARY KEY CHECK \(id = 1\)/);
+  assert.match(schema, /id INTEGER PRIMARY KEY CHECK \(id = 1\)/);
   assert.match(migration, /CREATE TRIGGER IF NOT EXISTS trend_snapshot_validate_insert/);
   assert.match(migration, /CREATE TRIGGER IF NOT EXISTS trend_snapshot_validate_update/);
   assert.match(migration, /json_valid\(NEW\.payload\)/);

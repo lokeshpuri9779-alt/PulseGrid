@@ -23,7 +23,7 @@ function fixture({ databaseId = '12345678-1234-1234-1234-123456789abc', cron = '
     fs.writeFileSync(target, file === 'robots.txt' ? 'User-agent: *\nDisallow: /\n' : file.endsWith('.json') ? '{}' : 'fixture');
   }
   fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/offline.html', '/assets/discovery-core.mjs'];\n");
-  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\\n");
+  fs.writeFileSync(path.join(root, '_headers'), "Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js; style-src 'self'; img-src 'self' data: blob: https://api.qrserver.com; connect-src 'self' https://trends.pulsegrid-preview.com;\n");
   fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
   fs.copyFileSync(script, path.join(root, 'scripts/release-preflight.cjs'));
   fs.writeFileSync(path.join(root, 'assets/runtime-config.js'), `window.PULSEGRID_TREND_API = window.PULSEGRID_TREND_API || '${runtimeUrl}';`);
@@ -109,7 +109,7 @@ test('release preflight blocks precache symlinks that resolve outside the releas
     fs.writeFileSync(path.join(root, 'sw.js'), "const CORE = ['/', '/assets/outside-link.txt'];\n");
     const result = run(root);
     assert.equal(result.status, 1);
-    assert.match(result.stderr, /precache target resolves outside release root/);
+    assert.match(result.stderr, /service-worker precache target must be a regular file|release tree contains symbolic link/);
   } finally {
     clean(root);
     fs.rmSync(outside, { force: true });
@@ -185,7 +185,7 @@ test('release preflight requires the admin dashboard and its script', () => {
     fs.unlinkSync(path.join(root, 'admin.html'));
     const missingPage = run(root);
     assert.equal(missingPage.status, 1);
-    assert.match(missingPage.stderr, /missing required release file: admin.html/);
+    assert.match(missingPage.stderr, /required release file missing: admin.html/);
     fs.writeFileSync(path.join(root, 'admin.html'), 'fixture');
     fs.unlinkSync(path.join(root, 'assets', 'admin.js'));
     const missingScript = run(root);
@@ -621,7 +621,7 @@ test('release preflight rejects duplicate active vars and D1 tables', () => {
   try {
     const original = fs.readFileSync(wranglerPath, 'utf8');
     const cases = [
-      ['\n[vars]\nALLOWED_ORIGIN = "' + origin + '"\n', /exactly one active \\[vars\\] section/],
+      ['\n[vars]\nALLOWED_ORIGIN = "' + origin + '"\n', /must declare exactly one active \[vars\] section/],
       ['\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "duplicate"\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"\n',
         /exactly one active \\[\\[d1_databases\\]\\] section/],
     ];

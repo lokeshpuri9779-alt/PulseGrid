@@ -173,7 +173,7 @@ if (fs.existsSync(headersPath) && validHttps(workerUrl)) {
       blockers.push('_headers CSP ' + directive + ' must contain only ' + expected);
     }
   }
-  if (!/(?:^|;)\\s*upgrade-insecure-requests(?:\\s*;|\\s*$)/i.test(csp)) {
+  if (!/(?:^|;)\s*upgrade-insecure-requests(?:\s*;|\s*$)/i.test(csp)) {
     blockers.push('_headers CSP must include upgrade-insecure-requests');
   }
   const connect = csp.match(/(?:^|;)\s*connect-src\s+([^;]+)/i)?.[1] || '';
