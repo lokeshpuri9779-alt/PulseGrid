@@ -24,3 +24,13 @@ test('Average calculator recalculates edited values and clears stale copy status
   assert.match(el.result.textContent, /Mean: 20/);
   assert.equal(el['copy-status'].textContent, '');
 });
+
+
+test('Average calculator rejects input containing only separators and whitespace', () => {
+  const el = loadAverage();
+  el.values.value = ' , ; \\n ; , ';
+  for (const fn of el.values.listeners.input || []) fn();
+  assert.equal(el.result.textContent, 'Enter at least one number.');
+  assert.equal(el['count-hint'].textContent, 'No values entered.');
+  assert.equal(el.stats.innerHTML, '');
+});
