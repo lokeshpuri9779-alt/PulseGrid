@@ -478,3 +478,12 @@ test('Gold jewellery social and structured metadata describes all supported puri
     assert.ok(structured.description.includes(purity), 'structured description should include ' + purity);
   }
 });
+
+
+test('GST calculator: changing inputs invalidates the displayed estimate', () => {
+  const app = loadPage('gst-calculator.html', { amount: 1000, rate: 18, mode: 'add', supply: 'intra' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Invoice total: ₹1,180\.00/);
+  app.elements.get('rate').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
