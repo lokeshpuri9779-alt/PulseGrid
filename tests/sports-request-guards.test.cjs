@@ -44,7 +44,7 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
   assert.match(centre, /panel\.hidden\|\|!panel\.isConnected/);
   assert.equal(centre.split("if(requestId!==Number(panel.dataset.requestId)||panel.hidden||!panel.isConnected)return").length-1,3,"fixture, team and player detail responses must be ignored after their panels close");
-  assert.equal(centre.split("panel.dataset.requestId=String(Number(panel.dataset.requestId||0)+1);button.disabled=false").length-1,2,"closing either match detail panel must invalidate its pending request");
+  assert.equal(centre.split("panel.dataset.requestId=String(Number(panel.dataset.requestId||0)+1);abortRequest(panel.dataset.requestKey);button.disabled=false").length-1,2,"closing either match detail panel must invalidate its pending request");
   assert.match(centre, /panel\.dataset\.requestId=String\(Number\(panel\.dataset\.requestId\|\|0\)\+1\)/);
   assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
   assert.match(centre, /team-query[^\n]*addEventListener\("input",\(\)=>\{teamSearchRequest\+\+/);
@@ -61,7 +61,7 @@ test("changing search inputs and filters invalidates pending sports requests", (
   assert.match(source, /h2h-team1-query[^\n]*addEventListener\('input',\(\)=>\{requestTokens\.h2hSearch1\+\+;requestTokens\.h2h\+\+/);
   assert.match(source, /leader-competition[^\n]*requestTokens\.leaders\+\+/);
   assert.match(source, /bracket-slug[^\n]*requestTokens\.bracket\+\+/);
-  assert.match(centre, /teamLoadRequest\+\+;teamDateRequest\+\+;\$\("team-slug"\)/);
+  assert.match(centre, /teamLoadRequest\+\+;teamDateRequest\+\+;abortRequest\("team-load"\);abortRequest\("team-date"\);\$\("team-slug"\)/);
 });
 
 test("sports page and competition-centre JavaScript parse without syntax errors", () => {
