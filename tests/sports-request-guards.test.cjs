@@ -346,3 +346,51 @@ test("competition centre rejects provider error payloads and malformed JSON", as
   vm.runInContext(getJsonSource[0], malformed);
   await assert.rejects(vm.runInContext('getJson("/api/widget/matches/",{})', malformed), /invalid JSON/);
 });
+
+
+test("competition centre aborts superseded requests with the same request key", async () => {
+  const start = centre.indexOf("async function getJson(");
+  const end = centre.indexOf("function normaliseCompetition", start);
+  assert.ok(start >= 0 && end > start, "provider request helper should be extractable");
+  const getJsonSource = centre.slice(start, end);
+  const activeRequests = new Map();
+  let calls = 0;
+  const context = {
+    URL, api: "https://sportscore.example", activeRequests, AbortController,
+    AbortSignal: {
+      timeout: () => new AbortController().signal,
+      any: signals => signals[0]
+    },
+    abortRequest(key) {
+      const controller = activeRequests.get(key);
+      if (controller) { controller.abort(); activeRequests.delete(key); }
+    },
+    fetch: async (url, options) => {
+      calls++;
+      if (calls === 1) return await new Promise((resolve, reject) => {
+        options.signal.addEventListener("abort", () => {
+          const error = new Error("request aborted");
+          error.name = "AbortError";
+          reject(error);
+        }, { once: true });
+      });
+      return { ok: true, json: async () => ({ matches: [{ id: "latest" }] }) };
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(getJsonSource, context);
+  const obsolete = vm.runInContext('getJson("/api/v1/fixtures/",{date:"2026-12-30"},"fixtures")', context);
+  const latest = vm.runInContext('getJson("/api/v1/fixtures/",{date:"2026-12-31"},"fixtures")', context);
+  const result = await latest;
+  assert.equal(result.matches[0].id, "latest");
+  await assert.rejects(obsolete, error => error.name === "AbortError");
+  assert.equal(calls, 2);
+  assert.equal(activeRequests.size, 0, "completed requests must release their controller");
+});
+
+test("competition centre cancels requests when their controlling filters change", () => {
+  assert.match(centre, /addEventListener\("change",\(\)=>\{fixturesRequest\+\+;abortRequest\("fixtures"\);\}\)/);
+  assert.match(centre, /addEventListener\("input",\(\)=>\{teamSearchRequest\+\+;abortRequest\("team-search"\)/);
+  assert.match(centre, /teamDateRequest\+\+;abortRequest\("team-date"\)/);
+  assert.match(centre, /abortRequest\(panel\.dataset\.requestKey\)/, "closing detail panels should abort their pending request");
+});
