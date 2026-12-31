@@ -70,7 +70,7 @@ function render(){
 }
 el('calculate').addEventListener('click',render);
 el('copy-result').addEventListener('click',async()=>{const status=el('copy-status'),text=el('result').dataset.copy;if(!text){status.textContent='Calculate a valid estimate first.';return;}try{await navigator.clipboard.writeText(text);status.textContent='Result copied.';}catch{status.textContent='Copy is unavailable in this browser.';}});
-ids.forEach(id=>el(id).addEventListener('input',()=>{if(el('result').dataset.copy)render();}));
+ids.forEach(id=>el(id).addEventListener('input',render));
 render();
 })();
 </script>
