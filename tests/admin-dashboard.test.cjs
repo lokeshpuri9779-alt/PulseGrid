@@ -39,3 +39,10 @@ test('admin dashboard uses project-relative assets and navigation on GitHub Page
   assert.match(html, /href="\.\/"[^>]*>Home/);
   assert.doesNotMatch(html, /(?:href|src)="\/(?:assets\/|privacy\.html|")/);
 });
+
+test('PDF editor experiment links back to the PulseGrid project root', () => {
+  const html = fs.readFileSync(new URL('../pdf-editor-experiment/index.html', 'file://' + __filename), 'utf8');
+  assert.ok(html.includes('href="../favicon.svg"'), 'PDF editor should load the shared project favicon');
+  assert.match(html, /<a class="brand" href="\.\.\/" title="Leafline">/, 'PDF editor brand should navigate to PulseGrid root');
+  assert.doesNotMatch(html, /href="\.\/favicon\.svg"|<a class="brand" href="\.\/" title="Leafline">/);
+});
