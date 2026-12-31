@@ -290,3 +290,59 @@ test("scoreboard timeout clears loading state and leaves refresh usable", async 
   assert.match(elements.matches.innerHTML, /temporarily unavailable/);
   assert.equal(elements.refresh.disabled, false);
 });
+
+
+test("competition centre provider requests recover after a transient HTTP failure", async () => {
+  const getJsonSource = centre.match(/async function getJson\\(path,params\\)\\{[\\s\\S]*?(?=\\nfunction normaliseCompetition)/);
+  assert.ok(getJsonSource, "competition provider request helper should be extractable");
+  let calls = 0;
+  const timeoutValues = [];
+  const requests = [];
+  const context = {
+    URL, api: "https://sportscore.example",
+    AbortSignal: { timeout: ms => { timeoutValues.push(ms); return {}; } },
+    fetch: async (url, options) => {
+      calls++;
+      requests.push({ url: String(url), options });
+      if (calls === 1) return { ok: false, status: 503, json: async () => ({}) };
+      return { ok: true, json: async () => ({ fixtures: [{ home: "A", away: "B" }] }) };
+    }
+  };
+  vm.createContext(context);
+  vm.runInContext(getJsonSource[0], context);
+  await assert.rejects(vm.runInContext('getJson("/api/widget/matches/",{sport:"football"})', context), /HTTP 503/);
+  const recovered = await vm.runInContext('getJson("/api/widget/matches/",{sport:"football"})', context);
+  assert.equal(recovered.fixtures.length, 1);
+  assert.equal(calls, 2);
+  assert.deepEqual(timeoutValues, [15000, 15000]);
+  assert.equal(requests[0].options.cache, "no-store");
+  assert.match(requests[0].url, /sport=football/);
+});
+
+test("competition centre rejects provider error payloads and malformed JSON", async () => {
+  const getJsonSource = centre.match(/async function getJson\\(path,params\\)\\{[\\s\\S]*?(?=\\nfunction normaliseCompetition)/);
+  assert.ok(getJsonSource);
+  const payloads = [
+    { error: "provider unavailable" },
+    { success: false, message: "temporarily offline" },
+    []
+  ];
+  for (const payload of payloads) {
+    const context = {
+      URL, api: "https://sportscore.example",
+      AbortSignal: { timeout: () => ({}) },
+      fetch: async () => ({ ok: true, json: async () => payload })
+    };
+    vm.createContext(context);
+    vm.runInContext(getJsonSource[0], context);
+    await assert.rejects(vm.runInContext('getJson("/api/widget/matches/",{})', context));
+  }
+  const malformed = {
+    URL, api: "https://sportscore.example",
+    AbortSignal: { timeout: () => ({}) },
+    fetch: async () => ({ ok: true, json: async () => { throw new SyntaxError("invalid JSON"); } })
+  };
+  vm.createContext(malformed);
+  vm.runInContext(getJsonSource[0], malformed);
+  await assert.rejects(vm.runInContext('getJson("/api/widget/matches/",{})', malformed), /invalid JSON/);
+});
