@@ -92,6 +92,8 @@ jobs:
         run: node --test tests/home-loan-affordability.test.cjs
       - name: Test BMI calculator input boundaries
         run: node --test tests/bmi-calculator-edge.test.cjs
+      - name: Test word counter updates after text edits
+        run: node --test tests/word-counter.test.cjs
       - name: Test average calculator result updates after edits
         run: node --test tests/average-calculator.test.cjs
       - name: Test GPA and CGPA calculator boundaries
