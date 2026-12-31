@@ -20,7 +20,27 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 .finance-main{max-width:1000px;margin:auto;padding:58px 28px 90px}.finance-main h1{font-size:clamp(38px,6vw,62px);line-height:1.04;letter-spacing:-.055em;max-width:850px}.finance-main .lead{font-size:18px;color:var(--muted);max-width:760px}.finance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:32px 0}.finance-card{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;min-height:205px}.finance-card h2{font-size:20px;margin:8px 0}.finance-card p{color:var(--muted);margin:0 0 18px}.finance-card a{color:var(--lime);font-weight:750;margin-top:auto}.finance-icon{font-size:24px;color:var(--lime)}.note{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted)}.finance-main h2{margin-top:42px}.finance-main li,.finance-main p{color:var(--muted)}
-</style>
+<style>
+.finance-finder{margin:28px 0 8px;padding:20px;border:1px solid rgba(117,150,187,.25);border-radius:16px;background:linear-gradient(145deg,rgba(22,38,59,.92),rgba(12,23,39,.95))}
+.finance-search-label{display:block;margin-bottom:9px;font-size:13px;font-weight:750;color:#dce8f7}
+.finance-search-wrap{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 13px;border:1px solid #344a66;border-radius:11px;background:#0b1728}
+.finance-search-wrap:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(197,245,138,.2)}
+.finance-search-wrap>span{font-size:23px;color:var(--blue)}
+.finance-search-wrap input{width:100%;min-width:0;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.finance-search-wrap button{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:21px;cursor:pointer}
+.finance-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.finance-filter{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:#101c2d;color:#bdcbe0;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.finance-filter:hover{border-color:var(--blue);color:var(--text)}
+.finance-filter.active{border-color:var(--lime);background:rgba(197,245,138,.12);color:var(--lime)}
+.finance-count{margin:12px 0 0;font-size:12px;color:var(--muted)}
+.finance-card[hidden]{display:none}
+.finance-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.finance-card:hover{transform:translateY(-3px);border-color:rgba(139,213,255,.5);box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.finance-icon{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(139,213,255,.15);border-radius:13px;background:rgba(139,213,255,.08)}
+.finance-card h2{letter-spacing:-.025em}
+@media(max-width:600px){.finance-main{padding:38px 18px 65px}.finance-finder{padding:15px}.finance-grid{grid-template-columns:1fr;gap:11px}.finance-card{min-height:0;padding:19px}.finance-main .lead{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.finance-card{transition:none}}
+</style></style>
 </head>
 <body>
 
@@ -32,16 +52,29 @@
 <h1>Free finance calculators for everyday decisions</h1>
 <p class="lead">Estimate take-home salary from CTC or gross pay, assess home-loan affordability and prepayment savings, calculate GST and EMI, and explore compound growth. No account required.</p>
 <div class="note"><strong>Privacy:</strong> calculator inputs are processed in your browser. Results are estimates; check current tax rules, lender terms and product documents before making financial or tax decisions.</div>
-<section class="finance-grid" aria-label="Finance calculators">
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">₹</div><h2>In-hand salary calculator</h2><p>Estimate monthly take-home pay from CTC or gross salary, including new-regime tax, employer PF, gratuity and payroll deductions for Tax Year 2026–27. Professional tax reduces take-home pay but is not deductible from taxable income under the new regime.</p><a href="in-hand-salary-calculator.html">Calculate take-home salary →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">%</div><h2>GST calculator</h2><p>Add or remove GST and estimate CGST, SGST or IGST for an entered tax rate and transaction type.</p><a href="gst-calculator.html">Calculate GST →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">⌂</div><h2>Loan EMI calculator</h2><p>Estimate monthly instalments, total interest and total repayment for home, car and personal loans.</p><a href="emi-calculator.html">Calculate loan EMI →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">⌂+</div><h2>Home loan affordability</h2><p>Estimate a possible loan amount from household income, existing EMIs, rate, tenure and down payment.</p><a href="home-loan-affordability-calculator.html">Estimate home budget →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">↘</div><h2>Home loan prepayment</h2><p>Compare regular repayments with monthly extra payments or annual lump sums to estimate interest and tenure savings.</p><a href="home-loan-prepayment-calculator.html">Estimate prepayment savings →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">◉</div><h2>Gold jewellery price calculator</h2><p>Estimate a 22K, 24K, 18K or 14K jewellery bill with making charges, wastage, discount and GST.</p><a href="gold-jewellery-calculator.html">Calculate gold bill →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">↗</div><h2>Compound interest and SIP calculator</h2><p>Illustrate lump-sum growth and regular monthly contributions using an assumed constant rate.</p><a href="compound-interest-calculator.html">Calculate compound growth →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">−</div><h2>Discount calculator</h2><p>Find sale prices, discount amounts and percentage reductions from an original price.</p><a href="discount-calculator.html">Calculate a discount →</a></article>
-<article class="finance-card"><div class="finance-icon" aria-hidden="true">∑</div><h2>Percentage calculator</h2><p>Calculate percentages, percentage increases and decreases, and differences between values.</p><a href="percentage-calculator.html">Calculate percentages →</a></article>
+<section class="finance-finder" aria-label="Find a finance calculator">
+<label class="finance-search-label" for="finance-search">Find a calculator</label>
+<div class="finance-search-wrap"><span aria-hidden="true">⌕</span><input id="finance-search" type="search" placeholder="Search salary, GST, EMI, gold…" autocomplete="off"><button type="button" id="finance-clear" aria-label="Clear search">×</button></div>
+<div class="finance-filters" role="group" aria-label="Filter finance calculators">
+<button type="button" class="finance-filter active" data-filter="all" aria-pressed="true">All tools</button>
+<button type="button" class="finance-filter" data-filter="salary" aria-pressed="false">Salary</button>
+<button type="button" class="finance-filter" data-filter="tax" aria-pressed="false">Tax</button>
+<button type="button" class="finance-filter" data-filter="loans" aria-pressed="false">Loans</button>
+<button type="button" class="finance-filter" data-filter="growth" aria-pressed="false">Savings & growth</button>
+<button type="button" class="finance-filter" data-filter="shopping" aria-pressed="false">Shopping</button>
+</div>
+<p class="finance-count" id="finance-count" aria-live="polite">Showing 9 calculators</p>
+</section>
+<section class="finance-grid" id="finance-grid" aria-label="Finance calculators">
+<article class="finance-card" data-category="salary" data-search="salary in hand salary calculator"><div class="finance-icon" aria-hidden="true">₹</div><h2>In-hand salary calculator</h2><p>Estimate monthly take-home pay from CTC or gross salary, including new-regime tax, employer PF, gratuity and payroll deductions for Tax Year 2026–27. Professional tax reduces take-home pay but is not deductible from taxable income under the new regime.</p><a href="in-hand-salary-calculator.html">Calculate take-home salary →</a></article>
+<article class="finance-card" data-category="tax" data-search="tax gst calculator"><div class="finance-icon" aria-hidden="true">%</div><h2>GST calculator</h2><p>Add or remove GST and estimate CGST, SGST or IGST for an entered tax rate and transaction type.</p><a href="gst-calculator.html">Calculate GST →</a></article>
+<article class="finance-card" data-category="loans" data-search="loans emi calculator"><div class="finance-icon" aria-hidden="true">⌂</div><h2>Loan EMI calculator</h2><p>Estimate monthly instalments, total interest and total repayment for home, car and personal loans.</p><a href="emi-calculator.html">Calculate loan EMI →</a></article>
+<article class="finance-card" data-category="loans" data-search="loans home loan affordability calculator"><div class="finance-icon" aria-hidden="true">⌂+</div><h2>Home loan affordability</h2><p>Estimate a possible loan amount from household income, existing EMIs, rate, tenure and down payment.</p><a href="home-loan-affordability-calculator.html">Estimate home budget →</a></article>
+<article class="finance-card" data-category="loans" data-search="loans home loan prepayment calculator"><div class="finance-icon" aria-hidden="true">↘</div><h2>Home loan prepayment</h2><p>Compare regular repayments with monthly extra payments or annual lump sums to estimate interest and tenure savings.</p><a href="home-loan-prepayment-calculator.html">Estimate prepayment savings →</a></article>
+<article class="finance-card" data-category="shopping" data-search="shopping gold jewellery calculator"><div class="finance-icon" aria-hidden="true">◉</div><h2>Gold jewellery price calculator</h2><p>Estimate a 22K, 24K, 18K or 14K jewellery bill with making charges, wastage, discount and GST.</p><a href="gold-jewellery-calculator.html">Calculate gold bill →</a></article>
+<article class="finance-card" data-category="growth" data-search="growth compound interest calculator"><div class="finance-icon" aria-hidden="true">↗</div><h2>Compound interest and SIP calculator</h2><p>Illustrate lump-sum growth and regular monthly contributions using an assumed constant rate.</p><a href="compound-interest-calculator.html">Calculate compound growth →</a></article>
+<article class="finance-card" data-category="shopping" data-search="shopping discount calculator"><div class="finance-icon" aria-hidden="true">−</div><h2>Discount calculator</h2><p>Find sale prices, discount amounts and percentage reductions from an original price.</p><a href="discount-calculator.html">Calculate a discount →</a></article>
+<article class="finance-card" data-category="tax" data-search="tax percentage calculator"><div class="finance-icon" aria-hidden="true">∑</div><h2>Percentage calculator</h2><p>Calculate percentages, percentage increases and decreases, and differences between values.</p><a href="percentage-calculator.html">Calculate percentages →</a></article>
 </section>
 <h2>Choosing the right calculator</h2>
 <ul>
@@ -70,5 +103,7 @@
 <p>Explore all <a href="./">PulseGrid calculators</a> or use the <a href="file-tools.html">PDF and file tools</a> for documents, images and conversions.</p>
 </main>
 <footer><span>© 2026 PulseGrid</span><a href="privacy.html">Privacy</a></footer>
-</body>
+<script>
+(()=>{const input=document.querySelector("#finance-search"),clear=document.querySelector("#finance-clear"),cards=[...document.querySelectorAll(".finance-card")],filters=[...document.querySelectorAll(".finance-filter")],count=document.querySelector("#finance-count");if(!input||!count||!cards.length)return;let active="all";const update=()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const category=card.dataset.category||"",text=(card.textContent+" "+(card.dataset.search||"")).toLowerCase(),visible=(active==="all"||active===category)&&(!q||text.includes(q));card.hidden=!visible;if(visible)shown++;});count.textContent="Showing "+shown+" of "+cards.length+" calculators";};input.addEventListener("input",update);clear.addEventListener("click",()=>{input.value="";input.focus();update();});filters.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;filters.forEach(item=>{const selected=item===button;item.classList.toggle("active",selected);item.setAttribute("aria-pressed",String(selected));});update();}));update();})();
+</script></body>
 </html>
