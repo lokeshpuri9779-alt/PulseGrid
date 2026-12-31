@@ -74,7 +74,7 @@ test('discount calculator rejects invalid ranges and undefined reverse 100%',()=
   assert.match(disc('reverse',0,100),/cannot be reversed/);
 });
 test('discount calculator catches numeric overflow',()=>{
-  assert.match(disc('reverse',1.7e308,1),/outside the supported numeric range/);
+  assert.match(disc('reverse',1.7e308,10),/outside the supported numeric range/);
 });
 
 test('discount sale calculation avoids intermediate overflow at 100% discount',()=>{
