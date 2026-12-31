@@ -43,6 +43,8 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
   assert.match(centre, /panel\.hidden\|\|!panel\.isConnected/);
+  assert.equal((centre.match(/if\\(requestId!==Number\\(panel\\.dataset\\.requestId\\)\\|\\|panel\\.hidden\\|\\|!panel\\.isConnected\\)return/g)||[]).length,2,"fixture and team match detail responses must be ignored after a panel closes");
+  assert.equal((centre.match(/panel\\.dataset\\.requestId=String\\(Number\\(panel\\.dataset\\.requestId\\|\\|0\\)\\+1\\);button\\.disabled=false/g)||[]).length,2,"closing either match detail panel must invalidate its pending request");
   assert.match(centre, /panel\.dataset\.requestId=String\(Number\(panel\.dataset\.requestId\|\|0\)\+1\)/);
   assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
   assert.match(centre, /team-query[^\n]*addEventListener\("input",\(\)=>\{teamSearchRequest\+\+/);
