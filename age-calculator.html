@@ -11,7 +11,7 @@
 const pad=n=>String(n).padStart(2,"0");
 const localISO=date=>date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
 const makeUTCDate=(year,month,day)=>{const date=new Date(0);date.setUTCHours(0,0,0,0);date.setUTCFullYear(year,month,day);return date;};
-const parseDate=raw=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw||""))return null;const [y,m,d]=raw.split("-").map(Number);const dt=makeUTCDate(y,m-1,d),t=dt.getTime();return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?{y,m,d,t}:null;};
+const parseDate=raw=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(raw||""))return null;const [y,m,d]=raw.split("-").map(Number);const dt=makeUTCDate(y,m-1,d),t=dt.getTime();return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?{y,m,d,t}:null;};
 const monthDays=(y,m)=>makeUTCDate(y,m,0).getUTCDate();
 const addMonths=(date,months)=>{const first=makeUTCDate(date.y,date.m-1+months,1),y=first.getUTCFullYear(),m=first.getUTCMonth()+1,d=Math.min(date.d,monthDays(y,m));return {y,m,d,t:makeUTCDate(y,m-1,d).getTime()};};
 if(dobInput&&asOfInput){const today=localISO(new Date());asOfInput.value=today;dobInput.max=today;}
