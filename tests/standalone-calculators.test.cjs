@@ -581,3 +581,14 @@ test('Attendance calculator: changing attendance inputs invalidates the previous
   app.elements.get('attended').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('Time duration calculator: changing a time or break invalidates the previous result', () => {
+  const app = loadPage('time-duration-calculator.html', {
+    'start-time': '09:00', 'end-time': '17:30', 'break-minutes': 30,
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Net duration: 8h 00m/);
+  app.elements.get('end-time').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
