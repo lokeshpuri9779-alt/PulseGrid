@@ -30,7 +30,7 @@
      }
      const growth=balance-invested;
      if(![balance,invested,growth].every(Number.isFinite))out="The estimate is outside the supported numeric range. Try smaller amounts, rate or duration.";
-     else out="Estimated future value: "+fmt(balance)+" · Contributions: "+fmt(invested)+" · Illustrative growth: "+fmt(growth)+". "+months+" monthly periods; assumes month-end deposits and a constant rate.";
+     else out="Estimated future value: "+fmt(balance)+" · Contributions: "+fmt(invested)+" · Illustrative growth: "+fmt(growth)+". "+months+" monthly "+(months===1?"period":"periods")+"; assumes month-end deposits and a constant rate.";
    }
    result.textContent=out;
  });
