@@ -98,3 +98,21 @@ test("all JSON-LD blocks on sitemap pages contain valid schema.org JSON", () => 
   }
   assert.deepEqual(failures, [], failures.join("\n"));
 });
+
+test("every sitemap page has matching Twitter summary metadata", () => {
+  const failures = [];
+  for (const url of urls) {
+    const relative = localPath(url);
+    const html = fs.readFileSync(path.join(root, relative), "utf8");
+    const get = (pattern) => (html.match(pattern) || [])[1];
+    const ogTitle = get(/<meta\\s+property=["']og:title["']\\s+content=["']([^"']*)["']/i);
+    const ogDescription = get(/<meta\\s+property=["']og:description["']\\s+content=["']([^"']*)["']/i);
+    const twitterCard = get(/<meta\\s+name=["']twitter:card["']\\s+content=["']([^"']*)["']/i);
+    const twitterTitle = get(/<meta\\s+name=["']twitter:title["']\\s+content=["']([^"']*)["']/i);
+    const twitterDescription = get(/<meta\\s+name=["']twitter:description["']\\s+content=["']([^"']*)["']/i);
+    if (twitterCard !== "summary") failures.push(relative + ": twitter:card must be summary");
+    if (!twitterTitle || twitterTitle !== ogTitle) failures.push(relative + ": Twitter title must match Open Graph title");
+    if (!twitterDescription || twitterDescription !== ogDescription) failures.push(relative + ": Twitter description must match Open Graph description");
+  }
+  assert.deepEqual(failures, [], failures.join("\\n"));
+});
