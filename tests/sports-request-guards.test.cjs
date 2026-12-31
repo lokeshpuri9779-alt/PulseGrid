@@ -157,6 +157,12 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
   assert.equal((centre.match(/class="player-profile-button" data-player-profile aria-expanded="false"/g) || []).length, 2, "squad and leaderboard player buttons should both expose collapsed state");
   assert.equal(centre.includes(`data-player-slug="'+esc(playerSlug)+'" aria-expanded="false"`), false, "squad player buttons must not emit duplicate aria-expanded attributes");
+  assert.match(centre, /profilePanelId=\(target\.id\|\|"competition-data"\)\+"-profile-"/, "table player profile panels must have stable unique IDs");
+  assert.match(centre, /aria-controls="\x27\+profilePanelId\+\x27"/, "player profile buttons must reference their panels");
+  assert.match(centre, /id="\x27\+profilePanelId\+\x27" data-player-profile-panel hidden/);
+  assert.match(centre, /"squad-profile-"/, "squad player profiles need distinct panel IDs");
+  assert.match(centre, /"match-detail-"/, "team fixture detail panels need distinct IDs");
+  assert.match(centre, /aria-controls="\x27\+detailPanelId\+\x27"/, "team match detail buttons must reference their panels");
 });
 
 test("scoreboard rejects provider error payloads and malformed team records", () => {
