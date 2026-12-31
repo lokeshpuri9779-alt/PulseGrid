@@ -572,3 +572,12 @@ test('CGPA converter: changing direction, value or factor invalidates the previo
   app.elements.get('mode').dispatch('change');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Convert again.');
 });
+
+
+test('Attendance calculator: changing attendance inputs invalidates the previous result', () => {
+  const app = loadPage('attendance-calculator.html', { attended: 42, held: 50, target: 75 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Current attendance: 84\.00%/);
+  app.elements.get('attended').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
