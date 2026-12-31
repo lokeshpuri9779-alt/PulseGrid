@@ -4,7 +4,7 @@ const fs = require('node:fs');
 
 test('image compressor ignores stale image-load callbacks', () => {
   const html = fs.readFileSync(new URL('../image-compressor.html', 'file://' + __filename), 'utf8');
-  assert.match(html, /selectionVersion\+\+/);
+  assert.match(html, /\+\+selectionVersion/);
   assert.match(html, /if\(version!==selectionVersion\)return/);
   assert.match(html, /selectedImage=null;button\.disabled=true/);
 });
