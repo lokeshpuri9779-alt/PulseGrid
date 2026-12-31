@@ -459,3 +459,16 @@ test('Gold jewellery discovery copy includes every supported purity', () => {
     assert.ok(index.includes(purity), 'finance index should advertise ' + purity + ' support');
   }
 });
+
+
+test('Gold jewellery social and structured metadata describes all supported purities', () => {
+  const page = readFileSync(join(root, 'gold-jewellery-calculator.html'), 'utf8');
+  const og = page.match(/<meta property="og:description" content="([^"]+)"/);
+  const schema = page.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  assert.ok(og, 'Open Graph description must exist');
+  const structured = JSON.parse(schema[1]);
+  for (const purity of ['22K', '24K', '18K', '14K']) {
+    assert.ok(og[1].includes(purity), 'Open Graph description should include ' + purity);
+    assert.ok(structured.description.includes(purity), 'structured description should include ' + purity);
+  }
+});
