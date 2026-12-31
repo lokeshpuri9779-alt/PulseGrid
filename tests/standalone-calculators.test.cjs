@@ -534,3 +534,13 @@ test('Age calculator: changing either date invalidates the previous result', () 
   app.elements.get('dob').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Dates changed. Calculate again.');
 });
+
+
+test('Date difference calculator: changing either date invalidates previous statistics', () => {
+  const app = loadPage('date-difference-calculator.html', { 'start-date': '2026-01-01', 'end-date': '2026-01-31' });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /0 years · 1 months · 0 days/);
+  app.elements.get('end-date').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Dates changed. Calculate again.');
+  assert.equal(app.elements.get('stats').innerHTML, '');
+});
