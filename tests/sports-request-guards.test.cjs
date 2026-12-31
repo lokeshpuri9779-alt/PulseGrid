@@ -149,6 +149,9 @@ test("match detail buttons expose their expanded state to assistive technology",
 
 
 test("competition-centre match and player detail controls expose expanded state", () => {
+  assert.match(centre, /const detailPanelId="fixture-detail-"/);
+  assert.match(centre, /aria-controls="\x27\+detailPanelId\+\x27"/, "each fixture detail button must reference its matching panel");
+  assert.match(centre, /id="\x27\+detailPanelId\+\x27" data-detail-panel hidden/);
   assert.match(centre, /class="match-detail-button" aria-expanded="false" data-match-detail/);
   assert.match(centre, /button\.setAttribute\("aria-expanded","false"\)/);
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
