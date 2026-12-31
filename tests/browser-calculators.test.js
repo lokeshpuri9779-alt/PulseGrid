@@ -17,7 +17,7 @@ function loadCalculator(file, initial = {}) {
   const makeElement = id => ({
     id, value: initial[id] ?? "", textContent: "", innerHTML: "", children: [],
     listeners: {}, addEventListener(type, callback) { this.listeners[type] = callback; },
-    append(child) { this.children.push(child); },
+    append(child) { this.children.push(child); this.textContent += child.textContent ?? ""; },
     click() { this.listeners.click?.(); }
   });
   const document = {
