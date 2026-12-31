@@ -54,3 +54,10 @@ test('GPA: rejects blank and out-of-scale grade points', () => {
   high['calc-gpa'].click();
   assert.match(high['gpa-result'].textContent, /Check every course/);
 });
+
+test('GPA and CGPA: new row labels remain unique after removals', () => {
+  const html = readFileSync(join(__dirname, '..', 'gpa-cgpa-calculator.html'), 'utf8');
+  assert.match(html, /let nextCourseNumber=courses\\.children\\.length\\+1,nextSemesterNumber=semesters\\.children\\.length\\+1;/);
+  assert.match(html, /const isCourse=type===\\"course\\",index=isCourse\\?nextCourseNumber\\+\\+:nextSemesterNumber\\+\\+;/);
+  assert.doesNotMatch(html, /const index=container\\.children\\.length\\+1;/);
+});
