@@ -148,3 +148,18 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
   assert.equal((centre.match(/class="player-profile-button" data-player-profile aria-expanded="false"/g) || []).length, 2, "squad and leaderboard player buttons should both expose collapsed state");
 });
+
+test("scoreboard rejects provider error payloads and malformed team records", () => {
+  assert.match(source, /data\.success===false\|\|data\.error/);
+  assert.match(source, /data\.matches\.filter\(m=>m&&typeof m==='object'&&!Array\.isArray\(m\)&&validMatch\(m\)\)/);
+  const match = source.match(/function validMatch\(m\)\{[\s\S]*?\n/);
+  assert.ok(match, "match validator should be present");
+  const context = {};
+  vm.createContext(context);
+  vm.runInContext(match[0], context);
+  assert.equal(vm.runInContext("validMatch({home:{name:'Home'},away:{name:'Away'}})", context), true);
+  assert.equal(vm.runInContext("validMatch({home:'Home',away:'Away'})", context), true);
+  assert.equal(vm.runInContext("validMatch({home:'Home'})", context), false);
+  assert.equal(vm.runInContext("validMatch({home:{},away:{name:'Away'}})", context), false);
+  assert.match(centre, /if\(data\.error\|\|data\.success===false\)/);
+});
