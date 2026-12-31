@@ -89,8 +89,17 @@ test("sports provider payloads are validated before rendering", () => {
 });
 
 test("competition-centre date filters accept valid ISO dates", () => {
-  const validDatePattern = "if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))";
-  assert.equal(centre.split(validDatePattern).length - 1, 2, "both fixture date inputs must use a digit matcher, not a literal backslash");
+  assert.match(centre, /function isValidIsoDate\(value\)/, "calendar-date validator should be present");
+  assert.equal(centre.split("if(!isValidIsoDate(date))").length - 1, 2, "both fixture date inputs must use calendar validation");
+  const validator = centre.match(/function isValidIsoDate\(value\)\{[^\n]*\}/);
+  assert.ok(validator, "calendar-date validator should be extractable");
+  const context = {};
+  vm.createContext(context);
+  vm.runInContext(validator[0], context);
+  assert.equal(vm.runInContext("isValidIsoDate('2024-02-29')", context), true);
+  assert.equal(vm.runInContext("isValidIsoDate('2025-02-29')", context), false);
+  assert.equal(vm.runInContext("isValidIsoDate('2026-12-31')", context), true);
+  assert.equal(vm.runInContext("isValidIsoDate('2026-02-31')", context), false);
 });
 
 test("sports provider team logos reject non-HTTP URL schemes", () => {
