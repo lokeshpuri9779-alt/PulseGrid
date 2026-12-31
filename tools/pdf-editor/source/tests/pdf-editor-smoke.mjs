@@ -156,7 +156,7 @@ try {
         })
       })
     });
-    window.__saveRace = { started, releaseWrite, save: app.save(true) };
+    window.__saveRace = { started, releaseWrite, save: app.save(false) };
   });
   await page.evaluate(() => window.__saveRace.started);
   await page.evaluate(() => window.leafline.setDirty(true));
