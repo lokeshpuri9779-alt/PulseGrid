@@ -464,7 +464,12 @@ test('Gold jewellery discovery copy includes every supported purity', () => {
 test('Gold jewellery social and structured metadata describes all supported purities', () => {
   const page = readFileSync(join(root, 'gold-jewellery-calculator.html'), 'utf8');
   const og = page.match(/<meta property="og:description" content="([^"]+)"/);
-  const schema = page.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  const opening = '<script type="application/ld+json">';
+  const schemaStart = page.indexOf(opening);
+  const schemaEnd = page.indexOf('</script>', schemaStart);
+  const schema = schemaStart >= 0 && schemaEnd > schemaStart
+    ? page.slice(schemaStart + opening.length, schemaEnd)
+    : null;
   assert.ok(og, 'Open Graph description must exist');
   assert.ok(schema, 'JSON-LD block must exist');
   const structured = JSON.parse(schema);
