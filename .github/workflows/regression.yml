@@ -64,6 +64,8 @@ jobs:
           node-version: 22
       - name: Test opt-in local telemetry privacy and retention
         run: node --test tests/telemetry.test.cjs
+      - name: Test admin dashboard rendering and project-relative paths
+        run: node --test tests/admin-dashboard.test.cjs
       - name: Test speed, area and volume converter edge cases
         run: node --test tests/converters.test.cjs
       - name: Test length, weight and temperature converter edge cases
