@@ -37,10 +37,12 @@ try {
   assert.match(await page.locator("#annualTaxOut").innerText(), /₹0/);
 
   await page.locator("#resident").selectOption("no");
+  assert.equal(await page.locator("#resultCard").isHidden(), true, "changing residency must hide the previous estimate");
   await page.locator("#calculate").click();
   assert.match(await page.locator("#annualTaxOut").innerText(), /₹62,400/);
 
   await page.locator("#salaryMode").selectOption("ctc");
+  assert.equal(await page.locator("#resultCard").isHidden(), true, "switching salary modes must hide the previous estimate");
   await page.locator("#ctc").fill("1800000");
   await page.locator("#employerPf").fill("86400");
   await page.locator("#gratuity").fill("34615");
@@ -52,6 +54,8 @@ try {
   assert.match(await page.locator("#grossOut").innerText(), /₹16,48,985/);
   assert.match(await page.locator("#taxableSalaryOut").innerText(), /₹16,68,985/);
   assert.match(await page.locator("#perquisitesOut").innerText(), /₹20,000/);
+  await page.locator("#ctc").fill("1900000");
+  assert.equal(await page.locator("#resultCard").isHidden(), true, "editing CTC must hide the previous estimate");
 
   assert.deepEqual(errors, [], "browser page errors were reported");
   console.log(JSON.stringify({ test: "salary calculator browser smoke", residentMonthlyNet: "₹1,06,250", nonResidentAnnualTax: "₹62,400", ctcCashGross: "₹16,48,985", pageErrors: errors.length }));
