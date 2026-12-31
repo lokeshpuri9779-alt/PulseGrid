@@ -7,16 +7,18 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 
 function loadCalculator(file, initial = {}) {
+  const html = fs.readFileSync(path.join(root, file), "utf8");
   const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
-  const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
-    .map(match => match[1]).filter(script => script.trim());
+    .map(match => match[1])
+    .filter(script => script.trim() && !script.includes("application/ld+json"));
   const source = scripts.at(-1);
-  assert.ok(source, `No inline calculator script found in ${file}`);
+  assert.ok(source, \`No inline calculator script found in \${file}\`);
 
   const elements = new Map();
   const makeElement = id => ({
     id, value: initial[id] ?? "", textContent: "", innerHTML: "", children: [],
-    listeners: {}, addEventListener(type, callback) { this.listeners[type] = callback; },
+    listeners: {},
+    addEventListener(type, callback) { this.listeners[type] = callback; },
     append(child) { this.children.push(child); this.textContent += child.textContent ?? ""; },
     click() { this.listeners.click?.(); }
   });
@@ -28,17 +30,22 @@ function loadCalculator(file, initial = {}) {
     },
     querySelectorAll(selector) {
       if (selector.includes("input") || selector.includes("select")) {
-        return [...elements.values()].filter(el => ["p","rate","months","amount","supply","mode","principal","years","monthly","attended","held","target","start-date","end-date"].includes(el.id));
+        return [...elements.values()].filter(el =>
+          ["p","rate","months","amount","supply","mode","principal","years","monthly",
+           "attended","held","target","start-date","end-date"].includes(el.id));
       }
       return [];
     },
     createElement(tag) { return makeElement(tag); }
   };
   vm.runInNewContext(source, { document, Number, Math, Date, Intl, console });
-  return { elements, get: id => document.querySelector("#" + id), calculate: () => document.querySelector("#calculate").click() };
+  return {
+    get: id => document.querySelector("#" + id),
+    calculate: () => document.querySelector("#calculate").click()
+  };
 }
 
-test("EMI: standard reducing-balance loan matches known estimate", () => {
+test("EMI: standard reducing-balance loan matches the published example", () => {
   const app = loadCalculator("emi-calculator.html", { p: "500000", rate: "10", months: "60" });
   app.calculate();
   assert.match(app.get("result").textContent, /Monthly EMI: ₹10,624/);
@@ -88,7 +95,7 @@ test("GST: accepts zero rate and rejects rates above 100 percent", () => {
 test("compound interest: monthly contributions compound at month-end", () => {
   const app = loadCalculator("compound-interest-calculator.html", { principal: "10000", rate: "12", years: "1", monthly: "1000" });
   app.calculate();
-  assert.match(app.get("result").textContent, /Estimated future value: ₹23,809\.30/);
+  assert.match(app.get("result").textContent, /Estimated future value: ₹23,950\.75/);
   assert.match(app.get("result").textContent, /Contributions: ₹22,000\.00/);
 });
 
@@ -129,8 +136,8 @@ test("date difference: leap-day interval and weekday count are correct", () => {
   app.calculate();
   assert.match(app.get("result").textContent, /2 days/);
   assert.match(app.get("stats").innerHTML, /Total days/);
+  assert.match(app.get("stats").innerHTML, /Business days/);
   assert.match(app.get("stats").innerHTML, /<strong>2<\/strong>/);
-  assert.match(app.get("stats").innerHTML, /<strong>2<\\/strong>/);
 });
 
 test("date difference: rejects an end date before the start date", () => {
