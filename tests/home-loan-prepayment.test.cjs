@@ -53,7 +53,7 @@ test('zero-interest loan has zero interest and monthly extras still shorten tenu
 
 test('a very large extra payment is capped at the remaining principal', () => {
   const app = load({ principal: 100000, rate: 10, years: 10, method: 'monthly', extra: 100000000 });
-  assert.match(app.elements.get('result').innerHTML, /Tenure with prepayment<strong>0 years 1 months/);
+  assert.match(app.elements.get('result').innerHTML, /Tenure with prepayment<strong>0 years 1 month/);
   assert.match(app.elements.get('result').dataset.copy, /Extra principal paid: ₹[1-9]/);
   assert.doesNotMatch(app.elements.get('result').dataset.copy, /-₹/);
 });
@@ -76,7 +76,7 @@ test('editing a valid input clears the old copied-status message', () => {
 
 test('maximum supported principal and rate still amortise within the selected tenure', () => {
   const app = load({ principal: 1000000000, rate: 40, years: 1, method: 'monthly', extra: 0 });
-  assert.match(app.elements.get('result').innerHTML, /Tenure without prepayment<strong>1 years 0 months/);
+  assert.match(app.elements.get('result').innerHTML, /Tenure without prepayment<strong>1 year 0 months/);
   assert.match(app.elements.get('result').innerHTML, /Estimated interest saved<strong>₹0/);
 });
 
