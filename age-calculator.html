@@ -10,9 +10,10 @@
 <p><a class="cta" href="./#tools">Explore all PulseGrid tools</a></p></main><footer><a class="brand" href="./"><span class="mark">P</span> PulseGrid</a><span>Free tools. Less friction.</span><nav aria-label="Footer"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></nav></footer><script>const dobInput=document.querySelector("#dob"),asOfInput=document.querySelector("#as-of");
 const pad=n=>String(n).padStart(2,"0");
 const localISO=date=>date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate());
-const parseDate=raw=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(raw||""))return null;const [y,m,d]=raw.split("-").map(Number);const t=Date.UTC(y,m-1,d);const dt=new Date(t);return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?{y,m,d,t}:null;};
-const monthDays=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
-const addMonths=(date,months)=>{const first=new Date(Date.UTC(date.y,date.m-1+months,1)),y=first.getUTCFullYear(),m=first.getUTCMonth()+1,d=Math.min(date.d,monthDays(y,m));return {y,m,d,t:Date.UTC(y,m-1,d)};};
+const makeUTCDate=(year,month,day)=>{const date=new Date(0);date.setUTCHours(0,0,0,0);date.setUTCFullYear(year,month,day);return date;};
+const parseDate=raw=>{if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(raw||""))return null;const [y,m,d]=raw.split("-").map(Number);const dt=makeUTCDate(y,m-1,d),t=dt.getTime();return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?{y,m,d,t}:null;};
+const monthDays=(y,m)=>makeUTCDate(y,m,0).getUTCDate();
+const addMonths=(date,months)=>{const first=makeUTCDate(date.y,date.m-1+months,1),y=first.getUTCFullYear(),m=first.getUTCMonth()+1,d=Math.min(date.d,monthDays(y,m));return {y,m,d,t:makeUTCDate(y,m-1,d).getTime()};};
 if(dobInput&&asOfInput){const today=localISO(new Date());asOfInput.value=today;dobInput.max=today;}
 [dobInput,asOfInput].filter(Boolean).forEach(el=>{el.addEventListener("input",()=>{const result=document.querySelector("#result");if(result)result.textContent="Dates changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});el.addEventListener("change",()=>{const result=document.querySelector("#result");if(result)result.textContent="Dates changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});});
 document.querySelector("#calculate")?.addEventListener("click",()=>{
@@ -26,8 +27,8 @@ document.querySelector("#calculate")?.addEventListener("click",()=>{
   const years=Math.floor(totalMonths/12),months=totalMonths%12,days=Math.round((asOf.t-cursor.t)/86400000);
   const lived=Math.round((asOf.t-birth.t)/86400000),dayWord=n=>n===1?"day":"days";
   let nextYear=asOf.y,nextDay=Math.min(birth.d,monthDays(asOf.y,birth.m));
-  let next=Date.UTC(nextYear,birth.m-1,nextDay);
-  if(next<asOf.t){nextYear++;nextDay=Math.min(birth.d,monthDays(nextYear,birth.m));next=Date.UTC(nextYear,birth.m-1,nextDay);}
+  let next=makeUTCDate(nextYear,birth.m-1,nextDay).getTime();
+  if(next<asOf.t){nextYear++;nextDay=Math.min(birth.d,monthDays(nextYear,birth.m));next=makeUTCDate(nextYear,birth.m-1,nextDay).getTime();}
   const until=Math.round((next-asOf.t)/86400000),nextLabel=nextYear+"-"+pad(birth.m)+"-"+pad(nextDay);
   out=years+" years · "+months+" months · "+days+" "+dayWord(days)+"\n"+lived.toLocaleString()+" "+dayWord(lived)+" lived\nNext birthday: "+nextLabel+" ("+(until===0?"today":until+" "+dayWord(until)+" away")+")";
  }
