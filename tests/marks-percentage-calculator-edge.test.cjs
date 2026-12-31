@@ -51,3 +51,10 @@ test('Marks percentage: rejects totals that overflow numeric precision', () => {
   el.calculate.click();
   assert.match(el.result.textContent, /too large to calculate safely/);
 });
+
+test('Marks percentage: new subject labels keep unique numbers after removals', () => {
+  const html = readFileSync(join(__dirname, '..', 'marks-percentage-calculator.html'), 'utf8');
+  assert.match(html, /let nextSubjectNumber=subjects\.children\.length\+1;/);
+  assert.match(html, /function addSubject\(\)\{const n=nextSubjectNumber\+\+,row=document\.createElement\("div"\);/);
+  assert.doesNotMatch(html, /function addSubject\(\)\{const n=subjects\.children\.length\+1,/);
+});
