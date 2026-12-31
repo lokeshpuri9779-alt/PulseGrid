@@ -56,3 +56,16 @@ test('birthday countdown advances to next year after this year’s birthday',()=
   assert.equal(calculate('2000-04-10','2026-04-11'),
     '26 years · 0 months · 1 day\n9,497 days lived\nNext birthday: 2027-04-10 (364 days away)');
 });
+
+test('accepts and calculates dates in years 0001 through 0099',()=>{
+  assert.equal(calculate('0001-01-01','0001-01-02'),
+    '0 years · 0 months · 1 day\n1 day lived\nNext birthday: 0001-01-01 (today)');
+});
+test('calculates age and birthday countdown across year 0099 to 0100',()=>{
+  assert.equal(calculate('0099-12-31','0100-01-01'),
+    '0 years · 0 months · 1 day\n1 day lived\nNext birthday: 0100-12-31 (364 days away)');
+});
+test('clamps early-year month ends without remapping the calendar year',()=>{
+  assert.equal(calculate('0099-01-31','0099-02-28'),
+    '0 years · 1 months · 0 days\n28 days lived\nNext birthday: 0099-01-31 (today)');
+});
