@@ -181,7 +181,7 @@ test("scoreboard ignores stale responses when the selected sport changes", async
     matches: { innerHTML: "" }
   };
   const context = {
-    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, activeScoreController: null, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket", football: "Football" },
     $: id => elements[id],
     fetch: () => new Promise(resolve => pending.push(resolve)),
@@ -208,7 +208,7 @@ test("scoreboard failure clears stale scores and keeps a retry path", async () =
   assert.ok(loadSource);
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   const context = {
-    sport: "cricket", filter: "all", matches: [{ id: "old-score" }], requestSequence: 0, lastUpdated: null,
+    sport: "cricket", filter: "all", matches: [{ id: "old-score" }], requestSequence: 0, activeScoreController: null, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
     $: id => elements[id], fetch: async () => { throw new Error("temporary outage"); },
     AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] }, validMatch: () => true, render: () => {}, esc: value => String(value)
@@ -227,7 +227,7 @@ test("empty provider match arrays render a valid no-matches state", async () => 
   assert.ok(loadSource);
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   const context = {
-    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, activeScoreController: null, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
     $: id => elements[id], fetch: async () => ({ ok: true, json: async () => ({ matches: [] }) }),
     AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] }, validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.length ? "scores" : "no matches"; }, esc: value => String(value)
@@ -247,7 +247,7 @@ test("scoreboard handles malformed JSON and recovers on the next refresh", async
   let calls = 0;
   const timeoutValues = [];
   const context = {
-    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, activeScoreController: null, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
     $: id => elements[id],
     fetch: async () => {
@@ -277,7 +277,7 @@ test("scoreboard timeout clears loading state and leaves refresh usable", async 
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   let timeoutMs = 0;
   const context = {
-    sport: "football", filter: "all", matches: [{ id: "outdated" }], requestSequence: 0, lastUpdated: null,
+    sport: "football", filter: "all", matches: [{ id: "outdated" }], requestSequence: 0, activeScoreController: null, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { football: "Football" },
     $: id => elements[id], fetch: async () => { throw new Error("The operation was aborted"); },
     AbortController, AbortSignal: { timeout: ms => { timeoutMs = ms; return new AbortController().signal; }, any: signals => signals[0] },
