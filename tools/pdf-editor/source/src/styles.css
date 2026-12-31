@@ -280,3 +280,9 @@ li.collapsed > .outline-list { display: none; }
   .spinner { animation-duration: 2.4s; animation-timing-function: steps(8); }
   .toast, .thumb-check { transition: none; }
 }
+
+.swatch-yellow { --c: #FFFF98; }
+.swatch-green { --c: #53FFBC; }
+.swatch-blue { --c: #80EBFF; }
+.swatch-pink { --c: #FFCBE6; }
+.swatch-red { --c: #FF4F5F; }
