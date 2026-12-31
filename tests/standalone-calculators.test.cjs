@@ -35,6 +35,7 @@ class MockElement {
   dispatch(type, event = {}) {
     for (const callback of this.listeners[type] || []) callback(event);
   }
+  append(child) { this.children ||= []; this.children.push(child); this.textContent += child.textContent || ''; }
 }
 
 function loadPage(file, values = {}) {
@@ -90,7 +91,7 @@ test('speed converter: supports signed velocity and rejects non-finite values', 
   assert.equal(app.elements.get('result').textContent, '-10 km/h = -6.21371192 mph');
   app.elements.get('from').value = 'mph';
   app.elements.get('to').value = 'kmh';
-  app.elements.get('value').value = '1e308';
+  app.elements.get('value').value = '1.7e308';
   app.click();
   assert.match(app.elements.get('result').textContent, /outside the supported numeric range/);
 });
@@ -256,7 +257,7 @@ test('percentage: zero denominator is rejected', () => {
 });
 
 test('BMI: 70 kg at 175 cm returns 22.9', () => {
-  const app = loadPage('bmi-calculator.html', { w: 70, h: 175 });
+  const app = loadPage('bmi-calculator.html', { units: 'metric', w: 70, h: 175 });
   app.click();
   assert.match(app.elements.get('result').textContent, /BMI: 22\.9/);
 });
@@ -388,7 +389,7 @@ test('CGPA converter: rejects CGPA and percentage outside their ranges', () => {
   app.click();
   assert.match(app.elements.get('result').textContent, /CGPA must be between 0 and 10/);
   app.elements.get('mode').value = 'percentage';
-  app.elements.get('value').value = 101;
+  app.elements.get('value').value = '101';
   app.click();
   assert.match(app.elements.get('result').textContent, /Percentage must be between 0 and 100/);
 });
@@ -421,7 +422,7 @@ test('CGPA calculator: cumulative calculation weights semester GPA by total cred
   assert.match(gpaPage, /class="semester-gpa"/);
   assert.match(gpaPage, /class="semester-credits"/);
   assert.match(gpaPage, /parseRows\(semesters,"semester-credits","semester-gpa",max\)/);
-  assert.match(gpaPage, /weighted\s*\/\s*totalCredits/);
+  assert.match(gpaPage, /entry\.points\s*\*\s*\(entry\.credits\s*\/\s*totalCredits\)/);
 });
 
 test('GPA calculator: grading scale and course values are bounded and validated', () => {

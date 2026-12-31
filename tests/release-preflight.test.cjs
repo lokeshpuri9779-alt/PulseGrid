@@ -190,7 +190,7 @@ test('release preflight requires the admin dashboard and its script', () => {
     fs.unlinkSync(path.join(root, 'assets', 'admin.js'));
     const missingScript = run(root);
     assert.equal(missingScript.status, 1);
-    assert.ok(missingScript.stderr.includes('missing required release file: assets/admin.js'));
+    assert.ok(missingScript.stderr.includes('required release file missing: assets/admin.js'));
   } finally { clean(root); }
 });
 
@@ -623,7 +623,7 @@ test('release preflight rejects duplicate active vars and D1 tables', () => {
     const cases = [
       ['\n[vars]\nALLOWED_ORIGIN = "' + origin + '"\n', /must declare exactly one active \[vars\] section/],
       ['\n[[d1_databases]]\nbinding = "DB"\ndatabase_name = "duplicate"\ndatabase_id = "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"\n',
-        /exactly one active \\[\\[d1_databases\\]\\] section/],
+        /must declare exactly one active \[\[d1_databases\]\] section/],
     ];
     for (const [append, expected] of cases) {
       fs.writeFileSync(wranglerPath, original + append);

@@ -142,7 +142,7 @@ test('Attendance calculator: calculates current attendance and missed-class allo
   app.elements.get('calculate').click();
   const output = app.elements.get('result').textContent;
   assert.match(output, /^Current attendance: 84\.00%/);
-  assert.match(output, /miss up to 6 additional classes/);
+  assert.match(output, /miss up to 6 classes/);
 });
 
 test('Attendance calculator: explains why a missed class prevents reaching 100%', () => {
@@ -191,7 +191,7 @@ function convertCgpaPercentage(mode, value, factor) {
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script);
   const elements = new Map();
-  for (const id of ['mode', 'value', 'factor', 'calculate', 'result']) elements.set(id, new MockElement(id));
+  for (const id of ['mode', 'value', 'factor', 'calculate', 'result', 'value-label', 'copy-result', 'copy-status']) elements.set(id, new MockElement(id));
   elements.get('mode').value = mode;
   elements.get('value').value = String(value);
   elements.get('factor').value = String(factor);
