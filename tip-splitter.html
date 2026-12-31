@@ -26,7 +26,7 @@
    }
    result.textContent=out;
  });
- document.querySelectorAll(".calculator-panel input, .calculator-panel select").forEach(el=>el.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();button.click();}}));
+ document.querySelectorAll(".calculator-panel input, .calculator-panel select").forEach(el=>{el.addEventListener("input",()=>{result.textContent="Values changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});el.addEventListener("change",()=>{result.textContent="Values changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});el.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();button.click();}});});
  document.querySelector("#copy-result")?.addEventListener("click",async()=>{
    const value=result.textContent?.trim()||"",status=document.querySelector("#copy-status");
    if(!value||!navigator.clipboard?.writeText){if(status)status.textContent="Copy is unavailable in this browser.";return;}
