@@ -560,3 +560,15 @@ test('Unit converters: changing value or units invalidates the previous conversi
     assert.equal(app.elements.get('result').textContent, 'Values changed. Convert again.', page + ' should invalidate');
   }
 });
+
+
+test('CGPA converter: changing direction, value or factor invalidates the previous conversion', () => {
+  const app = loadPage('cgpa-percentage-converter.html', { mode: 'cgpa', value: 8, factor: 9.5 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /8 CGPA × 9.5 = 76%/);
+  app.elements.get('factor').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Convert again.');
+  app.elements.get('mode').value = 'percentage';
+  app.elements.get('mode').dispatch('change');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Convert again.');
+});
