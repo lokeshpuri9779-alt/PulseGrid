@@ -160,7 +160,7 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /profilePanelId=\(target\.id\|\|"competition-data"\)\+"-profile-"/, "table player profile panels must have stable unique IDs");
   assert.match(centre, /aria-controls="\x27\+profilePanelId\+\x27"/, "player profile buttons must reference their panels");
   assert.match(centre, /id="\x27\+profilePanelId\+\x27" data-player-profile-panel hidden/);
-  assert.match(centre, /"squad-profile-"/, "squad player profiles need distinct panel IDs");
+  assert.match(centre, /"-squad-profile-"/, "squad player profiles need distinct panel IDs");
   assert.match(centre, /"match-detail-"/, "team fixture detail panels need distinct IDs");
   assert.match(centre, /aria-controls="\x27\+detailPanelId\+\x27"/, "team match detail buttons must reference their panels");
 });
