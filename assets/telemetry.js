@@ -4,7 +4,7 @@
   const get=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}};
   const readEvents=()=>{const value=get('pg_events',[]);return Array.isArray(value)?value:[]};
   const readUsage=()=>{const value=get('pg_tool_usage',{});return value&&typeof value==='object'&&!Array.isArray(value)?value:{}};
-  const enabled=()=>localStorage.getItem('pg_analytics_consent')==='yes';
+  const enabled=()=>{try{return localStorage.getItem('pg_analytics_consent')==='yes'}catch{return false}};
   function prune(){
     try{
       const cutoff=Date.now()-RETENTION;
