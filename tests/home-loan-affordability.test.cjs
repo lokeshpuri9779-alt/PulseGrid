@@ -81,6 +81,15 @@ test('rejects ratio, rate and tenure outside their allowed ranges', () => {
   }
 });
 
+test('editing a valid input clears the old copied-status message', () => {
+  const app = load({ income: 100000, existing: 0, ratio: 50, rate: 8, years: 20, down: 0 });
+  app.elements.get('copy-status').textContent = 'Result copied.';
+  app.elements.get('rate').value = '8.5';
+  app.input('rate');
+  assert.equal(app.elements.get('copy-status').textContent, '');
+  assert.match(app.elements.get('result').innerHTML, /Illustrative loan amount/);
+});
+
 test('clears stale copied result after an edited input becomes invalid', () => {
   const app = load({ income: 100000, existing: 0, ratio: 50, rate: 8, years: 20, down: 0 });
   app.elements.get('income').value = '100000001';
