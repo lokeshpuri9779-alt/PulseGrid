@@ -8,7 +8,7 @@
 
 1. Start with annual gross salary before employee-side deductions.
 2. Subtract the standard deduction, capped at ₹75,000 for section 202(1) salary income.
-3. Subtract professional tax actually paid, limited so taxable salary does not become negative.
+3. Under the new regime, do not subtract professional tax from taxable salary: section 202(2)(a)(iv) excludes the deduction in section 19(1), Table Sl. No. 1. The professional-tax payment is still subtracted from cash take-home.
 4. Apply the Tax Year 2026-27 section 202 slabs:
    - Up to ₹4,00,000: nil
    - ₹4,00,001–₹8,00,000: 5%
@@ -29,7 +29,7 @@
 
 - This is a salary-only estimate, not a complete CTC calculator. Users must enter gross salary, not CTC. Employer PF, gratuity, insurance and non-cash benefits are not modelled.
 - Employee PF is treated as a payroll deduction from take-home, not as a taxable-income deduction under the new-regime estimate.
-- Professional tax is deducted from salary income where paid, and from take-home.
+- Professional tax paid by the employee is not deductible from taxable salary under the new regime because of section 202(2)(a)(iv); it is still deducted from estimated cash take-home.
 - No old-regime comparison is provided.
 - Other income, special-rate capital gains, HRA exemption, employer NPS contribution, tax credits, salary arrears relief, foreign income and complex perquisites are not modelled.
 - Rebate under section 156 is only for resident individuals. Non-residents receive no section 156 rebate in this calculator.
@@ -40,18 +40,20 @@
 
 - Finance Bill 2026 memorandum (Tax Year 2026-27 slabs, surcharge and 4% cess): https://www.indiabudget.gov.in/doc/memo.pdf
 - Income-tax Act, 2025, section 156 (rebate and marginal relief): https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Section-156_2026-04-01_05-11-58_344893_en.pdf
-- Income-tax Act, 2025, sections 19 and 516 (₹75,000 standard deduction under section 202(1), professional tax, and rounding to the nearest ₹10): https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
+- Income-tax Act, 2025, section 19 (salary deductions and ₹75,000 standard deduction under section 202(1)): https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
+- Income-tax Act, 2025, section 202(2)(a)(iv) (excludes the section 19(1), Table Sl. No. 1 employment-tax deduction under the new regime): https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf
+- Income-tax Act, 2025, section 516 (rounding to the nearest ₹10): https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf
 - Official Income Tax Department calculator: https://www.incometax.gov.in/iec/foportal/income-tax-calculator
 
 ## Automated checks
 
-- `tests/salary-core.test.cjs`: slabs, section 156 rebate, marginal relief, resident eligibility, PF handling, professional tax, surcharge and invalid inputs.
+- `tests/salary-core.test.cjs`: slabs, section 156 rebate, marginal relief, resident eligibility, PF handling, professional-tax withholding without a new-regime deduction, surcharge and invalid inputs (14 unit tests).
 - `tests/salary-calculator-smoke.mjs`: browser check for the ₹12.75 lakh gross-salary example and non-resident no-rebate result.
 - `.github/workflows/salary-calculator-validation.yml`: runs the unit tests, sitemap/SEO check and Chromium smoke test.
 
 ## Verified release status
 
-- The calculation engine's 12 unit tests passed.
+- The calculation engine's 14 unit tests passed.
 - SEO/sitemap/internal-link validation passed.
 - The Chromium browser smoke test passed with zero page errors. It verified ₹1,06,250 monthly take-home for a resident individual with ₹12.75 lakh gross salary and zero employee deductions, and ₹62,400 annual tax for the same taxable income when resident-individual rebate eligibility is disabled.
 - GitHub Actions validation: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52497684610

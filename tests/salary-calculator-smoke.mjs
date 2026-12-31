@@ -36,6 +36,14 @@ try {
   assert.match(await page.locator("#monthlyTakeHome").innerText(), /1,06,250/);
   assert.match(await page.locator("#annualTaxOut").innerText(), /₹0/);
 
+  await page.locator("#professionalTax").fill("2500");
+  await page.locator("#calculate").click();
+  assert.match(await page.locator("#annualTaxOut").innerText(), /₹0/, "professional tax must not reduce taxable income in the new regime");
+  assert.match(await page.locator("#ptTaxableOut").innerText(), /₹0/);
+  assert.match(await page.locator("#ptOut").innerText(), /₹2,500/);
+  assert.match(await page.locator("#netOut").innerText(), /₹12,72,500/);
+  await page.locator("#professionalTax").fill("0");
+
   await page.locator("#resident").selectOption("no");
   assert.equal(await page.locator("#resultCard").isHidden(), true, "changing residency must hide the previous estimate");
   await page.locator("#calculate").click();

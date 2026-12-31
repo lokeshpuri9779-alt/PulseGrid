@@ -51,11 +51,21 @@ test('employee PF reduces take-home but is not deducted from taxable income in t
   assert.equal(withPf.annualTakeHome, noPf.annualTakeHome - 90000);
 });
 
-test('professional tax reduces salary income and is also deducted from take-home', () => {
+test('professional tax is withheld from take-home but is not deductible under the new regime', () => {
   const noPt = calculateTakeHome({ annualGrossSalary: 1800000 });
   const withPt = calculateTakeHome({ annualGrossSalary: 1800000, professionalTaxAnnual: 2500 });
-  assert.equal(withPt.taxableIncome, noPt.taxableIncome - 2500);
-  assert.equal(withPt.annualTakeHome, noPt.annualTakeHome - 2500 + (noPt.annualTax - withPt.annualTax));
+  assert.equal(withPt.taxableIncome, noPt.taxableIncome);
+  assert.equal(withPt.annualTax, noPt.annualTax);
+  assert.equal(withPt.deductibleProfessionalTax, 0);
+  assert.equal(withPt.professionalTax, 2500);
+  assert.equal(withPt.annualTakeHome, noPt.annualTakeHome - 2500);
+});
+
+test('professional tax does not change the ₹12 lakh rebate threshold calculation', () => {
+  const result = calculateTakeHome({ annualGrossSalary: 1275000, professionalTaxAnnual: 2500 });
+  assert.equal(result.taxableIncome, 1200000);
+  assert.equal(result.annualTax, 0);
+  assert.equal(result.annualTakeHome, 1272500);
 });
 
 test('surcharge marginal relief applies immediately above the ₹50 lakh threshold', () => {

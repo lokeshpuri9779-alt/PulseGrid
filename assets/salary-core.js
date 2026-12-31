@@ -85,8 +85,11 @@
 
     const annualTaxableSalary = gross + taxablePerquisites;
     const standardDeduction = Math.min(STANDARD_DEDUCTION, annualTaxableSalary);
-    const deductibleProfessionalTax = Math.min(professionalTax, Math.max(0, annualTaxableSalary - standardDeduction));
-    const taxableIncome = roundToTen(Math.max(0, annualTaxableSalary - standardDeduction - deductibleProfessionalTax));
+    // Section 202(2)(a)(iv) disallows the section 19(1), Table Sl. No. 1
+    // employment-tax deduction under the new regime. Professional tax still
+    // reduces cash take-home below, but must not reduce taxable income.
+    const deductibleProfessionalTax = 0;
+    const taxableIncome = roundToTen(Math.max(0, annualTaxableSalary - standardDeduction));
     const base = taxAfterRebate(taxableIncome, resident);
     const surchargeData = surchargeFor(taxableIncome, base.taxAfterRebate, resident);
     const cess = (base.taxAfterRebate + surchargeData.surcharge) * CESS_RATE;

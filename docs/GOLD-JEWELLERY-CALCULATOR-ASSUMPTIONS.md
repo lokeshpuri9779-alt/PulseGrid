@@ -40,7 +40,7 @@ The default 3% is intended for the retail sale of finished gold, diamond or silv
 
 ## Verified release status
 
-- All five gold jewellery calculation unit tests passed.
+- All seven gold jewellery calculation unit tests passed.
 - SEO/sitemap/internal-link validation passed.
 - Chromium browser smoke passed both a percentage-based making-charge example (₹1,31,817.26) and a per-gram making-charge example (₹54,590.00), with zero page errors.
 - Validation run: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52499966830

@@ -66,7 +66,7 @@
 <tr id="otherCtcResultRow" hidden><td>Other non-taxable CTC benefits</td><td id="otherCtcOut"></td></tr>
 <tr id="perquisitesResultRow" hidden><td>Taxable non-cash perquisites</td><td id="perquisitesOut"></td></tr>
 <tr><td>Standard deduction</td><td id="standardOut"></td></tr>
-<tr><td>Professional tax deduction from taxable salary</td><td id="ptTaxableOut"></td></tr>
+<tr><td>Professional tax deduction (not allowed in the new regime)</td><td id="ptTaxableOut"></td></tr>
 <tr><td>Estimated taxable income</td><td id="taxableOut"></td></tr>
 <tr><td>Tax before rebate</td><td id="taxBeforeOut"></td></tr>
 <tr><td>Section 156 rebate / marginal relief</td><td id="rebateOut"></td></tr>
@@ -84,7 +84,7 @@
 </section>
 <section class="faq">
 <h2>How this salary calculator works</h2>
-<p>The calculator applies the new tax regime for Tax Year 2026-27. It subtracts the ₹75,000 standard deduction and any professional tax paid from taxable salary, rounds taxable income and final tax under section 516, applies the section 202 tax slabs, then applies the eligible section 156 rebate, surcharge and 4% cess. Employee PF and other non-tax payroll deductions reduce take-home pay but are not deducted from taxable salary in this estimate. Do not include TDS in other deductions; estimated annual income tax is subtracted separately.</p>
+<p>The calculator applies the new tax regime for Tax Year 2026-27. It subtracts the ₹75,000 standard deduction, but does not deduct professional tax from taxable salary because section 202(2)(a)(iv) excludes that deduction. Professional tax still reduces estimated cash take-home pay. The calculator rounds taxable income and final tax under section 516, applies the section 202 tax slabs, then applies the eligible section 156 rebate, surcharge and 4% cess. Employee PF and other non-tax payroll deductions reduce take-home pay but are not deducted from taxable salary. Do not include TDS in other deductions; estimated annual income tax is subtracted separately.</p>
 <h2>Tax slabs for Tax Year 2026-27</h2>
 <table class="breakdown">
 <tbody>
@@ -100,6 +100,8 @@
 <h2>Frequently asked questions</h2>
 <h3>Is ₹12.75 lakh salary tax-free in Tax Year 2026-27?</h3>
 <p>For a resident individual with salary income only, the ₹75,000 standard deduction can reduce gross salary of ₹12.75 lakh to taxable income of ₹12 lakh. The section 156 rebate can then offset up to ₹60,000 of tax. Other income, special-rate income and eligibility conditions can change the result.</p>
+<h3>Does professional tax reduce taxable income under the new regime?</h3>
+<p>No. Section 202(2)(a)(iv) excludes the professional-tax deduction under section 19(1), Table Sl. No. 1. The professional-tax amount is still deducted from estimated take-home pay, but it does not reduce the tax calculation.</p>
 <h3>Does employee PF reduce taxable income under the new regime?</h3>
 <p>Employee PF contributions are included as a payroll deduction in this take-home estimate, but they are not subtracted from taxable salary under the new regime's ordinary deduction assumptions.</p>
 <h3>Can I calculate in-hand salary from CTC?</h3>
@@ -112,7 +114,8 @@
 <ul class="sources">
 <li><a href="https://www.indiabudget.gov.in/doc/memo.pdf" target="_blank" rel="noopener noreferrer">Finance Bill 2026 memorandum</a> — Tax Year 2026-27 slabs, surcharge and cess.</li>
 <li><a href="https://wmstatic-prd.incometaxindia.gov.in/documents/20117/42998/Section-156_2026-04-01_05-11-58_344893_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 156</a> — resident-individual rebate and marginal relief.</li>
-<li><a href="https://wmstatic-prd.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 19</a> — standard deduction and professional tax deduction.</li><li><a href="https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 516</a> — statutory rounding to the nearest ₹10.</li>
+<li><a href="https://wmstatic-prd.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 19</a> — salary deductions, including standard deduction and employment tax.</li>
+<li><a href="https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 202(2)(a)(iv)</a> — excludes the section 19(1), Table Sl. No. 1 employment-tax deduction under the new regime.</li><li><a href="https://www.incometaxindia.gov.in/documents/20117/43006/Income-tax-Act-2025_2026_2026-08-25_10-41-45_a1d3cd_en.pdf" target="_blank" rel="noopener noreferrer">Income-tax Act, 2025, section 516</a> — statutory rounding to the nearest ₹10.</li>
 <li><a href="https://www.incometax.gov.in/iec/foportal/income-tax-calculator" target="_blank" rel="noopener noreferrer">Official Income Tax Department calculator</a> — use for final verification.</li>
 </ul>
 <p class="hint">This tool is an estimate, not tax-filing software or professional tax advice. Rules and individual eligibility may vary; check current government guidance before making payroll or filing decisions.</p>
