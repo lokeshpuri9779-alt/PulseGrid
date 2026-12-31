@@ -496,3 +496,14 @@ test('EMI calculator: changing loan inputs invalidates the previous estimate', (
   app.elements.get('rate').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('Compound interest: changing any input invalidates the previous estimate', () => {
+  const app = loadPage('compound-interest-calculator.html', {
+    principal: 10000, rate: 6, years: 5, monthly: 1000,
+  });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Estimated future value:/);
+  app.elements.get('monthly').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
