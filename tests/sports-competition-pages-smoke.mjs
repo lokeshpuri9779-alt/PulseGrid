@@ -32,7 +32,7 @@ try{
     assert.equal(url.searchParams.get("status"),"upcoming");
     const fixture={home:"Selected Team",away:"Upcoming Opponent",status:"upcoming",competition:item.slug,time:"2026-12-30T12:00:00Z"};
     fixture.url=item.sport==="cricket"?"/cricket/match/team-upcoming-sample/":"/football/match/team-upcoming-sample/123456789012345/";
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
+    const unrelated={home:"Wrong League Home",away:"Wrong League Away",competition:"Unrelated Competition",status:"finished",time:item.sample+"T13:00:00Z"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[],matches:[fixture,unrelated,{}]})});return;
    }
    if(url.pathname==="/api/v1/fixtures/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
@@ -87,6 +87,7 @@ try{
   await page.goto("http://127.0.0.1:4183/"+item.file);
   try{await page.locator("#fixture-results").getByText("Sample Home").waitFor({timeout:10000});}catch(error){throw new Error("Initial competition fixtures failed for "+item.file+": "+error.message+"; pageErrors="+JSON.stringify(errors)+"; fixtureStatus="+JSON.stringify(await page.locator("#fixture-updated").innerText())+"; fixtureResults="+JSON.stringify(await page.locator("#fixture-results").innerText())+"; interceptedApiCalls="+JSON.stringify(calls.map(url=>url.href)));}
   assert.equal(await page.locator("#fixture-results img").count(),0,item.file+" must render provider fixture fields as text");
+  assert.equal(await page.locator("#fixture-results").getByText("Wrong League Home").count(),0,item.file+" must reject fixtures from a different competition");
   assert.equal(await page.evaluate(()=>window.__pulseGridXss),undefined,item.file+" must not execute provider HTML");
   assert.match(await page.locator("#fixture-results").innerText(),/<img src=x onerror=window\.__pulseGridXss=1>/);
   await page.locator("#team-query").fill("sample team");
