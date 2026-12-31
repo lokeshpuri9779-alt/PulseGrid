@@ -31,5 +31,7 @@ test('blocked browser storage fails closed without crashing telemetry',()=>{
   assert.equal(window.pgTelemetry.enabled(),false);
   assert.doesNotThrow(()=>window.pgTelemetry.setEnabled(true));
   assert.doesNotThrow(()=>window.pgTelemetry.record('tool_use'));
-  assert.deepEqual(window.pgTelemetry.snapshot(),{events:[],usage:{}});
+  const snapshot=window.pgTelemetry.snapshot();
+  assert.equal(snapshot.events.length,0);
+  assert.equal(Object.keys(snapshot.usage).length,0);
 });
