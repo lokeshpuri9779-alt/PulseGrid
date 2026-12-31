@@ -289,3 +289,16 @@ footer nav a{padding:5px 0}
   *,*::before,*::after{transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* Homepage tool discovery controls */
+.tool-filters{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0 20px}
+.tool-filters button{min-height:37px;padding:8px 13px;border:1px solid rgba(117,150,187,.25);border-radius:999px;background:#13243a;color:#b9c9dd;font-size:12px;font-weight:750;cursor:pointer}
+.tool-filters button[aria-pressed=true]{border-color:rgba(197,245,138,.55);background:rgba(197,245,138,.12);color:var(--lime)}
+.search{display:flex;align-items:center;gap:8px}
+.search input{min-width:0;flex:1}
+.search #clear-search{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:rgba(139,213,255,.12);color:var(--text);font-size:20px;cursor:pointer}
+.search #clear-search[hidden]{display:none}
+.card[hidden]{display:none!important}
+.search-status{min-height:20px}
+.tool-filters button:focus-visible,.search #clear-search:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+@media(max-width:680px){.tool-filters{flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}.tool-filters button{flex:0 0 auto}}
