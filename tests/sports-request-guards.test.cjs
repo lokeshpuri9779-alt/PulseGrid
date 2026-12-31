@@ -154,7 +154,12 @@ test("competition-centre match and player detail controls expose expanded state"
 test("scoreboard rejects provider error payloads and malformed team records", () => {
   assert.match(source, /data\.success===false\|\|data\.error/);
   assert.match(source,/AbortSignal\.any\(\[controller\.signal,AbortSignal\.timeout\(15000\)\]\)/,"scoreboard requests must combine active cancellation with a 15-second timeout");
-  assert.equal((source.match(/signal:AbortSignal\.timeout\(15000\)/g)||[]).length,2,"match-detail and shared data requests must retain bounded timeouts");
+  assert.equal((source.match(/signal:AbortSignal\.timeout\(15000\)/g)||[]).length,1,"shared sports data requests must retain bounded timeouts");
+  assert.match(source,/function abortMatchDetails\(\)\{for\(const controller of matchDetailControllers\)controller\.abort\(\)/,"rendering new cards must abort obsolete detail requests");
+  assert.match(source,/async function load\(\)\{abortMatchDetails\(\);/,"refreshing scores must abort in-flight match detail requests");
+  assert.match(source,/AbortSignal\.any\(\[controller\.signal,AbortSignal\.timeout\(15000\)\]\)/,"match details must combine cancellation with a 15-second timeout");
+  assert.match(source,/controller\.signal\.aborted\|\|!panel\.isConnected/,"detached or aborted detail panels must not be updated");
+  assert.match(source,/matchDetailControllers\.delete\(controller\)/,"completed detail requests must release their controllers");
   assert.match(source, /Sports scores are temporarily unavailable/);
   assert.match(source, /await response\.json\(\)/, "invalid JSON must enter the normal request error path");
   assert.match(source, /data\.matches\.filter\(m=>m&&typeof m==='object'&&!Array\.isArray\(m\)&&validMatch\(m\)\)/);
