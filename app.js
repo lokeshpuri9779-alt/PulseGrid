@@ -38,4 +38,28 @@ cards.forEach(b=>b.addEventListener("click",()=>openTool(b)));
 $("#close").addEventListener("click",close);
 modal.addEventListener("click",e=>{if(e.target===modal)close()});
 document.addEventListener("keydown",e=>{if(!modal.classList.contains("open"))return;if(e.key==="Escape"){e.preventDefault();close();return}if(e.key==="Tab"){const f=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length);if(!f.length){e.preventDefault();$("#close").focus();return}const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-$("#search").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();let shown=0;allCards.forEach(c=>{c.hidden=!((c.dataset.search+" "+c.textContent).toLowerCase().includes(q));if(!c.hidden)shown++});$("#no-results").style.display=shown?"none":"block";$("#search-status").textContent=q?(shown+" of "+allCards.length+" tools shown."):allCards.length+" tools available.";});
+
+let activeFilter="all";
+const filterButtons=[...document.querySelectorAll("[data-tool-filter]")];
+const categoryFor=card=>{
+ const link=card.querySelector("a[href]")?.getAttribute("href")||"";
+ const text=(card.dataset.search+" "+card.textContent+" "+link).toLowerCase();
+ if(/file-tools|image-compressor|pdf|image/.test(text))return "files";
+ if(/sports-live|world-clock|time zone/.test(text))return "sports";
+ if(/finance-calculators|salary|home loan|gold jewellery|emi|gst|compound interest/.test(text))return "finance";
+ if(/cgpa|gpa|marks|attendance|student|exam/.test(text))return "students";
+ if(/converter|convert units|volume|area|fuel economy|speed/.test(text))return "converters";
+ return "calculators";
+};
+allCards.forEach(card=>card.dataset.toolGroup=categoryFor(card));
+function filterTools(){
+ const q=$("#search").value.trim().toLowerCase();let shown=0;
+ allCards.forEach(card=>{const matchesText=!q||(card.dataset.search+" "+card.textContent).toLowerCase().includes(q);const matchesGroup=activeFilter==="all"||card.dataset.toolGroup===activeFilter;card.hidden=!(matchesText&&matchesGroup);if(!card.hidden)shown++});
+ $("#no-results").style.display=shown?"none":"block";
+ $("#search-status").textContent=shown+" of "+allCards.length+" tools shown"+(q?" for “"+q+"”":"")+(activeFilter!=="all"?" in "+activeFilter.replace(/s$/,"")+" category.":".");
+ $("#clear-search").hidden=!q;
+}
+$("#search").addEventListener("input",filterTools);
+$("#clear-search").addEventListener("click",()=>{$("#search").value="";filterTools();$("#search").focus()});
+filterButtons.forEach(button=>button.addEventListener("click",()=>{activeFilter=button.dataset.toolFilter;filterButtons.forEach(x=>x.setAttribute("aria-pressed",String(x===button)));filterTools()}));
+filterTools();
