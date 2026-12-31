@@ -67,3 +67,34 @@ test("internal HTML links from sitemap pages resolve to repository files", () =>
   }
   assert.deepEqual(missing, [], missing.join("\n"));
 });
+
+
+test("HTML directory links to every sitemap URL", () => {
+  const html = fs.readFileSync(path.join(root, "all-tools.html"), "utf8");
+  const hrefs = new Set([...html.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)].map(match => {
+    const href = match[1].split("#")[0];
+    if (href.startsWith("http")) return href;
+    if (href === "./") return base;
+    return base + href.replace(/^\.?\//, "");
+  }));
+  const missing = urls.filter(url => !hrefs.has(url));
+  assert.deepEqual(missing, [], "Directory is missing sitemap URLs: " + missing.join(", "));
+});
+
+test("all JSON-LD blocks on sitemap pages contain valid schema.org JSON", () => {
+  const failures = [];
+  for (const url of urls) {
+    const html = fs.readFileSync(path.join(root, localPath(url)), "utf8");
+    for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const data = JSON.parse(match[1]);
+        if (!data || data["@context"] !== "https://schema.org" || (!data["@type"] && !Array.isArray(data["@graph"]))) {
+          failures.push(localPath(url) + ": schema missing schema.org context or type");
+        }
+      } catch (error) {
+        failures.push(localPath(url) + ": invalid JSON-LD (" + error.message + ")");
+      }
+    }
+  }
+  assert.deepEqual(failures, [], failures.join("\n"));
+});
