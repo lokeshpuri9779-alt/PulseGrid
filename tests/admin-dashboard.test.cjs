@@ -29,3 +29,13 @@ test('unmatched searches and recent event summaries are displayed', () => { cons
 test('consent toggle updates telemetry consent', () => { const a = api(), h = harness({ api: a }); h.nodes.get('consentToggle').listeners.change({ currentTarget: { checked: true } }); assert.equal(a.state.enabled, true); assert.deepEqual(a.state.opted, [true]); });
 test('clear button clears local analytics and refreshes dashboard', () => { const a = api(); a.state.events = [{ name: 'tool_use' }]; const h = harness({ api: a }); h.nodes.get('clearData').click(); assert.equal(a.state.cleared, 1); assert.equal(h.nodes.get('count').textContent, '0'); assert.match(h.nodes.get('consentStatus').textContent, /Local analytics cleared/); });
 test('export creates an aggregate JSON download', () => { const a = api(), h = harness({ api: a }); h.nodes.get('exportData').click(); assert.equal(h.downloads.length, 1); const link = h.created.find(node => node.tagName === 'a'); assert.ok(link); assert.equal(link.download, 'pulsegrid-local-summary.json'); assert.equal(link.href, 'blob:test'); });
+
+
+test('admin dashboard uses project-relative assets and navigation on GitHub Pages', () => {
+  const html = fs.readFileSync(new URL('../admin.html', 'file://' + __filename), 'utf8');
+  for (const path of ['assets/styles.css', 'assets/telemetry.js', 'assets/admin.js', 'privacy.html']) {
+    assert.ok(html.includes(path), 'admin dashboard should reference ' + path);
+  }
+  assert.match(html, /href="\.\/"[^>]*>Home/);
+  assert.doesNotMatch(html, /(?:href|src)="\/(?:assets\/|privacy\.html|")/);
+});
