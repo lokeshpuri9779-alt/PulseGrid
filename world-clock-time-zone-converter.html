@@ -43,7 +43,7 @@ import {formatZoneTime,formatZoneOffset,localInputToInstant,isValidTimeZone} fro
 const zones=[
 ["UTC","UTC"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Toronto","America/Toronto"],["London","Europe/London"],["Paris","Europe/Paris"],["Berlin","Europe/Berlin"],["Dubai","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["Singapore","Asia/Singapore"],["Hong Kong","Asia/Hong_Kong"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"]
 ];
-const grid=document.querySelector("#clock-grid"),select=document.querySelector("#target-zone"),input=document.querySelector("#local-time"),result=document.querySelector("#conversion-result");
+const grid=document.querySelector("#clock-grid"),select=document.querySelector("#target-zone"),input=document.querySelector("#local-time"),result=document.querySelector("#conversion-result"),copyStatus=document.querySelector("#copy-status");function invalidateConversion(){result.textContent="Time inputs changed. Convert again.";if(copyStatus)copyStatus.textContent="";}
 const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";
 const zoneList=[...zones];
 if(!zoneList.some(item=>item[1]===localZone))zoneList.unshift(["Your device",localZone]);
@@ -54,8 +54,9 @@ function convert(){const instant=localInputToInstant(input.value);if(!instant){r
 function setDefault(){const now=new Date(),pad=n=>String(n).padStart(2,"0");input.value=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate())+"T"+pad(now.getHours())+":"+pad(now.getMinutes());}
 setDefault();renderClocks();const interval=setInterval(renderClocks,1000);
 document.querySelector("#convert").addEventListener("click",convert);
+input.addEventListener("input",invalidateConversion);
 input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();convert();}});
-select.addEventListener("change",()=>{if(input.value)convert();});
+select.addEventListener("change",()=>{invalidateConversion();if(input.value)convert();});
 document.querySelector("#copy-result").addEventListener("click",async()=>{const status=document.querySelector("#copy-status"),value=result.textContent.trim();if(!value||!navigator.clipboard?.writeText){status.textContent="Copy is unavailable in this browser.";return;}try{await navigator.clipboard.writeText(value);status.textContent="Converted time copied.";}catch{status.textContent="Could not copy. Select the result text to copy it.";}});
 window.addEventListener("pagehide",()=>clearInterval(interval),{once:true});
 </script></body></html>
