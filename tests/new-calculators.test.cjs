@@ -155,7 +155,7 @@ test('Attendance calculator: explains why a missed class prevents reaching 100%'
 
 function loadPercentage(mode, x, y) {
   const html = readFileSync(join(root, 'percentage-calculator.html'), 'utf8');
-  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
   assert.ok(script);
   const elements = new Map();
   for (const id of ['mode', 'x', 'y', 'calculate', 'result']) elements.set(id, new MockElement(id));
