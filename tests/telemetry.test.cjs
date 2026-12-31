@@ -23,3 +23,13 @@ test('malformed local storage values produce safe empty snapshots',()=>{const h=
 test('tool usage increments only supported counters',()=>{const h=harness({pg_analytics_consent:'yes'});h.api.record('tool_view');h.api.record('tool_use');h.api.record('tool_share');h.api.record('tool_copy');const usage=JSON.parse(h.store.get('pg_tool_usage'));assert.deepEqual([usage.bmi.views,usage.bmi.uses,usage.bmi.shares,usage.bmi.copies],[1,1,1,1])});
 test('unsafe tool slugs cannot pollute object prototypes or create arbitrary usage keys',()=>{const h=harness({pg_analytics_consent:'yes'},'/tools/__proto__.html');h.api.record('tool_use');const usage=JSON.parse(h.store.get('pg_tool_usage')||'{}');assert.deepEqual(Object.keys(usage),[]);assert.equal(Object.prototype.polluted,undefined)});
 test('tampered usage counters are normalized and bounded',()=>{const h=harness({pg_analytics_consent:'yes',pg_tool_usage:json({bmi:{uses:1e12,views:'not-a-number',last:new Date().toISOString()}})});h.api.record('tool_use');const usage=JSON.parse(h.store.get('pg_tool_usage'));assert.equal(usage.bmi.uses,1e9);h.api.record('tool_view');const after=JSON.parse(h.store.get('pg_tool_usage'));assert.equal(after.bmi.views,1)});
+
+test('blocked browser storage fails closed without crashing telemetry',()=>{
+  const localStorage={getItem(){throw new Error('storage blocked')},setItem(){throw new Error('storage blocked')},removeItem(){throw new Error('storage blocked')}};
+  const window={};
+  vm.runInNewContext(source,{window,localStorage,location:{pathname:'/tools/bmi.html'},Date,JSON,Number,Object,String,Array,Math});
+  assert.equal(window.pgTelemetry.enabled(),false);
+  assert.doesNotThrow(()=>window.pgTelemetry.setEnabled(true));
+  assert.doesNotThrow(()=>window.pgTelemetry.record('tool_use'));
+  assert.deepEqual(window.pgTelemetry.snapshot(),{events:[],usage:{}});
+});
