@@ -87,3 +87,7 @@ test('discount calculator invalidates displayed result after edits',()=>{
   const output=disc('sale',2000,25,els=>els.get('price').dispatch('input'));
   assert.equal(output,'Values changed. Calculate again.');
 });
+
+test('percentage-of keeps non-zero tiny results visible instead of rounding to zero',()=>{
+  assert.equal(pct('of',1e-320,1e308),'9.99988867e-15');
+});
