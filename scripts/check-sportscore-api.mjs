@@ -51,11 +51,11 @@ function summarizePayload(value) {
   return { objectCount: objects.length, arrays: arrays.slice(0, 20), sampleObjectKeys: objects.slice(0, 5).map(item => ({ path: item.path, keys: Object.keys(item.value).slice(0, 20) })) };
 }
 const competitionChecks = [
-  { sport: "cricket", query: "Indian Premier League", label: "IPL", teamQuery: "Mumbai Indians", sampleDates: ["2026-04-12", "2026-04-26", "2026-05-10", "2026-05-24", "2026-05-31"], matchNames: ["indian premier league", "ipl"] },
+  { sport: "cricket", query: "Indian Premier League", label: "IPL", required: true, teamQuery: "Mumbai Indians", sampleDates: ["2026-04-12", "2026-04-26", "2026-05-10", "2026-05-24", "2026-05-31"], matchNames: ["indian premier league", "ipl"] },
   { sport: "cricket", query: "WPL", searchQueries: ["WPL", "Women’s Premier League", "Womens Premier League", "Women Premier League India"], label: "WPL", sampleDate: "2027-01-14", matchNames: ["women s premier league", "womens premier league", "wpl"] },
   { sport: "cricket", query: "ICC Men T20 World Cup", searchQueries: ["ICC Men T20 World Cup", "Men’s T20 World Cup", "T20 World Cup"], label: "T20 World Cup", sampleDates: ["2026-02-07", "2026-02-08", "2026-02-15", "2026-02-22", "2026-03-08"], matchNames: ["icc men t20 world cup", "men s t20 world cup", "t20 world cup"] },
-  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", teamQuery: "Argentina", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
-  { sport: "football", query: "Indian Super League", label: "Indian Super League", teamQuery: "Mohun Bagan", sampleDates: ["2025-02-15", "2025-03-15", "2025-04-12", "2025-04-26"], matchNames: ["indian super league"] }
+  { sport: "football", query: "FIFA World Cup", label: "FIFA World Cup", required: true, teamQuery: "Argentina", sampleDate: "2026-07-19", matchNames: ["fifa world cup"] },
+  { sport: "football", query: "Indian Super League", label: "Indian Super League", required: true, teamQuery: "Mohun Bagan", sampleDate: "2026-12-22", matchNames: ["indian super league"] }
 ];
 async function checkCompetition(entry) {
   try {
@@ -84,7 +84,7 @@ async function checkCompetition(entry) {
     })).filter(candidate => candidate.score > 0).sort((a, b) => b.score - a.score);
     const selected = candidates[0];
     if (!selected) return {
-      label: entry.label, sport: entry.sport,
+      label: entry.label, sport: entry.sport, required: Boolean(entry.required),
       attemptedQueries: searchResults.map(result => ({ query: result.query, responseStatus: result.responseStatus })),
       candidates: searchResults.flatMap(({ data }) => collectObjects(data).filter(({ value }) => value.slug || value.competition_slug).slice(0, 5).map(({ value }) => ({ name: value.name || value.title || value.competition_name || null, slug: value.slug || value.competition_slug || null }))),
       coverage: "no exact competition match"
@@ -360,9 +360,9 @@ async function checkCompetition(entry) {
         }
       }
     }
-    return { label: entry.label, sport: entry.sport, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixtureCoverage, fixturesReturned: fixtureArray.length, totalFixturesAcrossSamples: fixtureCoverage.reduce((sum, item) => sum + item.fixturesReturned, 0), coverage: fixtureCoverage.some(item => item.fixturesReturned) ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", teamSchedule, matchDetail, relatedEndpoints };
+    return { label: entry.label, sport: entry.sport, required: Boolean(entry.required), teamQuery: entry.teamQuery, searchStatus, searchQuery: selected.searchQuery, attemptedQueries: searchResults.map(result => result.query), fixtureStatus, slug, sampleDate: date, attemptedSampleDates, fixtureCoverage, fixturesReturned: fixtureArray.length, totalFixturesAcrossSamples: fixtureCoverage.reduce((sum, item) => sum + item.fixturesReturned, 0), coverage: fixtureCoverage.some(item => item.fixturesReturned) ? "historical sample fixtures returned" : "endpoint responded; no sample fixtures", teamSchedule, matchDetail, relatedEndpoints };
   } catch (error) {
-    return { label: entry.label, sport: entry.sport, coverage: "temporarily unavailable", detail: error.message };
+    return { label: entry.label, sport: entry.sport, required: Boolean(entry.required), coverage: "temporarily unavailable", detail: error.message };
   }
 }
 const results = await Promise.all(sports.map(async sport => {
@@ -398,11 +398,27 @@ assert.ok(playerData && typeof playerData === "object", "player response is miss
 const profileObjects = collectObjects(playerData);
 const profileFields = [...new Set(profileObjects.flatMap(({ value }) => Object.keys(value)))];
 assert.ok(profileFields.length > 0, "player profile returned no inspectable fields");
+const requiredCompetitionResults = competitions.filter(item => item.required);
+const criticalFailures = [];
+for (const item of requiredCompetitionResults) {
+  if (item.coverage === "temporarily unavailable" || item.coverage === "no exact competition match") {
+    criticalFailures.push(item.label + ": " + item.coverage + (item.detail ? " (" + item.detail + ")" : ""));
+    continue;
+  }
+  if (item.teamQuery && item.teamSchedule?.coverage !== "team schedule returned") {
+    criticalFailures.push(item.label + ": team schedule unavailable (" + (item.teamSchedule?.coverage || "not checked") + ")");
+  }
+  for (const endpoint of item.relatedEndpoints || []) {
+    if (endpoint.coverage === "unavailable") criticalFailures.push(item.label + ": " + endpoint.endpoint + " unavailable (" + endpoint.detail + ")");
+  }
+}
+const healthSummary = { requiredCompetitions: requiredCompetitionResults.length, criticalFailures, status: criticalFailures.length ? "failed" : "passed" };
 console.log(JSON.stringify({
   provider: "SportScore",
   checkedAt: new Date().toISOString(),
   results,
   competitions,
+  healthSummary,
   additionalEndpoints: [
     { endpoint: "basketball team leaders", responseStatus: teamLeaders.responseStatus, topLevelKeys: Object.keys(teamLeaders.data).slice(0, 12) },
     {
@@ -427,3 +443,4 @@ console.log(JSON.stringify({
     }
   ]
 }, null, 2));
+if (criticalFailures.length) process.exitCode = 1;

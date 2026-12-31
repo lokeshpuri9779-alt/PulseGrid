@@ -46,7 +46,10 @@ try{
   await route.abort();
  });
  await page.goto("http://127.0.0.1:4182/sports-live-scores.html",{waitUntil:"domcontentloaded"});
- try{await page.locator(".match-card").first().waitFor({timeout:10000});}catch(error){throw new Error("Initial match cards failed: "+error.message+"; pageErrors="+JSON.stringify(errors)+"; updated="+await page.locator("#updated").innerText()+"; matches="+await page.locator("#matches").innerText());}
+ try{await page.locator(".match-card").first().waitFor({timeout:10000});
+ const firstDetailButton=page.locator("#matches [data-match-detail]").first();
+ const firstDetailId=await firstDetailButton.getAttribute("aria-controls");
+ assert.ok(firstDetailId);assert.equal(await page.locator("#"+firstDetailId).count(),1,"each match detail button must control its unique panel");}catch(error){throw new Error("Initial match cards failed: "+error.message+"; pageErrors="+JSON.stringify(errors)+"; updated="+await page.locator("#updated").innerText()+"; matches="+await page.locator("#matches").innerText());}
  await page.locator('[data-match-detail]').first().click();
  await page.locator(".match-detail").first().getByText("India won by 20 runs").waitFor();
  assert.match(await page.locator(".match-detail").first().innerText(),/Mumbai/);
@@ -70,6 +73,10 @@ try{
  assert.match(await page.locator("#matches").innerText(),/Team C/);
  assert.match(await page.locator("#matches").innerText(),/Team E/);
  await page.locator('[data-sport="football"]').click();
+ assert.equal(await page.locator("#fixture-competition-slug").inputValue(),"");
+ assert.equal(await page.locator("#fixture-competition-query").inputValue(),"");
+ assert.equal(await page.locator("#fixture-competition-results").innerText(),"");
+ assert.match(await page.locator("#date-fixture-results").innerText(),/search for a competition in Football/i);
  await page.locator('[data-filter="all"]').click();
  await page.locator(".match-card").first().waitFor();
  assert.match(await page.locator("#matches").innerText(),/Arsenal/);

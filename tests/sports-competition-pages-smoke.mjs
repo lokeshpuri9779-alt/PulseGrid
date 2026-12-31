@@ -90,11 +90,24 @@ try{
   assert.equal(await page.locator("#fixture-results").getByText("Wrong League Home").count(),0,item.file+" must reject fixtures from a different competition");
   assert.equal(await page.evaluate(()=>window.__pulseGridXss),undefined,item.file+" must not execute provider HTML");
   assert.match(await page.locator("#fixture-results").innerText(),/<img src=x onerror=window\.__pulseGridXss=1>/);
+  await page.locator("#find-team-date").click();
+  assert.match(await page.locator("#team-day-results").innerText(),/select a team/i);
+  assert.equal(calls.some(url=>url.pathname==="/api/v1/fixtures/"&&url.searchParams.has("team")),false,"date search without a selected team must not call the API");
   await page.locator("#team-query").fill("sample team");
   await page.locator("#search-team").click();
   await page.locator("#team-search-results button").first().waitFor();
   await page.locator("#team-search-results button").first().click();
   assert.ok(await page.locator("#team-slug").inputValue());
+  await page.locator("#load-team").click();
+  await page.locator("#team-results").getByText("Selected Team").first().waitFor();
+  await page.locator("#team-query").fill("another team");
+  assert.equal(await page.locator("#team-slug").inputValue(),"");
+  assert.equal(await page.locator("#team-results").innerText(),"");
+  assert.match(await page.locator("#team-day-results").innerText(),/select a team/i);
+  await page.locator("#team-query").fill("sample team");
+  await page.locator("#search-team").click();
+  await page.locator("#team-search-results button").first().waitFor();
+  await page.locator("#team-search-results button").first().click();
   await page.locator("#load-team").click();
   await page.locator("#team-results").getByText("Selected Team").first().waitFor();
   if(item.sport==="football"){
@@ -134,7 +147,8 @@ try{
   await page.locator("#team-results [data-team-match-detail]").click();
   await page.locator("#team-results").getByText("Team Sample Venue").waitFor();
   await page.locator("#team-results").getByText("Team Player").waitFor();
-  assert.equal(await page.locator("#match-date").inputValue(),await page.evaluate(()=>new Date().toISOString().slice(0,10)));
+  assert.equal(await page.locator("#match-date").inputValue(),item.sample);
+  assert.ok(calls.some(url=>url.pathname==="/api/v1/fixtures/"&&!url.searchParams.has("team")&&url.searchParams.get("date")===item.sample),item.file+" must load its configured sample date initially");
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
   await page.locator("#fixture-results [data-match-detail]").click();
   await page.locator("#fixture-results").getByText("Sample Stadium").waitFor();

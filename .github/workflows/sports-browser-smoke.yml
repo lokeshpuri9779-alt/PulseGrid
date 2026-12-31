@@ -1,0 +1,44 @@
+name: Sports browser smoke tests
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 7 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "sports-live-scores.html"
+      - "competition-centre.js"
+      - "ipl-live-scores.html"
+      - "fifa-world-cup-live-scores.html"
+      - "indian-super-league-live-scores.html"
+      - "tests/sports-live-scores-smoke.mjs"
+      - "tests/sports-competition-pages-smoke.mjs"
+      - ".github/workflows/sports-browser-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sports-browser-smoke
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install pinned Playwright
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run sports scoreboard browser smoke tests
+        run: |
+          node tests/sports-live-scores-smoke.mjs
+          node tests/sports-competition-pages-smoke.mjs

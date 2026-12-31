@@ -18,6 +18,7 @@ test('privacy policy explains direct SportScore requests and request metadata', 
   assert.match(policy, /SportScore at sportscore\.com/);
   assert.match(policy, /search terms for teams, players or competitions/);
   assert.match(policy, /IP address and ordinary browser\/network request metadata/);
+  assert.match(policy, /embed SportScore standings content in an iframe/);
 });
 
 test('each sports page discloses provider requests beside its attribution', () => {
