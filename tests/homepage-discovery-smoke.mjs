@@ -42,7 +42,7 @@ try {
   assert.equal(await cards.filter({ hasText: "Gold jewellery calculator" }).count(), 1);
   await page.locator("#search").fill("world clock");
   assert.equal(await cards.filter({ hasText: "World clock & time zones" }).count(), 1);
-  assert.equal(await page.locator("#search-status").textContent(), "1 of 28 tools shown.");
+  assert.equal(await page.locator("#search-status").textContent(), '1 of 28 tools shown for “world clock”.');
   await page.locator("#search").fill("no-such-pulsegrid-tool");
   assert.equal(await page.locator("#search-status").textContent(), "0 of 28 tools shown.");
   assert.equal(await page.locator("#no-results").isVisible(), true);
