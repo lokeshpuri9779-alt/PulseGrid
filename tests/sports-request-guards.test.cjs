@@ -167,3 +167,72 @@ test("scoreboard rejects provider error payloads and malformed team records", ()
   assert.match(centre, /if\(data\.error\|\|data\.success===false\)/);
   assert.match(centre, /cache:"no-store"/, "competition data requests should bypass the browser HTTP cache");
 });
+
+
+test("scoreboard ignores stale responses when the selected sport changes", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource, "scoreboard load function should be extractable");
+  const pending = [];
+  const elements = {
+    refresh: { disabled: false },
+    updated: { textContent: "" },
+    matches: { innerHTML: "" }
+  };
+  const context = {
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket", football: "Football" },
+    $: id => elements[id],
+    fetch: () => new Promise(resolve => pending.push(resolve)),
+    AbortSignal: { timeout: () => ({}) },
+    validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.map(x => x.id).join(","); },
+    esc: value => String(value)
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0] + "globalThis.inspect=()=>({matches,sport,requestSequence});", context);
+  const older = vm.runInContext("load()", context);
+  context.sport = "football";
+  const newer = vm.runInContext("load()", context);
+  pending[1]({ ok: true, json: async () => ({ matches: [{ id: "football-match", home: "A", away: "B" }] }) });
+  await newer;
+  pending[0]({ ok: true, json: async () => ({ matches: [{ id: "stale-cricket-match", home: "C", away: "D" }] }) });
+  await older;
+  assert.equal(context.inspect().matches[0].id, "football-match");
+  assert.equal(elements.matches.innerHTML, "football-match");
+  assert.equal(elements.refresh.disabled, false);
+});
+
+test("scoreboard failure clears stale scores and keeps a retry path", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource);
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  const context = {
+    sport: "cricket", filter: "all", matches: [{ id: "old-score" }], requestSequence: 0, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
+    $: id => elements[id], fetch: async () => { throw new Error("temporary outage"); },
+    AbortSignal: { timeout: () => ({}) }, validMatch: () => true, render: () => {}, esc: value => String(value)
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0] + "globalThis.inspect=()=>matches;", context);
+  await vm.runInContext("load()", context);
+  assert.equal(context.inspect().length, 1, "internal prior array remains but must not be presented as current");
+  assert.match(elements.matches.innerHTML, /temporarily unavailable/);
+  assert.match(elements.matches.innerHTML, /temporary outage/);
+  assert.equal(elements.refresh.disabled, false, "refresh control must be re-enabled after failure");
+});
+
+test("empty provider match arrays render a valid no-matches state", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource);
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  const context = {
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
+    $: id => elements[id], fetch: async () => ({ ok: true, json: async () => ({ matches: [] }) }),
+    AbortSignal: { timeout: () => ({}) }, validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.length ? "scores" : "no matches"; }, esc: value => String(value)
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0], context);
+  await vm.runInContext("load()", context);
+  assert.equal(elements.matches.innerHTML, "no matches");
+  assert.match(elements.updated.textContent, /^Updated /);
+});
