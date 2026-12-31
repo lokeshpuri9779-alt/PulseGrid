@@ -77,6 +77,12 @@ test('discount calculator catches numeric overflow',()=>{
   assert.match(disc('reverse',1.7e308,1),/outside the supported numeric range/);
 });
 
+test('discount sale calculation avoids intermediate overflow at 100% discount',()=>{
+  const output=disc('sale',1.7e308,100);
+  assert.match(output,/^You save: ₹/);
+  assert.match(output,/Sale price: ₹0\.00$/);
+});
+
 
 test('percentage calculator invalidates displayed result after edits',()=>{
   const output=pct('of',15,200,els=>els.get('x').dispatch('input'));
