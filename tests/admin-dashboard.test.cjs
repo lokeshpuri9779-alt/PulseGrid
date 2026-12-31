@@ -72,3 +72,15 @@ test('homepage search field has a visible focus-within indicator', () => {
   const css = fs.readFileSync(new URL('../styles.css', 'file://' + __filename), 'utf8');
   assert.match(css, /\.search:focus-within\s*\{[^}]*outline\s*:\s*3px solid var\(--lime\)/, 'keyboard focus on the search field should be visibly indicated');
 });
+
+test('homepage date difference calculator handles years below 0100 without Date.UTC remapping', () => {
+  const source = fs.readFileSync(new URL('../app.js', 'file://' + __filename), 'utf8');
+  assert.ok(source.includes('date.setUTCFullYear(year,month,day)'), 'homepage date helper should preserve four-digit years 0001–0099');
+  const start = source.indexOf('dateDifference:{');
+  const end = source.indexOf('\nage:{', start);
+  assert.ok(start >= 0 && end > start, 'date difference definition should exist');
+  const definition = source.slice(start, end);
+  assert.ok(definition.includes('utcDate(y,m-1,d)'), 'date parsing should use the year-safe UTC helper');
+  assert.ok(definition.includes('utcDate(first.getUTCFullYear(),first.getUTCMonth()+1,0)'), 'month arithmetic should use the year-safe UTC helper');
+  assert.doesNotMatch(definition, /Date\.UTC\(/, 'date difference must not use Date.UTC for years 0–99');
+});
