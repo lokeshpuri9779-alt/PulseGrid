@@ -111,7 +111,7 @@ test('Compound interest: accepts exactly one month at zero interest', () => {
   const app = loadPage('compound-interest-calculator.html', { principal: 12000, rate: 0, years: 1 / 12, monthly: 0 });
   app.click();
   assert.ok(app.elements.get('result').textContent.includes('Estimated future value: ₹12,000.00'));
-  assert.ok(app.elements.get('result').textContent.includes('1 monthly periods'));
+  assert.ok(app.elements.get('result').textContent.includes('1 monthly period'));
 });
 
 test('GST: zero-rate inclusive price has no tax and preserves the total', () => {
