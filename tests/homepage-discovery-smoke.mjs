@@ -37,7 +37,7 @@ try {
   const cards = page.locator("#tool-cards > .card");
   const total = await cards.count();
   assert.equal(total, 28, "homepage should expose all 28 tool cards");
-  assert.equal(await page.locator("#search-status").textContent(), "28 tools available.");
+  assert.equal(await page.locator("#search-status").textContent(), "28 of 28 tools shown.");
   await page.locator("#search").fill("gold jewellery");
   assert.equal(await cards.filter({ hasText: "Gold jewellery calculator" }).count(), 1);
   await page.locator("#search").fill("world clock");
