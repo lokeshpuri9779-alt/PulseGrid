@@ -148,6 +148,7 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /button\.setAttribute\("aria-expanded","false"\)/);
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
   assert.equal((centre.match(/class="player-profile-button" data-player-profile aria-expanded="false"/g) || []).length, 2, "squad and leaderboard player buttons should both expose collapsed state");
+  assert.equal(centre.includes(`data-player-slug="'+esc(playerSlug)+'" aria-expanded="false"`), false, "squad player buttons must not emit duplicate aria-expanded attributes");
 });
 
 test("scoreboard rejects provider error payloads and malformed team records", () => {
