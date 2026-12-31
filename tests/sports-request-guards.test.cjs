@@ -293,7 +293,7 @@ test("scoreboard timeout clears loading state and leaves refresh usable", async 
 
 
 test("competition centre provider requests recover after a transient HTTP failure", async () => {
-  const getJsonSource = (() => { const start = centre.indexOf("async function getJson("); const end = centre.indexOf("\\nfunction normaliseCompetition", start); return start >= 0 && end > start ? [centre.slice(start, end)] : null; })();
+  const getJsonSource = (() => { const start = centre.indexOf("async function getJson("); const end = centre.indexOf("function normaliseCompetition", start); return start >= 0 && end > start ? [centre.slice(start, end)] : null; })();
   assert.ok(getJsonSource, "competition provider request helper should be extractable");
   let calls = 0;
   const timeoutValues = [];
@@ -320,7 +320,7 @@ test("competition centre provider requests recover after a transient HTTP failur
 });
 
 test("competition centre rejects provider error payloads and malformed JSON", async () => {
-  const getJsonSource = (() => { const start = centre.indexOf("async function getJson("); const end = centre.indexOf("\\nfunction normaliseCompetition", start); return start >= 0 && end > start ? [centre.slice(start, end)] : null; })();
+  const getJsonSource = (() => { const start = centre.indexOf("async function getJson("); const end = centre.indexOf("function normaliseCompetition", start); return start >= 0 && end > start ? [centre.slice(start, end)] : null; })();
   assert.ok(getJsonSource);
   const payloads = [
     { error: "provider unavailable" },
