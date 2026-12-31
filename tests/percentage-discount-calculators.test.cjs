@@ -8,8 +8,9 @@ class Element {
   constructor(id) { this.id=id; this.value=''; this.textContent=''; this.placeholder=''; this.listeners={}; this.firstChild={textContent:''}; }
   addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }
   click() { for (const fn of this.listeners.click || []) fn({ target:this }); }
+  dispatch(type) { for (const fn of this.listeners[type] || []) fn({ target:this, key:"" }); }
 }
-function runPage(file, ids, values, button) {
+function runPage(file, ids, values, button, afterCalculate) {
   const html=readFileSync(join(__dirname,'..',file),'utf8');
   const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.equal(scripts.length,1,'expected one executable inline script');
@@ -17,17 +18,18 @@ function runPage(file, ids, values, button) {
   for (const [id,value] of Object.entries(values)) els.get(id).value=String(value);
   const document={
     querySelector(selector){ return els.get(selector.replace(/^#/,'')) || null; },
-    querySelectorAll(){ return []; }
+    querySelectorAll(){ return ids.filter(id=>["mode","x","y","price","discount"].includes(id)).map(id=>els.get(id)); }
   };
   vm.runInNewContext(scripts[0][1],{document,navigator:{},Number,Math,String,Promise});
   els.get(button).click();
+  if(afterCalculate)afterCalculate(els);
   return els.get('result').textContent;
 }
-const pct=(mode,x,y)=>runPage('percentage-calculator.html',
-  ['mode','x','y','calculate','result','copy-result','copy-status'],{mode,x,y},'calculate');
-const disc=(mode,price,discount)=>runPage('discount-calculator.html',
+const pct=(mode,x,y,afterCalculate)=>runPage('percentage-calculator.html',
+  ['mode','x','y','calculate','result','copy-result','copy-status'],{mode,x,y},'calculate',afterCalculate);
+const disc=(mode,price,discount,afterCalculate)=>runPage('discount-calculator.html',
   ['mode','price','price-label','discount','calculate','result','copy-result','copy-status'],
-  {mode,price,discount},'calculate');
+  {mode,price,discount},'calculate',afterCalculate);
 
 test('percentage of, ratio and reverse percentage',()=>{
   assert.equal(pct('of',15,200),'30');
@@ -73,4 +75,15 @@ test('discount calculator rejects invalid ranges and undefined reverse 100%',()=
 });
 test('discount calculator catches numeric overflow',()=>{
   assert.match(disc('reverse',1.7e308,1),/outside the supported numeric range/);
+});
+
+
+test('percentage calculator invalidates displayed result after edits',()=>{
+  const output=pct('of',15,200,els=>els.get('x').dispatch('input'));
+  assert.equal(output,'Values changed. Calculate again.');
+});
+
+test('discount calculator invalidates displayed result after edits',()=>{
+  const output=disc('sale',2000,25,els=>els.get('price').dispatch('input'));
+  assert.equal(output,'Values changed. Calculate again.');
 });
