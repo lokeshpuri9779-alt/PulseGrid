@@ -42,6 +42,7 @@ try {
   assert.match(await page.locator("#totalOut").innerText(), /1,31,817\.26/);
 
   await page.locator("#rate").fill("10000");
+  assert.equal(await page.locator("#resultCard").isVisible(), false, "editing an input hides the previous estimate");
   await page.locator("#weight").fill("5");
   await page.locator("#makingMode").selectOption("perGram");
   await page.locator("#makingRate").fill("400");
