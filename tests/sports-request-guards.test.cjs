@@ -517,3 +517,28 @@ test("team schedule filtering aborts detail requests from rows being replaced", 
   assert.deepEqual(aborted, panels.map(panel => panel.dataset.requestKey));
   assert.match(target.innerHTML, /No team fixtures match these filters/);
 });
+
+test("competition-centre date validation rejects impossible calendar dates", () => {
+  const start = centre.indexOf("function isValidIsoDate(");
+  const end = centre.indexOf("\n", start);
+  assert.ok(start >= 0 && end > start, "calendar date validator should be present");
+  const context = { Date };
+  vm.createContext(context);
+  vm.runInContext(centre.slice(start, end), context);
+  const cases = [
+    ["2024-02-29", true],
+    ["2026-12-31", true],
+    ["2026-02-29", false],
+    ["2026-02-31", false],
+    ["2026-13-01", false],
+    ["2026-00-10", false],
+    ["2026-4-01", false],
+    ["not-a-date", false],
+    ["", false]
+  ];
+  for (const [value, expected] of cases) {
+    assert.equal(context.isValidIsoDate(value), expected, value);
+  }
+  assert.equal((centre.match(/!isValidIsoDate\(date\)/g) || []).length, 2,
+    "both competition and team date forms must use calendar validation");
+});
