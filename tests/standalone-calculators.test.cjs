@@ -544,3 +544,19 @@ test('Date difference calculator: changing either date invalidates previous stat
   assert.equal(app.elements.get('result').textContent, 'Dates changed. Calculate again.');
   assert.equal(app.elements.get('stats').innerHTML, '');
 });
+
+test('Unit converters: changing value or units invalidates the previous conversion', () => {
+  const cases = [
+    ['speed-converter.html', { value: 100, from: 'kmh', to: 'mph' }, /km\/h = .* mph/],
+    ['area-converter.html', { value: 100, from: 'm2', to: 'ft2' }, /m² = .* ft²/],
+    ['volume-converter.html', { value: 100, from: 'l', to: 'ml' }, /L = .* mL/],
+    ['fuel-economy-converter.html', { value: 15, from: 'kmpl', to: 'usmpg' }, /km\/L = .* US MPG/],
+  ];
+  for (const [page, fields, expected] of cases) {
+    const app = loadPage(page, fields);
+    app.click();
+    assert.match(app.elements.get('result').textContent, expected, page + ' should calculate');
+    app.elements.get('from').dispatch('change');
+    assert.equal(app.elements.get('result').textContent, 'Values changed. Convert again.', page + ' should invalidate');
+  }
+});
