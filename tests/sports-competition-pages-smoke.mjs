@@ -13,7 +13,7 @@ try{
  const pages=[
   {file:"ipl-live-scores.html",slug:"indian-premier-league",sport:"cricket",sample:"2026-05-31",stats:false},
   {file:"fifa-world-cup-live-scores.html",slug:"fifa-world-cup",sport:"football",sample:"2026-07-19",stats:true,bracket:true},
-  {file:"indian-super-league-live-scores.html",slug:"indian-super-league",sport:"football",sample:"2025-04-12",stats:true}
+  {file:"indian-super-league-live-scores.html",slug:"indian-super-league",sport:"football",sample:"2026-12-22",stats:true}
  ];
  for(const item of pages){
   const page=await browser.newPage({viewport:{width:390,height:844}});
@@ -133,7 +133,7 @@ try{
   await page.locator("#team-results [data-team-match-detail]").click();
   await page.locator("#team-results").getByText("Team Sample Venue").waitFor();
   await page.locator("#team-results").getByText("Team Player").waitFor();
-  assert.equal(await page.locator("#match-date").inputValue(),new Date().toISOString().slice(0,10));
+  assert.equal(await page.locator("#match-date").inputValue(),await page.evaluate(()=>new Date().toISOString().slice(0,10)));
   assert.match(await page.locator("#fixture-results").innerText(),/Sample Away/);
   await page.locator("#fixture-results [data-match-detail]").click();
   await page.locator("#fixture-results").getByText("Sample Stadium").waitFor();
