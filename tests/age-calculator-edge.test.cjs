@@ -59,7 +59,7 @@ test('birthday countdown advances to next year after this year’s birthday',()=
 
 test('accepts and calculates dates in years 0001 through 0099',()=>{
   assert.equal(calculate('0001-01-01','0001-01-02'),
-    '0 years · 0 months · 1 day\n1 day lived\nNext birthday: 0001-01-01 (today)');
+    '0 years · 0 months · 1 day\n1 day lived\nNext birthday: 0002-01-01 (364 days away)');
 });
 test('calculates age and birthday countdown across year 0099 to 0100',()=>{
   assert.equal(calculate('0099-12-31','0100-01-01'),
