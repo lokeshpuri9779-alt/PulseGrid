@@ -162,4 +162,5 @@ test("scoreboard rejects provider error payloads and malformed team records", ()
   assert.equal(vm.runInContext("validMatch({home:'Home'})", context), false);
   assert.equal(vm.runInContext("validMatch({home:{},away:{name:'Away'}})", context), false);
   assert.match(centre, /if\(data\.error\|\|data\.success===false\)/);
+  assert.match(centre, /cache:"no-store"/, "competition data requests should bypass the browser HTTP cache");
 });
