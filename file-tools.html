@@ -4,6 +4,58 @@
 .file-main{max-width:1000px;margin:auto;padding:56px 24px 80px}.file-main h1{font-size:clamp(36px,6vw,60px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}.intro{color:var(--muted);max-width:680px}.privacy{margin:22px 0;padding:14px;border:1px solid #547b66;background:#142a2a;border-radius:10px;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 14px}.tabs button,.secondary{padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--lime);color:#101827;font-weight:800}.panel{padding:22px;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}.panel[hidden]{display:none}.panel h2{margin:0 0 5px}.panel p,.hint{color:var(--muted);font-size:13px}.fields{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:16px 0}.field{display:grid;gap:6px;flex:1;min-width:180px;color:var(--muted);font-size:13px}.field input,.field select{width:100%;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:var(--text);font:inherit}.go{min-height:44px;padding:10px 16px;border:0;border-radius:8px;background:var(--lime);color:#101827;font-weight:800;cursor:pointer}.out{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:14px;border-radius:8px;margin-top:14px;max-height:360px;overflow:auto;font-size:13px}.out:empty{display:none}#preview{display:block;max-width:100%;max-height:250px;margin-top:12px}a.download{display:inline-block;margin:10px;color:var(--blue);font-weight:700}.panel :focus-visible{outline:3px solid var(--lime);outline-offset:3px}@media(max-width:560px){.file-main{padding:40px 18px}.panel{padding:16px}.fields{display:grid}.go{width:100%}}
 .popular-tool{margin:18px 0;padding:15px 17px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.popular-tool a{font-weight:800;color:var(--lime)}.popular-tool span{display:block;margin-top:5px;color:var(--muted);font-size:13px}
 .pdf-preview-canvas{display:block;max-width:100%;height:auto;background:#fff;border-radius:8px;margin:12px auto}.compact-checkbox{width:auto;min-height:0}.editor-textarea{width:100%;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#0b1220;color:var(--text);font:inherit}
+
+/* File workspace UI refinement */
+.file-main{max-width:1120px;padding:48px 28px 88px}
+.file-main h1{max-width:850px;font-size:clamp(42px,6.8vw,72px);letter-spacing:-.07em}
+.file-main .intro{max-width:760px;font-size:17px;line-height:1.8}
+.popular-tool{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;padding:17px 19px;border-radius:14px;background:linear-gradient(120deg,rgba(197,245,138,.09),rgba(16,28,45,.94));border-color:rgba(197,245,138,.28)}
+.popular-tool span{width:100%;margin-top:2px}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin:20px 0;padding:16px 18px;border:1px solid rgba(139,213,255,.22);background:rgba(15,39,54,.58);border-radius:13px;line-height:1.65}
+.privacy:before{content:"✓";display:grid;place-items:center;flex:0 0 25px;height:25px;border-radius:50%;background:rgba(139,213,255,.12);color:var(--blue);font-weight:900}
+.tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:7px;margin:26px -8px 14px;padding:10px 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;background:rgba(8,15,28,.91);backdrop-filter:blur(16px);border:1px solid rgba(117,150,187,.18);border-radius:14px}
+.tabs button{flex:0 0 auto;min-height:43px;padding:10px 15px;border-radius:10px;color:#b8c8dc;background:#111f32;border-color:rgba(117,150,187,.2);font-size:13px;font-weight:750;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:linear-gradient(120deg,#c5f58a,#a9e8a1);border-color:transparent;color:#0b1722;box-shadow:0 5px 18px rgba(197,245,138,.13)}
+.panel{margin:14px 0;padding:clamp(18px,3vw,28px);border-radius:17px;background:linear-gradient(155deg,rgba(20,35,55,.98),rgba(12,23,39,.98));border-color:rgba(117,150,187,.24);box-shadow:0 12px 32px rgba(0,0,0,.13)}
+.panel h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.04em}
+.panel>p:not(.hint){max-width:760px;line-height:1.7}
+.fields{gap:14px;margin:17px 0;padding:14px;border:1px solid rgba(117,150,187,.13);border-radius:13px;background:rgba(7,16,29,.35)}
+.field{gap:8px;min-width:190px;color:#c0cde0;font-size:12px;font-weight:700;line-height:1.5}
+.field input,.field select{min-height:46px;border-radius:10px!important;border-color:#344a66!important;background:#0b1728!important}
+.field input[type=file]{min-height:48px;padding:8px;background:#0b1728!important;color:#aebed2;font-size:12px}
+.field input[type=file]::file-selector-button{margin-right:12px;padding:8px 11px;border:0;border-radius:7px;background:#213a55;color:#eaf5ff;font:inherit;font-weight:750;cursor:pointer}
+.field input[type=file]::file-selector-button:hover{background:#2d4e70}
+.field input[type=checkbox]{accent-color:#c5f58a}
+.go,.secondary{min-height:44px;padding:11px 16px;border-radius:10px;font-size:13px;font-weight:800}
+.go{background:linear-gradient(120deg,#c5f58a,#aeea9b);box-shadow:0 5px 16px rgba(197,245,138,.10)}
+.secondary{background:#182a41;border-color:#344a66;color:#dce9f8}
+.go:disabled,.secondary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.out{min-height:0;margin-top:14px;padding:14px 16px;border:1px solid rgba(139,213,255,.15);border-radius:11px;background:#091525;color:#cce7f7;line-height:1.65}
+.out:empty{display:none}
+.out:not(:empty){animation:fileOutputIn .22s ease-out}
+@keyframes fileOutputIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+#preview{max-height:320px;object-fit:contain;border:1px solid rgba(117,150,187,.2);border-radius:12px;background:#091525;padding:8px}
+.pdf-preview-canvas{max-height:520px;border:1px solid rgba(117,150,187,.25);box-shadow:0 8px 25px rgba(0,0,0,.18)}
+.editor-textarea{min-height:220px;line-height:1.65;border-radius:11px!important}
+.hint{font-size:12px;line-height:1.7}
+.related-tools{padding:20px;border-radius:14px;background:rgba(16,28,45,.75)}
+.related-tools p{display:flex;flex-wrap:wrap;gap:10px 20px}
+.related-tools a{color:var(--blue);font-weight:700}
+.file-main .panel[hidden]{display:none!important}
+@media(max-width:680px){
+ .file-main{padding:36px 17px 68px}
+ .file-main h1{font-size:clamp(40px,11vw,56px)}
+ .file-main .intro{font-size:15px}
+ .tabs{top:0;margin-left:-4px;margin-right:-4px;padding:8px 5px;border-radius:11px}
+ .tabs button{min-height:41px;padding:9px 12px;font-size:12px}
+ .panel{padding:16px;border-radius:14px}
+ .fields{display:grid;grid-template-columns:1fr;padding:11px;gap:11px}
+ .field{min-width:0}
+ .fields .go,.fields .secondary{width:100%}
+ .privacy{font-size:12px}
+ .popular-tool{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.out:not(:empty){animation:none}}
 </style>
 
 </head><body>
@@ -80,4 +132,6 @@ $("loadSheet").onclick=()=>{try{if(!book)throw Error("Choose a workbook first.")
 $("export").onclick=()=>{try{const t=$("sheetEditor").value;if(!t.trim())throw Error("Load a sheet and enter data first.");save(new Blob([String.fromCharCode(65279),t],{type:"text/csv;charset=utf-8"}),clean($("sheet").value||"sheet")+".csv");say("sheetOut","Exported edited CSV.")}catch(e){say("sheetOut",e.message)}};
 $("xlsxSave").onclick=async()=>{try{await window.pulseGridLoadLibrary("XLSX");const rows=parseCSV($("sheetEditor").value);if(!rows.length)throw Error("Load a sheet and enter data first.");const ws=XLSX.utils.aoa_to_sheet(rows),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,($("sheet").value||"Edited").slice(0,31));XLSX.writeFile(wb,"pulsegrid-edited-workbook.xlsx");say("sheetOut","Created a new XLSX from edited CSV. Formulas, macros and original formatting are not retained.")}catch(e){say("sheetOut",e.message)}};
 })();
+</script><script>
+(()=>{const inputs=[...document.querySelectorAll('input[type="file"]')];inputs.forEach(input=>{const label=input.closest("label");if(!label)return;const note=document.createElement("span");note.className="file-selection-note";note.setAttribute("aria-live","polite");note.textContent=input.multiple?"No files selected":"No file selected";input.insertAdjacentElement("afterend",note);input.addEventListener("change",()=>{const files=[...input.files];if(!files.length){note.textContent=input.multiple?"No files selected":"No file selected";return;}const total=files.reduce((sum,file)=>sum+file.size,0),size=total<1024*1024?(total/1024).toFixed(1)+" KB":(total/1024/1024).toFixed(2)+" MB";note.textContent=files.length+" file"+(files.length===1?"":"s")+" · "+size+(files.length===1?" · "+files[0].name:" selected");});});})();
 </script></body></html>
