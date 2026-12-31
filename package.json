@@ -1,0 +1,9 @@
+{
+  "name": "pulsegrid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PulseGrid calculator and utility website",
+  "scripts": {
+    "test": "node --test"
+  }
+}
