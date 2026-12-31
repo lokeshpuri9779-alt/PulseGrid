@@ -71,6 +71,8 @@ export class LeaflineApp {
   private loadingTask: ReturnType<typeof pdfjs.getDocument> | null = null;
   private docTask: ReturnType<typeof pdfjs.getDocument> | null = null;
   private busy = false;
+  /** Changes whenever the dirty state is updated, including repeated edits while a save is pending. */
+  private dirtyVersion = 0;
   private fitted: { preset: string; scale: number } | null = null;
   /** Password of the open document, re-used when the document is reloaded after page operations. */
   private password: string | null = null;
@@ -240,19 +242,23 @@ export class LeaflineApp {
 
   // ---------- Loading ----------
   async openFile(file: File, handle: FSFileHandle | null = null): Promise<void> {
-    if (this.busy || !(await this.confirmDiscard())) return;
-    const data = new Uint8Array(await file.arrayBuffer());
-    this.fileHandle = handle;
-    this.history = [];
-    this.password = null;
-    await this.load({ data }, file.name, {});
+    if (this.busy || !(await this.confirmDiscard()) || this.busy) return;
+    // Hold the shared operation lock while reading and loading so save/print/page operations
+    // cannot start against the previous document midway through a replacement.
+    this.busy = true;
+    try {
+      const data = new Uint8Array(await file.arrayBuffer());
+      this.fileHandle = handle;
+      this.history = [];
+      this.password = null;
+      await this.load({ data }, file.name, {});
+    } finally {
+      this.busy = false;
+    }
   }
 
   async openUrl(url: string): Promise<void> {
-    if (this.busy || !(await this.confirmDiscard())) return;
-    this.fileHandle = null;
-    this.history = [];
-    this.password = null;
+    if (this.busy || !(await this.confirmDiscard()) || this.busy) return;
     let name = "document.pdf";
     try { name = decodeURIComponent(new URL(url, location.href).pathname.split("/").pop() || name) || name; } catch { /* keep default */ }
     const displayName = name;
@@ -262,7 +268,15 @@ export class LeaflineApp {
       toast("For privacy, this build only opens PDFs selected from your device.", "error");
       return;
     }
-    await this.load({ url: resolved.href }, name, { displayName });
+    this.busy = true;
+    try {
+      this.fileHandle = null;
+      this.history = [];
+      this.password = null;
+      await this.load({ url: resolved.href }, name, { displayName });
+    } finally {
+      this.busy = false;
+    }
   }
 
   private async confirmDiscard(): Promise<boolean> {
@@ -372,6 +386,7 @@ export class LeaflineApp {
   }
 
   private setDirty(d: boolean): void {
+    this.dirtyVersion++;
     this.dirty = d;
     this.app.dataset.dirty = String(d);
     $("btnSave").title = d ? "Save changes (Ctrl+S)" : "Save (Ctrl+S)";
@@ -390,6 +405,12 @@ export class LeaflineApp {
     this.busy = true;
     try {
       const bytes = await this.currentBytes();
+      // currentBytes commits any pending annotation edit. Capture the version after that
+      // commit; if another edit is observed while writing, keep the document dirty.
+      const savedVersion = this.dirtyVersion;
+      const markSavedIfUnchanged = () => {
+        if (this.dirtyVersion === savedVersion) this.setDirty(false);
+      };
       const handle = this.fileHandle;
       if (handle && !forceDownload) {
         const perm = handle.requestPermission ? await handle.requestPermission({ mode: "readwrite" }) : "granted";
@@ -398,7 +419,7 @@ export class LeaflineApp {
           await w.write(bytes as unknown as BufferSource);
           await w.close();
           toast(`Saved ${handle.name}`, "success");
-          this.setDirty(false);
+          markSavedIfUnchanged();
           return;
         }
       }
@@ -412,7 +433,7 @@ export class LeaflineApp {
           this.fileHandle = h;
           this.fileName = h.name;
           toast(`Saved ${h.name}`, "success");
-          this.setDirty(false);
+          markSavedIfUnchanged();
           return;
         } catch (err) {
           if ((err as Error).name === "AbortError") return;
@@ -421,7 +442,7 @@ export class LeaflineApp {
       }
       downloadBytes(bytes, this.fileName);
       toast(`Downloaded ${this.fileName}`, "success");
-      this.setDirty(false);
+      markSavedIfUnchanged();
     } catch (err) {
       console.error(err);
       toast(`Could not save: ${(err as Error).message}`, "error", 6000);
