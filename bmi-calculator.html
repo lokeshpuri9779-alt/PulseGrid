@@ -17,6 +17,7 @@
  };
  units.addEventListener("change",updateUnits);
  updateUnits();
+ document.querySelectorAll(".calculator-panel input, .calculator-panel select").forEach(el=>{el.addEventListener("input",()=>{result.textContent="Values changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});el.addEventListener("change",()=>{result.textContent="Values changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});});
  button.addEventListener("click",()=>{
    const wRaw=weight.value;
    const w=Number(wRaw);
