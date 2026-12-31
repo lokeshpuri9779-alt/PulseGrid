@@ -240,7 +240,7 @@ export class LeaflineApp {
 
   // ---------- Loading ----------
   async openFile(file: File, handle: FSFileHandle | null = null): Promise<void> {
-    if (!(await this.confirmDiscard())) return;
+    if (this.busy || !(await this.confirmDiscard())) return;
     const data = new Uint8Array(await file.arrayBuffer());
     this.fileHandle = handle;
     this.history = [];
@@ -249,7 +249,7 @@ export class LeaflineApp {
   }
 
   async openUrl(url: string): Promise<void> {
-    if (!(await this.confirmDiscard())) return;
+    if (this.busy || !(await this.confirmDiscard())) return;
     this.fileHandle = null;
     this.history = [];
     this.password = null;
@@ -680,6 +680,7 @@ export class LeaflineApp {
   }
 
   private async pickFile(): Promise<void> {
+    if (this.busy) return;
     const win = window as PickerWindow;
     if (win.showOpenFilePicker) {
       try {
@@ -764,6 +765,7 @@ export class LeaflineApp {
   private async print(): Promise<void> {
     if (!this.pdf || this.busy) return;
     this.busy = true;
+    let task: ReturnType<typeof pdfjs.getDocument> | null = null;
     const pc = $("printContainer");
     // Browsers use the tab title for the printed PDF's title and the "Save as PDF" file name,
     // so show the plain document name (without the app suffix) while the print dialog is open.
@@ -772,15 +774,15 @@ export class LeaflineApp {
     try {
       // Print the current in-memory document including form values and annotations.
       const bytes = await this.currentBytes();
-      const task = pdfjs.getDocument({ data: bytes, cMapUrl: `${ASSETS}cmaps/`, standardFontDataUrl: `${ASSETS}standard_fonts/`, wasmUrl: `${ASSETS}wasm/`, iccUrl: `${ASSETS}iccs/` });
+      task = pdfjs.getDocument({ data: bytes, cMapUrl: `${ASSETS}cmaps/`, standardFontDataUrl: `${ASSETS}standard_fonts/`, wasmUrl: `${ASSETS}wasm/`, iccUrl: `${ASSETS}iccs/` });
       const doc = await task.promise;
       this.setLoading(true, "Preparing to print…");
       await printDocument(doc, pc, (d, t) => this.setLoading(true, `Preparing to print… ${d}/${t}`), this.viewer.pagesRotation);
-      await task.destroy();
     } catch (err) {
       console.error(err);
       toast(`Could not print: ${(err as Error).message}`, "error");
     } finally {
+      if (task) await task.destroy().catch(() => {});
       this.setLoading(false);
       this.busy = false;
       setTimeout(() => { clearPrint(pc); if (document.title === title.replace(/ — Leafline$/, "")) document.title = title; }, 1000);
@@ -916,12 +918,17 @@ export class LeaflineApp {
       void this.applyPageOp(`Deleted ${s.length} page(s)`, (b) => ops.deletePages(b, s), Math.max(1, Math.min(s[0] + 1, this.viewer.pagesCount - s.length)));
     };
     $("pgExtract").onclick = async () => {
-      if (!this.pdf) return;
+      if (!this.pdf || this.busy) return;
+      const selected = sel();
+      if (!selected.length) return;
+      this.busy = true;
+      this.setLoading(true, "Extracting pages…");
       try {
-        const out = await ops.extractPages(await this.currentBytes(), sel());
+        const out = await ops.extractPages(await this.currentBytes(), selected);
         downloadBytes(out, this.fileName.replace(/\.pdf$/i, "") + "-pages.pdf");
-        toast(`Extracted ${sel().length} page(s) to a new PDF`, "success");
+        toast(`Extracted ${selected.length} page(s) to a new PDF`, "success");
       } catch (err) { toast(`Extract failed: ${(err as Error).message}`, "error"); }
+      finally { this.setLoading(false); this.busy = false; }
     };
     $("pgInsertBlank").onclick = () => {
       const at = this.viewer.currentPageNumber;
@@ -929,6 +936,7 @@ export class LeaflineApp {
     };
     $("pgMerge").onclick = () => $<HTMLInputElement>("mergeInput").click();
     $<HTMLInputElement>("mergeInput").onchange = async (e) => {
+      if (this.busy) { (e.target as HTMLInputElement).value = ""; return; }
       const input = e.target as HTMLInputElement;
       const files = [...(input.files ?? [])];
       input.value = "";

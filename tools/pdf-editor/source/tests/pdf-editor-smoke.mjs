@@ -68,6 +68,14 @@ try {
   await page.locator("#pgRotateCw").click();
   await page.getByText("Rotated 1 page(s).", { exact: false }).waitFor({ state: "visible", timeout: 30000 });
   await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 7, null, { timeout: 30000 });
+  // Extraction must respect the shared operation lock so it cannot race with a save/page mutation.
+  await page.evaluate(() => { window.leafline.busy = true; });
+  let blockedExtractionDownload = false;
+  page.once("download", () => { blockedExtractionDownload = true; });
+  await page.locator("#pgExtract").click();
+  await page.waitForTimeout(150);
+  assert.equal(blockedExtractionDownload, false, "page extraction must not start while another document operation is busy");
+  await page.evaluate(() => { window.leafline.busy = false; });
   const extractPromise = page.waitForEvent("download", { timeout: 30000 });
   await page.locator("#pgExtract").click();
   const extracted = await extractPromise;
