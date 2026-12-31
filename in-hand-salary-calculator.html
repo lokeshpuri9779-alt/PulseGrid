@@ -127,12 +127,16 @@
  const $=id=>document.getElementById(id);
  const money=value=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(Math.round(value));
  const set=(id,value)=>$(id).textContent=money(value);
+ const invalidate=()=>{$("resultCard").hidden=true;$("error").textContent="";};
  const toggleCtc=()=>{
   const isCtc=$("salaryMode").value==="ctc";
   $("grossFields").hidden=isCtc;
   $("ctcFields").hidden=!isCtc;
+  invalidate();
  };
  $("salaryMode").addEventListener("change",toggleCtc);
+ ["gross","ctc","employerPf","gratuity","otherCtc","taxablePerquisites","pf","professionalTax","other"].forEach(id=>$(id).addEventListener("input",invalidate));
+ ["resident"].forEach(id=>$(id).addEventListener("change",invalidate));
  $("calculate").addEventListener("click",()=>{
   try{
    const isCtc=$("salaryMode").value==="ctc";
