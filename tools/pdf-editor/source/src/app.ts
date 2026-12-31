@@ -458,8 +458,11 @@ export class LeaflineApp {
   }
 
   private async undoPageOp(): Promise<void> {
+    // Check the operation lock before consuming the snapshot; an undo requested during
+    // save/print/page processing must remain available once that operation finishes.
+    if (this.busy) return;
     const prev = this.history.pop();
-    if (!prev || this.busy) return;
+    if (!prev) return;
     this.undoToast?.dismiss();
     this.undoToast = null;
     // Hold the busy flag so a held Ctrl+Z cannot start a second reload while this one is in flight.
