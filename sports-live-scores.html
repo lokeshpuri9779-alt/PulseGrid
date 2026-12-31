@@ -193,13 +193,13 @@ standingsSelect.addEventListener('change',()=>{const [selectedSport,slug]=standi
 
 $('fixture-date').addEventListener('change',()=>requestTokens.dateFixtures++);
 $('fixture-status').addEventListener('change',()=>requestTokens.dateFixtures++);
-$('fixture-competition-query').addEventListener('input',()=>{requestTokens.competitionSearch++;$('fixture-competition-results').textContent='';});
-$('player-query').addEventListener('input',()=>{requestTokens.playerSearch++;$('player-search-results').textContent='';});
+$('fixture-competition-query').addEventListener('input',()=>{requestTokens.competitionSearch++;$('fixture-competition-results').textContent='';$('fixture-competition-slug').value='';$('date-fixture-results').innerHTML='<div class="state-panel">Choose a competition result again, then load fixtures.</div>';});
+$('player-query').addEventListener('input',()=>{requestTokens.playerSearch++;$('player-search-results').textContent='';$('player-slug').value='';$('player-profile-results').textContent='Search and select a player again to load a profile.';});
 $('player-sport').addEventListener('change',()=>{requestTokens.playerSearch++;requestTokens.playerProfile++;$('player-search-results').textContent='';$('player-profile-results').textContent='Select a player for this sport.';});
-$('team-query').addEventListener('input',()=>{requestTokens.teamSearch++;$('team-search-results').textContent='';});
+$('team-query').addEventListener('input',()=>{requestTokens.teamSearch++;$('team-search-results').textContent='';$('team-slug').value='';$('team-results').textContent='Search and select a team again to load fixtures.';});
 $('team-sport').addEventListener('change',()=>{requestTokens.teamSearch++;requestTokens.teamFixtures++;$('team-search-results').textContent='';$('team-results').textContent='Select a team for this sport.';});
-$('h2h-team1-query').addEventListener('input',()=>{requestTokens.h2hSearch1++;requestTokens.h2h++;$('h2h-search-results1').textContent='';});
-$('h2h-team2-query').addEventListener('input',()=>{requestTokens.h2hSearch2++;requestTokens.h2h++;$('h2h-search-results2').textContent='';});
+$('h2h-team1-query').addEventListener('input',()=>{requestTokens.h2hSearch1++;requestTokens.h2h++;$('h2h-search-results1').textContent='';$('h2h-team1-slug').value='';$('h2h-results').textContent='Select both teams again to compare them.';});
+$('h2h-team2-query').addEventListener('input',()=>{requestTokens.h2hSearch2++;requestTokens.h2h++;$('h2h-search-results2').textContent='';$('h2h-team2-slug').value='';$('h2h-results').textContent='Select both teams again to compare them.';});
 $('h2h-sport').addEventListener('change',()=>{requestTokens.h2hSearch1++;requestTokens.h2hSearch2++;requestTokens.h2h++;$('h2h-search-results1').textContent='';$('h2h-search-results2').textContent='';});
 $('leader-stat').addEventListener('change',()=>requestTokens.leaders++);
 $('team-leader-competition').addEventListener('change',()=>requestTokens.teamLeaders++);
