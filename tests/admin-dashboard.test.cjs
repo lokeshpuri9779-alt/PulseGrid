@@ -53,3 +53,10 @@ test('homepage age calculator preserves four-digit years below 0100', () => {
   assert.ok(source.includes('d.setFullYear(y0,m0-1,d0)'), 'age modal should set the full year explicitly');
   assert.ok(!source.includes('new Date(y0,m0-1,d0)'), 'age modal must avoid Date constructor year remapping for 0–99');
 });
+
+test('homepage EMI calculator uses a stable formula and rejects non-finite results', () => {
+  const source = fs.readFileSync(new URL('../app.js', 'file://' + __filename), 'utf8');
+  assert.ok(source.includes('p*r/(1-Math.pow(1+r,-n))'), 'homepage EMI should avoid exponential overflow in the numerator');
+  assert.ok(source.includes('if(!valid(m,total,interest))return show("Result is outside the supported numeric range.")'), 'homepage EMI should reject unsupported results');
+  assert.ok(!source.includes('p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)'), 'homepage EMI must not use the overflow-prone formula');
+});
