@@ -492,3 +492,28 @@ test("detail panels remain closable while their requests are loading", () => {
   assert.match(player, /abortRequest\(panel\.dataset\.requestKey\)/);
   assert.match(team, /abortRequest\(panel\.dataset\.requestKey\)/);
 });
+
+
+test("team schedule filtering aborts detail requests from rows being replaced", () => {
+  const start = centre.indexOf("function renderTeamScheduleRows(");
+  const end = centre.indexOf("async function loadFixtures", start);
+  assert.ok(start >= 0 && end > start, "team schedule renderer should be extractable");
+  const aborted = [];
+  const panels = [
+    { dataset: { requestKey: "team-match-detail:cricket:old-one" } },
+    { dataset: { requestKey: "team-match-detail:cricket:old-two" } }
+  ];
+  const target = {
+    querySelectorAll: selector => {
+      assert.equal(selector, ".team-match-detail");
+      return panels;
+    },
+    innerHTML: ""
+  };
+  const context = { Date, abortRequest: key => aborted.push(key) };
+  vm.createContext(context);
+  vm.runInContext(centre.slice(start, end), context);
+  vm.runInContext("renderTeamScheduleRows([], target)", vm.createContext({ ...context, target }));
+  assert.deepEqual(aborted, panels.map(panel => panel.dataset.requestKey));
+  assert.match(target.innerHTML, /No team fixtures match these filters/);
+});
