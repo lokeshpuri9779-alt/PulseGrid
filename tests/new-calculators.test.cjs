@@ -184,3 +184,27 @@ test('Percentage calculator: percentage change avoids overflow when values have 
 test('Percentage calculator: percentage change reports unsupported range when true result overflows', () => {
   assert.equal(loadPercentage('change', 1e-308, 1e308), 'The result is outside the supported numeric range.');
 });
+
+
+function convertCgpaPercentage(mode, value, factor) {
+  const html = readFileSync(join(root, 'cgpa-percentage-converter.html'), 'utf8');
+  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+  assert.ok(script);
+  const elements = new Map();
+  for (const id of ['mode', 'value', 'factor', 'calculate', 'result']) elements.set(id, new MockElement(id));
+  elements.get('mode').value = mode;
+  elements.get('value').value = String(value);
+  elements.get('factor').value = String(factor);
+  const document = { querySelector(selector) { return elements.get(selector.replace(/^#/, '')) || null; }, querySelectorAll() { return []; } };
+  vm.runInNewContext(script, { document, Number, Math, String, navigator: {} });
+  elements.get('calculate').click();
+  return elements.get('result').textContent;
+}
+
+test('CGPA converter: rejects a factor below the input minimum', () => {
+  assert.equal(convertCgpaPercentage('cgpa', 8, 0.001), 'Enter a valid value and a conversion factor from 0.01 to 10.');
+});
+
+test('CGPA converter: accepts the minimum supported factor', () => {
+  assert.equal(convertCgpaPercentage('cgpa', 8, 0.01), '8 CGPA × 0.01 = 0.08% (using the selected factor).');
+});
