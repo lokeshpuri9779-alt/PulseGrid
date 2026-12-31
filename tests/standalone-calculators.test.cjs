@@ -449,3 +449,13 @@ test('GPA guide: explains credit-weighted formulas and links calculator', () => 
   assert.match(gpaGuide, /Cumulative CGPA = Σ \(semester GPA × semester credits\)/);
   assert.match(gpaGuide, /href="gpa-cgpa-calculator\.html"/);
 });
+
+
+test('Gold jewellery discovery copy includes every supported purity', () => {
+  const page = readFileSync(join(root, 'gold-jewellery-calculator.html'), 'utf8');
+  const index = readFileSync(join(root, 'finance-calculators.html'), 'utf8');
+  for (const purity of ['22K', '24K', '18K', '14K']) {
+    assert.ok(page.includes(purity), 'gold calculator should describe ' + purity + ' support');
+    assert.ok(index.includes(purity), 'finance index should advertise ' + purity + ' support');
+  }
+});
