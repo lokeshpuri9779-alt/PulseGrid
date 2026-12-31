@@ -479,3 +479,16 @@ test("manual refresh aborts an in-flight scoreboard request and can recover", as
   assert.equal(elements.matches.innerHTML, "refresh-recovered");
   assert.equal(elements.refresh.disabled, false, "refresh control must recover after cancellation");
 });
+
+
+test("detail panels remain closable while their requests are loading", () => {
+  const fixture = centre.slice(centre.indexOf('target.querySelectorAll("[data-match-detail]")'), centre.indexOf("function collectTables"));
+  const player = centre.slice(centre.indexOf("function bindPlayerProfileButtons"), centre.indexOf("function renderTables"));
+  const team = centre.slice(centre.indexOf("function renderTeamScheduleRows"), centre.indexOf("async function load"));
+  assert.match(fixture, /button\.disabled=false;button\.textContent="Loading details…"/);
+  assert.match(player, /button\.setAttribute\("aria-expanded","true"\);button\.disabled=false;panel\.innerHTML/);
+  assert.match(team, /button\.setAttribute\("aria-expanded","true"\);button\.disabled=false;button\.textContent="Loading details…"/);
+  assert.match(fixture, /abortRequest\(panel\.dataset\.requestKey\)/);
+  assert.match(player, /abortRequest\(panel\.dataset\.requestKey\)/);
+  assert.match(team, /abortRequest\(panel\.dataset\.requestKey\)/);
+});
