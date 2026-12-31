@@ -1,66 +1,29 @@
-# PulseGrid production-readiness gates
+# PulseGrid production-readiness status
 
-This checklist is intentionally documentation-only. It does not deploy resources, create a database, enable GitHub Actions, change DNS, or incur charges.
+**Last reconciled:** 2026-12-31
 
-## Non-negotiable operating constraints
+## Current production product
 
-- Keep GitHub Actions CI and scheduled workflows disabled.
-- Prefer Cloudflare free-tier Pages, Workers, and D1. Do not upgrade plans or enable paid services without explicit approval.
-- Keep the live-trend design at a one-minute Worker Cron Trigger cadence, while honoring per-source rate limits, retry backoff, and provider terms.
-- Do not claim live trends are operational until the deployed Worker, D1 binding, cron trigger, and browser response have all been verified.
-- Keep search indexing disabled until the production HTTPS origin is deployed and audited.
-- Never commit API tokens, account IDs that are treated as secrets, database credentials, or local environment files.
+PulseGrid's current production product is a static site deployed from the repository root on GitHub Pages: https://lokeshpuri9779-alt.github.io/PulseGrid/. The current `main` tree contains the static frontend and assets; it is not the incomplete 52-entry recovery repository described in the historical notes below. The repository has 486 tracked files, 42 public sitemap URLs and nine GitHub Actions workflow definitions.
 
-## Deployment gates
+At the start of this audit, Pages deployment run 52985603235 succeeded on commit `ff2df0ad47292bfb133c52858380c3d2927619c8`; the corresponding utility regression run 52985605478 also passed. The 2026-12-31 static audits checked all 42 sitemap pages for SEO, accessibility baseline and first-party performance budgets.
 
-### 1. Source completeness
+## Current operating boundaries
 
-- Confirm the repository contains the full static site, all referenced assets, the Worker source, D1 schema/migrations, and deployment instructions.
-- Check that every referenced script, stylesheet, icon, manifest, and offline-cache entry exists.
-- Confirm the documented build/deploy commands match files that actually exist.
-- Run the project's local tests and static checks manually; do not add or enable CI as a shortcut.
+- GitHub Actions workflows are active. Their existence is intentional and contradicts the old candidate policy that required CI to be disabled.
+- Keep the project zero-cost-first. Do not provision paid services, create external resources, change DNS or configure secrets without explicit approval.
+- The custom `pulsegrid.runs-at.dev` domain is not confirmed live; use the GitHub Pages project URL as the known public origin.
+- Search Console account verification, sitemap submission and indexing are not confirmed.
+- AdSense code and publisher ID are present, but publisher approval, ad units, ad delivery and revenue are unconfirmed. Review consent/CMP requirements before serving ads where required.
+- The SportScore API and public CDN libraries are external dependencies. Static tests do not establish their uptime or third-party policy compliance.
+- The Cloudflare Worker, D1 database and Cron Trigger are not deployed or verified. Treat them as an experimental backend candidate, not a live service.
+- No custom `_headers` file exists in the current repository. GitHub Pages response headers have not been independently verified; do not claim a configured CSP, HSTS or other custom security headers.
+- The orphaned `sw.js` is not registered by current public pages and contains missing precache paths. Do not activate it until a PWA implementation is intentionally completed.
+- Automated accessibility checks are a static baseline, not WCAG certification. Comprehensive real-device, cross-browser and screen-reader testing remains outstanding.
 
-### 2. Cloudflare configuration
+## Historical recovery-candidate notes
 
-- Confirm the Pages project points to the intended production branch and correct output directory.
-- Configure the Worker route/API URL and exact allowed website origin.
-- Bind the intended D1 database and apply migrations deliberately.
-- Configure the one-minute Cron Trigger only after the Worker and D1 binding are ready.
-- Keep provider credentials in Worker secrets, never in source files or client-side JavaScript.
-- Verify free-tier usage limits and add bounded upstream response sizes, timeouts, and per-source backoff.
-- For the current D1 Free limits, design within 500 MB per database, 5 GB total account storage, 10 databases per account, 5 million rows read/day, 100,000 rows written/day, and 1,000 D1 queries per Worker invocation. Free-tier reads/writes are enforced and queries fail after daily limits are exceeded until reset at 00:00 UTC.
-- Prefer indexed lookups and `db.batch()` for related writes: a batch counts as one D1 query invocation even when it contains multiple statements. Keep trend retention bounded and avoid full-table scans.
-- Workers Free currently allows 100,000 requests/day, 10 ms CPU per invocation, 50 subrequests per invocation, and five Cron Triggers per account. A Cron invocation is limited to 15 minutes wall time. Design for these ceilings rather than assuming paid-tier headroom.
-- Cloudflare Cron Triggers run on UTC. The every-minute expression is `* * * * *`; allow for trigger configuration propagation (documented as up to 15 minutes) before judging a missing first invocation. A one-minute trigger is a polling opportunity, not a guarantee that every upstream source publishes new data each minute.
-
-### 3. Live-trend acceptance
-
-- Verify a successful Worker response from the deployed origin, including correct CORS headers.
-- Verify a browser request receives valid JSON and a trustworthy freshness timestamp.
-- Verify a D1 outage, upstream 429, malformed payload, and oversized response fail safely.
-- Verify retry/backoff behavior does not turn a failed refresh into a fresh-data claim.
-- Verify the browser refreshes approximately every 60 seconds while visible, pauses or reduces work in background tabs, and recovers after temporary failures.
-
-### 4. Security, accessibility, and performance
-
-- Check CSP and cross-origin policy against the actual deployed origin.
-- Confirm external links are safe, user content is rendered as text, and no secrets enter browser bundles.
-- Test keyboard-only navigation, visible focus, dialog focus handling, reduced motion, labels, and error announcements.
-- Measure mobile Core Web Vitals on the deployed site; do not substitute static estimates for field measurements.
-- Verify third-party dependencies, license terms, pinned versions, and integrity strategy before production use.
-
-### 5. SEO, analytics, and monetization
-
-- Enable indexing only after the canonical HTTPS domain, redirects, sitemap, robots rules, metadata, and structured data are verified.
-- Use consent-based, data-minimizing analytics. Do not collect raw calculator inputs or sensitive search terms.
-- Do not add ad scripts or paid analytics until their privacy, performance, and cost implications are reviewed.
-- Evaluate monetization only with measured traffic, engagement, page performance, and policy compliance. Do not infer revenue from impressions or test results.
-
-## Release evidence to record
-
-For each release, record the commit SHA, test command and result, manual browser/device checks, deployed URL, Worker URL, D1 migration status, Cron Trigger status, and any known limitations. Mark an item **unverified** when no direct evidence exists.
-
-## Current known status
+The following dated entries describe an earlier archive-recovery and Cloudflare/PWA candidate. They are preserved for engineering history only. Statements about a missing frontend, 52-entry repository, disabled workflows, placeholder production domain or incomplete static synchronization do not describe the current `main` branch.
 
 As inspected on 2026-12-27, the recursive `main` tree is not truncated and contains 52 entries (43 files and 9 directories), including one HTML entrypoint (`admin.html`). The repository now includes a candidate trend Worker at `cloudflare/src/worker.js`, D1 schema, Wrangler template, Worker README, a mocked Worker regression suite, and restored `admin.html` and `sw.js`, in addition to the two calculator scripts and project documentation. The restored `admin.html` and `sw.js` are entrypoint scaffolding whose referenced frontend assets are still absent from `main`. The complete static site is still not present in `main`; the 76-tool frontend's production pages, CSS bundle, sitemap, manifest, data files, and full page-script set have not been imported. The deployment status file therefore remains correct that the complete static site has not been uploaded, and the repository must not be deployed as the website.
 

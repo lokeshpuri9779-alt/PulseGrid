@@ -1,6 +1,6 @@
 # PulseGrid release status
 
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 ## Current release
 
@@ -54,15 +54,16 @@ PulseGrid currently presents **28 homepage tool cards**: 21 browser-based calcul
 
 ## Source-level checks
 
-- All 18 modal tool IDs are unique and have matching modal definitions.
-- Sitemap-to-file mapping is checked by `scripts/check_seo.py`; current sitemap inventory is 42 URLs.
-- Regression file `tests/standalone-calculators.test.cjs` defines 56 test cases.
-- The recorded in-memory V8 mock-DOM pass covered all 49 existing scenarios with 62 assertions; five GPA/CGPA source checks and two GPA-guide source checks are defined but not executed.
-- The Node command `node --test tests/standalone-calculators.test.cjs` has not been run in this environment.
-- Real desktop/mobile browser and screen-reader QA remains outstanding.
+- The homepage presents 28 tool cards; the XML sitemap contains 42 public URLs.
+- The 2026-12-31 SEO audit passed all 42 sitemap URLs: unique entries, existing HTML targets, matching canonicals, titles, descriptions, one H1 per page and valid local link/fragment targets.
+- The 2026-12-31 accessibility baseline audit checked all 42 sitemap pages and reported zero issues.
+- The 2026-12-31 static performance audit passed all 42 sitemap pages and their first-party resource budgets. The largest HTML page was `sports-live-scores.html` at 58,674 bytes against a 65,536-byte limit.
+- The utility regression workflow passed on commit `ff2df0ad47292bfb133c52858380c3d2927619c8`: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985605478
+- Focused salary and gold calculator validation workflows passed earlier on 2026-12-31. Those workflow runs are not a substitute for a full browser/device audit.
+- Real-device, cross-browser and comprehensive screen-reader testing remain outstanding.
 
-- CGPA-to-percentage converter added with editable factor and explicit institution-specific formula warning.
-- GPA/CGPA calculator added for credit-weighted semester GPA and cumulative CGPA, with editable maximum grade-point scale and user-entered course grade points.
+- CGPA-to-percentage converter supports an editable institution-specific factor and an explicit formula warning.
+- GPA/CGPA calculator supports credit-weighted semester GPA and cumulative CGPA with an editable grade-point scale.
 
 ## Traffic and monetization priorities
 

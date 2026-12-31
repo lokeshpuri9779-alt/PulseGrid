@@ -1,6 +1,6 @@
 # PulseGrid deployment status
 
-Last reconciled: 2026-12-29
+Last reconciled: 2026-12-31
 
 ## Public release
 
@@ -16,11 +16,15 @@ Last reconciled: 2026-12-29
 
 ## Latest verified deployment
 
-The documentation release at commit `4f04d8d5a36a2e5fa6dcbd9ecb382c7b94c64533` deployed successfully through GitHub Pages:
+The latest deployment verified at the start of this audit was commit `ff2df0ad47292bfb133c52858380c3d2927619c8`, deployed successfully through GitHub Pages on 2026-12-31:
 
-https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52555040174
+https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985603235
 
-Subsequent documentation commits trigger a new Pages workflow. Verify the newest workflow's final conclusion before describing those newer commits as deployed.
+The matching utility regression run also succeeded:
+
+https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985605478
+
+Every later source revision must be checked against its own Pages workflow before being described as deployed.
 
 ## SEO and discovery
 

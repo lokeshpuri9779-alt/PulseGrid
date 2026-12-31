@@ -28,7 +28,7 @@ PulseGrid's homepage currently presents **28 tool cards**: 21 browser-based calc
 20. Exam marks percentage calculator (weighted multi-subject marks)
 21. Attendance calculator (current attendance and target planning)
 
-No account, analytics, database, paid API, or server-side calculator processing is required.
+No account, remote analytics service, database, paid API, or server-side calculator processing is required. The optional local telemetry module is browser-local and off by default.
 
 ## Dedicated calculator pages and guides
 
@@ -108,7 +108,7 @@ This is a deliberately lightweight static MVP. Historical recovery archives and 
 
 ## Regression smoke tests
 
-Dependency-free Node.js smoke tests now contain 63 cases covering representative calculations across all 21 standalone calculator pages. The original 56-case suite covers 18 pages; seven additional cases cover GPA/CGPA, marks percentage and attendance. Run the full local Node.js and Python regression suites from the repository root with:
+The checked-in Node.js and Python suites cover calculator formulas and boundaries, request-race guards, file-processing helpers, local telemetry, sports rendering and static release checks. The local runner executes every `*.test.cjs` and `*.test.mjs` file plus the complete Python unittest suite. Run from the repository root with:
 
 ```sh
 sh scripts/test-all.sh
@@ -117,7 +117,7 @@ sh scripts/test-all.sh
 To run only the Node.js tests:
 
 ```sh
-node --test tests/*.test.cjs
+node --test tests/*.test.cjs tests/*.test.mjs
 ```
 
 The tests use Node's built-in test runner and lightweight DOM mocks; they do not add a site build step or CI workflow. Eight focused in-memory mock-DOM checks passed for the three newer calculators during development. These source-level checks are not a substitute for running the complete local suite or testing in real desktop and mobile browsers.

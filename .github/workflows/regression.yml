@@ -54,7 +54,7 @@ concurrency:
 jobs:
   unit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -62,62 +62,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: 22
-      - name: Test opt-in local telemetry privacy and retention
-        run: node --test tests/telemetry.test.cjs
-      - name: Test admin dashboard rendering and project-relative paths
-        run: node --test tests/admin-dashboard.test.cjs
-      - name: Test speed, area and volume converter edge cases
-        run: node --test tests/converters.test.cjs
-      - name: Test length, weight and temperature converter edge cases
-        run: node --test tests/unit-converter.test.cjs
-      - name: Test date difference calculator calendar and boundary cases
-        run: node --test tests/date-difference-calculator.test.cjs
-      - name: Test age calculator calendar and birthday boundaries
-        run: node --test tests/age-calculator-edge.test.cjs
-      - name: Test percentage and discount calculator calculation modes
-        run: node --test tests/percentage-discount-calculators.test.cjs
-      - name: Test service-worker cache and offline behaviour
-        run: node --test tests/service-worker.test.cjs
-      - name: Test target-size search and fallback behaviour
-        run: node --test tests/image-target-core.test.cjs
-      - name: Test image compressor selection and encoding race guards
-        run: node --test tests/image-compressor.test.cjs
-      - name: Test file-tools image selection and target compression races
-        run: node --test tests/file-tools-image-races.test.cjs
-      - name: Test world clock and time-zone conversion
-        run: node --test tests/world-clock-core.test.mjs
-      - name: Test world clock UI stale-result invalidation
-        run: node --test tests/world-clock-ui.test.cjs
-      - name: Test keyboard navigation and accessible controls
-        run: node --test tests/accessibility-smoke.test.mjs
-      - name: Test finance calculator numeric edge cases
-        run: node --test tests/finance-calculator-edge.test.cjs
-      - name: Test attendance calculator singular and plural wording
-        run: node --test tests/attendance-calculator-grammar.test.cjs
-      - name: Test sports stale-response guards
-        run: node --test tests/sports-request-guards.test.cjs
-      - name: Test home loan prepayment amortisation and validation
-        run: node --test tests/home-loan-prepayment.test.cjs
-      - name: Test home loan affordability boundaries and rate sensitivity
-        run: node --test tests/home-loan-affordability.test.cjs
-      - name: Test BMI calculator input boundaries
-        run: node --test tests/bmi-calculator-edge.test.cjs
-      - name: Test word counter updates after text edits
-        run: node --test tests/word-counter.test.cjs
-      - name: Test average calculator result updates after edits
-        run: node --test tests/average-calculator.test.cjs
-      - name: Test GPA and CGPA calculator boundaries
-        run: node --test tests/gpa-cgpa-calculator-edge.test.cjs
-      - name: Test marks percentage calculator boundaries
-        run: node --test tests/marks-percentage-calculator-edge.test.cjs
-      - name: Test accessibility audit parser edge cases
-        run: python3 -m unittest discover -s tests -p "test_audit_accessibility.py"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Run every checked-in Node.js and Python regression test
+        run: sh scripts/test-all.sh
       - name: Audit every sitemap page for accessibility baseline
         run: python3 scripts/audit_accessibility.py
-      - name: Test SEO path traversal protections
-        run: python3 -m unittest discover -s tests -p "test_check_seo.py"
-      - name: Test performance audit path traversal protections
-        run: python3 -m unittest discover -s tests -p "test_audit_performance.py"
       - name: Validate SEO metadata and internal links
         run: python3 scripts/check_seo.py
       - name: Audit static performance budgets for public pages

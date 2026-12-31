@@ -1,48 +1,32 @@
 # PulseGrid release gate
 
-Production release is blocked until every gate below is evidenced against the same source revision.
+**Last reconciled:** 2026-12-31
 
-## Current repository blockers
+## Current deployed product
 
-- The complete static frontend is not synchronized into `main`; the root pages, tool pages, styles, runtime scripts, manifests, sitemap and headers are missing.
-- A real production HTTPS origin and matching canonical/OG/JSON-LD/sitemap URLs have not been supplied.
-- The Worker endpoint, Cloudflare account configuration, D1 binding/database and Cron Trigger have not been configured or verified.
-- The candidate Worker is tested with mocks only; no live provider, D1 or Cron test has been performed.
-- Browser-level functional, responsive, accessibility, CSP, security-header and Core Web Vitals audits remain outstanding.
-- Search indexing must remain disabled until the production audit is complete.
+The current product is the static GitHub Pages site at https://lokeshpuri9779-alt.github.io/PulseGrid/, served from the `main` branch and repository root. At the start of this audit, commit `ff2df0ad47292bfb133c52858380c3d2927619c8` had a successful Pages deployment (run 52985603235) and a successful utility regression workflow (run 52985605478).
 
-## Required preflight
+The current repository contains the public static frontend, its assets, 42 sitemap URLs and nine GitHub Actions workflow definitions. The site is not missing from `main`; GitHub Actions are active. The 2026-12-31 static audits passed the 42-page SEO, accessibility-baseline and performance checks.
 
-First configure the real domain and Worker endpoint locally after they are known:
+## Remaining release and operating gates
 
-```sh
-python scripts/configure_site.py --origin https://your-domain.tld --worker-url https://your-worker.workers.dev/api/trends
-```
+- The GitHub Pages project URL is the verified public origin. The custom domain `pulsegrid.runs-at.dev` is not confirmed as live.
+- A Google Search Console verification HTML file exists in the repository, but account-side verification, sitemap submission and indexing are not confirmed.
+- The AdSense loader and publisher ID are present, and the root-site `ads.txt` record exists. Publisher approval, ad-unit configuration, ad delivery and revenue remain unconfirmed.
+- Review Google consent requirements and provide a certified CMP where required before serving ads in applicable regions.
+- The SportScore API is an external dependency. Automated source checks do not prove current provider uptime or uninterrupted live data.
+- Comprehensive real-device, cross-browser, screen-reader and deployed HTTP-header checks remain outstanding. No custom `_headers` file is present in this repository; do not claim a configured CSP or other custom response headers.
+- The Cloudflare Worker, D1 database and Cron Trigger remain a separate, undeployed candidate. Their presence in the repository does not make the backend operational.
 
-This keeps search indexing blocked. Enabling indexing requires the additional explicit flags `--enable-indexing --confirm-public-indexing` and should only happen after the public SEO/security review.
+## Scope of the legacy release preflight
 
-Run:
+`scripts/release-preflight.cjs` and its tests describe a separate historical Cloudflare/PWA candidate. That preflight requires a configured Wrangler file, a Worker endpoint, custom `_headers`, a service-worker precache tree and no GitHub Actions workflows. Those are not the deployment contract for the current static GitHub Pages product. Do not use that candidate preflight's expected blockers as evidence that the current Pages site is absent or undeployed.
 
-```sh
-node scripts/release-preflight.cjs
-```
+The checked-in `sw.js` is not registered by the current public pages. Its precache list references files that are not in the current site tree (including `offline.html`, `tools.html`, `assets/styles.css` and `assets/app.js`). It is a dormant legacy PWA artifact and must not be registered until it is repaired or removed deliberately.
 
-The preflight requires a complete static source tree, `cloudflare/wrangler.toml`, an HTTPS site origin and HTTPS Worker endpoint, no unresolved production placeholders, and no GitHub Actions workflows. Supply configuration deliberately through environment variables:
+## Historical recovery-candidate notes
 
-```sh
-PULSEGRID_SITE_ORIGIN=https://your-domain.tld \
-PULSEGRID_WORKER_URL=https://your-worker.workers.dev/api/trends \
-node scripts/release-preflight.cjs
-```
-
-The example values above are placeholders, not approved production values. The preflight is a local guard, not a substitute for live verification or explicit deployment approval.
-
-## Approval boundary
-
-No DNS changes, deployment, paid upgrades, production credentials, CI activation, or irreversible external actions without explicit user approval.
-
-
-The preflight also rejects a missing/dummy D1 UUID, a non-`DB` binding, any Cron schedule other than exactly one `* * * * *` trigger, mismatched frontend Worker URL, and any GitHub Actions workflow file. Its eight regression tests run with `node --test tests/release-preflight.test.cjs`.
+The dated notes below describe earlier recovery archives and proposed Cloudflare/PWA deployments. They are retained as historical engineering context and must not be read as the current `main` branch or current Pages deployment status.
 
 ## Run 71 preflight accuracy note
 

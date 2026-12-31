@@ -1,32 +1,34 @@
-# Static security and accessibility audit
+# PulseGrid security and accessibility audit
 
-## Scope
+**Last reconciled:** 2026-12-31
 
-Static review of the recovered 76-tool candidate ZIP. This is not a penetration test, browser test, or Cloudflare deployment test.
+## Current scope
+
+This review covers the current GitHub Pages site in `main`, not the separate 76-tool recovery archive described in the historical notes below.
 
 ## Checks completed
 
-- All 99 HTML files parsed by the static audit.
-- No missing `alt` attributes found on image elements.
-- No unlabelled form controls found in the scan.
-- No unnamed buttons found after checking rendered button text and accessible-name attributes.
-- No external links with `target="_blank"` missing both `noopener` and `noreferrer`.
-- No executable inline script blocks found; inline JSON-LD structured data was excluded from that count.
-- No occurrences of `eval()`, `new Function()`, or `document.write()` found in the scanned local JavaScript/MJS assets.
-- The global response headers include content-type sniffing protection, frame denial, a restrictive permissions policy, and a CSP with `object-src 'none'` and `base-uri 'self'`.
-- Admin page is marked noindex and receives no-store response policy.
+- SEO audit: all 42 unique sitemap URLs map to existing HTML pages; canonical URLs, titles, descriptions, one H1 per page and local link/fragment targets pass.
+- Accessibility baseline: all 42 sitemap pages checked; zero static baseline issues were reported for language, viewport, landmarks, skip links, IDs, ARIA references, labels, images and fragment targets.
+- Static performance audit: all 42 sitemap pages and first-party assets pass configured size budgets. `sports-live-scores.html` is the largest HTML page at 58,674 bytes against a 65,536-byte budget.
+- The latest utility regression workflow passed on the audit baseline revision. Focused browser smoke workflows exist for selected file, salary, gold, home-loan and sports functionality.
 
-## Findings requiring release follow-up
+## Findings and limitations
 
-1. Six PDF tool pages load `pdf-lib@1.17.1` from jsDelivr without Subresource Integrity. The package version is pinned, and the pages disclose the third-party connection, but exact integrity metadata still needs to be generated from the exact UMD asset bytes or the library should be vendored and reviewed. Do not copy a hash for a different ESM build.
-2. The CSP currently permits inline styles via `style-src 'unsafe-inline'`. This appears to support the current static design; a nonce/hash migration can be considered after the full site is restored and browser-tested.
-3. Canonical, Open Graph, JSON-LD, and sitemap URLs still contain `example.com`. The safe robots policy currently blocks indexing. Keep both safeguards until the actual production domain is confirmed.
-4. Static review does not prove that all dynamic content remains safe at runtime. Re-run browser-based accessibility, CSP, DOM-XSS, and file-handling checks before release.
+1. The sports pages make direct browser requests to SportScore. Search terms and selected sport, team/player/competition and match-date parameters are sent to that provider. The privacy notice and sports-page disclosures now describe this data flow.
+2. The current repository has no `_headers` file. GitHub Pages response headers have not been independently verified. Earlier claims in this document about a global CSP, frame-denial or other configured response headers applied to a separate recovered candidate and must not be treated as current facts.
+3. The current `sw.js` is not registered by public pages. Its precache list refers to missing paths, so registering it would fail installation. It remains a dormant legacy PWA artifact.
+4. Static source checks and mocked tests do not prove runtime safety for every dynamic response. Continue to escape provider data, test request cancellation and validate browser behavior.
+5. Comprehensive keyboard-only, screen-reader, contrast, real-device and cross-browser verification remains outstanding. Automated baseline checks are not WCAG certification.
+6. SportScore availability, third-party CDN availability, live HTTP response headers and Core Web Vitals have not been independently measured in this audit.
 
-## Release decision
+## Release assessment
 
-Not production-ready. Keep deployment blocked. No domain, Cloudflare account identifiers, DNS, or external service settings should be guessed.
+The static GitHub Pages product is deployed and passes its current automated SEO, accessibility-baseline and static performance checks. This is not a penetration test, a full browser/assistive-technology audit, a live provider SLA assessment or proof of custom server security headers.
 
+## Historical recovery-candidate notes
+
+The dated notes below refer to the earlier recovered 76-tool candidate and its proposed security configuration. They are retained for history and are not a description of the current GitHub Pages site.
 
 ## Run 69 regression update
 

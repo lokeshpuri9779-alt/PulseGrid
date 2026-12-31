@@ -1,64 +1,56 @@
 # PulseGrid monetization readiness
 
-**Goal:** earn sustainable publisher revenue from useful organic-search traffic without degrading the tools or creating thin pages.
+**Last reconciled:** 2026-12-31
 
 ## Current status
 
-- Static GitHub Pages deployment.
-- 24 calculator pages, a browser-local file-tools cluster, an image compressor, a salary/CTC calculator, home-loan affordability and prepayment calculators, a gold jewellery calculator and a sports live-score page.
-- Sitemap and SEO metadata/internal-link checks are automated.
-- Image compression, salary/CTC, home-loan and sports UI have browser smoke tests.
-- SportScore live API health is checked every six hours; attribution remains visible on the sports page.
-- Google Search Console verification and AdSense publisher integration are not configured yet. No publisher ID, verification token or ad script is fabricated in this repository.
+- Static site is deployed on GitHub Pages at https://lokeshpuri9779-alt.github.io/PulseGrid/.
+- The homepage presents 28 tool cards; the XML sitemap contains 42 public URLs.
+- SEO, accessibility-baseline and static performance checks passed for all 42 sitemap pages in the 2026-12-31 regression run.
+- The homepage contains the Google AdSense loader with publisher ID `ca-pub-1336303238926348`.
+- The root-site `ads.txt` file in the account's GitHub Pages repository contains the corresponding Google seller record: `google.com, pub-1336303238926348, DIRECT, f08c47fec0942fa0`.
+- The AdSense publisher review is pending. Approval, configured ad units, ad serving and revenue are not confirmed.
+- A Google Search Console HTML verification file is present in the PulseGrid repository. Its presence does not prove account-side ownership verification or sitemap submission; those states remain unconfirmed.
+- No separate third-party analytics tracker is installed. The site's optional local telemetry module is browser-local and off by default.
+- Sports pages request live data directly from SportScore. The privacy notice explains that search terms and selected sports parameters are sent to that provider.
 
-## Required setup gates
+## Remaining setup gates
 
 ### 1. Google Search Console
 
-- Add the GitHub Pages URL-prefix property: `https://lokeshpuri9779-alt.github.io/PulseGrid/`.
-- Verify ownership using the exact HTML meta token or HTML file Google provides.
-- Submit `https://lokeshpuri9779-alt.github.io/PulseGrid/sitemap.xml`.
-- Monitor indexing, canonical selection, mobile usability, impressions, clicks and query-level performance.
-- Do not treat a submitted sitemap as proof that URLs are indexed.
-
-**User input required:** the exact Search Console verification token or HTML verification file, unless verification is completed through the account UI.
+- Confirm ownership verification in the actual Search Console account using the existing HTML verification file.
+- Submit https://lokeshpuri9779-alt.github.io/PulseGrid/sitemap.xml after verification.
+- Monitor indexing, canonical selection, impressions, clicks, queries and average position.
+- A submitted sitemap is not proof that URLs are indexed. No indexing or traffic level is guaranteed.
 
 ### 2. Google AdSense
 
-- Apply using the actual Google publisher account and wait for site review.
-- Add ad code only after the publisher account provides the exact client/publisher ID and site-specific code.
-- Create `ads.txt` only with the exact record supplied by AdSense. Do not publish a guessed `pub-` ID.
-- Keep ad placements away from primary controls, download buttons and accidental-click zones.
-- Do not ask users to click ads, incentivize clicks, or generate artificial traffic.
-- Respect Google consent requirements for users in applicable regions and the site's privacy obligations.
-- Keep the sports data attribution visible; do not cover it with ads.
+- Check the publisher account for the current site-review decision; do not describe the site as approved until Google confirms it.
+- Confirm the publisher's site entry, ads.txt status and any required site-specific changes in AdSense.
+- The loader being present does not prove ad units are configured or ads are being served.
+- Before ads are served, review Google's current consent requirements for applicable regions and implement a Google-certified CMP where required. The privacy-policy statement alone is not a consent interface.
+- Keep ad placements away from primary calculator controls, file-selection/download actions and provider attribution.
+- Never ask visitors to click ads, incentivize clicks or generate artificial traffic.
 
-**User input required:** the approved AdSense publisher ID and the exact ad snippet / ads.txt record supplied by Google.
+### 3. Measurement
 
-### 3. Measurement before optimization
+- Use Search Console for search impressions, organic clicks, CTR and average position after account verification.
+- Do not claim complete visitor analytics from Search Console.
+- Do not forecast publisher revenue until actual pageviews and page RPM are available.
+- Use page RPM, not advertiser CPC, for publisher-yield calculations:
 
-Track these metrics by page and country:
-- Search impressions, organic clicks, CTR and average position.
-- Engaged sessions and return usage.
-- Ad impressions, viewability, fill rate, CTR, CPC and page RPM after approval.
-- Tool completion rate and download rate.
-- API cost, if any, and third-party rate-limit usage.
+  `Estimated ad revenue = pageviews ÷ 1,000 × page RPM`
 
-Use page RPM as the main publisher-yield metric:
+### 4. Page quality and trust
 
-`Estimated ad revenue = pageviews ÷ 1,000 × page RPM`
-
-Do not substitute advertiser CPC for publisher RPM. Do not forecast revenue until real traffic and RPM data exist.
-
-## Page-quality gates before monetization
-
-- Each page must solve a distinct user task and provide accurate, tested outputs.
-- Keep tax/finance assumptions dated and linked to official sources.
-- Keep PDF and Office experiments isolated until compatibility and privacy gates are satisfied.
-- Avoid mass-producing near-duplicate keyword pages. Consolidate overlapping intent and maintain useful internal links.
-- Keep pages fast, accessible, mobile-friendly and honest about limitations.
+- Keep each page focused on a distinct task with tested outputs and clear assumptions.
+- Keep tax and finance assumptions dated and linked to official sources.
+- Keep PDF and Office experiments isolated until compatibility, privacy and licensing gates are satisfied.
+- Keep third-party sports-provider disclosure and attribution visible.
+- Preserve browser-local file processing; disclose any future feature that sends user-entered content to a third party.
+- Keep pages accessible, mobile-friendly and honest about limitations.
 - Disclose affiliate relationships clearly if referral monetization is added.
 
 ## Decision
 
-Prioritize search intent, completion quality and returning usage first. Add ads only after verification and approval. Do not optimize for raw pageviews at the expense of trust, tool usability or policy compliance.
+Prioritize useful search traffic, task completion and visitor trust. AdSense approval and delivery remain unconfirmed. Do not add paid services, claim revenue, or expand data collection without a deliberate review of cost, privacy and policy requirements.
