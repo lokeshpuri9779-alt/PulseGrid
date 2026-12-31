@@ -12,7 +12,7 @@ function loadCalculator(file, initial = {}) {
     .map(match => match[1])
     .filter(script => script.trim() && !script.includes("application/ld+json"));
   const source = scripts.at(-1);
-  assert.ok(source, \`No inline calculator script found in \${file}\`);
+  assert.ok(source, `No inline calculator script found in ${file}`);
 
   const elements = new Map();
   const makeElement = id => ({
