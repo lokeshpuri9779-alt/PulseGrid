@@ -45,7 +45,7 @@ test("all sitemap pages provide viewport, main landmark and working skip link", 
     const target = skip && (attributes(skip).href || "").replace(/^#/, "");
     if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) failures.push(url + ": missing viewport");
     if ((html.match(/<main\b/gi) || []).length !== 1) failures.push(url + ": expected exactly one main landmark");
-    const mainTag = (html.match(/<main\\b[^>]*>/i) || [])[0];
+    const mainTag = (html.match(/<main\b[^>]*>/i) || [])[0];
     const mainId = mainTag ? attributes(mainTag).id : "";
     if (!target || target !== mainId) failures.push(url + ": skip link does not target main");
     const h1 = (html.match(/<h1\b/gi) || []).length;
