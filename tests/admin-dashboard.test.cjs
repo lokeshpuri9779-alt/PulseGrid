@@ -60,3 +60,10 @@ test('homepage EMI calculator uses a stable formula and rejects non-finite resul
   assert.ok(source.includes('if(!valid(m,total,interest))return show("Result is outside the supported numeric range.")'), 'homepage EMI should reject unsupported results');
   assert.ok(!source.includes('p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1)'), 'homepage EMI must not use the overflow-prone formula');
 });
+
+test('homepage no-results message is exposed when search filters hide every tool', () => {
+  const html = fs.readFileSync(new URL('../index.html', 'file://' + __filename), 'utf8');
+  const match = html.match(/<p class="empty" id="no-results"([^>]*)>/);
+  assert.ok(match, 'homepage should retain its no-results message');
+  assert.doesNotMatch(match[1], /aria-hidden\s*=\s*["']true["']/i, 'visible no-results feedback must remain available to assistive technology');
+});
