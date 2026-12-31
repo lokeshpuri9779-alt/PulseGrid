@@ -16,7 +16,7 @@ function loadCalculator(file, initial = {}) {
 
   const elements = new Map();
   const makeElement = id => ({
-    id, value: initial[id] ?? "", textContent: "", innerHTML: "", children: [],
+    id, value: initial[id] ?? "", textContent: "", innerHTML: "", children: [], firstChild: { textContent: "" },
     listeners: {},
     addEventListener(type, callback) { this.listeners[type] = callback; },
     append(child) { this.children.push(child); this.textContent += child.textContent ?? ""; },
@@ -32,7 +32,7 @@ function loadCalculator(file, initial = {}) {
       if (selector.includes("input") || selector.includes("select")) {
         return [...elements.values()].filter(el =>
           ["p","rate","months","amount","supply","mode","principal","years","monthly",
-           "attended","held","target","start-date","end-date"].includes(el.id));
+           "attended","held","target","start-date","end-date","price","discount","bill","tip","tax","people","break-minutes"].includes(el.id));
       }
       return [];
     },
@@ -150,4 +150,55 @@ test("date difference: rejects impossible calendar dates", () => {
   const app = loadCalculator("date-difference-calculator.html", { "start-date": "2025-02-29", "end-date": "2025-03-01" });
   app.calculate();
   assert.equal(app.get("result").textContent, "Enter two valid calendar dates.");
+});
+
+
+test("discount: calculates savings and sale price", () => {
+  const app = loadCalculator("discount-calculator.html", { mode: "sale", price: "2500", discount: "20" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /You save: ₹500\.00/);
+  assert.match(app.get("result").textContent, /Sale price: ₹2,000\.00/);
+});
+
+test("discount: rejects reversing a 100 percent discount", () => {
+  const app = loadCalculator("discount-calculator.html", { mode: "reverse", price: "0", discount: "100" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /cannot be reversed/);
+});
+
+test("tip splitter: calculates tax, tip and equal shares after tax", () => {
+  const app = loadCalculator("tip-splitter.html", { bill: "1000", tip: "10", tax: "5", people: "2", "tip-basis": "after-tax" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /Tax: ₹50\.00/);
+  assert.match(app.get("result").textContent, /Tip: ₹105\.00/);
+  assert.match(app.get("result").textContent, /Each person: ₹577\.50/);
+});
+
+test("average: computes mean, median, mode and range", () => {
+  const app = loadCalculator("average-calculator.html", { values: "1, 2, 2, 5" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /Mean: 2\.5/);
+  assert.match(app.get("stats").innerHTML, /Median/);
+  assert.match(app.get("stats").innerHTML, /Mode/);
+  assert.match(app.get("stats").innerHTML, /Range/);
+});
+
+test("average: rejects non-numeric tokens", () => {
+  const app = loadCalculator("average-calculator.html", { values: "2, three, 4" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /Use valid finite numbers/);
+});
+
+test("time duration: handles overnight shifts and deducts breaks", () => {
+  const app = loadCalculator("time-duration-calculator.html", { "start-time": "22:00", "end-time": "06:30", "break-minutes": "30" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /Elapsed: 8h 30m/);
+  assert.match(app.get("result").textContent, /Net duration: 8h 00m/);
+  assert.match(app.get("result").textContent, /Decimal hours: 8\.00/);
+});
+
+test("time duration: rejects a break longer than elapsed time", () => {
+  const app = loadCalculator("time-duration-calculator.html", { "start-time": "09:00", "end-time": "10:00", "break-minutes": "61" });
+  app.calculate();
+  assert.match(app.get("result").textContent, /Break time cannot exceed/);
 });
