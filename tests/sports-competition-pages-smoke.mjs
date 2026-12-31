@@ -32,7 +32,7 @@ try{
     assert.equal(url.searchParams.get("status"),"upcoming");
     const fixture={home:"Selected Team",away:"Upcoming Opponent",status:"upcoming",competition:item.slug,time:"2026-12-30T12:00:00Z"};
     fixture.url=item.sport==="cricket"?"/cricket/match/team-upcoming-sample/":"/football/match/team-upcoming-sample/123456789012345/";
-    const unrelated={home:"Wrong League Home",away:"Wrong League Away",competition:"Unrelated Competition",status:"finished",time:item.sample+"T13:00:00Z"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[],matches:[fixture,unrelated,{}]})});return;
+    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
    }
    if(url.pathname==="/api/v1/fixtures/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
@@ -41,7 +41,7 @@ try{
     if(item.slug==="indian-premier-league")fixture.url="/cricket/match/sample-ipl-match/";
     else if(item.slug==="fifa-world-cup")fixture.url="/football/match/spain-vs-argentina/965mkyhko89wr1g/";
     else fixture.id="sample-match";
-    await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[fixture]})});return;
+    const unrelated={home:"Wrong League Home",away:"Wrong League Away",competition:"Unrelated Competition",status:"finished",time:item.sample+"T13:00:00Z"};await route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({fixtures:[],matches:[fixture,unrelated,{}]})});return;
    }
    if(url.pathname==="/api/widget/match/"){
     assert.equal(url.searchParams.get("sport"),item.sport);
