@@ -47,7 +47,7 @@ try {
   assert.equal(await page.locator("#search-status").textContent(), "0 of 28 tools shown.");
   assert.equal(await page.locator("#no-results").isVisible(), true);
   await page.locator("#search").fill("");
-  assert.equal(await page.locator("#search-status").textContent(), "28 tools available.");
+  assert.equal(await page.locator("#search-status").textContent(), "28 of 28 tools shown.");
   assert.deepEqual(errors, [], "homepage should have no uncaught browser errors");
   console.log("Homepage discovery smoke passed: 28 cards, accurate filtered counts, empty state, and no page errors.");
 } finally {
