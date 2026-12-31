@@ -80,6 +80,8 @@ jobs:
         run: node --test tests/image-target-core.test.cjs
       - name: Test world clock and time-zone conversion
         run: node --test tests/world-clock-core.test.mjs
+      - name: Test world clock UI stale-result invalidation
+        run: node --test tests/world-clock-ui.test.cjs
       - name: Test keyboard navigation and accessible controls
         run: node --test tests/accessibility-smoke.test.mjs
       - name: Test finance calculator numeric edge cases
