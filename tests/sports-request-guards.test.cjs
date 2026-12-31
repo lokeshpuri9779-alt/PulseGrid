@@ -398,7 +398,7 @@ test("competition centre cancels requests when their controlling filters change"
 
 
 test("scoreboard aborts the previous request when sport changes and accepts the new response", async () => {
-  const loadSource = source.match(/async function load\(\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource, "scoreboard load function should be extractable");
   const pending = [];
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
@@ -429,7 +429,7 @@ test("scoreboard aborts the previous request when sport changes and accepts the 
 });
 
 test("manual refresh aborts an in-flight scoreboard request and can recover", async () => {
-  const loadSource = source.match(/async function load\(\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource);
   const pending = [];
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
