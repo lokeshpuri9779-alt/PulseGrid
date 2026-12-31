@@ -105,11 +105,9 @@ test("every sitemap page has matching Twitter summary metadata", () => {
     const relative = localPath(url);
     const html = fs.readFileSync(path.join(root, relative), "utf8");
     const get = (pattern) => (html.match(pattern) || [])[1];
-    const ogTitle = get(/<meta\s+property=["']og:title["']\s+content=["']([^"']*)["']/i);
-    const ogDescription = get(/<meta\s+property=["']og:description["']\s+content=["']([^"']*)["']/i);
-    const twitterCard = get(/<meta\s+name=["']twitter:card["']\s+content=["']([^"']*)["']/i);
-    const twitterTitle = get(/<meta\s+name=["']twitter:title["']\s+content=["']([^"']*)["']/i);
-    const twitterDescription = get(/<meta\s+name=["']twitter:description["']\s+content=["']([^"']*)["']/i);
+    const twitterCard = get(/<meta\s+name="twitter:card"\s+content="([^"]*)"/i);
+    const twitterTitle = get(/<meta\s+name="twitter:title"\s+content="([^"]*)"/i);
+    const twitterDescription = get(/<meta\s+name="twitter:description"\s+content="([^"]*)"/i);
     if (twitterCard !== "summary") failures.push(relative + ": twitter:card must be summary");
     if (!twitterTitle?.trim()) failures.push(relative + ": missing Twitter title");
     if (!twitterDescription?.trim()) failures.push(relative + ": missing Twitter description");
