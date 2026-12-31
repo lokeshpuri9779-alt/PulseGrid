@@ -137,6 +137,57 @@ try {
     return layers.some(layer => layer.textContent?.includes("PULSEGRID ANNOTATION TEST"));
   }, null, { timeout: 30000 });
   console.log("Browser errors after annotation save/reopen:", pageErrors.length);
+
+  // A write that completes after a newer edit must not clear the dirty indicator.
+  await page.evaluate(() => {
+    const app = window.leafline;
+    app.setDirty(true);
+    let releaseWrite;
+    let startedWrite;
+    const started = new Promise(resolve => { startedWrite = resolve; });
+    const gate = new Promise(resolve => { releaseWrite = resolve; });
+    Object.defineProperty(window, "showSaveFilePicker", {
+      configurable: true,
+      value: async () => ({
+        name: "delayed-save.pdf",
+        createWritable: async () => ({
+          write: async () => { startedWrite(); await gate; },
+          close: async () => {}
+        })
+      })
+    });
+    window.__saveRace = { started, releaseWrite, save: app.save(true) };
+  });
+  await page.evaluate(() => window.__saveRace.started);
+  await page.evaluate(() => window.leafline.setDirty(true));
+  await page.evaluate(() => window.__saveRace.releaseWrite());
+  await page.evaluate(() => window.__saveRace.save);
+  assert.equal(await page.locator("#app").getAttribute("data-dirty"), "true",
+    "a newer edit during a pending save must remain marked dirty");
+
+  // A delayed file read must hold the same operation lock and reject concurrent saves.
+  await page.evaluate(async () => {
+    const response = await fetch("public/samples/welcome.pdf");
+    const bytes = await response.arrayBuffer();
+    const file = new File([bytes], "delayed-open.pdf", { type: "application/pdf" });
+    let releaseRead;
+    let startedRead;
+    const started = new Promise(resolve => { startedRead = resolve; });
+    const gate = new Promise(resolve => { releaseRead = resolve; });
+    file.arrayBuffer = async () => { startedRead(); await gate; return bytes; };
+    window.leafline.setDirty(false);
+    window.__openRace = { started, releaseRead, open: window.leafline.openFile(file) };
+  });
+  await page.evaluate(() => window.__openRace.started);
+  assert.equal(await page.evaluate(() => window.leafline.busy), true,
+    "opening a replacement document must hold the operation lock during file reading");
+  await page.evaluate(() => window.leafline.save());
+  await page.evaluate(() => window.__openRace.releaseRead());
+  await page.evaluate(() => window.__openRace.open);
+  assert.equal(await page.evaluate(() => window.leafline.busy), false,
+    "opening a replacement document must release the operation lock after loading");
+  await page.waitForFunction(() => Number(document.querySelector("#pageCount")?.textContent || 0) === 7, null, { timeout: 30000 });
+
   console.log("Browser errors after export:", pageErrors.length);
   assert.deepEqual(pageErrors, [], "PDF editor raised browser errors: " + pageErrors.join("; "));
   assert.deepEqual(consoleErrors, [], "PDF editor logged console errors: " + consoleErrors.join("; "));
