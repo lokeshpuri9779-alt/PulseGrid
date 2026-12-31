@@ -92,6 +92,8 @@ jobs:
         run: node --test tests/accessibility-smoke.test.mjs
       - name: Test finance calculator numeric edge cases
         run: node --test tests/finance-calculator-edge.test.cjs
+      - name: Test attendance calculator singular and plural wording
+        run: node --test tests/attendance-calculator-grammar.test.cjs
       - name: Test sports stale-response guards
         run: node --test tests/sports-request-guards.test.cjs
       - name: Test home loan prepayment amortisation and validation
