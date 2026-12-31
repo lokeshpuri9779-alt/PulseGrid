@@ -80,6 +80,8 @@ jobs:
         run: node --test tests/service-worker.test.cjs
       - name: Test target-size search and fallback behaviour
         run: node --test tests/image-target-core.test.cjs
+      - name: Test image compressor selection and encoding race guards
+        run: node --test tests/image-compressor.test.cjs
       - name: Test world clock and time-zone conversion
         run: node --test tests/world-clock-core.test.mjs
       - name: Test world clock UI stale-result invalidation
