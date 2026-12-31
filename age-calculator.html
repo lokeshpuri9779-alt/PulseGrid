@@ -14,6 +14,7 @@ const parseDate=raw=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(raw||""))return null;const 
 const monthDays=(y,m)=>new Date(Date.UTC(y,m,0)).getUTCDate();
 const addMonths=(date,months)=>{const first=new Date(Date.UTC(date.y,date.m-1+months,1)),y=first.getUTCFullYear(),m=first.getUTCMonth()+1,d=Math.min(date.d,monthDays(y,m));return {y,m,d,t:Date.UTC(y,m-1,d)};};
 if(dobInput&&asOfInput){const today=localISO(new Date());asOfInput.value=today;dobInput.max=today;}
+[dobInput,asOfInput].filter(Boolean).forEach(el=>{el.addEventListener("input",()=>{const result=document.querySelector("#result");if(result)result.textContent="Dates changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});el.addEventListener("change",()=>{const result=document.querySelector("#result");if(result)result.textContent="Dates changed. Calculate again.";const status=document.querySelector("#copy-status");if(status)status.textContent="";});});
 document.querySelector("#calculate")?.addEventListener("click",()=>{
  const birth=parseDate(dobInput.value),asOf=parseDate(asOfInput.value);let out;
  if(!birth||!asOf)out="Enter valid dates for both fields.";
