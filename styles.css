@@ -296,3 +296,15 @@ footer nav a{padding:5px 0}
 .search-status{min-height:20px}
 .tool-filters button:focus-visible,.search #clear-search:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 @media(max-width:680px){.tool-filters{flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}.tool-filters button{flex:0 0 auto}}
+
+/* Small-screen navigation: allow links to wrap instead of causing horizontal overflow. */
+@media(max-width:760px){
+  .top{gap:12px;flex-wrap:wrap}
+  .top nav{gap:6px;flex-wrap:wrap}
+  .top nav a{padding:8px 10px}
+}
+@media(max-width:480px){
+  .top{align-items:flex-start}
+  .top nav{width:100%;justify-content:flex-start}
+  .top nav a{padding:7px 9px;font-size:12px}
+}
