@@ -169,7 +169,7 @@ function loadPercentage(mode, x, y) {
 }
 
 test('Percentage calculator: percentage-of calculation avoids avoidable intermediate underflow', () => {
-  assert.equal(loadPercentage('of', 1e-320, 1e308), '0.000000');
+  assert.equal(loadPercentage('of', 1e-320, 1e308), '9.99988867e-15');
 });
 
 test('Percentage calculator: percentage difference avoids overflow for opposite-sign large values', () => {
