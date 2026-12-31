@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 
 function loadAverage() {
   const html = readFileSync(join(__dirname, '..', 'average-calculator.html'), 'utf8');
-  const script = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].at(-1)?.[1];
+  const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>'));
   assert.ok(script);
   const make = value => ({ value: String(value ?? ''), textContent: '', innerHTML: '', listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }, click() { for (const fn of this.listeners.click || []) fn(); } });
   const elements = { values: make('2, 4, 6'), result: make(), stats: make(), 'count-hint': make(), calculate: make(), 'copy-result': make(), 'copy-status': make() };
