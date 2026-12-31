@@ -102,7 +102,7 @@
 <h2>Related tools</h2>
 <p>Explore all <a href="./">PulseGrid calculators</a> or use the <a href="file-tools.html">PDF and file tools</a> for documents, images and conversions.</p>
 </main>
-<footer><span>© 2026 PulseGrid</span><a href="privacy.html">Privacy</a></footer>
+<footer><span>© 2026 PulseGrid</span><a href="all-tools.html">All tools</a> · <a href="privacy.html">Privacy</a></footer>
 <script>
 (()=>{const input=document.querySelector("#finance-search"),clear=document.querySelector("#finance-clear"),cards=[...document.querySelectorAll(".finance-card")],filters=[...document.querySelectorAll(".finance-filter")],count=document.querySelector("#finance-count");if(!input||!count||!cards.length)return;let active="all";const update=()=>{const q=input.value.trim().toLowerCase();let shown=0;cards.forEach(card=>{const category=card.dataset.category||"",text=(card.textContent+" "+(card.dataset.search||"")).toLowerCase(),visible=(active==="all"||active===category)&&(!q||text.includes(q));card.hidden=!visible;if(visible)shown++;});count.textContent="Showing "+shown+" of "+cards.length+" calculators";};input.addEventListener("input",update);clear.addEventListener("click",()=>{input.value="";input.focus();update();});filters.forEach(button=>button.addEventListener("click",()=>{active=button.dataset.filter;filters.forEach(item=>{const selected=item===button;item.classList.toggle("active",selected);item.setAttribute("aria-pressed",String(selected));});update();}));update();})();
 </script></body>
