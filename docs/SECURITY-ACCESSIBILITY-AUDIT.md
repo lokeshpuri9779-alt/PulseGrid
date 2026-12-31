@@ -11,13 +11,13 @@ This review covers the current GitHub Pages site in `main`, not the separate 76-
 - SEO audit: all 42 unique sitemap URLs map to existing HTML pages; canonical URLs, titles, descriptions, one H1 per page and local link/fragment targets pass.
 - Accessibility baseline: all 42 sitemap pages checked; zero static baseline issues were reported for language, viewport, landmarks, skip links, IDs, ARIA references, labels, images and fragment targets.
 - Static performance audit: all 42 sitemap pages and first-party assets pass configured size budgets. `sports-live-scores.html` is the largest HTML page at 58,956 bytes against a 65,536-byte budget.
-- The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (581 Node.js tests and 33 Python tests): https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867. Focused browser smoke workflows exist for selected file, salary, gold, home-loan and sports functionality.
+- The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (581 Node.js tests and 33 Python tests): https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867. The dormant legacy service worker and its isolated mock suite have since been removed because the current site does not implement a PWA. Focused browser smoke workflows exist for selected file, salary, gold, home-loan and sports functionality.
 
 ## Findings and limitations
 
 1. The sports pages make direct browser requests to SportScore. Search terms and selected sport, team/player/competition and match-date parameters are sent to that provider. The privacy notice and sports-page disclosures now describe this data flow.
 2. The current repository has no `_headers` file. GitHub Pages response headers have not been independently verified. Earlier claims in this document about a global CSP, frame-denial or other configured response headers applied to a separate recovered candidate and must not be treated as current facts.
-3. The current `sw.js` is not registered by public pages. Its precache list refers to missing paths, so registering it would fail installation. It remains a dormant legacy PWA artifact.
+3. The current product does not ship a service worker, web app manifest or offline page. PWA/offline functionality is intentionally out of scope until it can be implemented and validated against the GitHub Pages project path.
 4. Static source checks and mocked tests do not prove runtime safety for every dynamic response. Continue to escape provider data, test request cancellation and validate browser behavior.
 5. Comprehensive keyboard-only, screen-reader, contrast, real-device and cross-browser verification remains outstanding. Automated baseline checks are not WCAG certification.
 6. SportScore availability, third-party CDN availability, live HTTP response headers and Core Web Vitals have not been independently measured in this audit.

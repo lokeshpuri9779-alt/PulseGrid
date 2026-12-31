@@ -22,7 +22,6 @@ on:
       - "**/*.py"
       - "assets/image-target-core.js"
       - "assets/telemetry.js"
-      - "sw.js"
       - "assets/world-clock-core.mjs"
       - "tests/image-target-core.test.cjs"
       - "tests/world-clock-core.test.mjs"

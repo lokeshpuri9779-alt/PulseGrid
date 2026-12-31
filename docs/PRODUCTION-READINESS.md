@@ -6,7 +6,7 @@
 
 PulseGrid's current production product is a static site deployed from the repository root on GitHub Pages: https://lokeshpuri9779-alt.github.io/PulseGrid/. The current `main` tree contains the static frontend and assets; it is not the incomplete 52-entry recovery repository described in the historical notes below. The repository has 486 tracked files, 42 public sitemap URLs and nine GitHub Actions workflow definitions.
 
-The latest verified Pages deployment run 52990074667 succeeded on commit `345c73b8893a4abcfe79966042cb38ae0845f9df`. The complete utility regression suite passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (run 52989942867), and the isolated PDF editor build and Playwright smoke test passed (run 52989942900). The 2026-12-31 static audits checked all 42 sitemap pages for SEO, accessibility baseline and first-party performance budgets.
+The latest verified Pages deployment run 52990302808 succeeded on commit `6aa1a791ddbb088d2a3e40894ad598282f674e42`. The complete utility regression suite passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (run 52989942867), and the isolated PDF editor build and Playwright smoke test passed (run 52989942900). The 2026-12-31 static audits checked all 42 sitemap pages for SEO, accessibility baseline and first-party performance budgets.
 
 ## Current operating boundaries
 
@@ -18,7 +18,7 @@ The latest verified Pages deployment run 52990074667 succeeded on commit `345c73
 - The SportScore API and public CDN libraries are external dependencies. Static tests do not establish their uptime or third-party policy compliance.
 - The Cloudflare Worker, D1 database and Cron Trigger are not deployed or verified. Treat them as an experimental backend candidate, not a live service.
 - No custom `_headers` file exists in the current repository. GitHub Pages response headers have not been independently verified; do not claim a configured CSP, HSTS or other custom security headers.
-- The orphaned `sw.js` is not registered by current public pages and contains missing precache paths. Do not activate it until a PWA implementation is intentionally completed.
+- No service worker, web app manifest or offline page is shipped. The static GitHub Pages product does not implement PWA/offline functionality. A future PWA must be designed and tested against the `/PulseGrid/` project path before adding a worker.
 - Automated accessibility checks are a static baseline, not WCAG certification. Comprehensive real-device, cross-browser and screen-reader testing remains outstanding.
 
 ## Historical recovery-candidate notes

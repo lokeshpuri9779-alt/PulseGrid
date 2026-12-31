@@ -4,7 +4,7 @@
 
 ## Current deployed product
 
-The current product is the static GitHub Pages site at https://lokeshpuri9779-alt.github.io/PulseGrid/, served from the `main` branch and repository root. The latest verified Pages deployment is commit `345c73b8893a4abcfe79966042cb38ae0845f9df` (run 52990074667). The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (run 52989942867), and the isolated PDF editor build plus Playwright smoke test passed (run 52989942900).
+The current product is the static GitHub Pages site at https://lokeshpuri9779-alt.github.io/PulseGrid/, served from the `main` branch and repository root. The latest verified Pages deployment is commit `6aa1a791ddbb088d2a3e40894ad598282f674e42` (run 52990302808). The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (run 52989942867), and the isolated PDF editor build plus Playwright smoke test passed (run 52989942900).
 
 The current repository contains the public static frontend, its assets, 42 sitemap URLs and nine GitHub Actions workflow definitions. The site is not missing from `main`; GitHub Actions are active. The 2026-12-31 static audits passed the 42-page SEO, accessibility-baseline and performance checks.
 
@@ -22,7 +22,7 @@ The current repository contains the public static frontend, its assets, 42 sitem
 
 `scripts/release-preflight.cjs` and its tests describe a separate historical Cloudflare/PWA candidate. That preflight requires a configured Wrangler file, a Worker endpoint, custom `_headers`, a service-worker precache tree and no GitHub Actions workflows. Those are not the deployment contract for the current static GitHub Pages product. Do not use that candidate preflight's expected blockers as evidence that the current Pages site is absent or undeployed.
 
-The checked-in `sw.js` is not registered by the current public pages. Its precache list references files that are not in the current site tree (including `offline.html`, `tools.html`, `assets/styles.css` and `assets/app.js`). It is a dormant legacy PWA artifact and must not be registered until it is repaired or removed deliberately.
+The dormant legacy `sw.js` and its isolated mock tests have been removed. No service worker, web app manifest or offline page is shipped by the current product. The historical Cloudflare/PWA release-preflight remains separate and is not part of the GitHub Pages deployment contract.
 
 ## Historical recovery-candidate notes
 
