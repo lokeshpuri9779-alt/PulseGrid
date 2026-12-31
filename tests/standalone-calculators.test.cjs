@@ -592,3 +592,21 @@ test('Time duration calculator: changing a time or break invalidates the previou
   app.elements.get('end-time').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('GPA and CGPA calculator: course, semester and scale edits invalidate both results', () => {
+  const source = readFileSync(join(root, 'gpa-cgpa-calculator.html'), 'utf8');
+  assert.match(source, /function invalidateResults\(\)/);
+  assert.match(source, /\[scale,courses,semesters\]\.forEach/);
+  assert.match(source, /Values changed\. Calculate again\./);
+  assert.match(source, /#add-course.*invalidateResults/s);
+  assert.match(source, /#add-semester.*invalidateResults/s);
+});
+
+test('Marks percentage calculator: subject edits and row changes invalidate the result', () => {
+  const source = readFileSync(join(root, 'marks-percentage-calculator.html'), 'utf8');
+  assert.match(source, /subjects\.addEventListener\("input"/);
+  assert.match(source, /subjects\.addEventListener\("change"/);
+  assert.match(source, /#add.*Values changed\. Calculate again\./s);
+  assert.match(source, /\.remove\).*Values changed\. Calculate again\./s);
+});
