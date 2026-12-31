@@ -4,7 +4,7 @@
 
 ## Current deployed product
 
-The current product is the static GitHub Pages site at https://lokeshpuri9779-alt.github.io/PulseGrid/, served from the `main` branch and repository root. At the start of this audit, commit `ff2df0ad47292bfb133c52858380c3d2927619c8` had a successful Pages deployment (run 52985603235) and a successful utility regression workflow (run 52985605478).
+The current product is the static GitHub Pages site at https://lokeshpuri9779-alt.github.io/PulseGrid/, served from the `main` branch and repository root. The latest verified Pages deployment is commit `345c73b8893a4abcfe79966042cb38ae0845f9df` (run 52990074667). The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (run 52989942867), and the isolated PDF editor build plus Playwright smoke test passed (run 52989942900).
 
 The current repository contains the public static frontend, its assets, 42 sitemap URLs and nine GitHub Actions workflow definitions. The site is not missing from `main`; GitHub Actions are active. The 2026-12-31 static audits passed the 42-page SEO, accessibility-baseline and performance checks.
 

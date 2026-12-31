@@ -16,15 +16,19 @@ Last reconciled: 2026-12-31
 
 ## Latest verified deployment
 
-The latest deployment verified at the start of this audit was commit `ff2df0ad47292bfb133c52858380c3d2927619c8`, deployed successfully through GitHub Pages on 2026-12-31:
+The latest verified GitHub Pages deployment is commit `345c73b8893a4abcfe79966042cb38ae0845f9df`, deployed successfully on 2026-12-31:
 
-https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985603235
+https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52990074667
 
-The matching utility regression run also succeeded:
+The complete utility regression suite passed on the source revision used to build the isolated PDF editor artifact:
 
-https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985605478
+https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867
 
-Every later source revision must be checked against its own Pages workflow before being described as deployed.
+The isolated PDF editor dependency audit, upstream unit tests, build and Playwright smoke test also passed:
+
+https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942900
+
+Check the Pages workflow for every later revision before describing it as deployed.
 
 ## SEO and discovery
 

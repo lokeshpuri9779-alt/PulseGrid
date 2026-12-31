@@ -6,7 +6,7 @@
 
 - Static site is deployed on GitHub Pages at https://lokeshpuri9779-alt.github.io/PulseGrid/.
 - The homepage presents 28 tool cards; the XML sitemap contains 42 public URLs.
-- SEO, accessibility-baseline and static performance checks passed for all 42 sitemap pages in the 2026-12-31 regression run.
+- SEO, accessibility-baseline and static performance checks passed for all 42 sitemap pages in the 2026-12-31 regression run: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867.
 - The homepage contains the Google AdSense loader with publisher ID `ca-pub-1336303238926348`.
 - The root-site `ads.txt` file in the account's GitHub Pages repository contains the corresponding Google seller record: `google.com, pub-1336303238926348, DIRECT, f08c47fec0942fa0`.
 - The AdSense publisher review is pending. Approval, configured ad units, ad serving and revenue are not confirmed.

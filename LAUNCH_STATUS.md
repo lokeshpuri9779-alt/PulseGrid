@@ -58,7 +58,7 @@ PulseGrid currently presents **28 homepage tool cards**: 21 browser-based calcul
 - The 2026-12-31 SEO audit passed all 42 sitemap URLs: unique entries, existing HTML targets, matching canonicals, titles, descriptions, one H1 per page and valid local link/fragment targets.
 - The 2026-12-31 accessibility baseline audit checked all 42 sitemap pages and reported zero issues.
 - The 2026-12-31 static performance audit passed all 42 sitemap pages and their first-party resource budgets. The largest HTML page was `sports-live-scores.html` at 58,674 bytes against a 65,536-byte limit.
-- The utility regression workflow passed on commit `ff2df0ad47292bfb133c52858380c3d2927619c8`: https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52985605478
+- The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (581 Node.js tests and 33 Python tests): https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867
 - Focused salary and gold calculator validation workflows passed earlier on 2026-12-31. Those workflow runs are not a substitute for a full browser/device audit.
 - Real-device, cross-browser and comprehensive screen-reader testing remain outstanding.
 

@@ -10,8 +10,8 @@ This review covers the current GitHub Pages site in `main`, not the separate 76-
 
 - SEO audit: all 42 unique sitemap URLs map to existing HTML pages; canonical URLs, titles, descriptions, one H1 per page and local link/fragment targets pass.
 - Accessibility baseline: all 42 sitemap pages checked; zero static baseline issues were reported for language, viewport, landmarks, skip links, IDs, ARIA references, labels, images and fragment targets.
-- Static performance audit: all 42 sitemap pages and first-party assets pass configured size budgets. `sports-live-scores.html` is the largest HTML page at 58,674 bytes against a 65,536-byte budget.
-- The latest utility regression workflow passed on the audit baseline revision. Focused browser smoke workflows exist for selected file, salary, gold, home-loan and sports functionality.
+- Static performance audit: all 42 sitemap pages and first-party assets pass configured size budgets. `sports-live-scores.html` is the largest HTML page at 58,956 bytes against a 65,536-byte budget.
+- The complete utility regression workflow passed on source revision `86d8ac3b4dabd11198730b281380f232a888c590` (581 Node.js tests and 33 Python tests): https://github.com/lokeshpuri9779-alt/PulseGrid/actions/runs/52989942867. Focused browser smoke workflows exist for selected file, salary, gold, home-loan and sports functionality.
 
 ## Findings and limitations
 
