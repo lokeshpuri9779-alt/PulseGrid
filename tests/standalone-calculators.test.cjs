@@ -507,3 +507,12 @@ test('Compound interest: changing any input invalidates the previous estimate', 
   app.elements.get('monthly').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('Tip splitter: changing bill inputs invalidates the previous split', () => {
+  const app = loadPage('tip-splitter.html', { bill: 1000, tip: 10, tax: 5, people: 2 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Each person: ₹/);
+  app.elements.get('people').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
