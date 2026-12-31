@@ -121,11 +121,14 @@
         return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error("The browser could not encode this image.")),type,quality));
       },targetKb*1024);
       const ext=type==="image/webp"?"webp":"jpg",width=Math.max(1,Math.round(startWidth*result.scale)),height=Math.max(1,Math.round(startHeight*result.scale)),url=URL.createObjectURL(result.blob),a=document.createElement("a");
-      a.href=url;a.download=selectedImage.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      a.href=url;a.download=sourceFile.name.replace(/\.[^.]+$/,"")+"-compressed."+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
       const actual=(result.blob.size/1024).toFixed(1);
       $("result").textContent=(result.withinTarget?"Target met: ":"Target not reached: ")+actual+" KB / "+targetKb+" KB · "+width+" × "+height+" px · "+Math.round(result.quality*100)+"% quality. "+(result.withinTarget?"Download started.":"Downloaded the smallest result found; try a larger limit.");
     }catch(error){$("result").textContent=error.message||"Could not compress this image."}
-    finally{\n      compressionControls.forEach(control=>control.disabled=false);\n      button.disabled=!selectedImage;\n    }
+    finally{
+      compressionControls.forEach(control=>control.disabled=false);
+      button.disabled=!selectedImage;
+    }
   });
 })();
 </script>
