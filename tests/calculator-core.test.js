@@ -105,8 +105,9 @@ test("regression: CGPA converter guards results above the 10-point scale", () =>
   assert.match(html, /if\(cgpa>10\)/);
 });
 
-test("regression: speed converter rejects negative values", () => {
+test("regression: speed converter continues to support signed velocity", () => {
   const html = fs.readFileSync(path.join(__dirname, "../speed-converter.html"), "utf8");
-  assert.match(html, /value<0/);
-  assert.match(html, /min="0"/);
+  assert.match(html, /Number\.isFinite\(value\)/);
+  assert.doesNotMatch(html, /value<0/);
+  assert.doesNotMatch(html, /min="0" step="any" placeholder="Enter a speed"/);
 });
