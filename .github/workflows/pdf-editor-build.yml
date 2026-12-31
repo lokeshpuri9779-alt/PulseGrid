@@ -52,6 +52,7 @@ jobs:
           ln -s /tmp/pdf-smoke/node_modules/playwright node_modules/playwright
           /tmp/pdf-smoke/node_modules/.bin/playwright install --with-deps chromium
       - name: Smoke test built PDF editor
+        timeout-minutes: 12
         working-directory: tools/pdf-editor/source
         run: |
           node tests/static-server.mjs > /tmp/pdf-editor-preview.log 2>&1 &
