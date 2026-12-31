@@ -4,6 +4,6 @@
   "private": true,
   "description": "PulseGrid calculator and utility website",
   "scripts": {
-    "test": "node --test tests/calculator-core.test.js"
+    "test": "node --test tests/calculator-core.test.js tests/browser-calculators.test.js"
   }
 }
