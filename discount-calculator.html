@@ -28,7 +28,7 @@
  const result=document.querySelector("#result");
  const calculate=document.querySelector("#calculate");
  if(!mode||!price||!discount||!result||!calculate)return;
- const round2=value=>Math.round((value+Number.EPSILON)*100)/100;
+ const round2=value=>Math.abs(value)>Number.MAX_VALUE/100?value:Math.round((value+Number.EPSILON)*100)/100;
  const fmt=value=>"₹"+value.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
  const updateMode=()=>{
    const reverse=mode.value==="reverse";
