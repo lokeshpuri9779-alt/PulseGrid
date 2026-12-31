@@ -31,8 +31,9 @@ function renderFixtures(data,target){
   const urlReference=matchReferenceFromUrl(match.url);
   const matchId=match.id||match.match_id||urlReference.id||"";
   const matchSlug=match.slug||match.match_slug||urlReference.slug||"";
-  const detailButton=(matchId||matchSlug)?'<button type="button" class="match-detail-button" aria-expanded="false" data-match-detail data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'">Match details</button>':"";
-  return '<article class="fixture-card"><div class="fixture-meta"><span>'+esc(competition)+'</span><span>'+esc(status)+'</span></div><div class="fixture-teams"><strong>'+esc(home)+'</strong><span class="fixture-score">'+esc(homeScore||"—")+'</span></div><div class="fixture-teams"><strong>'+esc(away)+'</strong><span class="fixture-score">'+esc(awayScore||"—")+'</span></div><div class="fixture-meta"><span>'+esc(dateLabel(time))+'</span><span>'+esc(venue)+'</span></div>'+detailButton+'<div class="fixture-detail" data-detail-panel hidden></div></article>';
+  const detailPanelId="fixture-detail-"+(target.id||"results")+"-"+index;
+  const detailButton=(matchId||matchSlug)?'<button type="button" class="match-detail-button" aria-expanded="false" aria-controls="'+detailPanelId+'" data-match-detail data-match-id="'+esc(matchId)+'" data-match-slug="'+esc(matchSlug)+'">Match details</button>':"";
+  return '<article class="fixture-card"><div class="fixture-meta"><span>'+esc(competition)+'</span><span>'+esc(status)+'</span></div><div class="fixture-teams"><strong>'+esc(home)+'</strong><span class="fixture-score">'+esc(homeScore||"—")+'</span></div><div class="fixture-teams"><strong>'+esc(away)+'</strong><span class="fixture-score">'+esc(awayScore||"—")+'</span></div><div class="fixture-meta"><span>'+esc(dateLabel(time))+'</span><span>'+esc(venue)+'</span></div>'+detailButton+'<div class="fixture-detail" id="'+detailPanelId+'" data-detail-panel hidden></div></article>';
  }).join("");
  target.querySelectorAll("[data-match-detail]").forEach(button=>button.addEventListener("click",async()=>{
   const card=button.closest(".fixture-card"),panel=card.querySelector("[data-detail-panel]");
