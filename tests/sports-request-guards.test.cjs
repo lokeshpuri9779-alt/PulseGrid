@@ -40,7 +40,7 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId!==statsRequests\[targetId\]\)return/);
   assert.match(centre, /if\(requestId===statsRequests\[targetId\]\)/);
   assert.match(centre, /const requestId=Number\(panel\.dataset\.requestId\|\|0\)\+1/);
-  assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\)return/);
+  assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\|\|panel\.hidden\|\|!panel\.isConnected\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
   assert.match(centre, /panel\.hidden\|\|!panel\.isConnected/);
   assert.equal(centre.split("if(requestId!==Number(panel.dataset.requestId)||panel.hidden||!panel.isConnected)return").length-1,2,"fixture and team match detail responses must be ignored after a panel closes");
@@ -170,7 +170,7 @@ test("scoreboard rejects provider error payloads and malformed team records", ()
 
 
 test("scoreboard ignores stale responses when the selected sport changes", async () => {
-  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource, "scoreboard load function should be extractable");
   const pending = [];
   const elements = {
@@ -202,7 +202,7 @@ test("scoreboard ignores stale responses when the selected sport changes", async
 });
 
 test("scoreboard failure clears stale scores and keeps a retry path", async () => {
-  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource);
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   const context = {
@@ -221,7 +221,7 @@ test("scoreboard failure clears stale scores and keeps a retry path", async () =
 });
 
 test("empty provider match arrays render a valid no-matches state", async () => {
-  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource);
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   const context = {
