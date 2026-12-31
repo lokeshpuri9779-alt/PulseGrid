@@ -41,7 +41,7 @@ function calculate(){
  stats.innerHTML=rows.map(([label,value])=>'<div class="stat"><small>'+label+'</small><strong>'+value+'</strong></div>').join("");
 }
 document.querySelector("#calculate").addEventListener("click",calculate);
-valuesInput.addEventListener("input",calculate);
+valuesInput.addEventListener("input",()=>{document.querySelector("#copy-status").textContent="";calculate();});
 document.querySelector("#copy-result").addEventListener("click",async()=>{const text=[document.querySelector("#result").textContent,...[...document.querySelectorAll("#stats .stat")].map(x=>x.innerText)].join("\n"),status=document.querySelector("#copy-status");if(!navigator.clipboard?.writeText){status.textContent="Copy is unavailable in this browser.";return;}try{await navigator.clipboard.writeText(text);status.textContent="Result copied.";}catch{status.textContent="Could not copy. Select the result text to copy it.";}});
 calculate();
 </script></body></html>
