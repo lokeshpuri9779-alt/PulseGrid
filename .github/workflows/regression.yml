@@ -82,6 +82,8 @@ jobs:
         run: node --test tests/image-target-core.test.cjs
       - name: Test image compressor selection and encoding race guards
         run: node --test tests/image-compressor.test.cjs
+      - name: Test file-tools image selection and target compression races
+        run: node --test tests/file-tools-image-races.test.cjs
       - name: Test world clock and time-zone conversion
         run: node --test tests/world-clock-core.test.mjs
       - name: Test world clock UI stale-result invalidation
