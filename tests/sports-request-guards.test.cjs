@@ -61,11 +61,11 @@ test("changing search inputs and filters invalidates pending sports requests", (
   assert.match(source, /h2h-team1-query[^\n]*addEventListener\('input',\(\)=>\{requestTokens\.h2hSearch1\+\+;requestTokens\.h2h\+\+/);
   assert.match(source, /leader-competition[^\n]*requestTokens\.leaders\+\+/);
   assert.match(source, /bracket-slug[^\n]*requestTokens\.bracket\+\+/);
-  assert.match(source, /fixture-competition-query[^\\n]*fixture-competition-slug.*date-fixture-results/,"editing a competition query must clear its selected slug and old fixtures");
-  assert.match(source, /player-query[^\\n]*player-slug.*player-profile-results/,"editing a player query must clear its selected slug and old profile");
-  assert.match(source, /team-query[^\\n]*team-slug.*team-results/,"editing a team query must clear its selected slug and old fixtures");
-  assert.match(source, /h2h-team1-query[^\\n]*h2h-team1-slug.*h2h-results/,"editing team one must clear its selected slug and comparison");
-  assert.match(source, /h2h-team2-query[^\\n]*h2h-team2-slug.*h2h-results/,"editing team two must clear its selected slug and comparison");
+  assert.ok(source.includes("$('fixture-competition-query').addEventListener('input',()=>{requestTokens.competitionSearch++;$('fixture-competition-results').textContent='';$('fixture-competition-slug').value='';$('date-fixture-results').innerHTML="),"competition edits must clear selected slug and old fixtures");
+  assert.ok(source.includes("$('player-query').addEventListener('input',()=>{requestTokens.playerSearch++;$('player-search-results').textContent='';$('player-slug').value='';$('player-profile-results').textContent="),"player edits must clear selected slug and old profile");
+  assert.ok(source.includes("$('team-query').addEventListener('input',()=>{requestTokens.teamSearch++;$('team-search-results').textContent='';$('team-slug').value='';$('team-results').textContent="),"team edits must clear selected slug and old fixtures");
+  assert.ok(source.includes("$('h2h-team1-query').addEventListener('input',()=>{requestTokens.h2hSearch1++;requestTokens.h2h++;$('h2h-search-results1').textContent='';$('h2h-team1-slug').value='';$('h2h-results').textContent="),"team one edits must clear selected slug and comparison");
+  assert.ok(source.includes("$('h2h-team2-query').addEventListener('input',()=>{requestTokens.h2hSearch2++;requestTokens.h2h++;$('h2h-search-results2').textContent='';$('h2h-team2-slug').value='';$('h2h-results').textContent="),"team two edits must clear selected slug and comparison");
   assert.match(centre, /teamLoadRequest\+\+;teamDateRequest\+\+;abortRequest\("team-load"\);abortRequest\("team-date"\);\$\("team-slug"\)/);
 });
 
