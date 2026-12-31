@@ -46,7 +46,7 @@ try{
  await page.locator("#extra").fill("100000000");
  await page.locator("#calculate").click();
  const capped=await page.locator("#result").innerText();
- assert.match(capped,/1 years 0 months|0 years 1 months/);
+ assert.match(capped,/1 year 0 months|0 years 1 month/);
  await page.locator("#principal").fill("0");
  await page.locator("#calculate").click();
  assert.match(await page.locator("#result").innerText(),/Enter valid values/);
