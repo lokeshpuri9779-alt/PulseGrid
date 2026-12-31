@@ -46,3 +46,10 @@ test('PDF editor experiment links back to the PulseGrid project root', () => {
   assert.match(html, /<a class="brand" href="\.\.\/" title="Leafline">/, 'PDF editor brand should navigate to PulseGrid root');
   assert.doesNotMatch(html, /href="\.\/favicon\.svg"|<a class="brand" href="\.\/" title="Leafline">/);
 });
+
+
+test('homepage age calculator preserves four-digit years below 0100', () => {
+  const source = fs.readFileSync(new URL('../app.js', 'file://' + __filename), 'utf8');
+  assert.ok(source.includes('d.setFullYear(y0,m0-1,d0)'), 'age modal should set the full year explicitly');
+  assert.ok(!source.includes('new Date(y0,m0-1,d0)'), 'age modal must avoid Date constructor year remapping for 0–99');
+});
