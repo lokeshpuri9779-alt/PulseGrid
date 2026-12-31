@@ -67,6 +67,16 @@ test('temperature: negative Celsius values convert correctly', () => {
   assert.equal(convert({ category: 'temperature', from: 'c', to: 'f', value: -40 }), '-40 °F');
 });
 
+test('temperature: rejects values below absolute zero in Celsius and Fahrenheit', () => {
+  assert.equal(convert({ category: 'temperature', from: 'c', to: 'f', value: -273.16 }), 'Temperature cannot be below absolute zero.');
+  assert.equal(convert({ category: 'temperature', from: 'f', to: 'c', value: -459.68 }), 'Temperature cannot be below absolute zero.');
+});
+
+test('temperature: accepts absolute zero in Celsius and Fahrenheit', () => {
+  assert.equal(convert({ category: 'temperature', from: 'c', to: 'f', value: -273.15 }), '-459.67 °F');
+  assert.equal(convert({ category: 'temperature', from: 'f', to: 'c', value: -459.67 }), '-273.15 °C');
+});
+
 test('same-unit conversions preserve the value', () => {
   assert.equal(convert({ from: 'km', to: 'km', value: 12.5 }), '12.5 km');
   assert.equal(convert({ category: 'temperature', from: 'f', to: 'f', value: 72 }), '72 °F');
