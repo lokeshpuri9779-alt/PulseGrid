@@ -93,8 +93,8 @@ function renderTables(data,target,empty){
   const columns=group.keys.slice(0,10);
   const heading=group.path.replace(/^data\s*/,"").replace(/\b\d+\b/g,"").replace(/[_-]/g," ").trim();
   return '<div class="data-table-wrap"><h3>'+esc(heading||"Competition data")+'</h3><table><thead><tr>'+columns.map(key=>'<th>'+esc(key.replace(/[_-]/g," "))+'</th>').join("")+'</tr></thead><tbody>'+
-   group.rows.slice(0,50).map((row,rowIndex)=>'<tr>'+columns.map(key=>{
-    const playerSlug=row.player_slug||row.slug,profilePanelId=(target.id||"competition-data")+"-profile-"+groupIndex+"-"+rowIndex;
+   group.rows.slice(0,50).map((row,rowIndex)=>'<tr>'+columns.map((key,columnIndex)=>{
+    const playerSlug=row.player_slug||row.slug,profilePanelId=(target.id||"competition-data")+"-profile-"+groupIndex+"-"+rowIndex+"-"+columnIndex;
     if((key==="player"||key==="player_name")&&typeof playerSlug==="string"&&/^[a-z0-9-]{1,100}$/i.test(playerSlug)){
      return '<td><button type="button" class="player-profile-button" data-player-profile aria-expanded="false" aria-controls="'+profilePanelId+'" data-player-slug="'+esc(playerSlug)+'">'+esc(asText(row[key]||row.player_name||playerSlug))+'</button><div class="player-profile-panel" id="'+profilePanelId+'" data-player-profile-panel hidden></div></td>';
     }
