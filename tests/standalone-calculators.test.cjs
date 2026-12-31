@@ -487,3 +487,12 @@ test('GST calculator: changing inputs invalidates the displayed estimate', () =>
   app.elements.get('rate').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('EMI calculator: changing loan inputs invalidates the previous estimate', () => {
+  const app = loadPage('emi-calculator.html', { p: 500000, rate: 10, months: 60 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /Monthly EMI:/);
+  app.elements.get('rate').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
