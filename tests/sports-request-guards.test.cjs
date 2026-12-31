@@ -43,7 +43,7 @@ test("competition-centre stats and profile requests are guarded", () => {
   assert.match(centre, /if\(requestId!==Number\(panel\.dataset\.requestId\)\|\|panel\.hidden\|\|!panel\.isConnected\)return/);
   assert.match(centre, /if\(requestId===Number\(panel\.dataset\.requestId\)\)/);
   assert.match(centre, /panel\.hidden\|\|!panel\.isConnected/);
-  assert.equal(centre.split("if(requestId!==Number(panel.dataset.requestId)||panel.hidden||!panel.isConnected)return").length-1,2,"fixture and team match detail responses must be ignored after a panel closes");
+  assert.equal(centre.split("if(requestId!==Number(panel.dataset.requestId)||panel.hidden||!panel.isConnected)return").length-1,3,"fixture, team and player detail responses must be ignored after their panels close");
   assert.equal(centre.split("panel.dataset.requestId=String(Number(panel.dataset.requestId||0)+1);button.disabled=false").length-1,2,"closing either match detail panel must invalidate its pending request");
   assert.match(centre, /panel\.dataset\.requestId=String\(Number\(panel\.dataset\.requestId\|\|0\)\+1\)/);
   assert.equal(centre.includes("playerProfileRequest"), false, "all profile buttons should use per-panel request tokens");
@@ -78,7 +78,7 @@ test("sports provider payloads are validated before rendering", () => {
   assert.match(source, /nodes\)\?nodes\.filter\(node=>node&&typeof node==='object'&&!Array\.isArray\(node\)\)/);
   assert.match(source, /slots\.filter\(slot=>slot&&typeof slot==='object'&&!Array\.isArray\(slot\)\)/);
   assert.match(source, /events\.filter\(ev=>ev&&typeof ev==='object'&&!Array\.isArray\(ev\)\)/);
-  assert.match(centre, /Array\.isArray\(value\)\?value\.filter\(item=>item&&typeof item==="object"&&!Array\.isArray\(item\)\)/);
+  assert.match(centre, /function collectSearchRows\(value,depth=0,out=\[\]\)\{[\s\S]*?if\(Array\.isArray\(value\)\)\{for\(const item of value\)collectSearchRows\(item,depth\+1,out\)\}/);
   assert.match(centre, /rowsRaw\.filter\(row=>row&&typeof row==="object"&&!Array\.isArray\(row\)\)/);
 });
 
