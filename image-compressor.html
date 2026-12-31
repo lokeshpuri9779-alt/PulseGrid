@@ -80,31 +80,38 @@
 <script>
 (()=> {
   const $=id=>document.getElementById(id);
-  let imageUrl=null, selectedImage=null;
+  let imageUrl=null, selectedImage=null, selectionVersion=0;
   const button=$("compress");
+  const compressionControls=[$("imageFile"),$("targetKb"),$("format"),$("maxWidth"),$("maxHeight")];
   $("imageFile").addEventListener("change",()=>{
-    const file=$("imageFile").files[0];
+    const file=$("imageFile").files[0],version=++selectionVersion;
     selectedImage=null;button.disabled=true;
     if(imageUrl)URL.revokeObjectURL(imageUrl);
-    if(!file){$("preview").hidden=true;$("dimensions").textContent="Choose a JPG, PNG or WebP image to begin.";return}
+    if(!file){$("preview").hidden=true;$("dimensions").textContent="Choose a JPG, PNG or WebP image to begin.";$("result").textContent="";return}
     if(!["image/jpeg","image/png","image/webp"].includes(file.type)){$("result").textContent="Choose a JPG, PNG or WebP image.";return}
     imageUrl=URL.createObjectURL(file);
     const preview=$("preview");
     preview.onload=()=>{
+      if(version!==selectionVersion)return;
       selectedImage=file;button.disabled=false;
       $("maxWidth").value=preview.naturalWidth;$("maxHeight").value=preview.naturalHeight;
       $("dimensions").textContent="Original: "+preview.naturalWidth+" × "+preview.naturalHeight+" px · "+(file.size/1024).toFixed(1)+" KB";
     };
-    preview.onerror=()=>{$("result").textContent="Could not read this image.";};
+    preview.onerror=()=>{
+      if(version!==selectionVersion)return;
+      selectedImage=null;button.disabled=true;$("result").textContent="Could not read this image.";
+    };
     preview.src=imageUrl;preview.hidden=false;$("result").textContent="";
   });
   button.addEventListener("click",async()=>{
     try{
       if(!selectedImage)throw Error("Choose an image first.");
       if(!window.PulseGridImageTarget)throw Error("Compression engine is unavailable. Refresh and retry.");
+      const sourceFile=selectedImage;
       const targetKb=+$("targetKb").value,maxWidth=+$("maxWidth").value,maxHeight=+$("maxHeight").value,type=$("format").value;
       if(!Number.isInteger(targetKb)||targetKb<1||targetKb>5000)throw Error("Enter a maximum size from 1 to 5,000 KB.");
       if(!Number.isInteger(maxWidth)||!Number.isInteger(maxHeight)||maxWidth<1||maxHeight<1||maxWidth>12000||maxHeight>12000)throw Error("Maximum dimensions must be 1–12,000 px.");
+      compressionControls.forEach(control=>control.disabled=true);
       button.disabled=true;$("result").textContent="Searching for the best quality and dimensions…";
       const preview=$("preview"),scale=Math.min(1,maxWidth/preview.naturalWidth,maxHeight/preview.naturalHeight);
       const startWidth=Math.max(1,Math.round(preview.naturalWidth*scale)),startHeight=Math.max(1,Math.round(preview.naturalHeight*scale));
@@ -118,7 +125,7 @@
       const actual=(result.blob.size/1024).toFixed(1);
       $("result").textContent=(result.withinTarget?"Target met: ":"Target not reached: ")+actual+" KB / "+targetKb+" KB · "+width+" × "+height+" px · "+Math.round(result.quality*100)+"% quality. "+(result.withinTarget?"Download started.":"Downloaded the smallest result found; try a larger limit.");
     }catch(error){$("result").textContent=error.message||"Could not compress this image."}
-    finally{button.disabled=false}
+    finally{\n      compressionControls.forEach(control=>control.disabled=false);\n      button.disabled=!selectedImage;\n    }
   });
 })();
 </script>
