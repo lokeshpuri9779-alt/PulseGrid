@@ -177,7 +177,8 @@ test("competition-centre match and player detail controls expose expanded state"
 test("scoreboard rejects provider error payloads and malformed team records", () => {
   assert.match(source, /data\.success===false\|\|data\.error/);
   assert.match(source,/AbortSignal\.any\(\[controller\.signal,AbortSignal\.timeout\(15000\)\]\)/,"scoreboard requests must combine active cancellation with a 15-second timeout");
-  assert.equal((source.match(/signal:AbortSignal\.timeout\(15000\)/g)||[]).length,1,"shared sports data requests must retain bounded timeouts");
+  assert.match(source,/signal:requestSignal\\|\\|AbortSignal\\.timeout\\(15000\\)/,"shared sports data requests must retain a bounded timeout");
+  assert.match(source,/const requestSignal=signal\\?AbortSignal\\.any\\(\\[signal,AbortSignal\\.timeout\\(15000\\)\\]\\):null/,"abortable shared requests must also retain a bounded timeout");
   assert.match(source,/function abortMatchDetails\(\)\{for\(const controller of matchDetailControllers\)controller\.abort\(\)/,"rendering new cards must abort obsolete detail requests");
   assert.match(source,/async function load\(\)\{abortMatchDetails\(\);/,"refreshing scores must abort in-flight match detail requests");
   assert.match(source,/AbortSignal\.any\(\[controller\.signal,AbortSignal\.timeout\(15000\)\]\)/,"match details must combine cancellation with a 15-second timeout");
