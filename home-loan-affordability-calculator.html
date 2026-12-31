@@ -60,6 +60,7 @@ function calc(v){
 function values(){return Object.fromEntries(ids.map(id=>[id,Number(el(id).value)]));}
 function render(){
  const result=el('result');
+ el('copy-status').textContent='';
  try{
   const v=values(),a=calc(v),fmt=money;
   const scenarios=[v.rate,v.rate+1,v.rate+2].map(rate=>{const r=rate/1200,n=a.n;const p=a.emi===0?0:r===0?a.emi*n:a.emi*(-Math.expm1(-n*Math.log1p(r)))/r;if(!Number.isFinite(p))throw new Error("The sensitivity estimate exceeds the supported numeric range.");return {rate,p};});
