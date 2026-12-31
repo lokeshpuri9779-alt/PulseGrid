@@ -90,6 +90,15 @@ test('editing a valid input clears the old copied-status message', () => {
   assert.match(app.elements.get('result').innerHTML, /Illustrative loan amount/);
 });
 
+test('recalculates when a user corrects an initially invalid input', () => {
+  const app = load({ income: 100000001, existing: 0, ratio: 50, rate: 8, years: 20, down: 0 });
+  assert.match(app.elements.get('result').textContent, /Enter valid values/);
+  app.elements.get('income').value = '100000';
+  app.input('income');
+  assert.match(app.elements.get('result').innerHTML, /Illustrative loan amount/);
+  assert.match(app.elements.get('result').dataset.copy, /Estimated loan:/);
+});
+
 test('clears stale copied result after an edited input becomes invalid', () => {
   const app = load({ income: 100000, existing: 0, ratio: 50, rate: 8, years: 20, down: 0 });
   app.elements.get('income').value = '100000001';
