@@ -240,7 +240,7 @@ test("empty provider match arrays render a valid no-matches state", async () => 
 
 
 test("scoreboard handles malformed JSON and recovers on the next refresh", async () => {
-  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource, "scoreboard load function should be extractable");
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   let calls = 0;
@@ -271,7 +271,7 @@ test("scoreboard handles malformed JSON and recovers on the next refresh", async
 });
 
 test("scoreboard timeout clears loading state and leaves refresh usable", async () => {
-  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  const loadSource = source.match(/async function load\(\)\{[\s\S]*?(?=function setSport\()/);
   assert.ok(loadSource);
   const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
   let timeoutMs = 0;
