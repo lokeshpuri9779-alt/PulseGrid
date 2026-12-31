@@ -69,6 +69,7 @@ function calculate(v){
 function values(){return {principal:Number($('principal').value),rate:Number($('rate').value),years:Number($('years').value),method:$('method').value,extra:Number($('extra').value)};}
 function render(){
  const result=$('result');
+ $('copy-status').textContent='';
  try{
   const v=values(),a=calculate(v),time=(m)=>Math.floor(m/12)+' years '+(m%12)+' months';
   result.innerHTML='<div class="result-grid"><div class="result-card">Regular monthly EMI<strong>'+money(a.emi)+'</strong></div><div class="result-card">Interest without prepayment<strong>'+money(a.base.interest)+'</strong></div><div class="result-card">Interest with prepayment<strong>'+money(a.accelerated.interest)+'</strong></div><div class="result-card">Estimated interest saved<strong>'+money(a.interestSaved)+'</strong></div><div class="result-card">Tenure without prepayment<strong>'+time(a.base.months)+'</strong></div><div class="result-card">Tenure with prepayment<strong>'+time(a.accelerated.months)+'</strong></div></div><p><strong>Estimated time saved:</strong> '+a.monthsSaved+' months. <strong>Extra principal paid:</strong> '+money(a.extraPaid)+'.</p><p class="field-hint">The model keeps the regular EMI unchanged and applies extra payments directly to principal. Figures are estimates before fees or lender-specific adjustments.</p>';
