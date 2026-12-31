@@ -67,3 +67,8 @@ test('homepage no-results message is exposed when search filters hide every tool
   assert.ok(match, 'homepage should retain its no-results message');
   assert.doesNotMatch(match[1], /aria-hidden\s*=\s*["']true["']/i, 'visible no-results feedback must remain available to assistive technology');
 });
+
+test('homepage search field has a visible focus-within indicator', () => {
+  const css = fs.readFileSync(new URL('../styles.css', 'file://' + __filename), 'utf8');
+  assert.match(css, /\.search:focus-within\s*\{[^}]*outline\s*:\s*3px solid var\(--lime\)/, 'keyboard focus on the search field should be visibly indicated');
+});
