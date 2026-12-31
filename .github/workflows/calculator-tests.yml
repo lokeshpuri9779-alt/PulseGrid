@@ -22,3 +22,9 @@ jobs:
           node-version: 22
       - name: Run calculator tests
         run: npm test
+      - name: Install Playwright for browser smoke test
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run homepage browser smoke test
+        run: node tests/homepage-discovery-smoke.mjs
