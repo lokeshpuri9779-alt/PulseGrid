@@ -516,3 +516,12 @@ test('Tip splitter: changing bill inputs invalidates the previous split', () => 
   app.elements.get('people').dispatch('input');
   assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
 });
+
+
+test('BMI calculator: changing measurements invalidates the previous result', () => {
+  const app = loadPage('bmi-calculator.html', { units: 'metric', w: 70, h: 175 });
+  app.click();
+  assert.match(app.elements.get('result').textContent, /^BMI: /);
+  app.elements.get('w').dispatch('input');
+  assert.equal(app.elements.get('result').textContent, 'Values changed. Calculate again.');
+});
