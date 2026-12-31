@@ -184,7 +184,7 @@ test("scoreboard ignores stale responses when the selected sport changes", async
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket", football: "Football" },
     $: id => elements[id],
     fetch: () => new Promise(resolve => pending.push(resolve)),
-    AbortSignal: { timeout: () => ({}) },
+    AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] },
     validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.map(x => x.id).join(","); },
     esc: value => String(value)
   };
@@ -210,7 +210,7 @@ test("scoreboard failure clears stale scores and keeps a retry path", async () =
     sport: "cricket", filter: "all", matches: [{ id: "old-score" }], requestSequence: 0, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
     $: id => elements[id], fetch: async () => { throw new Error("temporary outage"); },
-    AbortSignal: { timeout: () => ({}) }, validMatch: () => true, render: () => {}, esc: value => String(value)
+    AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] }, validMatch: () => true, render: () => {}, esc: value => String(value)
   };
   vm.createContext(context);
   vm.runInContext(loadSource[0] + "globalThis.inspect=()=>matches;", context);
@@ -229,7 +229,7 @@ test("empty provider match arrays render a valid no-matches state", async () => 
     sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
     $: id => elements[id], fetch: async () => ({ ok: true, json: async () => ({ matches: [] }) }),
-    AbortSignal: { timeout: () => ({}) }, validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.length ? "scores" : "no matches"; }, esc: value => String(value)
+    AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] }, validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.length ? "scores" : "no matches"; }, esc: value => String(value)
   };
   vm.createContext(context);
   vm.runInContext(loadSource[0], context);
@@ -254,7 +254,7 @@ test("scoreboard handles malformed JSON and recovers on the next refresh", async
       if (calls === 1) return { ok: true, json: async () => { throw new SyntaxError("Unexpected token"); } };
       return { ok: true, json: async () => ({ matches: [{ id: "recovered-match", home: "Home", away: "Away" }] }) };
     },
-    AbortSignal: { timeout: ms => { timeoutValues.push(ms); return {}; } },
+    AbortController, AbortSignal: { timeout: ms => { timeoutValues.push(ms); return new AbortController().signal; }, any: signals => signals[0] },
     validMatch: () => true,
     render: () => { elements.matches.innerHTML = context.matches.map(match => match.id).join(","); },
     esc: value => String(value)
@@ -279,7 +279,7 @@ test("scoreboard timeout clears loading state and leaves refresh usable", async 
     sport: "football", filter: "all", matches: [{ id: "outdated" }], requestSequence: 0, lastUpdated: null,
     API: "https://example.test/matches/", sportNames: { football: "Football" },
     $: id => elements[id], fetch: async () => { throw new Error("The operation was aborted"); },
-    AbortSignal: { timeout: ms => { timeoutMs = ms; return {}; } },
+    AbortController, AbortSignal: { timeout: ms => { timeoutMs = ms; return new AbortController().signal; }, any: signals => signals[0] },
     validMatch: () => true, render: () => {}, esc: value => String(value)
   };
   vm.createContext(context);
@@ -300,7 +300,7 @@ test("competition centre provider requests recover after a transient HTTP failur
   const requests = [];
   const context = {
     URL, api: "https://sportscore.example",
-    AbortSignal: { timeout: ms => { timeoutValues.push(ms); return {}; } },
+    AbortController, AbortSignal: { timeout: ms => { timeoutValues.push(ms); return new AbortController().signal; }, any: signals => signals[0] },
     fetch: async (url, options) => {
       calls++;
       requests.push({ url: String(url), options });
@@ -330,7 +330,7 @@ test("competition centre rejects provider error payloads and malformed JSON", as
   for (const payload of payloads) {
     const context = {
       URL, api: "https://sportscore.example",
-      AbortSignal: { timeout: () => ({}) },
+      AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] },
       fetch: async () => ({ ok: true, json: async () => payload })
     };
     vm.createContext(context);
@@ -339,7 +339,7 @@ test("competition centre rejects provider error payloads and malformed JSON", as
   }
   const malformed = {
     URL, api: "https://sportscore.example",
-    AbortSignal: { timeout: () => ({}) },
+    AbortController, AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] },
     fetch: async () => ({ ok: true, json: async () => { throw new SyntaxError("invalid JSON"); } })
   };
   vm.createContext(malformed);
@@ -393,4 +393,68 @@ test("competition centre cancels requests when their controlling filters change"
   assert.match(centre, /addEventListener\("input",\(\)=>\{teamSearchRequest\+\+;abortRequest\("team-search"\)/);
   assert.match(centre, /teamDateRequest\+\+;abortRequest\("team-date"\)/);
   assert.match(centre, /abortRequest\(panel\.dataset\.requestKey\)/, "closing detail panels should abort their pending request");
+});
+
+
+test("scoreboard aborts the previous request when sport changes and accepts the new response", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource, "scoreboard load function should be extractable");
+  const pending = [];
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  const context = {
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, activeScoreController: null, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket", football: "Football" },
+    $: id => elements[id], AbortController,
+    AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] },
+    fetch: (url, options) => new Promise((resolve, reject) => {
+      pending.push({ resolve, signal: options.signal });
+      options.signal.addEventListener("abort", () => { const error = new Error("aborted"); error.name = "AbortError"; reject(error); }, { once: true });
+    }),
+    validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.map(x => x.id).join(","); }, esc: String
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0], context);
+  const oldRequest = vm.runInContext("load()", context);
+  assert.equal(pending[0].signal.aborted, false);
+  context.sport = "football";
+  const newRequest = vm.runInContext("load()", context);
+  assert.equal(pending[0].signal.aborted, true, "changing sport and loading again must abort the previous fetch");
+  pending[1].resolve({ ok: true, json: async () => ({ matches: [{ id: "football-current", home: "A", away: "B" }] }) });
+  await newRequest;
+  await oldRequest;
+  assert.equal(context.matches[0].id, "football-current");
+  assert.equal(elements.refresh.disabled, false);
+  assert.equal(context.activeScoreController, null);
+});
+
+test("manual refresh aborts an in-flight scoreboard request and can recover", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource);
+  const pending = [];
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  let calls = 0;
+  const context = {
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, activeScoreController: null, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
+    $: id => elements[id], AbortController,
+    AbortSignal: { timeout: () => new AbortController().signal, any: signals => signals[0] },
+    fetch: (url, options) => {
+      calls++;
+      if (calls === 2) return Promise.resolve({ ok: true, json: async () => ({ matches: [{ id: "refresh-recovered", home: "A", away: "B" }] }) });
+      return new Promise((resolve, reject) => {
+        pending.push({ resolve, signal: options.signal });
+        options.signal.addEventListener("abort", () => { const error = new Error("aborted"); error.name = "AbortError"; reject(error); }, { once: true });
+      });
+    },
+    validMatch: () => true, render: () => { elements.matches.innerHTML = context.matches.map(x => x.id).join(","); }, esc: String
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0], context);
+  const first = vm.runInContext("load()", context);
+  const second = vm.runInContext("load()", context);
+  assert.equal(pending[0].signal.aborted, true, "manual refresh must cancel the prior network request");
+  await second;
+  await first;
+  assert.equal(elements.matches.innerHTML, "refresh-recovered");
+  assert.equal(elements.refresh.disabled, false, "refresh control must recover after cancellation");
 });
