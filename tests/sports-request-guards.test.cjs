@@ -237,3 +237,56 @@ test("empty provider match arrays render a valid no-matches state", async () => 
   assert.equal(elements.matches.innerHTML, "no matches");
   assert.match(elements.updated.textContent, /^Updated /);
 });
+
+
+test("scoreboard handles malformed JSON and recovers on the next refresh", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource, "scoreboard load function should be extractable");
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  let calls = 0;
+  const timeoutValues = [];
+  const context = {
+    sport: "cricket", filter: "all", matches: [], requestSequence: 0, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { cricket: "Cricket" },
+    $: id => elements[id],
+    fetch: async () => {
+      calls++;
+      if (calls === 1) return { ok: true, json: async () => { throw new SyntaxError("Unexpected token"); } };
+      return { ok: true, json: async () => ({ matches: [{ id: "recovered-match", home: "Home", away: "Away" }] }) };
+    },
+    AbortSignal: { timeout: ms => { timeoutValues.push(ms); return {}; } },
+    validMatch: () => true,
+    render: () => { elements.matches.innerHTML = context.matches.map(match => match.id).join(","); },
+    esc: value => String(value)
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0], context);
+  await vm.runInContext("load()", context);
+  assert.match(elements.matches.innerHTML, /temporarily unavailable/);
+  assert.equal(elements.refresh.disabled, false);
+  await vm.runInContext("load()", context);
+  assert.equal(elements.matches.innerHTML, "recovered-match");
+  assert.match(elements.updated.textContent, /Updated/);
+  assert.deepEqual(timeoutValues, [15000, 15000], "each refresh must have a bounded 15-second timeout");
+});
+
+test("scoreboard timeout clears loading state and leaves refresh usable", async () => {
+  const loadSource = source.match(/async function load\\(\\)\\{[\\s\\S]*?(?=function setSport\\()/);
+  assert.ok(loadSource);
+  const elements = { refresh: { disabled: false }, updated: { textContent: "" }, matches: { innerHTML: "" } };
+  let timeoutMs = 0;
+  const context = {
+    sport: "football", filter: "all", matches: [{ id: "outdated" }], requestSequence: 0, lastUpdated: null,
+    API: "https://example.test/matches/", sportNames: { football: "Football" },
+    $: id => elements[id], fetch: async () => { throw new Error("The operation was aborted"); },
+    AbortSignal: { timeout: ms => { timeoutMs = ms; return {}; } },
+    validMatch: () => true, render: () => {}, esc: value => String(value)
+  };
+  vm.createContext(context);
+  vm.runInContext(loadSource[0], context);
+  await vm.runInContext("load()", context);
+  assert.equal(timeoutMs, 15000);
+  assert.equal(context.matches.length, 0);
+  assert.match(elements.matches.innerHTML, /temporarily unavailable/);
+  assert.equal(elements.refresh.disabled, false);
+});
