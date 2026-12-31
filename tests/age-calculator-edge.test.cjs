@@ -67,5 +67,5 @@ test('calculates age and birthday countdown across year 0099 to 0100',()=>{
 });
 test('clamps early-year month ends without remapping the calendar year',()=>{
   assert.equal(calculate('0099-01-31','0099-02-28'),
-    '0 years · 1 months · 0 days\n28 days lived\nNext birthday: 0099-01-31 (today)');
+    '0 years · 1 months · 0 days\n28 days lived\nNext birthday: 0100-01-31 (337 days away)');
 });
