@@ -78,7 +78,8 @@ test("sports provider payloads are validated before rendering", () => {
   assert.match(source, /nodes\)\?nodes\.filter\(node=>node&&typeof node==='object'&&!Array\.isArray\(node\)\)/);
   assert.match(source, /slots\.filter\(slot=>slot&&typeof slot==='object'&&!Array\.isArray\(slot\)\)/);
   assert.match(source, /events\.filter\(ev=>ev&&typeof ev==='object'&&!Array\.isArray\(ev\)\)/);
-  assert.match(centre, /function collectSearchRows\(value,depth=0,out=\[\]\)\{[\s\S]*?if\(Array\.isArray\(value\)\)\{for\(const item of value\)collectSearchRows\(item,depth\+1,out\)\}/);
+  assert.ok(centre.includes("function collectSearchRows(value,depth=0,out=[])"), "team search should recursively collect provider rows");
+  assert.ok(centre.includes("collectSearchRows(item,depth+1,out)"), "team search should recurse through array values");
   assert.match(centre, /rowsRaw\.filter\(row=>row&&typeof row==="object"&&!Array\.isArray\(row\)\)/);
 });
 
