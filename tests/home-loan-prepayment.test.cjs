@@ -65,6 +65,15 @@ test('rejects blank fields and values outside documented limits', () => {
   assert.match(invalid.elements.get('result').textContent, /Enter valid values/);
 });
 
+test('editing a valid input clears the old copied-status message', () => {
+  const app = load({ principal: 1000000, rate: 8, years: 10, method: 'monthly', extra: 1000 });
+  app.elements.get('copy-status').textContent = 'Result copied.';
+  app.elements.get('rate').value = '8.5';
+  app.input('rate');
+  assert.equal(app.elements.get('copy-status').textContent, '');
+  assert.match(app.elements.get('result').innerHTML, /Regular monthly EMI/);
+});
+
 test('maximum supported principal and rate still amortise within the selected tenure', () => {
   const app = load({ principal: 1000000000, rate: 40, years: 1, method: 'monthly', extra: 0 });
   assert.match(app.elements.get('result').innerHTML, /Tenure without prepayment<strong>1 years 0 months/);
