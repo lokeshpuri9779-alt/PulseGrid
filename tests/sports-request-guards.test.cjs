@@ -152,7 +152,7 @@ test("competition-centre match and player detail controls expose expanded state"
   assert.match(centre, /const detailPanelId="fixture-detail-"/);
   assert.match(centre, /aria-controls="\x27\+detailPanelId\+\x27"/, "each fixture detail button must reference its matching panel");
   assert.match(centre, /id="\x27\+detailPanelId\+\x27" data-detail-panel hidden/);
-  assert.match(centre, /class="match-detail-button" aria-expanded="false" data-match-detail/);
+  assert.match(centre, /class="match-detail-button" aria-expanded="false" aria-controls="\\x27\\+detailPanelId\\+\\x27" data-match-detail/);
   assert.match(centre, /button\.setAttribute\("aria-expanded","false"\)/);
   assert.match(centre, /panel\.hidden=false;button\.setAttribute\("aria-expanded","true"\)/);
   assert.equal((centre.match(/class="player-profile-button" data-player-profile aria-expanded="false"/g) || []).length, 2, "squad and leaderboard player buttons should both expose collapsed state");
