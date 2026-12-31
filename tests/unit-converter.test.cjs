@@ -29,7 +29,7 @@ function setup({ category = 'length', from = 'm', to = 'km', value = '' } = {}) 
   elements.get('value').value = String(value);
   const document = {
     querySelector(selector) { return elements.get(selector.replace(/^#/, '')) || null; },
-    querySelectorAll() { return []; }
+    querySelectorAll() { return [...elements.values()].filter(element => ["category", "from", "to", "value"].includes(element.id)); }
   };
   vm.runInNewContext(scripts[0][1], { document, Number, Math, String });
   elements.get('from').value = from;
@@ -89,4 +89,28 @@ test('length and weight overflow are reported instead of displaying Infinity', (
 
 test('temperature overflow is reported instead of displaying Infinity', () => {
   assert.equal(convert({ category: 'temperature', from: 'c', to: 'f', value: '1.7e308' }), 'Result is outside the supported numeric range.');
+});
+
+
+test('editing a value invalidates the previous conversion and copy status', () => {
+  const elements = setup({ from: 'm', to: 'km', value: 2500 });
+  elements.get('calculate').click();
+  assert.equal(elements.get('result').textContent, '2.5 km');
+  elements.get('copy-status').textContent = 'Result copied.';
+  elements.get('value').value = '3000';
+  elements.get('value').dispatch('input');
+  assert.equal(elements.get('result').textContent, 'Values changed. Convert again.');
+  assert.equal(elements.get('copy-status').textContent, '');
+});
+
+test('changing category or units invalidates the previous conversion', () => {
+  const elements = setup({ from: 'm', to: 'km', value: 1000 });
+  elements.get('calculate').click();
+  elements.get('from').dispatch('change');
+  assert.equal(elements.get('result').textContent, 'Values changed. Convert again.');
+  elements.get('calculate').click();
+  elements.get('category').value = 'weight';
+  elements.get('category').dispatch('change');
+  assert.equal(elements.get('result').textContent, 'Values changed. Convert again.');
+  assert.equal(elements.get('copy-status').textContent, '');
 });
