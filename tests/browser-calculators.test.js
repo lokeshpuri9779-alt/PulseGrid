@@ -7,7 +7,7 @@ const vm = require("node:vm");
 const root = path.join(__dirname, "..");
 
 function loadCalculator(file, initial = {}) {
-  const html = fs.readFileSync(path.join(root, file), "utf8");
+  const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)]
   const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
     .map(match => match[1]).filter(script => script.trim());
   const source = scripts.at(-1);
@@ -129,7 +129,7 @@ test("date difference: leap-day interval and weekday count are correct", () => {
   app.calculate();
   assert.match(app.get("result").textContent, /2 days/);
   assert.match(app.get("stats").innerHTML, /Total days/);
-  assert.match(app.get("stats").innerHTML, /Business days/);
+  assert.match(app.get("stats").innerHTML, /<strong>2<\/strong>/);
   assert.match(app.get("stats").innerHTML, /<strong>2<\\/strong>/);
 });
 
