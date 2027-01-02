@@ -130,12 +130,12 @@ The shared stylesheet includes visible keyboard focus, reduced-motion support an
 
 ## Search metadata
 
-Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The XML sitemap currently lists 42 URLs across the homepage, calculator pages, supporting guides, information pages, file utilities, sports pages, finance tools and the world-clock page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
+Each standalone calculator page includes canonical metadata, FAQ structured data and a breadcrumb trail. The XML sitemap currently lists 43 URLs across the homepage, calculator pages, supporting guides, information pages, file utilities, sports pages, finance tools and the world-clock page. Search-engine indexing and rich-result eligibility are not guaranteed by these source changes.
 
 
 ## Navigation and release checks
 
-Standalone calculator pages include relevant links to related tools. The sitemap currently lists 42 URLs. It includes the homepage, legal and information pages, calculator pages, supporting guides, file utilities, sports pages, finance tools and the world-clock page. The manual `python3 scripts/check_seo.py` preflight checks sitemap-to-file mapping, canonical URLs, titles, descriptions, one H1 per indexed page, and local link/fragment targets. It does not perform an HTTP crawl or browser-based checks.
+Standalone calculator pages include relevant links to related tools. The sitemap currently lists 43 URLs. It includes the homepage, legal and information pages, calculator pages, supporting guides, file utilities, sports pages, finance tools and the world-clock page. The manual `python3 scripts/check_seo.py` preflight checks sitemap-to-file mapping, canonical URLs, titles, descriptions, one H1 per indexed page, and local link/fragment targets. It does not perform an HTTP crawl or browser-based checks.
 
 
 ## Calculator validation
